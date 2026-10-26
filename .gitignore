@@ -10,5 +10,6 @@ private/
 *.rom
 *.xdelta
 *.bps
+!patches/ootfa-opening-proof-v0.1.bps
 *.sav
 *.sra

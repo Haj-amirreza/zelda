@@ -96,3 +96,18 @@ intro. Frame3000 visibly shows connected right-aligned Persian narration
 (0x1099 page0). ROM/screenshot hashes and scoped observations are saved in
 `private/emulator/persian-validation.json`. This verifies those observed pages,
 not all19proof pages, all menus, dynamic inserts, sound or a whole playthrough.
+
+## Core-frame input and later opening pages
+
+Use `--input-clock frames --input-script examples/new-game-frame-input.txt`
+with the tracked launcher. The original input plugin registers a core frame
+callback for screenshots/stop; repeated controller polls within a frame do
+not advance the schedule. Its host tests cover that distinction.
+
+Actual run `proof-frame-clock-02` completed with standard4MB RDRAM and a new
+save. Images at6500,11000,14000 were inspected: partial right-aligned Navi
+text, a later three-line Persian Deku page, and the subsequent original English
+NAME dialogue. The latter is an explicit v1 limitation and v2's first target.
+Exact hashes and observations are in `private/emulator/persian-validation.json`.
+This sequence does not individually verify all19pages or exhaustively test
+reveal/fade, dynamic inserts, saves after gameplay, sound, or Android/Windows.

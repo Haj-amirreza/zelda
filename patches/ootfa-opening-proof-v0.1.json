@@ -1,0 +1,33 @@
+{
+  "format": "ootfa-patch-checkpoint-v1",
+  "status": "experimental-opening-proof",
+  "complete_translation": false,
+  "base_version": "Original USA NTSC1.0 big-endian z64",
+  "base_md5": "5bd1fe107bf8106b2ab6650abecd54d6",
+  "base_sha256": "c916ab315fbe82a22169bff13d6b866e9fddc907461eb6b0a227b82acdf5b506",
+  "target_sha256": "eb9bc7accd49c7214907b5774093d776b754fa58253fbcccc03627103406a23f",
+  "target_bytes": 33554432,
+  "patch_sha256": "ee6ad1d85e6ec1faad0d1a9bc3de32f99609630e231aa9c6fa36d97224f038e9",
+  "patch_bytes": 1528554,
+  "messages_prepared": 7,
+  "pages_prepared": 19,
+  "language": "Persian",
+  "font": "Vazirmatn Regular rasterized to I4",
+  "source_revision": "14759abf9abb4295de142cdc1452998630ea70fb",
+  "crc6105_verified": true,
+  "bps_roundtrip_verified": true,
+  "observed_tests": [
+    "Mupen64Plus2.6.0/Rice/Linux natural new save",
+    "Connected Persian opening text",
+    "Multi-page Deku dialogue and logical progressive reveal observed",
+    "Standard4MiB memory intro observed"
+  ],
+  "android_m64plus_fz_tested": false,
+  "windows_project64_tested": false,
+  "limitations": [
+    "Only selected opening messages translated in ROM",
+    "Dynamic NAME dialogue, choices, menus and remaining messages retain original English",
+    "Proof text colors simplified and reveal timing mapped to source text",
+    "No full playthrough, audio, or Android/Windows app validation"
+  ]
+}

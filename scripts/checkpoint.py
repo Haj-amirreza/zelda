@@ -48,6 +48,7 @@ def main() -> None:
              "private/ootfa-proof.bps", "private/ootfa-proof.optimized.bps",
              "private/baseline-build.json", "private/ootfa-proof-build.json",
              "private/messages-catalog.json", "private/emulator/run.py",
+             "patches/ootfa-opening-proof-v0.1.bps", "patches/ootfa-opening-proof-v0.1.json",
              "private/checkpoints/oot-build-trees.tar.gz"]
     state["artifacts"] = [describe(path) for path in paths]
     proof = ROOT / "private/ootfa-proof.z64"
@@ -61,6 +62,11 @@ def main() -> None:
             combined["entries"].extend(batch["entries"])
             files.append(describe(str(path.relative_to(ROOT))))
     state["translation_files"] = files
+    for assignment in state.get("translation_assignments", []):
+        path = ROOT / assignment["output"]
+        count = len(json.loads(path.read_text())["entries"]) if path.exists() else 0
+        assignment["saved_messages"] = count
+        assignment["status"] = "draft_batch_complete" if count == assignment["expected_messages"] else "partial"
     if catalog.exists():
         state["translation_coverage"] = translation_stats(json.loads(catalog.read_text()), combined)
     state["temporary_build_trees"] = {

@@ -1,6 +1,6 @@
 {
   "format": "ootfa-checkpoint-v1",
-  "updated_at_utc": "2026-10-26T18:27:08.640797+00:00",
+  "updated_at_utc": "2026-10-26T23:39:48.957604+00:00",
   "goal": "Complete original N64 OoT Persian translation with Vazirmatn and native RTL",
   "complete_translation": false,
   "source_revision": "14759abf9abb4295de142cdc1452998630ea70fb",
@@ -11,7 +11,7 @@
     "in_game_persian_verified": true,
     "all_proof_pages_verified": false
   },
-  "next_step": "Inspect the long opening run and baseline comparison, validate page transitions and progressive RTL; then extend control/dynamic support and translation coverage.",
+  "next_step": "Implement and validate typed native v2 stream with actual saved NAME in 0x1095; preserve v1, then extend controls/dynamic inserts and measure full draft corpus fit. Android/Windows app tests remain unrun.",
   "artifacts": [
     {
       "path": "private/base-us-10.z64",
@@ -68,6 +68,18 @@
       "sha256": "075896d9ff14dc67570df76cbdebdf986cc261d7951908cd7746a2a5d1e84e33"
     },
     {
+      "path": "patches/ootfa-opening-proof-v0.1.bps",
+      "exists": true,
+      "bytes": 1528554,
+      "sha256": "ee6ad1d85e6ec1faad0d1a9bc3de32f99609630e231aa9c6fa36d97224f038e9"
+    },
+    {
+      "path": "patches/ootfa-opening-proof-v0.1.json",
+      "exists": true,
+      "bytes": 1409,
+      "sha256": "d7beb9137c49814747bfc2e15bf204855d935cbf41091378bcdb4e4a8262aa5e"
+    },
+    {
       "path": "private/checkpoints/oot-build-trees.tar.gz",
       "exists": true,
       "bytes": 1306094468,
@@ -87,15 +99,57 @@
       "exists": true,
       "bytes": 50678,
       "sha256": "5fe37e50a10a4496fab766181d2decb7b92c52b05ff6dfe216caf12279e3f97d"
+    },
+    {
+      "path": "translations/fa/kokiri-1070-10df.json",
+      "exists": true,
+      "bytes": 42624,
+      "sha256": "0c600bcf52a1b900105ac0522e762f4e93e2b9a77b9a3ff8fd72b63e0fd55019"
+    },
+    {
+      "path": "translations/fa/rest-01.json",
+      "exists": true,
+      "bytes": 100579,
+      "sha256": "3e86d016ce3ee1c3a9a35f02191c7b7302fa03adf8406a357bb2e6f0c79dcdf0"
+    },
+    {
+      "path": "translations/fa/rest-02.json",
+      "exists": true,
+      "bytes": 96757,
+      "sha256": "e8db2b89c0b42a679b0afe5030513c345ba6898f3d248346a074e75405579c62"
+    },
+    {
+      "path": "translations/fa/rest-03.json",
+      "exists": true,
+      "bytes": 135716,
+      "sha256": "4ca949a514e0a63db1b95f2bb0c202897daf5cc8c6f4b51f7c53d65006375af7"
+    },
+    {
+      "path": "translations/fa/rest-04.json",
+      "exists": true,
+      "bytes": 132798,
+      "sha256": "31ace2343dd4b1320ff476b68d5bedc36f2d33795fd6eb5e908d2c8994b85948"
+    },
+    {
+      "path": "translations/fa/rest-05.json",
+      "exists": true,
+      "bytes": 125365,
+      "sha256": "f0f0f5df66a1928a4572ae61007e40704a8f755a5d68be2f145df637d7dab1d0"
+    },
+    {
+      "path": "translations/fa/rest-06.json",
+      "exists": true,
+      "bytes": 97539,
+      "sha256": "e17a9b07dcec04b1ea5699cb742318ac2cc689f935aff01261d11fb60b3e3e59"
     }
   ],
   "translation_coverage": {
     "total": 2114,
     "completed": 0,
-    "draft": 212,
-    "missing": 1902,
+    "draft": 2114,
+    "missing": 0,
     "internal_excluded": 1,
-    "drafts_with_review_issues": 4
+    "drafts_with_review_issues": 73
   },
   "temporary_build_trees": {
     "/tmp/zelda-oot-reference": true,
@@ -108,7 +162,7 @@
     "persian_observed": true,
     "all_proof_pages_verified": false,
     "full_translation": false,
-    "scope": "Natural new-save creation; actual in-game Persian observed in 0x109E page0 and 0x1099 page0; source flow reached later intro scene.",
+    "scope": "Natural new-save creation, multiple observed Persian opening pages, partial reveal, and advancement to original NAME dialogue; Linux Rice only.",
     "observations": [
       "Connected Persian glyphs, right alignment and two-line text visually inspected in 0x109E page0.",
       "Three-line Navi call 0x1099 page0 visually inspected.",
@@ -135,6 +189,36 @@
     "baseline_comparison": {
       "evidence": "private/emulator/runs/baseline-interactive-01/evidence.json",
       "gray_navi_background_also_in_original": true
+    },
+    "core_frame_input_test": {
+      "evidence": "private/emulator/runs/proof-frame-clock-02/evidence.json",
+      "input_script": "examples/new-game-frame-input.txt",
+      "input_sha256": "e9dc42f40c9f5872092efcc8981f87bfc3b2aed015cfd66077484eb337e09fd8",
+      "new_save_created": true,
+      "standard_4mb": true,
+      "screenshots_visually_inspected": [
+        {
+          "frame": 6500,
+          "path": "private/emulator/runs/proof-frame-clock-02/screenshots/the_legend_of_zelda-003.png",
+          "sha256": "d49b7cef8158d51dbc60fff1b4dc9f3e9b0a1e2f9d77c4b19773be0a953f281a"
+        },
+        {
+          "frame": 11000,
+          "path": "private/emulator/runs/proof-frame-clock-02/screenshots/the_legend_of_zelda-008.png",
+          "sha256": "bdae6aead965a778d89dfde1211f8da625151459538e418565f5f8f5046cf95e"
+        },
+        {
+          "frame": 14000,
+          "path": "private/emulator/runs/proof-frame-clock-02/screenshots/the_legend_of_zelda-011.png",
+          "sha256": "44e6ebe74c8b68627b215e3d190725b49ca597c0e95674419458c9fab1d95d74"
+        }
+      ],
+      "observations": [
+        "Frame6500 shows partial Persian Navi logical reveal, with the next line starting at the right.",
+        "Frame11000 shows a later three-line Persian Deku dialogue page inside the game.",
+        "Frame14000 reaches original English dynamic NAME dialogue0x1095; this remains unsupported in v1."
+      ],
+      "limitation": "This sequence is not a controlled exhaustive reveal/fade test or a full playthrough."
     }
   },
   "user_requirements": {
@@ -158,5 +242,66 @@
     "output_format": "Standard original N64 z64 ROM plus version-bound BPS",
     "actual_android_tested": false,
     "actual_windows_tested": false
+  },
+  "translation_assignments": [
+    {
+      "source": "private/translation-source/remaining-01.json",
+      "output": "translations/fa/rest-01.json",
+      "expected_messages": 299,
+      "saved_messages": 299,
+      "status": "draft_batch_complete"
+    },
+    {
+      "source": "private/translation-source/remaining-02.json",
+      "output": "translations/fa/rest-02.json",
+      "expected_messages": 299,
+      "saved_messages": 299,
+      "status": "draft_batch_complete"
+    },
+    {
+      "source": "private/translation-source/remaining-03.json",
+      "output": "translations/fa/rest-03.json",
+      "expected_messages": 298,
+      "saved_messages": 298,
+      "status": "draft_batch_complete"
+    },
+    {
+      "source": "private/translation-source/remaining-04.json",
+      "output": "translations/fa/rest-04.json",
+      "expected_messages": 298,
+      "saved_messages": 298,
+      "status": "draft_batch_complete"
+    },
+    {
+      "source": "private/translation-source/remaining-05.json",
+      "output": "translations/fa/rest-05.json",
+      "expected_messages": 298,
+      "saved_messages": 298,
+      "status": "draft_batch_complete"
+    },
+    {
+      "source": "private/translation-source/remaining-06.json",
+      "output": "translations/fa/rest-06.json",
+      "expected_messages": 298,
+      "saved_messages": 298,
+      "status": "draft_batch_complete"
+    }
+  ],
+  "backups": {
+    "github": {
+      "branch": "codex/ootfa-progress",
+      "url": "https://github.com/Haj-amirreza/zelda/tree/codex/ootfa-progress",
+      "source_persistence_confirmed": true,
+      "scope": "Source, continuation documents, all saved Persian drafts, and experimental v1 BPS checkpoint. User original ROMs/assets stay private; no full ROM upload."
+    },
+    "build_archive": "private/checkpoints/oot-build-trees.tar.gz"
+  },
+  "native_v2": {
+    "status": "implementation_in_progress",
+    "plan": "docs/NATIVE_V2_PLAN.md",
+    "first_target": "0x1095 saved NAME, two pages",
+    "source_tree": "/tmp/zelda-oot-v2",
+    "rom_built": false,
+    "gameplay_verified": false
   }
 }
