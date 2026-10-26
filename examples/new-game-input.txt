@@ -1,0 +1,15 @@
+# Deterministic Mupen64Plus controller-0 input polling, not ROM game code.
+# first_poll last_poll button_mask_hex x_axis y_axis
+# A=0080, Start=0010. Extra late Start confirms END after name-entry transition.
+# Validated against this local Mupen64Plus/Rice setup; other cores may differ.
+500 540 0010 0 0
+1000 1040 0080 0 0
+1500 1540 0080 0 0
+2000 2040 0010 0 0
+2500 2540 0080 0 0
+3000 3040 0080 0 0
+3500 3540 0080 0 0
+4500 4580 0010 0 0
+5000 5080 0080 0 0
+5500 5580 0080 0 0
+6000 6080 0080 0 0

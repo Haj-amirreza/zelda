@@ -3,6 +3,7 @@
 from datetime import datetime, timezone
 import hashlib
 import json
+import os
 from pathlib import Path
 import sys
 
@@ -37,6 +38,12 @@ def main() -> None:
     state.setdefault("complete_translation", False)
     state.setdefault("native_proof", {"messages": 7, "pages": 19, "in_game_persian_verified": False})
     state.setdefault("next_step", "Create a new save using deterministic emulator input and inspect actual opening Persian dialogue")
+    validation = ROOT / "private/emulator/persian-validation.json"
+    if validation.exists():
+        observed = json.loads(validation.read_text())
+        state["emulator_validation"] = observed
+        state["native_proof"]["in_game_persian_verified"] = bool(observed.get("persian_observed"))
+        state["native_proof"]["all_proof_pages_verified"] = bool(observed.get("all_proof_pages_verified"))
     paths = ["private/base-us-10.z64", "private/base-pal-11.z64", "private/ootfa-proof.z64",
              "private/ootfa-proof.bps", "private/ootfa-proof.optimized.bps",
              "private/baseline-build.json", "private/ootfa-proof-build.json",
@@ -60,8 +67,17 @@ def main() -> None:
         str(path): path.exists() for path in map(Path, ["/tmp/zelda-oot-reference", "/tmp/zelda-oot-persian"])
     }
     temporary = target.with_suffix(".json.tmp")
-    temporary.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    with temporary.open("w", encoding="utf-8") as stream:
+        stream.write(json.dumps(state, ensure_ascii=False, indent=2) + "\n")
+        stream.flush()
+        os.fsync(stream.fileno())
     temporary.replace(target)
+    journal = ROOT / "private/checkpoints/events.jsonl"
+    journal.parent.mkdir(parents=True, exist_ok=True)
+    with journal.open("a", encoding="utf-8") as stream:
+        stream.write(json.dumps(state, ensure_ascii=False) + "\n")
+        stream.flush()
+        os.fsync(stream.fileno())
     print(json.dumps({"checkpoint": str(target), "translation_coverage": state.get("translation_coverage"),
                       "proof_crc6105_matches": state["proof_crc6105_matches"]}, ensure_ascii=False))
 

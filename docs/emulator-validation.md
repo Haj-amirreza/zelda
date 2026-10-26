@@ -79,3 +79,20 @@ Before calling a derived ROM compatible, capture the changed message itself,
 inspect Persian shaping/bidi and reveal order, then exercise actual menu
 choices, dynamic inserts, saves and gameplay. Repeat on another emulator core
 where practical. A baseline title capture cannot validate a native text patch.
+
+## Deterministic natural input and observed Persian
+
+`scripts/emulator_check.py` is now the tracked launcher. It can compile the
+original MIT input plugin `native/scripted_input.c` and read an input schedule
+with `--input-script examples/new-game-input.txt`. Each row is first poll,
+last poll, a hexadecimal button mask, X axis and Y axis. Polls are not video
+frames; wider pulses and a late Start after name-entry transition were needed.
+The input source was host ABI/schedule-tested and also exercised by the actual
+Mupen core. It supplies normal controller input and does not alter the game ROM.
+
+Run `proof-interactive-03` created a new SRAM save and reached actual gameplay
+intro. Frame3000 visibly shows connected right-aligned Persian narration
+(0x109E page0); frame4500 visibly shows the three-line Persian Navi call
+(0x1099 page0). ROM/screenshot hashes and scoped observations are saved in
+`private/emulator/persian-validation.json`. This verifies those observed pages,
+not all19proof pages, all menus, dynamic inserts, sound or a whole playthrough.

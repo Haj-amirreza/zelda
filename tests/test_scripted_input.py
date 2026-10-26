@@ -43,6 +43,17 @@ class InputPluginTests(unittest.TestCase):
             self.assertEqual(observed, [0, 0xE2140080, 0xE2140080, 0x10, 0])
             plugin.GetKeys(1, ctypes.byref(key))
             self.assertEqual(key.value, 0)
+            # A render frame may poll the controller several times. Frame-clock
+            # schedules keep the same value across those polls.
+            with patch.dict(os.environ, {"OOTFA_INPUT_SCRIPT": str(script)}):
+                self.assertEqual(plugin.RomOpen(), 1)
+            plugin.OotfaSetTestFrame(2)
+            for _ in range(10):
+                plugin.GetKeys(0, ctypes.byref(key))
+                self.assertEqual(key.value, 0xE2140080)
+            plugin.OotfaSetTestFrame(4)
+            plugin.GetKeys(0, ctypes.byref(key))
+            self.assertEqual(key.value, 0x10)
             script.write_text("1 2 10000 0 0\n")  # Unsupported button bits.
             with patch.dict(os.environ, {"OOTFA_INPUT_SCRIPT": str(script)}):
                 self.assertEqual(plugin.RomOpen(), 0)

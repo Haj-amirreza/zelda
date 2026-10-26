@@ -26,6 +26,7 @@ def main():
     parser.add_argument("--gfx", choices=["rice", "glide64mk2"], default="rice")
     parser.add_argument("--input-sdl", action="store_true")
     parser.add_argument("--input-script", type=Path, help="Deterministic poll events: first last buttons_hex x y")
+    parser.add_argument("--input-clock", choices=["polls", "frames"], default="polls")
     parser.add_argument("--set", action="append", default=[], dest="settings")
     args = parser.parse_args()
     frames = [int(value) for value in args.frames.split(",")]
@@ -60,6 +61,8 @@ def main():
         copied = output / "input-events.txt"
         copied.write_bytes(script.read_bytes())
         env["OOTFA_INPUT_SCRIPT"] = str(copied)
+        if args.input_clock == "frames":
+            env["OOTFA_FRAME_SHOTS"] = args.frames
         input_plugin = str(plugin)
     read_fd, write_fd = os.pipe()
     started = time.monotonic()
@@ -131,6 +134,7 @@ def main():
         "status": "nonuniform_frames_captured",
         "limitation": "Captures establish rendered output only; inspect them. They do not establish full game compatibility or translation.",
         "rom_sha256": hashlib.sha256(rom.read_bytes()).hexdigest(),
+        "input_clock": args.input_clock if args.input_script else None,
         "frames": evidence, "elapsed_seconds": round(time.monotonic() - started, 2),
         "command": command,
     }

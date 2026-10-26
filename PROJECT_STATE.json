@@ -1,6 +1,6 @@
 {
   "format": "ootfa-checkpoint-v1",
-  "updated_at_utc": "2026-10-26T18:09:26.118171+00:00",
+  "updated_at_utc": "2026-10-26T18:27:08.640797+00:00",
   "goal": "Complete original N64 OoT Persian translation with Vazirmatn and native RTL",
   "complete_translation": false,
   "source_revision": "14759abf9abb4295de142cdc1452998630ea70fb",
@@ -8,9 +8,10 @@
   "native_proof": {
     "messages": 7,
     "pages": 19,
-    "in_game_persian_verified": false
+    "in_game_persian_verified": true,
+    "all_proof_pages_verified": false
   },
-  "next_step": "Create a new save using deterministic emulator input and inspect actual opening Persian dialogue",
+  "next_step": "Inspect the long opening run and baseline comparison, validate page transitions and progressive RTL; then extend control/dynamic support and translation coverage.",
   "artifacts": [
     {
       "path": "private/base-us-10.z64",
@@ -99,5 +100,63 @@
   "temporary_build_trees": {
     "/tmp/zelda-oot-reference": true,
     "/tmp/zelda-oot-persian": true
+  },
+  "emulator_validation": {
+    "format": "ootfa-observed-game-validation-v1",
+    "rom_sha256": "eb9bc7accd49c7214907b5774093d776b754fa58253fbcccc03627103406a23f",
+    "emulator": "Mupen64Plus 2.6.0 / Rice / Xvfb / Mesa llvmpipe",
+    "persian_observed": true,
+    "all_proof_pages_verified": false,
+    "full_translation": false,
+    "scope": "Natural new-save creation; actual in-game Persian observed in 0x109E page0 and 0x1099 page0; source flow reached later intro scene.",
+    "observations": [
+      "Connected Persian glyphs, right alignment and two-line text visually inspected in 0x109E page0.",
+      "Three-line Navi call 0x1099 page0 visually inspected.",
+      "Whole-game compatibility, all19pages, colors/dynamic inserts and progressive timing not yet verified."
+    ],
+    "evidence": "private/emulator/runs/proof-interactive-03/evidence.json",
+    "screenshots": [
+      {
+        "path": "private/emulator/runs/proof-interactive-03/screenshots/the_legend_of_zelda-003.png",
+        "sha256": "6118328fce50e25366fb36d39a5024a3e9a76acfbc2078c820603ecbdbebfdaa"
+      },
+      {
+        "path": "private/emulator/runs/proof-interactive-03/screenshots/the_legend_of_zelda-006.png",
+        "sha256": "a4c41c891887383846ebd641839420712f1b0eb76ef5faab169992d1b20f7310"
+      }
+    ],
+    "input_script": "examples/new-game-input.txt",
+    "standard_4mb_memory_test": {
+      "passed_observed_intro": true,
+      "evidence": "private/emulator/runs/proof-4mb-01/evidence.json",
+      "observed_memory_log": "Initializing 2 RDRAM modules for a total of 4 MB",
+      "m64plus_fz_android_tested": false
+    },
+    "baseline_comparison": {
+      "evidence": "private/emulator/runs/baseline-interactive-01/evidence.json",
+      "gray_navi_background_also_in_original": true
+    }
+  },
+  "user_requirements": {
+    "defer_rom_download_link": true,
+    "durable_checkpoints_after_each_milestone": true,
+    "translation_style": "Fluent Persian with familiar character names",
+    "font_preference": "Vazir / Vazirmatn",
+    "target_platforms": [
+      "Android",
+      "Windows"
+    ],
+    "target_emulators": {
+      "Android": [
+        "M64Plus FZ"
+      ],
+      "Windows": [
+        "Project64",
+        "Mupen64Plus"
+      ]
+    },
+    "output_format": "Standard original N64 z64 ROM plus version-bound BPS",
+    "actual_android_tested": false,
+    "actual_windows_tested": false
   }
 }
