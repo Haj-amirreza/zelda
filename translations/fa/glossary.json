@@ -1,0 +1,438 @@
+{
+  "format": "ootfa-glossary-v1",
+  "language": "fa-IR",
+  "status": "draft",
+  "note_fa": "واژه‌نامه پیش‌نویس است و به بازبینی مترجم و بررسی داخل بازی نیاز دارد. نام دکمه‌ها و شمارنده‌های پویا باید به صورت توکن حفظ شوند.",
+  "terms": [
+    {
+      "source": "Link",
+      "target": "لینک"
+    },
+    {
+      "source": "Zelda",
+      "target": "زلدا"
+    },
+    {
+      "source": "Hyrule",
+      "target": "های‌رول"
+    },
+    {
+      "source": "Hylia",
+      "target": "هایلیا"
+    },
+    {
+      "source": "Kokiri",
+      "target": "کوکیری"
+    },
+    {
+      "source": "Deku",
+      "target": "دکو"
+    },
+    {
+      "source": "Kakariko",
+      "target": "کاکاریکو"
+    },
+    {
+      "source": "Goron",
+      "target": "گورون"
+    },
+    {
+      "source": "Zora",
+      "target": "زورا"
+    },
+    {
+      "source": "Gerudo",
+      "target": "گرودو"
+    },
+    {
+      "source": "Ganondorf",
+      "target": "گانوندورف"
+    },
+    {
+      "source": "Navi",
+      "target": "ناوی"
+    },
+    {
+      "source": "Saria",
+      "target": "ساریا"
+    },
+    {
+      "source": "Darunia",
+      "target": "دارونیا"
+    },
+    {
+      "source": "Ruto",
+      "target": "روتو"
+    },
+    {
+      "source": "Nabooru",
+      "target": "نابورو"
+    },
+    {
+      "source": "Rauru",
+      "target": "رائورو"
+    },
+    {
+      "source": "Impa",
+      "target": "ایمپا"
+    },
+    {
+      "source": "Biggoron",
+      "target": "بیگ‌گورون"
+    },
+    {
+      "source": "King Zora",
+      "target": "شاه زورا"
+    },
+    {
+      "source": "Dodongo",
+      "target": "دودونگو"
+    },
+    {
+      "source": "Cucco",
+      "target": "کوکو",
+      "note_fa": "نام گونه مرغ در جهان بازی؛ نام خاص کوجیرو جدا نگه داشته شود."
+    },
+    {
+      "source": "Pocket Cucco",
+      "target": "کوکوی جیبی",
+      "note_fa": "کوکوی کوچکی که در زنجیره مبادله از تخم جیبی بیرون می‌آید."
+    },
+    {
+      "source": "Pocket Egg",
+      "target": "تخم جیبی"
+    },
+    {
+      "source": "Cojiro",
+      "target": "کوجیرو",
+      "note_fa": "نام خاص کوکوی آبی؛ به عنوان نام شخص ترجمه نشود."
+    },
+    {
+      "source": "Rupee",
+      "target": "روپیه"
+    },
+    {
+      "source": "Rupees",
+      "target": "روپیه"
+    },
+    {
+      "source": "Odd Mushroom",
+      "target": "قارچ عجیب"
+    },
+    {
+      "source": "Odd Potion",
+      "target": "معجون عجیب"
+    },
+    {
+      "source": "Poacher's Saw",
+      "target": "اره شکارچی"
+    },
+    {
+      "source": "Broken Goron's Sword",
+      "target": "شمشیر شکسته گورون"
+    },
+    {
+      "source": "Biggoron's Sword",
+      "target": "شمشیر بیگ‌گورون",
+      "note_fa": "شمشیر نهایی زنجیره مبادله؛ با تیغه غول اشتباه نشود."
+    },
+    {
+      "source": "Giant's Knife",
+      "target": "تیغه غول",
+      "note_fa": "با شمشیر بیگ‌گورون متفاوت است و می‌شکند."
+    },
+    {
+      "source": "Prescription",
+      "target": "نسخه پزشک"
+    },
+    {
+      "source": "Claim Check",
+      "target": "رسید تحویل",
+      "note_fa": "رسید دریافت شمشیر تعمیرشده از بیگ‌گورون."
+    },
+    {
+      "source": "Eyeball Frog",
+      "target": "قورباغه چشمی"
+    },
+    {
+      "source": "World's Finest Eye Drops",
+      "target": "بهترین قطره چشم دنیا"
+    },
+    {
+      "source": "Lost Woods",
+      "target": "جنگل گمشده"
+    },
+    {
+      "source": "Lake Hylia",
+      "target": "دریاچه هایلیا"
+    },
+    {
+      "source": "Bomb",
+      "target": "بمب"
+    },
+    {
+      "source": "Bombchu",
+      "target": "بمبچو"
+    },
+    {
+      "source": "Deku Seed",
+      "target": "بذر دکو",
+      "note_fa": "بذر مهمات فلاخن است؛ با دانه دکو که دشمن را گیج می‌کند اشتباه نشود."
+    },
+    {
+      "source": "Deku Nut",
+      "target": "دانه دکو",
+      "note_fa": "وسیله گیج کردن دشمن است؛ بذر دکو مهمات فلاخن است."
+    },
+    {
+      "source": "Deku Stick",
+      "target": "چوب دکو"
+    },
+    {
+      "source": "Skull Mask",
+      "target": "نقاب جمجمه"
+    },
+    {
+      "source": "Spooky Mask",
+      "target": "نقاب ترسناک"
+    },
+    {
+      "source": "Keaton Mask",
+      "target": "نقاب کیتون"
+    },
+    {
+      "source": "Bunny Hood",
+      "target": "کلاه خرگوشی"
+    },
+    {
+      "source": "Goron Mask",
+      "target": "نقاب گورون"
+    },
+    {
+      "source": "Zora Mask",
+      "target": "نقاب زورا"
+    },
+    {
+      "source": "Gerudo Mask",
+      "target": "نقاب گرودو"
+    },
+    {
+      "source": "Mask of Truth",
+      "target": "نقاب حقیقت"
+    },
+    {
+      "source": "Skulltula",
+      "target": "اسکالتولا"
+    },
+    {
+      "source": "Spider of the Curse",
+      "target": "عنکبوت نفرین‌شده",
+      "note_fa": "در توضیح نفرین خانه اسکالتولا به کار می‌رود."
+    },
+    {
+      "source": "Fairy Slingshot",
+      "target": "فلاخن پری"
+    },
+    {
+      "source": "Fairy Bow",
+      "target": "کمان پری"
+    },
+    {
+      "source": "Fairy Ocarina",
+      "target": "اوکارینای پری"
+    },
+    {
+      "source": "Ocarina of Time",
+      "target": "اوکارینای زمان"
+    },
+    {
+      "source": "Boomerang",
+      "target": "بومرنگ"
+    },
+    {
+      "source": "Hookshot",
+      "target": "قلاب زنجیری"
+    },
+    {
+      "source": "Longshot",
+      "target": "قلاب بلند"
+    },
+    {
+      "source": "Megaton Hammer",
+      "target": "چکش مگاتن"
+    },
+    {
+      "source": "Lens of Truth",
+      "target": "عدسی حقیقت"
+    },
+    {
+      "source": "Farore's Wind",
+      "target": "باد فاروره"
+    },
+    {
+      "source": "Warp Point",
+      "target": "نقطه انتقال"
+    },
+    {
+      "source": "Sage",
+      "target": "حکیم"
+    },
+    {
+      "source": "Fire Medallion",
+      "target": "نشان آتش"
+    },
+    {
+      "source": "Water Medallion",
+      "target": "نشان آب"
+    },
+    {
+      "source": "Forest Medallion",
+      "target": "نشان جنگل"
+    },
+    {
+      "source": "Spirit Medallion",
+      "target": "نشان روح"
+    },
+    {
+      "source": "Light Medallion",
+      "target": "نشان روشنایی"
+    },
+    {
+      "source": "Shadow Medallion",
+      "target": "نشان سایه"
+    },
+    {
+      "source": "Empty Bottle",
+      "target": "بطری خالی"
+    },
+    {
+      "source": "Red Potion",
+      "target": "معجون قرمز"
+    },
+    {
+      "source": "Green Potion",
+      "target": "معجون سبز"
+    },
+    {
+      "source": "Blue Potion",
+      "target": "معجون آبی"
+    },
+    {
+      "source": "Fairy",
+      "target": "پری"
+    },
+    {
+      "source": "Magic Bean",
+      "target": "لوبیای جادویی"
+    },
+    {
+      "source": "Deku Shield",
+      "target": "سپر دکو"
+    },
+    {
+      "source": "Hylian Shield",
+      "target": "سپر هایلیایی"
+    },
+    {
+      "source": "Mirror Shield",
+      "target": "سپر آینه‌ای"
+    },
+    {
+      "source": "Goron Tunic",
+      "target": "جامه گورون"
+    },
+    {
+      "source": "Zora Tunic",
+      "target": "جامه زورا"
+    },
+    {
+      "source": "Magic Jar",
+      "target": "کوزه جادو"
+    },
+    {
+      "source": "Iron Boots",
+      "target": "چکمه‌های آهنی"
+    },
+    {
+      "source": "Hover Boots",
+      "target": "چکمه‌های شناور"
+    },
+    {
+      "source": "Recovery Heart",
+      "target": "قلب جان‌بخش"
+    },
+    {
+      "source": "Big Quiver",
+      "target": "تیردان بزرگ"
+    },
+    {
+      "source": "Biggest Quiver",
+      "target": "بزرگ‌ترین تیردان"
+    },
+    {
+      "source": "Bomb Bag",
+      "target": "کیسه بمب"
+    },
+    {
+      "source": "Big Bomb Bag",
+      "target": "کیسه بمب بزرگ"
+    },
+    {
+      "source": "Biggest Bomb Bag",
+      "target": "بزرگ‌ترین کیسه بمب"
+    },
+    {
+      "source": "Silver Gauntlets",
+      "target": "دستکش‌های نقره‌ای"
+    },
+    {
+      "source": "Golden Gauntlets",
+      "target": "دستکش‌های طلایی"
+    },
+    {
+      "source": "Blue Fire",
+      "target": "آتش آبی"
+    },
+    {
+      "source": "Adult's Wallet",
+      "target": "کیف پول بزرگ‌سال"
+    },
+    {
+      "source": "Giant's Wallet",
+      "target": "کیف پول غول"
+    },
+    {
+      "source": "Small Key",
+      "target": "کلید کوچک"
+    },
+    {
+      "source": "Select Item Subscreen",
+      "target": "منوی انتخاب وسیله",
+      "note_fa": "در قطعه‌های متن، واژه منوی می‌تواند بیرون از بخش رنگی قرار بگیرد."
+    },
+    {
+      "source": "Equipment Subscreen",
+      "target": "منوی تجهیزات"
+    },
+    {
+      "source": "Quest Status Subscreen",
+      "target": "منوی وضعیت ماجراجویی"
+    },
+    {
+      "source": "Map Subscreen",
+      "target": "منوی نقشه"
+    },
+    {
+      "source": "Magic Meter",
+      "target": "نوار جادو"
+    },
+    {
+      "source": "Life Energy",
+      "target": "نیروی زندگی"
+    },
+    {
+      "source": "Magic Power",
+      "target": "نیروی جادویی"
+    }
+  ]
+}

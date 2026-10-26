@@ -1,0 +1,103 @@
+{
+  "format": "ootfa-checkpoint-v1",
+  "updated_at_utc": "2026-10-26T18:09:26.118171+00:00",
+  "goal": "Complete original N64 OoT Persian translation with Vazirmatn and native RTL",
+  "complete_translation": false,
+  "source_revision": "14759abf9abb4295de142cdc1452998630ea70fb",
+  "resume_document": "docs/PROGRESS_FA.md",
+  "native_proof": {
+    "messages": 7,
+    "pages": 19,
+    "in_game_persian_verified": false
+  },
+  "next_step": "Create a new save using deterministic emulator input and inspect actual opening Persian dialogue",
+  "artifacts": [
+    {
+      "path": "private/base-us-10.z64",
+      "exists": true,
+      "bytes": 33554432,
+      "sha256": "c916ab315fbe82a22169bff13d6b866e9fddc907461eb6b0a227b82acdf5b506"
+    },
+    {
+      "path": "private/base-pal-11.z64",
+      "exists": true,
+      "bytes": 33554432,
+      "sha256": "74f9266fd7fa23cc700b5b46a21fbe99cdc6ea10438bc4b48eeb625763b8611c"
+    },
+    {
+      "path": "private/ootfa-proof.z64",
+      "exists": true,
+      "bytes": 33554432,
+      "sha256": "eb9bc7accd49c7214907b5774093d776b754fa58253fbcccc03627103406a23f"
+    },
+    {
+      "path": "private/ootfa-proof.bps",
+      "exists": true,
+      "bytes": 22496035,
+      "sha256": "6d99ac914b350143d62d24222ab3b71aed7ffabe86d000b7b3b01708fbf743fa"
+    },
+    {
+      "path": "private/ootfa-proof.optimized.bps",
+      "exists": true,
+      "bytes": 1528554,
+      "sha256": "ee6ad1d85e6ec1faad0d1a9bc3de32f99609630e231aa9c6fa36d97224f038e9"
+    },
+    {
+      "path": "private/baseline-build.json",
+      "exists": true,
+      "bytes": 1018,
+      "sha256": "fe0d5bd8ed2d2bce2e861ac9ee5393062fd96fed60a9c8e2a2e18c59a7851c1d"
+    },
+    {
+      "path": "private/ootfa-proof-build.json",
+      "exists": true,
+      "bytes": 931,
+      "sha256": "aa46f47f35943cc36ff8836be84190fc0c12decf42d2a86a37dd2369a9bf1b14"
+    },
+    {
+      "path": "private/messages-catalog.json",
+      "exists": true,
+      "bytes": 3194933,
+      "sha256": "0e8b617788756a273b0132116950ab3bdbf5f6f0f91869941c332c91e558d9e7"
+    },
+    {
+      "path": "private/emulator/run.py",
+      "exists": true,
+      "bytes": 6040,
+      "sha256": "075896d9ff14dc67570df76cbdebdf986cc261d7951908cd7746a2a5d1e84e33"
+    },
+    {
+      "path": "private/checkpoints/oot-build-trees.tar.gz",
+      "exists": true,
+      "bytes": 1306094468,
+      "sha256": "e6aead454054a1c0af3e4a0282423dc1eafbd887ba3d29b878d29fb9b5bed838"
+    }
+  ],
+  "proof_crc6105_matches": true,
+  "translation_files": [
+    {
+      "path": "translations/fa/items-0001-0064.json",
+      "exists": true,
+      "bytes": 45347,
+      "sha256": "4dcbe90ab23333c3f6a9d35cb8c602c4b0f1b605ec29a18beb2e0fecacc5b3cc"
+    },
+    {
+      "path": "translations/fa/kokiri-1000-106f.json",
+      "exists": true,
+      "bytes": 50678,
+      "sha256": "5fe37e50a10a4496fab766181d2decb7b92c52b05ff6dfe216caf12279e3f97d"
+    }
+  ],
+  "translation_coverage": {
+    "total": 2114,
+    "completed": 0,
+    "draft": 212,
+    "missing": 1902,
+    "internal_excluded": 1,
+    "drafts_with_review_issues": 4
+  },
+  "temporary_build_trees": {
+    "/tmp/zelda-oot-reference": true,
+    "/tmp/zelda-oot-persian": true
+  }
+}

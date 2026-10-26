@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.egg-info/
+build/
+dist/
+private/
+*.z64
+*.v64
+*.n64
+*.rom
+*.xdelta
+*.bps
+*.sav
+*.sra

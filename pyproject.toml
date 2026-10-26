@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ootfa"
+version = "0.1.0"
+description = "Research and authoring tools for a native N64 Ocarina of Time Persian translation"
+requires-python = ">=3.11"
+dependencies = ["arabic-reshaper==3.0.1", "python-bidi==0.6.11", "Pillow==12.0.0"]
+
+[project.scripts]
+ootfa = "ootfa.cli:main"
+
+[project.optional-dependencies]
+n64 = ["ziglang==0.13.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

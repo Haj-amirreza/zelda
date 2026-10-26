@@ -1,0 +1,37 @@
+# Continuing this project
+
+Read `docs/PROGRESS_FA.md` and `PROJECT_STATE.json` before doing any work. The
+user explicitly requests durable checkpoints after each meaningful milestone.
+Run `.venv/bin/python scripts/checkpoint.py` to refresh artifact hashes and
+translation coverage; update the progress document's exact next step as well.
+Do not depend on conversation history or a live background process for state.
+
+The goal is a complete Persian translation of original N64 Ocarina of Time,
+with fluent Persian, familiar names, Vazirmatn-derived glyphs and a native RTL
+renderer. The current ROM is a **limited opening proof**, not a full release.
+Do not equate compilation, checksum verification, or title-screen boot with
+in-game Persian validation or full playthrough compatibility.
+
+User-supplied originals are in ignored `private/`. Never change them. Keep ROMs,
+extracted original dialogue/assets, emulator saves/screenshots and toolchain
+archives out of Git. Original project code, Persian drafts, build helpers and
+metadata can be committed locally. Do not push or share Drive contents.
+
+The baseline source is pinned zeldaret/oot commit
+`14759abf9abb4295de142cdc1452998630ea70fb`. Retail US1.0 requires **both**
+`VERSION=ntsc-1.0 REGION=US`. Use existing checkout/builds; no worktree is needed.
+Baseline matching and recompression already passed byte-for-byte. Preserve it.
+Mod builds used unchanged original compiler flags with `COMPARE=0`; this only
+disables the pristine expected-ROM comparison for intentionally modified code,
+and never disables package/checksum/TLS verification. Do not reuse object files
+after changing global compiler flags without rebuilding affected targets.
+
+The proof adapter generator validates the exact upstream source hash and rejects
+unsupported dynamic/choice/icon pages. Do not silently broaden its claims.
+Translation drafts preserve the original control-token skeleton, and all are
+still drafts awaiting linguistic and in-game layout review.
+
+Validate meaningful changes using Python unittest discovery, strict C99 renderer
+tests and, for actual game changes, the local Mupen64Plus/Rice harness plus visual
+inspection. Glide capture returned black frames and was rejected; do not claim
+it passed. Maintain passed/failed/unrun distinctions in the checkpoint.

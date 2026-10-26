@@ -1,0 +1,70 @@
+#!/usr/bin/env python3
+"""Refresh durable, credential-free project state after each real milestone."""
+from datetime import datetime, timezone
+import hashlib
+import json
+from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+from ootfa.translation import translation_stats, TRANSLATION_FORMAT
+from ootfa.checksum import verify_crc6105
+
+
+def describe(relative: str) -> dict:
+    path = ROOT / relative
+    if not path.is_file():
+        return {"path": relative, "exists": False}
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return {"path": relative, "exists": True, "bytes": path.stat().st_size,
+            "sha256": digest.hexdigest()}
+
+
+def main() -> None:
+    target = ROOT / "PROJECT_STATE.json"
+    state = json.loads(target.read_text()) if target.exists() else {}
+    state.update({
+        "format": "ootfa-checkpoint-v1",
+        "updated_at_utc": datetime.now(timezone.utc).isoformat(),
+        "goal": "Complete original N64 OoT Persian translation with Vazirmatn and native RTL",
+        "source_revision": "14759abf9abb4295de142cdc1452998630ea70fb",
+        "resume_document": "docs/PROGRESS_FA.md",
+    })
+    state.setdefault("complete_translation", False)
+    state.setdefault("native_proof", {"messages": 7, "pages": 19, "in_game_persian_verified": False})
+    state.setdefault("next_step", "Create a new save using deterministic emulator input and inspect actual opening Persian dialogue")
+    paths = ["private/base-us-10.z64", "private/base-pal-11.z64", "private/ootfa-proof.z64",
+             "private/ootfa-proof.bps", "private/ootfa-proof.optimized.bps",
+             "private/baseline-build.json", "private/ootfa-proof-build.json",
+             "private/messages-catalog.json", "private/emulator/run.py",
+             "private/checkpoints/oot-build-trees.tar.gz"]
+    state["artifacts"] = [describe(path) for path in paths]
+    proof = ROOT / "private/ootfa-proof.z64"
+    state["proof_crc6105_matches"] = verify_crc6105(proof.read_bytes()) if proof.exists() else None
+    catalog = ROOT / "private/messages-catalog.json"
+    files = []
+    combined = {"format": TRANSLATION_FORMAT, "entries": []}
+    for path in sorted((ROOT / "translations/fa").glob("*.json")):
+        batch = json.loads(path.read_text(encoding="utf-8"))
+        if batch.get("format") == TRANSLATION_FORMAT:
+            combined["entries"].extend(batch["entries"])
+            files.append(describe(str(path.relative_to(ROOT))))
+    state["translation_files"] = files
+    if catalog.exists():
+        state["translation_coverage"] = translation_stats(json.loads(catalog.read_text()), combined)
+    state["temporary_build_trees"] = {
+        str(path): path.exists() for path in map(Path, ["/tmp/zelda-oot-reference", "/tmp/zelda-oot-persian"])
+    }
+    temporary = target.with_suffix(".json.tmp")
+    temporary.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    temporary.replace(target)
+    print(json.dumps({"checkpoint": str(target), "translation_coverage": state.get("translation_coverage"),
+                      "proof_crc6105_matches": state["proof_crc6105_matches"]}, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()
