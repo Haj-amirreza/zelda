@@ -11,5 +11,6 @@ private/
 *.xdelta
 *.bps
 !patches/ootfa-opening-proof-v0.1.bps
+!patches/ootfa-native-name-v0.2.bps
 *.sav
 *.sra

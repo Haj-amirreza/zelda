@@ -8,7 +8,10 @@ Do not depend on conversation history or a live background process for state.
 
 The goal is a complete Persian translation of original N64 Ocarina of Time,
 with fluent Persian, familiar names, Vazirmatn-derived glyphs and a native RTL
-renderer. The current ROM is a **limited opening proof**, not a full release.
+renderer. The v1 ROM is a **limited opening proof**, not a full release. A
+separate v2 ROM changes only0x1095 and has both pages with saved K/colors
+observed in-game. Preserve both; their patches do not stack. Full2114message
+draft coverage and356UIlabel drafts do not mean they are all inside a ROM.
 The user's actual targets are **Android / M64Plus FZ** and **Windows /
 Project64 or Mupen64Plus**. Deliver one standard `.z64` where compatible; do
 not infer actual Android/Windows validation from Linux runs. The user wants the ROM

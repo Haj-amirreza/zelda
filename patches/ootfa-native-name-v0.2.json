@@ -1,0 +1,37 @@
+{
+  "format": "ootfa-patch-checkpoint-v1",
+  "status": "experimental-native-v2-name-proof",
+  "complete_translation": false,
+  "base_version": "Original USA NTSC1.0 big-endian z64",
+  "base_md5": "5bd1fe107bf8106b2ab6650abecd54d6",
+  "base_sha256": "c916ab315fbe82a22169bff13d6b866e9fddc907461eb6b0a227b82acdf5b506",
+  "target_sha256": "d2ff16eb875c66558d24fcd19f76450251df784986cf3ed7e52a838a915428f5",
+  "target_bytes": 33554432,
+  "patch_sha256": "42181d1bb5871c772bf44fea46c559460f8d8cce524589f126b56bb03edcec93",
+  "patch_bytes": 1597077,
+  "messages_prepared": 1,
+  "pages_prepared": 2,
+  "message_ids": [
+    "0x1095"
+  ],
+  "language": "Persian",
+  "font": "Vazirmatn Regular I4 atlas; dynamic Latin NAME keeps stock glyphs",
+  "source_revision": "14759abf9abb4295de142cdc1452998630ea70fb",
+  "crc6105_verified": true,
+  "bps_roundtrip_verified": true,
+  "observed_tests": [
+    "Linux Mupen64Plus2.6/Rice 4MiB natural new save",
+    "Both Persian0x1095pages with actual saved K",
+    "Inline red/blue colors and partial reveal",
+    "Advanced into subsequent original dialogue"
+  ],
+  "android_m64plus_fz_tested": false,
+  "windows_project64_tested": false,
+  "limitations": [
+    "Separate from v1 opening proof; apply only to original base, never on top of v1",
+    "Only0x1095translated in this experiment",
+    "Only NAME dynamic insert; other inserts/icons/choices/SHIFT unsupported",
+    "Menus, remaining dialogue, sound and full playthrough unverified",
+    "Long/mixed names tested only by host runtime checks, not in game"
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "format": "ootfa-checkpoint-v1",
-  "updated_at_utc": "2026-10-26T23:39:48.957604+00:00",
+  "updated_at_utc": "2026-10-26T23:53:08.156281+00:00",
   "goal": "Complete original N64 OoT Persian translation with Vazirmatn and native RTL",
   "complete_translation": false,
   "source_revision": "14759abf9abb4295de142cdc1452998630ea70fb",
@@ -11,7 +11,7 @@
     "in_game_persian_verified": true,
     "all_proof_pages_verified": false
   },
-  "next_step": "Implement and validate typed native v2 stream with actual saved NAME in 0x1095; preserve v1, then extend controls/dynamic inserts and measure full draft corpus fit. Android/Windows app tests remain unrun.",
+  "next_step": "Preserve and push observed v2 NAME checkpoint. Next build a separately named ROM from the 1089 currently fitting supported drafts, verify every changed message against its stream, and test opening flow. Then extend SHIFT/icons/choices/dynamic inserts and raw/layout limits; UI356labels remain draft; Android/Windows unrun.",
   "artifacts": [
     {
       "path": "private/base-us-10.z64",
@@ -80,10 +80,58 @@
       "sha256": "d7beb9137c49814747bfc2e15bf204855d935cbf41091378bcdb4e4a8262aa5e"
     },
     {
+      "path": "patches/ootfa-native-name-v0.2.bps",
+      "exists": true,
+      "bytes": 1597077,
+      "sha256": "42181d1bb5871c772bf44fea46c559460f8d8cce524589f126b56bb03edcec93"
+    },
+    {
+      "path": "patches/ootfa-native-name-v0.2.json",
+      "exists": true,
+      "bytes": 1548,
+      "sha256": "c7b018d3fd19055a9a9eb4660d2bef51310015f2464e25aaae2c412ff2ef03ee"
+    },
+    {
       "path": "private/checkpoints/oot-build-trees.tar.gz",
       "exists": true,
       "bytes": 1306094468,
       "sha256": "e6aead454054a1c0af3e4a0282423dc1eafbd887ba3d29b878d29fb9b5bed838"
+    },
+    {
+      "path": "private/checkpoints/project.bundle",
+      "exists": true,
+      "bytes": 1429532,
+      "sha256": "f8ec05b3d697f5463b30dcc3c8412cb01e8df56558a4588c26d69bdf879cc708"
+    },
+    {
+      "path": "private/ootfa-v2-name.z64",
+      "exists": true,
+      "bytes": 33554432,
+      "sha256": "d2ff16eb875c66558d24fcd19f76450251df784986cf3ed7e52a838a915428f5"
+    },
+    {
+      "path": "private/ootfa-v2-build.json",
+      "exists": true,
+      "bytes": 1753,
+      "sha256": "4c6ede4d18e49a8305e1bec6192754682ebdc0a865d4dd219db69e3fdcfbf466"
+    },
+    {
+      "path": "private/ootfa-v2-name.optimized.bps",
+      "exists": true,
+      "bytes": 1597077,
+      "sha256": "42181d1bb5871c772bf44fea46c559460f8d8cce524589f126b56bb03edcec93"
+    },
+    {
+      "path": "private/ootfa-v2-generated/manifest.json",
+      "exists": true,
+      "bytes": 2590,
+      "sha256": "a5ede6a33bd905960bb9ab2baa3b55dcb2d1e5691ccd02c1be2b7da1bb57ff85"
+    },
+    {
+      "path": "private/native-stream-v2/corpus-fit/summary.json",
+      "exists": true,
+      "bytes": 3051,
+      "sha256": "b307d1bc927f5785eaebb14915acd286801c273adb8d09f4ab49be18aafa0d99"
     }
   ],
   "proof_crc6105_matches": true,
@@ -153,7 +201,8 @@
   },
   "temporary_build_trees": {
     "/tmp/zelda-oot-reference": true,
-    "/tmp/zelda-oot-persian": true
+    "/tmp/zelda-oot-persian": true,
+    "/tmp/zelda-oot-v2": true
   },
   "emulator_validation": {
     "format": "ootfa-observed-game-validation-v1",
@@ -292,16 +341,268 @@
       "branch": "codex/ootfa-progress",
       "url": "https://github.com/Haj-amirreza/zelda/tree/codex/ootfa-progress",
       "source_persistence_confirmed": true,
-      "scope": "Source, continuation documents, all saved Persian drafts, and experimental v1 BPS checkpoint. User original ROMs/assets stay private; no full ROM upload."
+      "scope": "Source, continuation documents, all saved Persian drafts, and experimental v1 BPS checkpoint. User original ROMs/assets stay private; no full ROM upload.",
+      "verified_at_utc": "2026-10-26T23:41:14.675971+00:00",
+      "remote_ref": "refs/heads/codex/ootfa-progress",
+      "confirmed_head": "c77e2690f9f3dcaea83ba8cfd68e6c64fc0d577c"
     },
     "build_archive": "private/checkpoints/oot-build-trees.tar.gz"
   },
   "native_v2": {
-    "status": "implementation_in_progress",
+    "status": "native-v2-name-dialogue-observed-in-game",
     "plan": "docs/NATIVE_V2_PLAN.md",
     "first_target": "0x1095 saved NAME, two pages",
     "source_tree": "/tmp/zelda-oot-v2",
-    "rom_built": false,
-    "gameplay_verified": false
+    "rom_built": true,
+    "gameplay_verified": true,
+    "build": {
+      "status": "native-v2-name-dialogue-observed-in-game",
+      "complete_translation": false,
+      "target_path": "private/ootfa-v2-name.z64",
+      "target_bytes": 33554432,
+      "target_sha256": "d2ff16eb875c66558d24fcd19f76450251df784986cf3ed7e52a838a915428f5",
+      "target_md5": "cddef95d58db8b44b66bcd0d11504e2d",
+      "source_revision": "14759abf9abb4295de142cdc1452998630ea70fb",
+      "base_md5": "5bd1fe107bf8106b2ab6650abecd54d6",
+      "header_crc": [
+        "D5A3D5F9",
+        "35CE6613"
+      ],
+      "recomputed_crc6105_matches_header": true,
+      "v1_preserved": true,
+      "v1_sha256": "eb9bc7accd49c7214907b5774093d776b754fa58253fbcccc03627103406a23f",
+      "pinned_pristine_source_unchanged": true,
+      "message_bank_validation": {
+        "relocated_table_offset": 1041676,
+        "messages": 2115,
+        "typed_message": "0x1095",
+        "compiled_message_matches_rom": true,
+        "other_messages_byte_identical": 2113,
+        "internal_final_padding_only_changed": "0xFFFD (11 to 15 zero padding bytes)",
+        "other_changed_ids": []
+      },
+      "native_manifest": "private/ootfa-v2-generated/manifest.json",
+      "commands": [
+        "make VERSION=ntsc-1.0 REGION=US COMPARE=0 N_THREADS=4 -j4",
+        "make compress VERSION=ntsc-1.0 REGION=US COMPARE=0 N_THREADS=4 -j4"
+      ],
+      "host_checks": {
+        "generator_unittests": 4,
+        "strict_c99_runtime": true,
+        "address_undefined_sanitizers": true
+      },
+      "independent_review": "translation_audit reviewed installed source and reran4tests+sanitizers",
+      "actual_android_tested": false,
+      "actual_windows_tested": false,
+      "in_game_validated": true,
+      "validation_scope": "Only0x1095 both pages with saved K, colors, partial reveal and progression; LinuxRice4MB.",
+      "emulator_validation": "private/emulator/v2-validation.json",
+      "bps_roundtrip_verified": true
+    },
+    "crc6105_matches": true,
+    "emulator_validation": {
+      "format": "ootfa-observed-native-v2-validation-v1",
+      "rom_sha256": "d2ff16eb875c66558d24fcd19f76450251df784986cf3ed7e52a838a915428f5",
+      "emulator": "Mupen64Plus 2.6.0 / Rice / Xvfb / Mesa llvmpipe / Linux",
+      "evidence": "private/emulator/runs/v2-name-01/evidence.json",
+      "input_script": "examples/new-game-frame-input.txt",
+      "input_sha256": "e9dc42f40c9f5872092efcc8981f87bfc3b2aed015cfd66077484eb337e09fd8",
+      "persian_name_dialogue_observed": true,
+      "message_id": "0x1095",
+      "both_pages_visually_observed": true,
+      "standard_4mb": true,
+      "new_save_created": true,
+      "saved_name": "K",
+      "saved_name_hex": "b5dfdfdfdfdfdfdf",
+      "sram_path": "private/emulator/runs/v2-name-01/saves/THE LEGEND OF ZELDA-CDDEF95D.sra",
+      "sram_sha256": "4f0f8f5277660cd1fe6dc50334ac38c4062cba8139e7f05e944897fe32db61ed",
+      "sram_format": "little-endian32wordstorage; reversed each4bytes for N64 logical parse",
+      "save_checksum_matches": true,
+      "observations": [
+        "Frame14000: Persian first page greeting with actual saved K and partial next-line reveal.",
+        "Frame14200: completed first page, right-aligned Persian Wake up and advance icon.",
+        "Frame14400: second page has red Persian Great Deku Tree, blue surrounding prose, and actual saved K without a fixed placeholder.",
+        "Frame15000: advanced to original English message, so page completion and subsequent stock flow continued.",
+        "Frame16000: Link awake and subsequent original English dialogue; v2 experiment changes only0x1095."
+      ],
+      "screenshots": [
+        {
+          "frame": 14000,
+          "path": "private/emulator/runs/v2-name-01/screenshots/the_legend_of_zelda-005.png",
+          "sha256": "2f99ebde99fb0e3fd7272d476227e5debb7b9ae879d7553a1a8154a2ba2a49d9"
+        },
+        {
+          "frame": 14200,
+          "path": "private/emulator/runs/v2-name-01/screenshots/the_legend_of_zelda-006.png",
+          "sha256": "0ab15b21fc16e713aedbf77bf02da9d80a219a52bd4d81e7a093afa268d00459"
+        },
+        {
+          "frame": 14400,
+          "path": "private/emulator/runs/v2-name-01/screenshots/the_legend_of_zelda-007.png",
+          "sha256": "51a7d43181d836557ed0d059db7bdbaefef60374af78f26bbf8bf0525781ab8b"
+        },
+        {
+          "frame": 15000,
+          "path": "private/emulator/runs/v2-name-01/screenshots/the_legend_of_zelda-009.png",
+          "sha256": "91a05cc926651bb64731707a885175fd1d42e1d6e6467412c1782a8017500b35"
+        },
+        {
+          "frame": 16000,
+          "path": "private/emulator/runs/v2-name-01/screenshots/the_legend_of_zelda-011.png",
+          "sha256": "f390d7dbf6d463cbaa2d3263d626eec4bf68d088c7e7c4ae4a41de226066ec69"
+        }
+      ],
+      "unverified": [
+        "All8character/mixedLatinname cases in game",
+        "Exhaustive progressive timing and quicktext/SFX edge cases in game",
+        "Dynamic inserts other than NAME",
+        "Choices/icons/item popups in v2",
+        "Audio",
+        "Full playthrough",
+        "Actual Android/M64Plus FZ",
+        "Actual Windows/Project64 or Mupen64Plus"
+      ],
+      "complete_translation": false,
+      "android_tested": false,
+      "windows_tested": false
+    }
+  },
+  "environment_setup": {
+    "dependency_sync_verified": true,
+    "python_tests_passed_before_v2": 64,
+    "host_renderer_groups_passed": 4,
+    "reusable_install_and_start_draft_saved": true,
+    "requires_user_publish_in_environment_settings": true,
+    "fresh_environment_restoration_confirmed": false,
+    "existing_archive_restore_confirmed": true
+  },
+  "native_v2_corpus_fit": {
+    "translation_files": [
+      "translations/fa/items-0001-0064.json",
+      "translations/fa/kokiri-1000-106f.json",
+      "translations/fa/kokiri-1070-10df.json",
+      "translations/fa/rest-01.json",
+      "translations/fa/rest-02.json",
+      "translations/fa/rest-03.json",
+      "translations/fa/rest-04.json",
+      "translations/fa/rest-05.json",
+      "translations/fa/rest-06.json"
+    ],
+    "translations": 2114,
+    "source_messages": 2115,
+    "font_glyph_count": 249,
+    "atlas_bytes": 31872,
+    "reports": {
+      "preserve-newlines": {
+        "format": "ootfa-stream-fit-report-v2",
+        "escape_verification": {
+          "escape": 3,
+          "parsed_messages": 2115,
+          "collisions": [],
+          "available": true
+        },
+        "messages": 2115,
+        "compiled": 1089,
+        "refused_or_skipped": 1026,
+        "game_validated": false,
+        "font_glyph_count": 249,
+        "atlas_bytes": 31872,
+        "refusal_categories_nonexclusive": {
+          "icons": 180,
+          "choices": 143,
+          "other-controls": 272,
+          "compiled": 1089,
+          "other-inserts": 39,
+          "layout": 392,
+          "raw-limit": 27,
+          "skipped-internal-or-untranslated": 1
+        },
+        "unsupported_feature_message_counts": {
+          "ITEM_ICON": 108,
+          "TWO_CHOICE": 138,
+          "SHIFT": 265,
+          "C": 55,
+          "TOKENS": 4,
+          "B": 12,
+          "C_DOWN": 19,
+          "C_LEFT": 19,
+          "C_RIGHT": 19,
+          "CONTROL_PAD": 19,
+          "A": 32,
+          "THREE_CHOICE": 5,
+          "Z": 26,
+          "R": 8,
+          "C_UP": 6,
+          "TIME": 10,
+          "HIGHSCORE": 8,
+          "BACKGROUND": 2,
+          "TRIANGLE": 2,
+          "OCARINA": 16,
+          "L": 1,
+          "RACE_TIME": 4,
+          "FISH_INFO": 11,
+          "POINTS": 2,
+          "MARATHON_TIME": 1
+        }
+      },
+      "word-wrap": {
+        "format": "ootfa-stream-fit-report-v2",
+        "escape_verification": {
+          "escape": 3,
+          "parsed_messages": 2115,
+          "collisions": [],
+          "available": true
+        },
+        "messages": 2115,
+        "compiled": 1090,
+        "refused_or_skipped": 1025,
+        "game_validated": false,
+        "font_glyph_count": 249,
+        "atlas_bytes": 31872,
+        "refusal_categories_nonexclusive": {
+          "icons": 180,
+          "choices": 143,
+          "other-controls": 272,
+          "compiled": 1090,
+          "other-inserts": 39,
+          "layout": 391,
+          "raw-limit": 27,
+          "skipped-internal-or-untranslated": 1
+        },
+        "unsupported_feature_message_counts": {
+          "ITEM_ICON": 108,
+          "TWO_CHOICE": 138,
+          "SHIFT": 265,
+          "C": 55,
+          "TOKENS": 4,
+          "B": 12,
+          "C_DOWN": 19,
+          "C_LEFT": 19,
+          "C_RIGHT": 19,
+          "CONTROL_PAD": 19,
+          "A": 32,
+          "THREE_CHOICE": 5,
+          "Z": 26,
+          "R": 8,
+          "C_UP": 6,
+          "TIME": 10,
+          "HIGHSCORE": 8,
+          "BACKGROUND": 2,
+          "TRIANGLE": 2,
+          "OCARINA": 16,
+          "L": 1,
+          "RACE_TIME": 4,
+          "FISH_INFO": 11,
+          "POINTS": 2,
+          "MARATHON_TIME": 1
+        }
+      }
+    }
+  },
+  "ui_localization": {
+    "catalog": "translations/fa/ui-labels.json",
+    "labels": 356,
+    "status": "draft_inventory_not_in_rom",
+    "report": "docs/MENU_INVENTORY_FA.md"
   }
 }

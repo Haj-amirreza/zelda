@@ -49,7 +49,11 @@ def main() -> None:
              "private/baseline-build.json", "private/ootfa-proof-build.json",
              "private/messages-catalog.json", "private/emulator/run.py",
              "patches/ootfa-opening-proof-v0.1.bps", "patches/ootfa-opening-proof-v0.1.json",
-             "private/checkpoints/oot-build-trees.tar.gz"]
+             "patches/ootfa-native-name-v0.2.bps", "patches/ootfa-native-name-v0.2.json",
+             "private/checkpoints/oot-build-trees.tar.gz", "private/checkpoints/project.bundle",
+             "private/ootfa-v2-name.z64", "private/ootfa-v2-build.json",
+             "private/ootfa-v2-name.optimized.bps", "private/ootfa-v2-generated/manifest.json",
+             "private/native-stream-v2/corpus-fit/summary.json"]
     state["artifacts"] = [describe(path) for path in paths]
     proof = ROOT / "private/ootfa-proof.z64"
     state["proof_crc6105_matches"] = verify_crc6105(proof.read_bytes()) if proof.exists() else None
@@ -70,8 +74,27 @@ def main() -> None:
     if catalog.exists():
         state["translation_coverage"] = translation_stats(json.loads(catalog.read_text()), combined)
     state["temporary_build_trees"] = {
-        str(path): path.exists() for path in map(Path, ["/tmp/zelda-oot-reference", "/tmp/zelda-oot-persian"])
+        str(path): path.exists() for path in map(Path, ["/tmp/zelda-oot-reference", "/tmp/zelda-oot-persian", "/tmp/zelda-oot-v2"])
     }
+    v2_build = ROOT / "private/ootfa-v2-build.json"
+    if v2_build.exists():
+        build_record = json.loads(v2_build.read_text())
+        v2 = state.setdefault("native_v2", {})
+        v2["build"] = build_record
+        v2["rom_built"] = True
+        v2["status"] = build_record["status"]
+        v2_rom = ROOT / build_record["target_path"]
+        v2["crc6105_matches"] = verify_crc6105(v2_rom.read_bytes()) if v2_rom.exists() else None
+        v2_validation = ROOT / "private/emulator/v2-validation.json"
+        if v2_validation.exists():
+            observation = json.loads(v2_validation.read_text())
+            if observation.get("rom_sha256") != build_record["target_sha256"]:
+                raise ValueError("v2 observation belongs to a different ROM")
+            v2["emulator_validation"] = observation
+            v2["gameplay_verified"] = bool(observation.get("persian_name_dialogue_observed"))
+    fit_summary = ROOT / "private/native-stream-v2/corpus-fit/summary.json"
+    if fit_summary.exists():
+        state["native_v2_corpus_fit"] = json.loads(fit_summary.read_text())
     temporary = target.with_suffix(".json.tmp")
     with temporary.open("w", encoding="utf-8") as stream:
         stream.write(json.dumps(state, ensure_ascii=False, indent=2) + "\n")
