@@ -1,7 +1,10 @@
 # Continuing this project
 
 Read `docs/PROGRESS_FA.md` and `PROJECT_STATE.json` before doing any work. The
-user explicitly requests durable checkpoints after each meaningful milestone.
+current feature plan is `docs/EXECUTION_PLAN_FA.md`; historical roadmap counts
+must not override the current state. Record intermediate implementation source
+before long builds; bytecode and generated reports do not replace saved source.
+The user explicitly requests durable checkpoints after each meaningful milestone.
 Run `.venv/bin/python scripts/checkpoint.py` to refresh artifact hashes and
 translation coverage; update the progress document's exact next step as well.
 Do not depend on conversation history or a live background process for state.

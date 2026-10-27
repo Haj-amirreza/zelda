@@ -1,6 +1,6 @@
 {
   "format": "ootfa-checkpoint-v1",
-  "updated_at_utc": "2026-10-27T06:36:44.873976+00:00",
+  "updated_at_utc": "2026-10-27T19:58:41.448622+00:00",
   "goal": "Complete original N64 OoT Persian translation with Vazirmatn and native RTL",
   "complete_translation": false,
   "source_revision": "14759abf9abb4295de142cdc1452998630ea70fb",
@@ -11,7 +11,7 @@
     "in_game_persian_verified": true,
     "all_proof_pages_verified": false
   },
-  "next_step": "Current UI/options checkpoint is saved and observed. Next extend renderer/compiler for SHIFT and stock controller/item icons, then choices/otherinserts and raw/layout limits for remaining1025messages. Address5combining-mark UIlabels using offline RAQM. Preserve prioroutputs; Persian keyboard/fullQA/actualdevices remain.",
+  "next_step": "L10: apply helper@d03f657 consistency and kokiri-review proposals to a new private/reviews/L10-* copy; inspect exact-old matches/diff, preserve segments/source hashes/control skeleton, accept reviewed draft/glossary changes only and checkpoint. In parallel prepare R01 source recovery for missing RAQM/v3; no prior ROM rebuild for L10. E10 SHIFT follows recovery gate G0.",
   "artifacts": [
     {
       "path": "private/base-us-10.z64",
@@ -216,6 +216,60 @@
       "exists": true,
       "bytes": 3051,
       "sha256": "b307d1bc927f5785eaebb14915acd286801c273adb8d09f4ab49be18aafa0d99"
+    },
+    {
+      "path": "private/ootfa-v2-ui-raqm.z64",
+      "exists": true,
+      "bytes": 33554432,
+      "sha256": "eea271f074a79b2ab5901d4ce6790fd0d542224f827538b58795ae3bd10df126"
+    },
+    {
+      "path": "private/ootfa-v2-ui-raqm-build.json",
+      "exists": true,
+      "bytes": 55793,
+      "sha256": "3b17da2770625be21829666badf14a5156642a9279a7cd3e9ef093aabd5f2a32"
+    },
+    {
+      "path": "private/ootfa-v2-ui-raqm-readback.json",
+      "exists": true,
+      "bytes": 24411,
+      "sha256": "6faf60f217d3ae4002932c9d37a42656aa59dc0d96e3a2de95dd98807dd30dfb"
+    },
+    {
+      "path": "private/ui-font/simple-labels-raqm-v1/manifest.json",
+      "exists": true,
+      "bytes": 81770,
+      "sha256": "6013f4b436e105d5b583cfa9f8d2226f7c1b871f26ec73a162beb177d8462d1c"
+    },
+    {
+      "path": "private/ui-font/simple-labels-raqm-v1/fit-report.json",
+      "exists": true,
+      "bytes": 78693,
+      "sha256": "9ac876e7e575ea9bad473f80db3f5497ffe0bfb5e6e2d72d83b6c58f918e300f"
+    },
+    {
+      "path": "private/native-stream-v3/corpus_fit.py",
+      "exists": true,
+      "bytes": 6510,
+      "sha256": "51b1f65ee16c7978163e5b62afc0e356bc12dff4d7cddd6cf8dc3a1b7ce9df8e"
+    },
+    {
+      "path": "private/native-stream-v3/corpus-fit/summary.json",
+      "exists": true,
+      "bytes": 10799,
+      "sha256": "c036c4b6840e5dc6b4b7e0172607e772625ca2abecebf325fbd403d1a33d64e3"
+    },
+    {
+      "path": "private/v3-incomplete-before-ink-fix/ootfa-v3-build.json",
+      "exists": true,
+      "bytes": 6053,
+      "sha256": "62f3b6f75d36806edfb0210615669a42777b13cd6016d6c319c64c7b93c68085"
+    },
+    {
+      "path": "private/v3-incomplete-before-ink-fix/ootfa-v3-selection.json",
+      "exists": true,
+      "bytes": 18929,
+      "sha256": "8e37bc7799ee431af11fb725d9f1952fc707c332b9bf086da8d72342f0385a83"
     }
   ],
   "proof_crc6105_matches": true,
@@ -284,10 +338,10 @@
     "drafts_with_review_issues": 73
   },
   "temporary_build_trees": {
-    "/tmp/zelda-oot-reference": true,
-    "/tmp/zelda-oot-persian": true,
-    "/tmp/zelda-oot-v2": true,
-    "/tmp/zelda-oot-v2-supported": true
+    "/tmp/zelda-oot-reference": false,
+    "/tmp/zelda-oot-persian": false,
+    "/tmp/zelda-oot-v2": false,
+    "/tmp/zelda-oot-v2-supported": false
   },
   "emulator_validation": {
     "format": "ootfa-observed-game-validation-v1",
@@ -388,7 +442,13 @@
     ],
     "emulator_version_preference": "Latest available stable versions; exact versions not yet verified",
     "windows_emulator_preference": "Project64 or another compatible emulator",
-    "windows_version": "not yet specified"
+    "windows_version": "not yet specified",
+    "preferred_delivery": "standard N64 ROM + patch on Android/Windows emulators",
+    "fallback_apk_exe_authorized_if_needed": true,
+    "fallback_port_started": false,
+    "device_test_help_confirmed": true,
+    "additional_subscription_purchase_needed_now": false,
+    "quality_goal": "Full fluent Persian game, smooth gameplay and no known blocking bugs; exhaustive testing required, no zero-bug guarantee"
   },
   "translation_assignments": [
     {
@@ -445,7 +505,35 @@
       "confirmed_head": "72bed0516f930fa059b3dd5cbef1d3a0b1a15437"
     },
     "build_archive": "private/checkpoints/oot-build-trees.tar.gz",
-    "latest_local_bundle": "private/checkpoints/project-72bed05.bundle"
+    "latest_local_bundle": "private/checkpoints/project-72bed05.bundle",
+    "planning_private_snapshot": {
+      "directory": "private/checkpoints/planning-2026-10-27",
+      "archive": "private/checkpoints/planning-2026-10-27/private-snapshot.tar.gz",
+      "scope": "All private/ except private/checkpoints/; earlier checkpoint archives retained separately; manifest validation follows",
+      "off_environment_private_copy": false,
+      "archive_sha256": "f86a1fdc69b9253761902e501d5f7d256d495b04657e1bd4b84021818341553a",
+      "archive_bytes": 2293205172,
+      "tar_members": 245337,
+      "gzip_crc_and_tar_traversal_verified": true,
+      "manifest": "private/checkpoints/planning-2026-10-27/manifest.json",
+      "supplemental_manifest": "private/checkpoints/planning-2026-10-27/supplemental-manifest.json",
+      "supplemental_archives": [
+        {
+          "path": "private/checkpoints/planning-2026-10-27/recovery-bytecode.tar.gz",
+          "bytes": 265813,
+          "sha256": "1f0ab8221dace7f1ba326be154825bdd841b01dac46b9c7aba119df43f60de33",
+          "members": 42,
+          "contents_read_verified": true
+        },
+        {
+          "path": "private/checkpoints/planning-2026-10-27/helper-source-d03f657.tar.gz",
+          "bytes": 40415,
+          "sha256": "47404dc2de71d16ef1ef5e734d8651cb28dff01b84dc3f6d219b572adc7a0d35",
+          "members": 25,
+          "contents_read_verified": true
+        }
+      ]
+    }
   },
   "native_v2": {
     "status": "native-v2-name-dialogue-observed-in-game",
@@ -1265,7 +1353,7 @@
     "persian_ui_observed": true
   },
   "native_v3": {
-    "status": "implementation_in_progress",
+    "status": "source_missing_recovery_required",
     "compiler": "src/ootfa/stream_v3.py",
     "adapter": "native/oot_v3/",
     "goals": [
@@ -1274,16 +1362,143 @@
       "Stock ITEM_ICON popup with reserved artarea"
     ],
     "rom_built": false,
-    "in_game_verified": false
+    "in_game_verified": false,
+    "previous_recorded_status": "implementation_in_progress",
+    "historical_private_compiler_report": {
+      "messages": 1319,
+      "pages": 1706,
+      "in_game_verified": false,
+      "report": "private/native-stream-v3/corpus-fit/summary.json",
+      "incomplete_build": "private/v3-incomplete-before-ink-fix/ootfa-v3-build.json",
+      "recorded_build_status": "planned-not-generated",
+      "report_rerun_this_session": false
+    }
   },
   "ui_raqm": {
-    "status": "implementation_in_progress",
+    "status": "private_candidate_built_source_recovery_and_visual_validation_required",
     "backend_available": true,
     "module": "src/ootfa/ui_font_raqm.py",
     "goals": [
       "Support5combining-mark simple labels without deletingmarks",
       "Generate34safe simplelabels in a separateimmutable output"
     ],
-    "installed_in_rom": false
+    "installed_in_rom": true,
+    "previous_recorded_status": "implementation_in_progress",
+    "candidate_rom": "private/ootfa-v2-ui-raqm.z64",
+    "candidate_sha256": "eea271f074a79b2ab5901d4ce6790fd0d542224f827538b58795ae3bd10df126",
+    "candidate_label_count": 34,
+    "candidate_build_report": "private/ootfa-v2-ui-raqm-build.json",
+    "candidate_report_says_installed_and_readback": true,
+    "candidate_rom_manifest_readback_hashes_verified_this_session": true,
+    "readback_rerun_this_session": false,
+    "in_game_verified": false
+  },
+  "execution_plan": {
+    "path": "docs/EXECUTION_PLAN_FA.md",
+    "collaboration": "docs/COLLABORATION_FA.md",
+    "date_utc": "2026-10-27",
+    "authorization": "User requests planning first, then feature-by-feature continuation and durable backups",
+    "milestone": "M0 planning and environment audit",
+    "next_task": "L10",
+    "main_repository_baseline": "11200b05c45d79be45fc649cc4467deb10ed5931",
+    "helper_repository": "Haj-amirreza/ootfa-helper",
+    "helper_revision": "d03f657a524edcfa711e114a829c90aa1c49872a",
+    "other_chat_direct_access": false
+  },
+  "session_validation": {
+    "recorded_at_utc": "2026-10-27T19:56:24.799753+00:00",
+    "main_python": {
+      "total": 92,
+      "passed": 92,
+      "failed": 0,
+      "skipped": 0
+    },
+    "native_v2_python": {
+      "total": 9,
+      "passed": 8,
+      "failed": 0,
+      "skipped": 1,
+      "skip_reason": "pristine /tmp source tree absent"
+    },
+    "ui_adapter_python": {
+      "total": 3,
+      "passed": 3,
+      "failed": 0
+    },
+    "strict_c99_renderer": "passed; four test groups",
+    "strict_c99_v2_runtime": "passed",
+    "helper_python": {
+      "total": 16,
+      "passed": 16,
+      "failed": 0
+    },
+    "helper_lint": {
+      "errors": 0,
+      "warnings": 41,
+      "info": 535,
+      "messages": 2114,
+      "segments": 11063,
+      "report": "private/planning-2026-10-27/helper-qa.json"
+    },
+    "helper_web_node": {
+      "status": "blocked",
+      "reason": "spawnSync python3 EPERM in execution sandbox; no pass claimed"
+    },
+    "rom_build": "not-run; planning session",
+    "emulator": "not-run; earlier scoped evidence retained",
+    "android": "not-run",
+    "windows": "not-run",
+    "old_build_archive_sha256_and_size": "passed",
+    "existing_git_bundle_verify": "passed"
+  },
+  "recovery": {
+    "status": "required_before_new_engine_build",
+    "missing_source_files": [
+      "src/ootfa/stream_v3.py",
+      "native/oot_v3/prepare.py",
+      "src/ootfa/ui_font_raqm.py",
+      "native/ui_adapter_raqm/build_raqm.py"
+    ],
+    "private_outputs_and_bytecode_preserved": true,
+    "tmp_build_trees_present": false,
+    "persistent_ui_tree": "private/builds/oot-v2-ui",
+    "candidate_ui_tree": "private/builds/oot-v2-ui-raqm",
+    "task": "R01"
+  },
+  "continuation_sources": [
+    {
+      "path": "src/ootfa/stream_v3.py",
+      "exists": false
+    },
+    {
+      "path": "native/oot_v3/prepare.py",
+      "exists": false
+    },
+    {
+      "path": "src/ootfa/ui_font_raqm.py",
+      "exists": false
+    },
+    {
+      "path": "native/ui_adapter_raqm/build_raqm.py",
+      "exists": false
+    }
+  ],
+  "collaboration_resources": {
+    "reported_by_user_on_utc_date": "2026-10-27",
+    "subscriptions": [
+      "Notion Business trial 3 months, user-reported available models",
+      "Gemini Pro 18-month subscription",
+      "Claude free",
+      "Qwen and Z.ai / other available models"
+    ],
+    "access_verified_by_agent": false,
+    "automatic_data_submission_authorized": false,
+    "purchase_antigravity_needed": false,
+    "first_packet": "L12 independent Persian review; prepare after L10/L11",
+    "device_testing": [
+      "Nothing Phone3a / M64Plus FZ",
+      "Samsung Galaxy A02s / M64Plus FZ",
+      "Windows emulator version to record at test time"
+    ]
   }
 }

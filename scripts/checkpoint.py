@@ -60,8 +60,21 @@ def main() -> None:
              "private/ootfa-v2-ui.z64", "private/ootfa-v2-ui-build.json",
              "private/ootfa-v2-ui.optimized.bps", "private/ootfa-v2-ui-readback.json",
              "private/ui-font/simple-labels-v1/manifest.json", "private/ui-font/simple-labels-v1/fit-report.json",
-             "private/native-stream-v2/corpus-fit/summary.json"]
+             "private/native-stream-v2/corpus-fit/summary.json",
+             "private/ootfa-v2-ui-raqm.z64", "private/ootfa-v2-ui-raqm-build.json",
+             "private/ootfa-v2-ui-raqm-readback.json",
+             "private/ui-font/simple-labels-raqm-v1/manifest.json",
+             "private/ui-font/simple-labels-raqm-v1/fit-report.json",
+             "private/native-stream-v3/corpus_fit.py",
+             "private/native-stream-v3/corpus-fit/summary.json",
+             "private/v3-incomplete-before-ink-fix/ootfa-v3-build.json",
+             "private/v3-incomplete-before-ink-fix/ootfa-v3-selection.json"]
     state["artifacts"] = [describe(path) for path in paths]
+    # Reports and bytecode can survive when uncommitted implementation source
+    # does not. Keep actual source availability distinct from build claims.
+    state["continuation_sources"] = [describe(path) for path in (
+        "src/ootfa/stream_v3.py", "native/oot_v3/prepare.py",
+        "src/ootfa/ui_font_raqm.py", "native/ui_adapter_raqm/build_raqm.py")]
     proof = ROOT / "private/ootfa-proof.z64"
     state["proof_crc6105_matches"] = verify_crc6105(proof.read_bytes()) if proof.exists() else None
     catalog = ROOT / "private/messages-catalog.json"
