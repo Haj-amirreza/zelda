@@ -1,6 +1,6 @@
 {
   "format": "ootfa-checkpoint-v1",
-  "updated_at_utc": "2026-10-27T19:58:41.448622+00:00",
+  "updated_at_utc": "2026-10-27T20:06:02.411166+00:00",
   "goal": "Complete original N64 OoT Persian translation with Vazirmatn and native RTL",
   "complete_translation": false,
   "source_revision": "14759abf9abb4295de142cdc1452998630ea70fb",
@@ -11,7 +11,7 @@
     "in_game_persian_verified": true,
     "all_proof_pages_verified": false
   },
-  "next_step": "L10: apply helper@d03f657 consistency and kokiri-review proposals to a new private/reviews/L10-* copy; inspect exact-old matches/diff, preserve segments/source hashes/control skeleton, accept reviewed draft/glossary changes only and checkpoint. In parallel prepare R01 source recovery for missing RAQM/v3; no prior ROM rebuild for L10. E10 SHIFT follows recovery gate G0.",
+  "next_step": "R01: search Git history/refs and saved archives for missing stream_v3/ui_font_raqm/adapters/tests; match recovered source to manifest hashes or reconstruct explicitly from v2 with new provenance. Preserve old outputs. E09 actual-ink j/NAME f,T boundary tests must pass before next native ROM build. Independently continue L11 style/Jabu review and L12 human-review packet. L10 completed; do not reapply.",
   "artifacts": [
     {
       "path": "private/base-us-10.z64",
@@ -277,56 +277,56 @@
     {
       "path": "translations/fa/items-0001-0064.json",
       "exists": true,
-      "bytes": 45347,
-      "sha256": "4dcbe90ab23333c3f6a9d35cb8c602c4b0f1b605ec29a18beb2e0fecacc5b3cc"
+      "bytes": 45355,
+      "sha256": "c6e93c1de0c74e6a1491bc173dcd7a0e7f9bd6b3d44da73d0c5261e1b2f3912d"
     },
     {
       "path": "translations/fa/kokiri-1000-106f.json",
       "exists": true,
-      "bytes": 50678,
-      "sha256": "5fe37e50a10a4496fab766181d2decb7b92c52b05ff6dfe216caf12279e3f97d"
+      "bytes": 50680,
+      "sha256": "00ce17655d55f9ea716fe6f28a00eabe929e8c543eda26054ea6de9268874020"
     },
     {
       "path": "translations/fa/kokiri-1070-10df.json",
       "exists": true,
-      "bytes": 42624,
-      "sha256": "0c600bcf52a1b900105ac0522e762f4e93e2b9a77b9a3ff8fd72b63e0fd55019"
+      "bytes": 42630,
+      "sha256": "de0936914adb0a315e49ac43bec8aacd5fa6d4e904bd8fb101b561adbdc63f66"
     },
     {
       "path": "translations/fa/rest-01.json",
       "exists": true,
-      "bytes": 100579,
-      "sha256": "3e86d016ce3ee1c3a9a35f02191c7b7302fa03adf8406a357bb2e6f0c79dcdf0"
+      "bytes": 100574,
+      "sha256": "bf9e11bd2c739961e44d68e85357031a440064091ecf7c7186da84e4ae4f0f9a"
     },
     {
       "path": "translations/fa/rest-02.json",
       "exists": true,
-      "bytes": 96757,
-      "sha256": "e8db2b89c0b42a679b0afe5030513c345ba6898f3d248346a074e75405579c62"
+      "bytes": 96771,
+      "sha256": "a124f4ef84e5ee06ebda44ac1fdd419bae2d3d94b7fe03cf24e1e7f3e30894f8"
     },
     {
       "path": "translations/fa/rest-03.json",
       "exists": true,
-      "bytes": 135716,
-      "sha256": "4ca949a514e0a63db1b95f2bb0c202897daf5cc8c6f4b51f7c53d65006375af7"
+      "bytes": 135718,
+      "sha256": "bc942af5d8e504b7cf48c2eac8435c6823042d471ade14094b814c4073f75755"
     },
     {
       "path": "translations/fa/rest-04.json",
       "exists": true,
-      "bytes": 132798,
-      "sha256": "31ace2343dd4b1320ff476b68d5bedc36f2d33795fd6eb5e908d2c8994b85948"
+      "bytes": 132797,
+      "sha256": "8708e7771b567127f2ef545336cd8fea8c2b69d854126ff6b3b57142fcf17641"
     },
     {
       "path": "translations/fa/rest-05.json",
       "exists": true,
-      "bytes": 125365,
-      "sha256": "f0f0f5df66a1928a4572ae61007e40704a8f755a5d68be2f145df637d7dab1d0"
+      "bytes": 125379,
+      "sha256": "bf64ce5036622724c4d52d2c9adbab20af6e70a464b0fcf7b1ef5c86a0d5c06b"
     },
     {
       "path": "translations/fa/rest-06.json",
       "exists": true,
-      "bytes": 97539,
-      "sha256": "e17a9b07dcec04b1ea5699cb742318ac2cc689f935aff01261d11fb60b3e3e59"
+      "bytes": 97545,
+      "sha256": "9e6ea8efb72b9618c992a6ea4f8420f6d8c16a0762974f4d13f3b05774ae9ca1"
     }
   ],
   "translation_coverage": {
@@ -335,7 +335,7 @@
     "draft": 2114,
     "missing": 0,
     "internal_excluded": 1,
-    "drafts_with_review_issues": 73
+    "drafts_with_review_issues": 69
   },
   "temporary_build_trees": {
     "/tmp/zelda-oot-reference": false,
@@ -499,10 +499,19 @@
       "branch": "codex/ootfa-progress",
       "url": "https://github.com/Haj-amirreza/zelda/tree/codex/ootfa-progress",
       "source_persistence_confirmed": true,
-      "scope": "Source, continuation documents, all saved Persian drafts, and experimental v1 BPS checkpoint. User original ROMs/assets stay private; no full ROM upload.",
-      "verified_at_utc": "2026-10-27T06:34:53.070646+00:00",
+      "scope": "Code, drafts, docs and allowed experimental patches only; no private ROM or assets",
+      "verified_at_utc": "2026-10-27T19:59:33.085563+00:00",
       "remote_ref": "refs/heads/codex/ootfa-progress",
-      "confirmed_head": "72bed0516f930fa059b3dd5cbef1d3a0b1a15437"
+      "confirmed_head": "ef681dbc6eb50e2efa8ecd456a8e86e4c3842369",
+      "bundle": {
+        "path": "private/checkpoints/planning-2026-10-27/project-ef681db.bundle",
+        "sha256": "2959ae80ee5685bf4741ceb767d656d582caf65b04f999ac1d6e57e02e71e027",
+        "bytes": 3827791,
+        "git_bundle_verify_passed": true
+      },
+      "private_files_uploaded": false,
+      "private_backup_manifest": "private/checkpoints/planning-2026-10-27/manifest.json",
+      "working_tree_clean": true
     },
     "build_archive": "private/checkpoints/oot-build-trees.tar.gz",
     "latest_local_bundle": "private/checkpoints/project-72bed05.bundle",
@@ -533,6 +542,19 @@
           "contents_read_verified": true
         }
       ]
+    },
+    "L10": {
+      "manifest": "private/checkpoints/L10-20261027/manifest.json",
+      "archive": {
+        "path": "private/checkpoints/L10-20261027/review-evidence.tar.gz",
+        "bytes": 635907,
+        "sha256": "ab978f4edda5aa0d49a70aa5fdf25c0463ca62a42a880e2f3ce027217d3a2a38",
+        "members": 45,
+        "contents_read_verified": true
+      },
+      "base_private_snapshot_manifest": "private/checkpoints/planning-2026-10-27/manifest.json",
+      "source_bundle_receipt": "private/checkpoints/L10-20261027/git-remote-receipt.json",
+      "private_files_uploaded": false
     }
   },
   "native_v2": {
@@ -1372,7 +1394,13 @@
       "incomplete_build": "private/v3-incomplete-before-ink-fix/ootfa-v3-build.json",
       "recorded_build_status": "planned-not-generated",
       "report_rerun_this_session": false
-    }
+    },
+    "blockers": [
+      "Recover/reconstruct durable source and source tests",
+      "Actual ink envelope of custom j adjacent to NAME/icons",
+      "Stock NAME f/T overhang; include per-string ink_left/right in shrink/alignment",
+      "Host Python/C then new independent ROM and actual gameplay validation"
+    ]
   },
   "ui_raqm": {
     "status": "private_candidate_built_source_recovery_and_visual_validation_required",
@@ -1398,12 +1426,15 @@
     "collaboration": "docs/COLLABORATION_FA.md",
     "date_utc": "2026-10-27",
     "authorization": "User requests planning first, then feature-by-feature continuation and durable backups",
-    "milestone": "M0 planning and environment audit",
-    "next_task": "L10",
+    "milestone": "L10 accepted draft consistency changes; source recovery and ink gate next",
+    "next_task": "R01",
     "main_repository_baseline": "11200b05c45d79be45fc649cc4467deb10ed5931",
     "helper_repository": "Haj-amirreza/ootfa-helper",
     "helper_revision": "d03f657a524edcfa711e114a829c90aa1c49872a",
-    "other_chat_direct_access": false
+    "other_chat_direct_access": false,
+    "last_completed_task": "L10",
+    "ink_acceptance": "docs/NATIVE_V3_INK_ACCEPTANCE.md",
+    "last_review_report": "docs/L10_REVIEW_FA.md"
   },
   "session_validation": {
     "recorded_at_utc": "2026-10-27T19:56:24.799753+00:00",
@@ -1500,5 +1531,56 @@
       "Samsung Galaxy A02s / M64Plus FZ",
       "Windows emulator version to record at test time"
     ]
+  },
+  "L10_validation": {
+    "recorded_at_utc": "2026-10-27T20:06:02.347756+00:00",
+    "baseline_commit": "ef681dbc6eb50e2efa8ecd456a8e86e4c3842369",
+    "helper_revision": "d03f657a524edcfa711e114a829c90aa1c49872a",
+    "helper_proposals_reviewed": 103,
+    "helper_proposals_accepted": 81,
+    "companion_spacing_edits": 1,
+    "changed_text_segments": 82,
+    "changed_messages": 76,
+    "deferred_proposals": 22,
+    "glossary_additions": 29,
+    "glossary_total_terms": 134,
+    "python_tests_passed": 92,
+    "all_nontext_tokens_unchanged": true,
+    "nontext_token_counts": {
+      "control": 16785,
+      "padding": 1640,
+      "icon": 290,
+      "insert": 206
+    },
+    "source_hashes_statuses_and_metadata_unchanged": true,
+    "before_compiled": 1089,
+    "after_compiled": 1089,
+    "compiled_id_set_unchanged": true,
+    "helper_lint_before": {
+      "errors": 0,
+      "warnings": 41,
+      "info": 535
+    },
+    "helper_lint_after": {
+      "errors": 0,
+      "warnings": 7,
+      "info": 534
+    },
+    "protected_artifacts_verified_unchanged": 16,
+    "private_evidence": "private/reviews/L10-20261027/validation.json",
+    "draft_changes_not_installed_in_existing_roms": true,
+    "new_rom_build": "not-run; draft-only milestone",
+    "new_emulator_run": "not-run",
+    "all_messages_remain_draft": true
+  },
+  "handoff_reconciliation": {
+    "received_utc_date": "2026-10-27",
+    "source": "User pasted previous-chat handoff; source dates/claims treated historically",
+    "native_n64_remains_primary_and_mandatory": true,
+    "never_replace_goal_with_pc_port": true,
+    "v3_1319_is_historical_compiler_coverage_not_rom": true,
+    "private_raqm_candidate_more_advanced_than_prior_handoff": true,
+    "new_ink_gate": "E09; docs/NATIVE_V3_INK_ACCEPTANCE.md",
+    "ink_gate_passed": false
   }
 }

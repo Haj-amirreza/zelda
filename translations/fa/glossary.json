@@ -433,6 +433,123 @@
     {
       "source": "Magic Power",
       "target": "نیروی جادویی"
+    },
+    {
+      "source": "Triforce",
+      "target": "تری‌فورس"
+    },
+    {
+      "source": "Master Sword",
+      "target": "شمشیر برتر"
+    },
+    {
+      "source": "Temple of Time",
+      "target": "معبد زمان"
+    },
+    {
+      "source": "Death Mountain",
+      "target": "کوه مرگ"
+    },
+    {
+      "source": "Lon Lon Ranch",
+      "target": "مزرعه لون‌لون"
+    },
+    {
+      "source": "Sacred Forest Meadow",
+      "target": "چمنزار مقدس جنگل"
+    },
+    {
+      "source": "Deku Scrub",
+      "target": "دکو اسکراب"
+    },
+    {
+      "source": "Sheik",
+      "target": "شیک"
+    },
+    {
+      "source": "Mido",
+      "target": "میدو"
+    },
+    {
+      "source": "Epona",
+      "target": "اپونا"
+    },
+    {
+      "source": "Malon",
+      "target": "مالون"
+    },
+    {
+      "source": "Talon",
+      "target": "تالون"
+    },
+    {
+      "source": "Piece of Heart",
+      "target": "تکه قلب"
+    },
+    {
+      "source": "Gold Skulltula",
+      "target": "اسکالتولای طلایی"
+    },
+    {
+      "source": "Princess",
+      "target": "شاهدخت"
+    },
+    {
+      "source": "Saria's Song",
+      "target": "آواز ساریا"
+    },
+    {
+      "source": "Zelda's Lullaby",
+      "target": "لالایی زلدا"
+    },
+    {
+      "source": "Epona's Song",
+      "target": "آواز اپونا"
+    },
+    {
+      "source": "Sun's Song",
+      "target": "آواز خورشید"
+    },
+    {
+      "source": "Song of Storms",
+      "target": "آواز طوفان"
+    },
+    {
+      "source": "Song of Time",
+      "target": "آواز زمان"
+    },
+    {
+      "source": "Minuet of Forest",
+      "target": "منوئه جنگل"
+    },
+    {
+      "source": "Bolero of Fire",
+      "target": "بولروی آتش"
+    },
+    {
+      "source": "Serenade of Water",
+      "target": "سرناد آب"
+    },
+    {
+      "source": "Requiem of Spirit",
+      "target": "مرثیه روح"
+    },
+    {
+      "source": "Nocturne of Shadow",
+      "target": "شبانه سایه"
+    },
+    {
+      "source": "Prelude of Light",
+      "target": "پیش‌درآمد روشنایی"
+    },
+    {
+      "source": "Slingshot",
+      "target": "فلاخن",
+      "note_fa": "در 0x1025 «تیرکمان دستی» آمده بود"
+    },
+    {
+      "source": "START (button)",
+      "target": "شروع"
     }
   ]
 }
