@@ -50,9 +50,16 @@ def main() -> None:
              "private/messages-catalog.json", "private/emulator/run.py",
              "patches/ootfa-opening-proof-v0.1.bps", "patches/ootfa-opening-proof-v0.1.json",
              "patches/ootfa-native-name-v0.2.bps", "patches/ootfa-native-name-v0.2.json",
+             "patches/ootfa-supported-bank-v0.3.bps", "patches/ootfa-supported-bank-v0.3.json",
+             "patches/ootfa-ui-sample-v0.4.bps", "patches/ootfa-ui-sample-v0.4.json",
              "private/checkpoints/oot-build-trees.tar.gz", "private/checkpoints/project.bundle",
              "private/ootfa-v2-name.z64", "private/ootfa-v2-build.json",
              "private/ootfa-v2-name.optimized.bps", "private/ootfa-v2-generated/manifest.json",
+             "private/ootfa-v2-supported.z64", "private/ootfa-v2-supported-build.json",
+             "private/ootfa-v2-supported.optimized.bps", "private/ootfa-v2-supported-readback.json",
+             "private/ootfa-v2-ui.z64", "private/ootfa-v2-ui-build.json",
+             "private/ootfa-v2-ui.optimized.bps", "private/ootfa-v2-ui-readback.json",
+             "private/ui-font/simple-labels-v1/manifest.json", "private/ui-font/simple-labels-v1/fit-report.json",
              "private/native-stream-v2/corpus-fit/summary.json"]
     state["artifacts"] = [describe(path) for path in paths]
     proof = ROOT / "private/ootfa-proof.z64"
@@ -74,7 +81,7 @@ def main() -> None:
     if catalog.exists():
         state["translation_coverage"] = translation_stats(json.loads(catalog.read_text()), combined)
     state["temporary_build_trees"] = {
-        str(path): path.exists() for path in map(Path, ["/tmp/zelda-oot-reference", "/tmp/zelda-oot-persian", "/tmp/zelda-oot-v2"])
+        str(path): path.exists() for path in map(Path, ["/tmp/zelda-oot-reference", "/tmp/zelda-oot-persian", "/tmp/zelda-oot-v2", "/tmp/zelda-oot-v2-supported"])
     }
     v2_build = ROOT / "private/ootfa-v2-build.json"
     if v2_build.exists():
@@ -92,6 +99,37 @@ def main() -> None:
                 raise ValueError("v2 observation belongs to a different ROM")
             v2["emulator_validation"] = observation
             v2["gameplay_verified"] = bool(observation.get("persian_name_dialogue_observed"))
+    supported_build = ROOT / "private/ootfa-v2-supported-build.json"
+    if supported_build.exists():
+        build_record = json.loads(supported_build.read_text())
+        supported = state.setdefault("native_v2_supported", {})
+        supported["build"] = build_record
+        supported["status"] = build_record["status"]
+        supported_rom = ROOT / build_record.get("target_path", "private/ootfa-v2-supported.z64")
+        supported["crc6105_matches"] = verify_crc6105(supported_rom.read_bytes()) if supported_rom.exists() else None
+        observation_path = ROOT / "private/emulator/v2-supported-validation.json"
+        if observation_path.exists():
+            observation = json.loads(observation_path.read_text())
+            if observation.get("rom_sha256") != build_record.get("target_sha256"):
+                raise ValueError("Supported-bank observation belongs to a different ROM")
+            supported["emulator_validation"] = observation
+            supported["opening_gameplay_verified"] = bool(observation.get("persian_dialogues_observed"))
+    ui_build = ROOT / "private/ootfa-v2-ui-build.json"
+    if ui_build.exists():
+        build_record = json.loads(ui_build.read_text())
+        ui = state.setdefault("native_ui", {})
+        ui["build"] = {key: value for key, value in build_record.items()
+                       if key not in {"immutable_snapshot", "installation_plan"}}
+        ui["installed_label_ids"] = [row["id"] for row in build_record.get("installation_plan", [])]
+        ui_rom = ROOT / build_record["target_path"]
+        ui["crc6105_matches"] = verify_crc6105(ui_rom.read_bytes()) if ui_rom.exists() else None
+        observation_path = ROOT / "private/emulator/v2-ui-validation.json"
+        if observation_path.exists():
+            observation = json.loads(observation_path.read_text())
+            if observation.get("rom_sha256") != build_record["target_sha256"]:
+                raise ValueError("UI observation belongs to a different ROM")
+            ui["emulator_validation"] = observation
+            ui["persian_ui_observed"] = bool(observation.get("persian_ui_observed"))
     fit_summary = ROOT / "private/native-stream-v2/corpus-fit/summary.json"
     if fit_summary.exists():
         state["native_v2_corpus_fit"] = json.loads(fit_summary.read_text())

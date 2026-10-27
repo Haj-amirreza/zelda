@@ -1,0 +1,1061 @@
+{
+  "format": "ootfa-title-static-pristine-assets-v1",
+  "source_revision": "14759abf9abb4295de142cdc1452998630ea70fb",
+  "xml_path": "assets/xml/textures/title_static.xml",
+  "xml_sha256": "1adfc24debb4dd53d1b3a8f1447f3d972b1345803644befc5d48dce6b5916752",
+  "entries": [
+    {
+      "symbol": "gFileSelNoFileToCopyJPNTex",
+      "format": "ia8",
+      "width": 128,
+      "height": 16,
+      "offset": 0,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelNoFileToCopyJPNTex.ia8.png",
+      "png_sha256": "a669c5f49cee605c7505485131800eb66606230d0d0b0e85b0a9f240d79b2093"
+    },
+    {
+      "symbol": "gFileSelNoFileToEraseJPNTex",
+      "format": "ia8",
+      "width": 128,
+      "height": 16,
+      "offset": 2048,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelNoFileToEraseJPNTex.ia8.png",
+      "png_sha256": "ed067471838d80f4938b6658e7c1f4219108e7d3856347d0c437b7215559af7b"
+    },
+    {
+      "symbol": "gFileSelNoEmptyFileJPNTex",
+      "format": "ia8",
+      "width": 128,
+      "height": 16,
+      "offset": 4096,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelNoEmptyFileJPNTex.ia8.png",
+      "png_sha256": "abb0c7e713e97239b6aaac151bbcac63c32c5bb503a352e40f8b98988df24174"
+    },
+    {
+      "symbol": "gFileSelFileEmptyJPNTex",
+      "format": "ia8",
+      "width": 128,
+      "height": 16,
+      "offset": 6144,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelFileEmptyJPNTex.ia8.png",
+      "png_sha256": "ae5c32fa39841be3665af47825c2484e9e7ffe12e9281a23158419be75ffb8c6"
+    },
+    {
+      "symbol": "gFileSelFileInUseJPNTex",
+      "format": "ia8",
+      "width": 128,
+      "height": 16,
+      "offset": 8192,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelFileInUseJPNTex.ia8.png",
+      "png_sha256": "0e0c115b049dc7219e990d49292053f1cab93a9fc852e36954eaf8d884fa3c6d"
+    },
+    {
+      "symbol": "gFileSelConnectorTex",
+      "format": "ia8",
+      "width": 24,
+      "height": 16,
+      "offset": 10240,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelConnectorTex.ia8.png",
+      "png_sha256": "f503645a8e4089203fd6e2ddb4d8a11258e754ee3358ca67c8f836bd6855fb56"
+    },
+    {
+      "symbol": "gFileSelForestMedallionTex",
+      "format": "ia8",
+      "width": 16,
+      "height": 16,
+      "offset": 10624,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelForestMedallionTex.ia8.png",
+      "png_sha256": "0d889288aa335f10691403b1afb6de41aef3e0aee5b87f47bbedc695f219dea8"
+    },
+    {
+      "symbol": "gFileSelFireMedallionTex",
+      "format": "ia8",
+      "width": 16,
+      "height": 16,
+      "offset": 10880,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelFireMedallionTex.ia8.png",
+      "png_sha256": "c503506aa7c8db32147787e9406f567caabd7215d7ec4f12344149f418996012"
+    },
+    {
+      "symbol": "gFileSelWaterMedallionTex",
+      "format": "ia8",
+      "width": 16,
+      "height": 16,
+      "offset": 11136,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelWaterMedallionTex.ia8.png",
+      "png_sha256": "7394894b7a2291dc903d8f4bc9b1d5fb4685e471b9b076f60b8cd921e9ae4063"
+    },
+    {
+      "symbol": "gFileSelSpiritMedallionTex",
+      "format": "ia8",
+      "width": 16,
+      "height": 16,
+      "offset": 11392,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelSpiritMedallionTex.ia8.png",
+      "png_sha256": "97ee03dfb3b63c5763d2f75ef244e82326c5c19a62898e8ad2758fce88012597"
+    },
+    {
+      "symbol": "gFileSelShadowMedallionTex",
+      "format": "ia8",
+      "width": 16,
+      "height": 16,
+      "offset": 11648,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelShadowMedallionTex.ia8.png",
+      "png_sha256": "7bc9e05e18978a8f7ee2e844ae25c967dbb619c9ea430af24acc52ac73a49478"
+    },
+    {
+      "symbol": "gFileSelLightMedallionTex",
+      "format": "ia8",
+      "width": 16,
+      "height": 16,
+      "offset": 11904,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelLightMedallionTex.ia8.png",
+      "png_sha256": "7ace103d58afa6f432a66a48230783e1f572e4fbc9da03ec9eb166222f91157d"
+    },
+    {
+      "symbol": "gFileSelCopyWhichFileJPNTex",
+      "format": "ia8",
+      "width": 128,
+      "height": 16,
+      "offset": 12160,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelCopyWhichFileJPNTex.ia8.png",
+      "png_sha256": "581aa8c50cb4e6eec8deec608667b176498b99b523d9fea1751ee308487b83f5"
+    },
+    {
+      "symbol": "gFileSelCopyToWhichFileJPNTex",
+      "format": "ia8",
+      "width": 128,
+      "height": 16,
+      "offset": 14208,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelCopyToWhichFileJPNTex.ia8.png",
+      "png_sha256": "282557da9a2559369c70ac990044c24efda4e54cd5c5ceae8dcf4fae664718b7"
+    },
+    {
+      "symbol": "gFileSelAreYouSureJPNTex",
+      "format": "ia8",
+      "width": 128,
+      "height": 16,
+      "offset": 16256,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelAreYouSureJPNTex.ia8.png",
+      "png_sha256": "a93eca9aa62d433284516fbade944faa77835cd8397717a4764321dae3cee552"
+    },
+    {
+      "symbol": "gFileSelFileCopiedJPNTex",
+      "format": "ia8",
+      "width": 128,
+      "height": 16,
+      "offset": 18304,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelFileCopiedJPNTex.ia8.png",
+      "png_sha256": "4aa7e1bebfa6e49036d17413ae6a38bf8458f3ac5dc030654d39a6d57f218136"
+    },
+    {
+      "symbol": "gFileSelPleaseSelectAFileJPNTex",
+      "format": "ia8",
+      "width": 128,
+      "height": 16,
+      "offset": 20352,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelPleaseSelectAFileJPNTex.ia8.png",
+      "png_sha256": "4d5bff8ff049f06f73a998e5bd10c6cadffcadfd9c158d8e7d3fe5355bc5f220"
+    },
+    {
+      "symbol": "gFileSelOpenThisFileJPNTex",
+      "format": "ia8",
+      "width": 128,
+      "height": 16,
+      "offset": 22400,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelOpenThisFileJPNTex.ia8.png",
+      "png_sha256": "e64abbe6ca276e87f139fb2ff68bdd558e5e93dd15e6cb2f8a3480f02556c79d"
+    },
+    {
+      "symbol": "gFileSelEraseWhichFileJPNTex",
+      "format": "ia8",
+      "width": 128,
+      "height": 16,
+      "offset": 24448,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelEraseWhichFileJPNTex.ia8.png",
+      "png_sha256": "4265c4284b36f497d7375bb65dcf3c99f266b6e29b25764b4fd3e79bca208333"
+    },
+    {
+      "symbol": "gFileSelAreYouSure2JPNTex",
+      "format": "ia8",
+      "width": 128,
+      "height": 16,
+      "offset": 26496,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelAreYouSure2JPNTex.ia8.png",
+      "png_sha256": "159f61cd3f25d44503ba9b9a7e0a9492b0bbf97a9161c1d2a7c538abb0fcfeae"
+    },
+    {
+      "symbol": "gFileSelFileErasedJPNTex",
+      "format": "ia8",
+      "width": 128,
+      "height": 16,
+      "offset": 28544,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelFileErasedJPNTex.ia8.png",
+      "png_sha256": "071aa982e4ad9d46f0c0d2cc84b2361429839dcf7919daf7c0777bed6e818055"
+    },
+    {
+      "symbol": "gFileSelOptionsJPNTex",
+      "format": "ia8",
+      "width": 128,
+      "height": 16,
+      "offset": 30592,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelOptionsJPNTex.ia8.png",
+      "png_sha256": "2d573ef56323cc061e22a1f5295eb4a467a1bf4b157db1023f679201181b8675"
+    },
+    {
+      "symbol": "gFileSelNameJPNTex",
+      "format": "ia8",
+      "width": 56,
+      "height": 16,
+      "offset": 32640,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelNameJPNTex.ia8.png",
+      "png_sha256": "e42ec52cc688de88d6d2164e8edcbb11a6501cbed854166cb949ea4d5c48f7c7"
+    },
+    {
+      "symbol": "gFileSelSurroundJPNTex",
+      "format": "ia8",
+      "width": 48,
+      "height": 16,
+      "offset": 33536,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelSurroundJPNTex.ia8.png",
+      "png_sha256": "2bfbeccf94fbd85b85778cd929ec2f6b82791a49d9ace58b9ee166db332f529a"
+    },
+    {
+      "symbol": "gFileSelHeadsetJPNTex",
+      "format": "ia8",
+      "width": 48,
+      "height": 16,
+      "offset": 34304,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelHeadsetJPNTex.ia8.png",
+      "png_sha256": "7730956a78b9a49f8e0f605a0f763b2c6e317c9f89018aff539fc5e136cd548a"
+    },
+    {
+      "symbol": "gFileSelMonoJPNTex",
+      "format": "ia8",
+      "width": 48,
+      "height": 16,
+      "offset": 35072,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelMonoJPNTex.ia8.png",
+      "png_sha256": "b8fb14ff9ddcc1531165599afaa88aab78b80414d6a92795fa73786a65d68b1a"
+    },
+    {
+      "symbol": "gFileSelSOUNDENGTex",
+      "format": "ia8",
+      "width": 64,
+      "height": 16,
+      "offset": 35840,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelSOUNDENGTex.ia8.png",
+      "png_sha256": "1550fe6d224eb2abd139070e8e6222ee8630b35c5e0935bcea40a53369a21307"
+    },
+    {
+      "symbol": "gFileSelStereoJPNTex",
+      "format": "ia8",
+      "width": 48,
+      "height": 16,
+      "offset": 36864,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelStereoJPNTex.ia8.png",
+      "png_sha256": "cd1ba11ab26aadc6eca7738d568bd3f2f85a5f957ca632b6d8a87504d8ec9b1e"
+    },
+    {
+      "symbol": "gFileSelZTargetingJPNTex",
+      "format": "ia8",
+      "width": 64,
+      "height": 16,
+      "offset": 37632,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelZTargetingJPNTex.ia8.png",
+      "png_sha256": "18c65a872a3d202ad7b886e88c556fc5d4e5b69190f711a6f0c5e8679e2ead04"
+    },
+    {
+      "symbol": "gFileSelSwitchJPNTex",
+      "format": "ia8",
+      "width": 48,
+      "height": 16,
+      "offset": 38656,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelSwitchJPNTex.ia8.png",
+      "png_sha256": "4e1d6eb92d089f20c9f37af767f769c6b5aa813054778b6a2cc90aaa55853e9e"
+    },
+    {
+      "symbol": "gFileSelHoldJPNTex",
+      "format": "ia8",
+      "width": 48,
+      "height": 16,
+      "offset": 39424,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelHoldJPNTex.ia8.png",
+      "png_sha256": "8d9b2f52a701107b10c1faa35c2382ad2444f6771b30fcf96394407e65db2581"
+    },
+    {
+      "symbol": "gFileSelControlsJPNTex",
+      "format": "ia8",
+      "width": 144,
+      "height": 16,
+      "offset": 40192,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelControlsJPNTex.ia8.png",
+      "png_sha256": "a52dcddbf7806dd0abeb79742a127d0f5c0811003ce94c64242e9f89998241e4"
+    },
+    {
+      "symbol": "gFileSelCheckBrightnessJPNTex",
+      "format": "ia8",
+      "width": 96,
+      "height": 16,
+      "offset": 42496,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelCheckBrightnessJPNTex.ia8.png",
+      "png_sha256": "4ab89372788e5eab663b3cbf6d5e81f592758b7827a0dee0561930dd13a6e18a"
+    },
+    {
+      "symbol": "gFileSelWindow1Tex",
+      "format": "ia16",
+      "width": 64,
+      "height": 32,
+      "offset": 44032,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelWindow1Tex.ia16.png",
+      "png_sha256": "4ce07e13bf5ae8704c96b39bb0fed6400248f5b0bdf9d332a1459efa928097e0"
+    },
+    {
+      "symbol": "gFileSelWindow2Tex",
+      "format": "ia16",
+      "width": 64,
+      "height": 32,
+      "offset": 48128,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelWindow2Tex.ia16.png",
+      "png_sha256": "ecf8be2d992cb78ca62cf197be1ead6b852d9ce27aa25bc29c757b18eb2fe032"
+    },
+    {
+      "symbol": "gFileSelWindow3Tex",
+      "format": "ia16",
+      "width": 64,
+      "height": 32,
+      "offset": 52224,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelWindow3Tex.ia16.png",
+      "png_sha256": "64068e3ffec7797bc9b0c8d38e1bba4ef5e58f764f732dccc8dcf30f7a63d502"
+    },
+    {
+      "symbol": "gFileSelWindow4Tex",
+      "format": "ia16",
+      "width": 48,
+      "height": 32,
+      "offset": 56320,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelWindow4Tex.ia16.png",
+      "png_sha256": "fa379c754b826155b6a36ac0889161d88d4664ed83c221dc7368c749521b2b5f"
+    },
+    {
+      "symbol": "gFileSelWindow5Tex",
+      "format": "ia16",
+      "width": 64,
+      "height": 32,
+      "offset": 59392,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelWindow5Tex.ia16.png",
+      "png_sha256": "72b9d0cb2eee0529a06865f86463a3c0920949b98bf63ddf8a3def5faeab8940"
+    },
+    {
+      "symbol": "gFileSelWindow6Tex",
+      "format": "ia16",
+      "width": 64,
+      "height": 32,
+      "offset": 63488,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelWindow6Tex.ia16.png",
+      "png_sha256": "6862b312ce0bd42b9b782bc4ecb0b24152443609ddd268bb4bcd663196bfbb5d"
+    },
+    {
+      "symbol": "gFileSelWindow7Tex",
+      "format": "ia16",
+      "width": 64,
+      "height": 32,
+      "offset": 67584,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelWindow7Tex.ia16.png",
+      "png_sha256": "6d817d8201374e29dcd39aaf3a26e580edcf065cf60a09a432ee7d1eaab85ae0"
+    },
+    {
+      "symbol": "gFileSelWindow8Tex",
+      "format": "ia16",
+      "width": 48,
+      "height": 32,
+      "offset": 71680,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelWindow8Tex.ia16.png",
+      "png_sha256": "e4321eae4abf8e717fda5b6c991d1d4c22d0c9c4ea779955440b933784c71f98"
+    },
+    {
+      "symbol": "gFileSelWindow9Tex",
+      "format": "ia16",
+      "width": 64,
+      "height": 32,
+      "offset": 74752,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelWindow9Tex.ia16.png",
+      "png_sha256": "c724503adb8c4f702e7e2177f7d9065a07f499d1b6ef757a6e27ac9b7037d6c1"
+    },
+    {
+      "symbol": "gFileSelWindow10Tex",
+      "format": "ia16",
+      "width": 64,
+      "height": 32,
+      "offset": 78848,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelWindow10Tex.ia16.png",
+      "png_sha256": "dcd43a6d47bff69b13121cb8c39cfb7d34cdd23b20ace18113d1d85366f03108"
+    },
+    {
+      "symbol": "gFileSelWindow11Tex",
+      "format": "ia16",
+      "width": 64,
+      "height": 32,
+      "offset": 82944,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelWindow11Tex.ia16.png",
+      "png_sha256": "311a2111b7d17e2bfd023747c329d22df017846e7ecedc200569e51346f1c561"
+    },
+    {
+      "symbol": "gFileSelWindow12Tex",
+      "format": "ia16",
+      "width": 48,
+      "height": 32,
+      "offset": 87040,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelWindow12Tex.ia16.png",
+      "png_sha256": "bf4c1f63e75b9be5a8d1031725743b752bd2cc06e89dd0add44251951bcb82a4"
+    },
+    {
+      "symbol": "gFileSelWindow13Tex",
+      "format": "ia16",
+      "width": 64,
+      "height": 32,
+      "offset": 90112,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelWindow13Tex.ia16.png",
+      "png_sha256": "b6085b5db670a24c4ba21331701b0332e4fa33c6526f32c1785db3f5907471c2"
+    },
+    {
+      "symbol": "gFileSelWindow14Tex",
+      "format": "ia16",
+      "width": 64,
+      "height": 32,
+      "offset": 94208,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelWindow14Tex.ia16.png",
+      "png_sha256": "05df84861252d9ffba7a5fa5b213c5730db20ad15fe52c1e8e2425bd781e6e4d"
+    },
+    {
+      "symbol": "gFileSelWindow15Tex",
+      "format": "ia16",
+      "width": 64,
+      "height": 32,
+      "offset": 98304,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelWindow15Tex.ia16.png",
+      "png_sha256": "c637b49b504fe2e04e151c28142869b03048a48dafc7aab38e3c45179540fa48"
+    },
+    {
+      "symbol": "gFileSelWindow16Tex",
+      "format": "ia16",
+      "width": 48,
+      "height": 32,
+      "offset": 102400,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelWindow16Tex.ia16.png",
+      "png_sha256": "96c0bebf90c6b1d4c969a135a6e260b6e1a70f3fd0819cb049d9d5238ed49603"
+    },
+    {
+      "symbol": "gFileSelWindow17Tex",
+      "format": "ia16",
+      "width": 64,
+      "height": 32,
+      "offset": 105472,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelWindow17Tex.ia16.png",
+      "png_sha256": "585b990699f2fb9648552126422a9bdae106a762e128a4b1443719c2815f167f"
+    },
+    {
+      "symbol": "gFileSelWindow18Tex",
+      "format": "ia16",
+      "width": 64,
+      "height": 32,
+      "offset": 109568,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelWindow18Tex.ia16.png",
+      "png_sha256": "413821e4ebcbb5bb680f7329b4b3bcf175de2f82167e71dfe13aedfd254170e7"
+    },
+    {
+      "symbol": "gFileSelWindow19Tex",
+      "format": "ia16",
+      "width": 64,
+      "height": 32,
+      "offset": 113664,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelWindow19Tex.ia16.png",
+      "png_sha256": "06d426252ba56fc84fe47493d2521c6c5606d518bb2d3659424839dda9b80d76"
+    },
+    {
+      "symbol": "gFileSelWindow20Tex",
+      "format": "ia16",
+      "width": 48,
+      "height": 32,
+      "offset": 117760,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelWindow20Tex.ia16.png",
+      "png_sha256": "b6e0e5690765c2526f79b7f07a94ddbdd31a9964b3f28de6ad69fed1ce3b661b"
+    },
+    {
+      "symbol": "gFileSelCopyButtonJPNTex",
+      "format": "ia16",
+      "width": 64,
+      "height": 16,
+      "offset": 120832,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelCopyButtonJPNTex.ia16.png",
+      "png_sha256": "579997d73284a69a0deb7bbb481d8e8355e2c91bf7147f4d67fd3c155d5755b0"
+    },
+    {
+      "symbol": "gFileSelFile1ButtonJPNTex",
+      "format": "ia16",
+      "width": 64,
+      "height": 16,
+      "offset": 122880,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelFile1ButtonJPNTex.ia16.png",
+      "png_sha256": "de2d12c0377a8198377dc654033248c111658e788fdaed3023bef0c733fdb062"
+    },
+    {
+      "symbol": "gFileSelFile2ButtonJPNTex",
+      "format": "ia16",
+      "width": 64,
+      "height": 16,
+      "offset": 124928,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelFile2ButtonJPNTex.ia16.png",
+      "png_sha256": "d572926177554a113d24ae482593bc95f7ef13d040df71be6173642ace334b95"
+    },
+    {
+      "symbol": "gFileSelFile3ButtonJPNTex",
+      "format": "ia16",
+      "width": 64,
+      "height": 16,
+      "offset": 126976,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelFile3ButtonJPNTex.ia16.png",
+      "png_sha256": "62b1f31df9d8c6b5232036bc74fee5585191c859e220484b60fe74728a17f93a"
+    },
+    {
+      "symbol": "gFileSelYesButtonJPNTex",
+      "format": "ia16",
+      "width": 64,
+      "height": 16,
+      "offset": 129024,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelYesButtonJPNTex.ia16.png",
+      "png_sha256": "7cdfe620c7d24496ef0dfd034ca0be122562f426fcd317d51efd4af3cb3698ea"
+    },
+    {
+      "symbol": "gFileSelEraseButtonJPNTex",
+      "format": "ia16",
+      "width": 64,
+      "height": 16,
+      "offset": 131072,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelEraseButtonJPNTex.ia16.png",
+      "png_sha256": "60bff43a55225ed8981969e97ec0d15a0685417879375fb0f0af02ae779bad86"
+    },
+    {
+      "symbol": "gFileSelKanjiButtonTex",
+      "format": "ia16",
+      "width": 28,
+      "height": 16,
+      "offset": 133120,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelKanjiButtonTex.ia16.png",
+      "png_sha256": "3e82f79fca099bf7fb1424b51ddfac018116628302a0f5b611277079424a253a"
+    },
+    {
+      "symbol": "gFileSelHiraganaButtonTex",
+      "format": "ia16",
+      "width": 44,
+      "height": 16,
+      "offset": 134016,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelHiraganaButtonTex.ia16.png",
+      "png_sha256": "a7491c7e6796d61484274aaf9ad1d9e6311063016889ba31b160e933bc76e288"
+    },
+    {
+      "symbol": "gFileSelKatakanaButtonTex",
+      "format": "ia16",
+      "width": 44,
+      "height": 16,
+      "offset": 135424,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelKatakanaButtonTex.ia16.png",
+      "png_sha256": "c64d2420ec7a815931cb2d0f8a3e301f544922f542d8dff081ec217bcee33faa"
+    },
+    {
+      "symbol": "gFileSelENDButtonENGTex",
+      "format": "ia16",
+      "width": 44,
+      "height": 16,
+      "offset": 136832,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelENDButtonENGTex.ia16.png",
+      "png_sha256": "83a440bff4e363ff79efbf51a929b6586db7e47f8ec34c2c34d32126b3789a62"
+    },
+    {
+      "symbol": "gFileSelBackspaceButtonTex",
+      "format": "ia16",
+      "width": 28,
+      "height": 16,
+      "offset": 138240,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelBackspaceButtonTex.ia16.png",
+      "png_sha256": "062ff8bfa868cc10cc2faf40381ff8d77635e5f78de36eff9e78d76bc24527a2"
+    },
+    {
+      "symbol": "gFileSelNameBoxTex",
+      "format": "ia16",
+      "width": 108,
+      "height": 16,
+      "offset": 139136,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelNameBoxTex.ia16.png",
+      "png_sha256": "5ec2c0668de82d2c56b51aa55e4911ffb16b22097163f92f23312b6c92994988"
+    },
+    {
+      "symbol": "gFileSelFileInfoBox1Tex",
+      "format": "ia16",
+      "width": 36,
+      "height": 56,
+      "offset": 142592,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelFileInfoBox1Tex.ia16.png",
+      "png_sha256": "45d88945d2a4b1df76c33c1b1f9e7cccdf533dd8cb53b0df57e5f02a4ea97b2d"
+    },
+    {
+      "symbol": "gFileSelFileInfoBox2Tex",
+      "format": "ia16",
+      "width": 36,
+      "height": 56,
+      "offset": 146624,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelFileInfoBox2Tex.ia16.png",
+      "png_sha256": "921113ff833da1307016dd9de5ee0bb6dd015344817dd0f97403c962c670bf1f"
+    },
+    {
+      "symbol": "gFileSelFileInfoBox3Tex",
+      "format": "ia16",
+      "width": 36,
+      "height": 56,
+      "offset": 150656,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelFileInfoBox3Tex.ia16.png",
+      "png_sha256": "2701d5e8cd2b586bdbe679d91dd7dcc641054e5c0d126777c2787e1cac872952"
+    },
+    {
+      "symbol": "gFileSelFileInfoBox4Tex",
+      "format": "ia16",
+      "width": 36,
+      "height": 56,
+      "offset": 154688,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelFileInfoBox4Tex.ia16.png",
+      "png_sha256": "33bbd135c5d9e13fd881be2fe1f4f0716a5b69f1ee813b6d7dffc5e2ce9d50b5"
+    },
+    {
+      "symbol": "gFileSelFileInfoBox5Tex",
+      "format": "ia16",
+      "width": 24,
+      "height": 56,
+      "offset": 158720,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelFileInfoBox5Tex.ia16.png",
+      "png_sha256": "e67112340f2f7cbf91d61c0b47e0f37adb3f75236288b3c7f7d58b94373ff5f7"
+    },
+    {
+      "symbol": "gFileSelOptionsButtonJPNTex",
+      "format": "ia16",
+      "width": 64,
+      "height": 16,
+      "offset": 161408,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelOptionsButtonJPNTex.ia16.png",
+      "png_sha256": "d90e33c87189f6e2e5c36acbdb189737fb2b8e911567976b539fb84c61997514"
+    },
+    {
+      "symbol": "gFileSelQuitButtonJPNTex",
+      "format": "ia16",
+      "width": 64,
+      "height": 16,
+      "offset": 163456,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelQuitButtonJPNTex.ia16.png",
+      "png_sha256": "8d37107033b94616872f9c37ff470f0610f4969c45cefd35bd8021557eb27bfa"
+    },
+    {
+      "symbol": "gFileSelDISKButtonTex",
+      "format": "ia16",
+      "width": 44,
+      "height": 16,
+      "offset": 165504,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelDISKButtonTex.ia16.png",
+      "png_sha256": "98680600267147036eee63a4e7e34fa2969d60dc46886a2e70e3364685739284"
+    },
+    {
+      "symbol": "gFileSelOptionsDividerTex",
+      "format": "ia4",
+      "width": 256,
+      "height": 2,
+      "offset": 166912,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelOptionsDividerTex.ia4.png",
+      "png_sha256": "3d1ea1646ed3d9a29b4f779b0be62678c9b786d368d0151cc529409cc30ee2ad"
+    },
+    {
+      "symbol": "gFileSelBrightnessCheckTex",
+      "format": "ia4",
+      "width": 96,
+      "height": 16,
+      "offset": 167168,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelBrightnessCheckTex.ia4.png",
+      "png_sha256": "6875c30d0767e97b0739ae1f414329216f6c1cf0cb1ab9b2c7f59b094f0056d3"
+    },
+    {
+      "symbol": "gFileSelSaveXJPNTex",
+      "format": "i4",
+      "width": 32,
+      "height": 16,
+      "offset": 167936,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelSaveXJPNTex.i4.png",
+      "png_sha256": "e5124ad3d8d49c48bd194d52c81d26e165b17bc497b50a60fb2915b677fb41e1"
+    },
+    {
+      "symbol": "gFileSelBigButtonHighlightTex",
+      "format": "i8",
+      "width": 72,
+      "height": 24,
+      "offset": 168192,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelBigButtonHighlightTex.i8.png",
+      "png_sha256": "33fa9663d6a0e4e53f041c7b21dcb9575c45c9b3b98968eb0cc6d2b579625ea2"
+    },
+    {
+      "symbol": "gFileSelCharHighlightTex",
+      "format": "i8",
+      "width": 24,
+      "height": 24,
+      "offset": 169920,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelCharHighlightTex.i8.png",
+      "png_sha256": "f63f7d0a9ae518dc306a9af2166945a97e897a6ad85722c26e85325a88512e3d"
+    },
+    {
+      "symbol": "gFileSelMediumButtonHighlightTex",
+      "format": "i8",
+      "width": 56,
+      "height": 24,
+      "offset": 170496,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelMediumButtonHighlightTex.i8.png",
+      "png_sha256": "39cda43218a322374ea8139a0198209f4eb9f9b3c61d4ba81f2b00aa6d420f77"
+    },
+    {
+      "symbol": "gFileSelSmallButtonHighlightTex",
+      "format": "i8",
+      "width": 40,
+      "height": 24,
+      "offset": 171840,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelSmallButtonHighlightTex.i8.png",
+      "png_sha256": "ac342091d78879267b0eea5f8a422bdd0fa6fb3985fd712ec83d68b291f28ce9"
+    },
+    {
+      "symbol": "gFileSelKokiriEmeraldTex",
+      "format": "rgba32",
+      "width": 16,
+      "height": 16,
+      "offset": 172800,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelKokiriEmeraldTex.rgba32.png",
+      "png_sha256": "5f00fd0930f1f333443cfcb1c9f506276ea7b722d75ddc325af785708c2e7c2a"
+    },
+    {
+      "symbol": "gFileSelGoronRubyTex",
+      "format": "rgba32",
+      "width": 16,
+      "height": 16,
+      "offset": 173824,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelGoronRubyTex.rgba32.png",
+      "png_sha256": "89f4387e5e214adeaed8ccc995ec28e016960d473107e0b4045dd3e1ce589a71"
+    },
+    {
+      "symbol": "gFileSelZoraSapphireTex",
+      "format": "rgba32",
+      "width": 16,
+      "height": 16,
+      "offset": 174848,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelZoraSapphireTex.rgba32.png",
+      "png_sha256": "79ae84dc273a2937746e3b2966fd79696638245e3a001ed4ace49571ccdbcb1b"
+    },
+    {
+      "symbol": "gFileSelNoFileToCopyENGTex",
+      "format": "ia8",
+      "width": 128,
+      "height": 16,
+      "offset": 175872,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelNoFileToCopyENGTex.ia8.png",
+      "png_sha256": "787e5f0e91d092f683efff9e4333f8efbb9aa3e2e2e94b0d3a15b6f6694c1f63"
+    },
+    {
+      "symbol": "gFileSelNoFileToEraseENGTex",
+      "format": "ia8",
+      "width": 128,
+      "height": 16,
+      "offset": 177920,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelNoFileToEraseENGTex.ia8.png",
+      "png_sha256": "425e955bd50429ba86229cccc35689e28e8abd2472d640d748807294a14e1c2a"
+    },
+    {
+      "symbol": "gFileSelNoEmptyFileENGTex",
+      "format": "ia8",
+      "width": 128,
+      "height": 16,
+      "offset": 179968,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelNoEmptyFileENGTex.ia8.png",
+      "png_sha256": "dcaaafecedf862790183348d94aa24ed9883149456dec928c8e660a9585d6eee"
+    },
+    {
+      "symbol": "gFileSelFileEmptyENGTex",
+      "format": "ia8",
+      "width": 128,
+      "height": 16,
+      "offset": 182016,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelFileEmptyENGTex.ia8.png",
+      "png_sha256": "e9fef2fb339f99daddcca975da7be907b8266ef3156e69c2ea6d365799f475c2"
+    },
+    {
+      "symbol": "gFileSelFileInUseENGTex",
+      "format": "ia8",
+      "width": 128,
+      "height": 16,
+      "offset": 184064,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelFileInUseENGTex.ia8.png",
+      "png_sha256": "8d3445e61abd5587a1e80f080803f21c08b74bc39519eb26cf1faa95d8ef85ad"
+    },
+    {
+      "symbol": "gFileSelCopyWhichFileENGTex",
+      "format": "ia8",
+      "width": 128,
+      "height": 16,
+      "offset": 186112,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelCopyWhichFileENGTex.ia8.png",
+      "png_sha256": "218dcf9bcd136c3b453bbf41179a015a1031c894fb60e5b2415956e3adc557cf"
+    },
+    {
+      "symbol": "gFileSelCopyToWhichFileENGTex",
+      "format": "ia8",
+      "width": 128,
+      "height": 16,
+      "offset": 188160,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelCopyToWhichFileENGTex.ia8.png",
+      "png_sha256": "e688a68e8e60c4df6da35673a04b84ea086271bc43862e2cd57adef046e3f15b"
+    },
+    {
+      "symbol": "gFileSelAreYouSureENGTex",
+      "format": "ia8",
+      "width": 128,
+      "height": 16,
+      "offset": 190208,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelAreYouSureENGTex.ia8.png",
+      "png_sha256": "20284731c62ae488b3b279f4f65d28b5f44ea9a433455a37effb767323630552"
+    },
+    {
+      "symbol": "gFileSelFileCopiedENGTex",
+      "format": "ia8",
+      "width": 128,
+      "height": 16,
+      "offset": 192256,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelFileCopiedENGTex.ia8.png",
+      "png_sha256": "d76b29b2524eb9d281d54fd834e5bf3090bff1d633e597721264b980ad4d18df"
+    },
+    {
+      "symbol": "gFileSelPleaseSelectAFileENGTex",
+      "format": "ia8",
+      "width": 128,
+      "height": 16,
+      "offset": 194304,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelPleaseSelectAFileENGTex.ia8.png",
+      "png_sha256": "2fcb919cf988ca6fe73058de7b0a9d561d09286d09913f4e7059565777e47087"
+    },
+    {
+      "symbol": "gFileSelOpenThisFileENGTex",
+      "format": "ia8",
+      "width": 128,
+      "height": 16,
+      "offset": 196352,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelOpenThisFileENGTex.ia8.png",
+      "png_sha256": "2a46052b8823eb765c206d17ec1c3dec004f46a4e9abbef8e607384cdf92566a"
+    },
+    {
+      "symbol": "gFileSelEraseWhichFileENGTex",
+      "format": "ia8",
+      "width": 128,
+      "height": 16,
+      "offset": 198400,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelEraseWhichFileENGTex.ia8.png",
+      "png_sha256": "6e683d570b96ee7936bcff774445001be55af3557657b18885732c8eedab81c4"
+    },
+    {
+      "symbol": "gFileSelAreYouSure2ENGTex",
+      "format": "ia8",
+      "width": 128,
+      "height": 16,
+      "offset": 200448,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelAreYouSure2ENGTex.ia8.png",
+      "png_sha256": "dc50edda79ebba1542af2831802e972dae8e54bc149324e9c164114151e6029c"
+    },
+    {
+      "symbol": "gFileSelFileErasedENGTex",
+      "format": "ia8",
+      "width": 128,
+      "height": 16,
+      "offset": 202496,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelFileErasedENGTex.ia8.png",
+      "png_sha256": "99636f6ac534b1df501935bde05322e19f0e1c2b961cbd8e285cd5888d327fc7"
+    },
+    {
+      "symbol": "gFileSelOptionsENGTex",
+      "format": "ia8",
+      "width": 128,
+      "height": 16,
+      "offset": 204544,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelOptionsENGTex.ia8.png",
+      "png_sha256": "566e24ab6108170704b38d7693d3af440083153c30b5fb2edc9aed728e534397"
+    },
+    {
+      "symbol": "gFileSelNameENGTex",
+      "format": "ia8",
+      "width": 56,
+      "height": 16,
+      "offset": 206592,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelNameENGTex.ia8.png",
+      "png_sha256": "e09d44a031bafb385afa7a6e83e96503b751e0569937a9598e73153a76880d0e"
+    },
+    {
+      "symbol": "gFileSelSurroundENGTex",
+      "format": "ia8",
+      "width": 48,
+      "height": 16,
+      "offset": 207488,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelSurroundENGTex.ia8.png",
+      "png_sha256": "7476ef79ab639bf25ec001e5a9eadbea075e789e30ea672d50714e4baa533a71"
+    },
+    {
+      "symbol": "gFileSelHeadsetENGTex",
+      "format": "ia8",
+      "width": 48,
+      "height": 16,
+      "offset": 208256,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelHeadsetENGTex.ia8.png",
+      "png_sha256": "564332ce80e0fd4e987264ba78bbbcf38dda4bcdeb33ef684a2194f75bad17c2"
+    },
+    {
+      "symbol": "gFileSelMonoENGTex",
+      "format": "ia8",
+      "width": 48,
+      "height": 16,
+      "offset": 209024,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelMonoENGTex.ia8.png",
+      "png_sha256": "7a31ed2259ca9c76f2d0812dfc195aaa7d60864304a9ce2caf0fcc0fa985a05c"
+    },
+    {
+      "symbol": "gFileSelStereoENGTex",
+      "format": "ia8",
+      "width": 48,
+      "height": 16,
+      "offset": 209792,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelStereoENGTex.ia8.png",
+      "png_sha256": "418adb391984fc65a8aac7d49ff4a5031425860e6e1d833b50c5f0ae5dfde099"
+    },
+    {
+      "symbol": "gFileSelZTargetingENGTex",
+      "format": "ia8",
+      "width": 64,
+      "height": 16,
+      "offset": 210560,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelZTargetingENGTex.ia8.png",
+      "png_sha256": "cd915c7fb4be3a323aedfef77a5386c1cb5618bd34c5db7d37cf8b4b57d5dabe"
+    },
+    {
+      "symbol": "gFileSelSwitchENGTex",
+      "format": "ia8",
+      "width": 48,
+      "height": 16,
+      "offset": 211584,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelSwitchENGTex.ia8.png",
+      "png_sha256": "48967387f5d57acbb691446c54d59c9708d2878d0da098e4675e0fca14d8b3a7"
+    },
+    {
+      "symbol": "gFileSelHoldENGTex",
+      "format": "ia8",
+      "width": 48,
+      "height": 16,
+      "offset": 212352,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelHoldENGTex.ia8.png",
+      "png_sha256": "db69901217958abc0f8e9a77670921021282c4b5604f2284492022191d1b9c89"
+    },
+    {
+      "symbol": "gFileSelControlsENGTex",
+      "format": "ia8",
+      "width": 144,
+      "height": 16,
+      "offset": 213120,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelControlsENGTex.ia8.png",
+      "png_sha256": "d9696f0d1562b7412f0d460771d8cdba0a3f057c265f4cc0b991a9aa22515890"
+    },
+    {
+      "symbol": "gFileSelCheckBrightnessENGTex",
+      "format": "ia8",
+      "width": 96,
+      "height": 16,
+      "offset": 215424,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelCheckBrightnessENGTex.ia8.png",
+      "png_sha256": "8f402faea6c33ee3e7adb11718bb95346e1ee4c2be796c66d398e285a318334b"
+    },
+    {
+      "symbol": "gFileSelCopyButtonENGTex",
+      "format": "ia16",
+      "width": 64,
+      "height": 16,
+      "offset": 216960,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelCopyButtonENGTex.ia16.png",
+      "png_sha256": "011d5e25dfc40be5fa2b206783a6f939e252d41331f251e3e9c55a8fb113a980"
+    },
+    {
+      "symbol": "gFileSelFile1ButtonENGTex",
+      "format": "ia16",
+      "width": 64,
+      "height": 16,
+      "offset": 219008,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelFile1ButtonENGTex.ia16.png",
+      "png_sha256": "2287d9ace9e60cfbc89182de09649fdfded88d0c4c41c7a80da66dccb1bbebeb"
+    },
+    {
+      "symbol": "gFileSelFile2ButtonENGTex",
+      "format": "ia16",
+      "width": 64,
+      "height": 16,
+      "offset": 221056,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelFile2ButtonENGTex.ia16.png",
+      "png_sha256": "87248e6b4987d334ce856d09c8cfceab4bfdd3d55cf3b4c6ab0447040130682e"
+    },
+    {
+      "symbol": "gFileSelFile3ButtonENGTex",
+      "format": "ia16",
+      "width": 64,
+      "height": 16,
+      "offset": 223104,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelFile3ButtonENGTex.ia16.png",
+      "png_sha256": "8ba44ee7a73972ea80fababbc10dbde02dff75d5582ca766531be47b8b236117"
+    },
+    {
+      "symbol": "gFileSelYesButtonENGTex",
+      "format": "ia16",
+      "width": 64,
+      "height": 16,
+      "offset": 225152,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelYesButtonENGTex.ia16.png",
+      "png_sha256": "6cf502471c0707735506e901dd160ceb72f2cca465f6233aa60f6cfdba0128a8"
+    },
+    {
+      "symbol": "gFileSelEraseButtonENGTex",
+      "format": "ia16",
+      "width": 64,
+      "height": 16,
+      "offset": 227200,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelEraseButtonENGTex.ia16.png",
+      "png_sha256": "5c298c4e3bb2f7efa4adaba5556ccdfa19a198fb0a2d075d9c65a0e19f5a0060"
+    },
+    {
+      "symbol": "gFileSelOptionsButtonENGTex",
+      "format": "ia16",
+      "width": 64,
+      "height": 16,
+      "offset": 229248,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelOptionsButtonENGTex.ia16.png",
+      "png_sha256": "3f7f27e80e6130089e39d03c58f18a0ab5f8bde520232bbb47c4063014a20204"
+    },
+    {
+      "symbol": "gFileSelQuitButtonENGTex",
+      "format": "ia16",
+      "width": 64,
+      "height": 16,
+      "offset": 231296,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelQuitButtonENGTex.ia16.png",
+      "png_sha256": "616d6e34131c4b368105f2c8cc987c9defa9e657d679299360964ad83ffb3265"
+    },
+    {
+      "symbol": "gFileSelSaveXENGTex",
+      "format": "i4",
+      "width": 32,
+      "height": 16,
+      "offset": 233344,
+      "png_path": "extracted/ntsc-1.0/assets/textures/title_static/gFileSelSaveXENGTex.i4.png",
+      "png_sha256": "6114e154c6d697034d2324883d76da8f58a2c1c5696b2b7ac25ba097c8a6691e"
+    }
+  ]
+}

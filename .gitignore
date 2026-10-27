@@ -12,5 +12,7 @@ private/
 *.bps
 !patches/ootfa-opening-proof-v0.1.bps
 !patches/ootfa-native-name-v0.2.bps
+!patches/ootfa-supported-bank-v0.3.bps
+!patches/ootfa-ui-sample-v0.4.bps
 *.sav
 *.sra

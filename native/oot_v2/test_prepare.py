@@ -36,6 +36,17 @@ class PrepareTests(unittest.TestCase):
                     prepare.prepare(source, Path('missing-catalog'), [], output, ['0x1095'])
             self.assertEqual(list(source.iterdir()), [])
 
+    def test_split_nes_definition_preserves_same_id_japanese_definition(self):
+        japanese = ('DEFINE_MESSAGE_JPN(0x1234, TYPE, POS,\n'
+                    'MSG("jpn"),MSG("unused"),MSG("unused"),MSG("unused"))\n')
+        english = ('DEFINE_MESSAGE_NES(0x1234, TYPE, POS,\n'
+                   'MSG("unused"),MSG("old English"),MSG("ger"),MSG("fra"))\n')
+        patched = prepare.replace_english_message(japanese + english, '0x1234', bytes((3, 1, 0, 0, 4, 8, 2)))
+        self.assertTrue(patched.startswith(japanese))
+        self.assertNotIn('old English', patched)
+        self.assertIn('MSG("ger"),MSG("fra"))', patched)
+        self.assertIn('0x03,0x01,0x00,0x00,0x04,0x08,', patched)
+
     def test_hash_refusal(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "source.c"

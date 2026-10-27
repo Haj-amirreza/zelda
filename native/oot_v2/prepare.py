@@ -120,11 +120,13 @@ def _close_paren(text: str, opening: int) -> int:
 
 
 def replace_english_message(source: str, text_id: str, data: bytes) -> str:
-    marker = f"DEFINE_MESSAGE({text_id},"
-    if source.count(marker) != 1:
-        raise ValueError(f"Expected one ordinary message definition: {text_id}")
+    candidates = [(macro, f"{macro}({text_id},") for macro in ("DEFINE_MESSAGE", "DEFINE_MESSAGE_NES")]
+    present = [(macro, marker) for macro, marker in candidates if marker in source]
+    if len(present) != 1 or source.count(present[0][1]) != 1:
+        raise ValueError(f"Expected one English message definition: {text_id}")
+    macro, marker = present[0]
     start = source.index(marker)
-    block_end = _close_paren(source, start + len("DEFINE_MESSAGE"))
+    block_end = _close_paren(source, start + len(macro))
     messages = list(re.finditer(r"\bMSG\(", source[start:block_end]))
     if len(messages) != 4:
         raise ValueError("Expected four language arguments in source message")

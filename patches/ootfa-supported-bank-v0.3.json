@@ -1,0 +1,40 @@
+{
+  "format": "ootfa-patch-checkpoint-v1",
+  "status": "experimental-supported-message-subset",
+  "complete_translation": false,
+  "base_version": "OriginalUSA NTSC1.0 big-endian z64",
+  "base_md5": "5bd1fe107bf8106b2ab6650abecd54d6",
+  "base_sha256": "c916ab315fbe82a22169bff13d6b866e9fddc907461eb6b0a227b82acdf5b506",
+  "target_sha256": "5d3ed8e619d806a645f97725567a8ad40793a2f5d8cdeb28e3628d09cb983d7d",
+  "target_bytes": 33554432,
+  "patch_sha256": "957f8e85a2327fd9adaf4b8107bda6571f24016d871e77d1809e25be13cedb64",
+  "patch_bytes": 1609555,
+  "messages_prepared": 1089,
+  "pages_prepared": 1398,
+  "message_id_list": "native/oot_v2/supported-ids.json",
+  "selected_id_sha256": "aa42a0fc4e2bcfeb18399fe5bd0c1b4c88a8ba9395d52913521b309b82699d58",
+  "actual_rom_streams_readback_verified": 1089,
+  "remaining_original_messages": 1025,
+  "font": "VazirmatnI4atlas; stockdynamicLatinNAME",
+  "atlas_glyphs": 248,
+  "atlas_bytes": 31744,
+  "max_actual_selected_message_dma_bytes": 1276,
+  "crc6105_verified": true,
+  "bps_roundtrip_verified": true,
+  "observed_in_game_ids": [
+    "0x1095",
+    "0x1096",
+    "0x1000"
+  ],
+  "all_messages_game_tested": false,
+  "android_m64plus_fz_tested": false,
+  "windows_project64_tested": false,
+  "limitations": [
+    "Development subset; remaining1025message records retain original text",
+    "SHIFT/icons/choices/other dynamic inserts remain unsupported and excluded",
+    "Some opening messages still English; does not contain allv1openingtranslation",
+    "Menus and textures not translated in this ROM",
+    "No full playthrough or audio/Android/Windows validation",
+    "Apply to original base only; never stack earlier checkpoint patches"
+  ]
+}

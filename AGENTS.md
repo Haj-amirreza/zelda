@@ -12,6 +12,12 @@ renderer. The v1 ROM is a **limited opening proof**, not a full release. A
 separate v2 ROM changes only0x1095 and has both pages with saved K/colors
 observed in-game. Preserve both; their patches do not stack. Full2114message
 draft coverage and356UIlabel drafts do not mean they are all inside a ROM.
+The later supported-bank ROM contains1089messages/1398pages; every stream was
+read back from actual ROM. Six pages across0x1095/0x1096/0x1000 were observed
+with4MB on Linux/Rice. Remaining1025messages and menus stay original in that ROM.
+The later UI ROM preserves that1089bank and adds29safe simple labels. File-select
+and Name/Confirm were observed with4MB on Linux/Rice; most UI and the keyboard
+remain original. Read native_ui validation scope before broadening any claim.
 The user's actual targets are **Android / M64Plus FZ** and **Windows /
 Project64 or Mupen64Plus**. Deliver one standard `.z64` where compatible; do
 not infer actual Android/Windows validation from Linux runs. The user wants the ROM

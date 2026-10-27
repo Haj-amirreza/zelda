@@ -1,6 +1,6 @@
 {
   "format": "ootfa-checkpoint-v1",
-  "updated_at_utc": "2026-10-26T23:53:08.156281+00:00",
+  "updated_at_utc": "2026-10-27T06:26:23.095399+00:00",
   "goal": "Complete original N64 OoT Persian translation with Vazirmatn and native RTL",
   "complete_translation": false,
   "source_revision": "14759abf9abb4295de142cdc1452998630ea70fb",
@@ -11,7 +11,7 @@
     "in_game_persian_verified": true,
     "all_proof_pages_verified": false
   },
-  "next_step": "Preserve and push observed v2 NAME checkpoint. Next build a separately named ROM from the 1089 currently fitting supported drafts, verify every changed message against its stream, and test opening flow. Then extend SHIFT/icons/choices/dynamic inserts and raw/layout limits; UI356labels remain draft; Android/Windows unrun.",
+  "next_step": "Preserve/push observed1089message+29UI checkpoint; inspect latest options schedule evidence. Next implement UI combining-mark support then nativeSHIFT/icons/choices/otherinserts and raw/layout bounds for remaining1025messages; Persian keyboard, linguisticQA, save/load/fullplaythrough and actualNothingPhone3a/GalaxyA02s/Windows tests remain.",
   "artifacts": [
     {
       "path": "private/base-us-10.z64",
@@ -92,6 +92,30 @@
       "sha256": "c7b018d3fd19055a9a9eb4660d2bef51310015f2464e25aaae2c412ff2ef03ee"
     },
     {
+      "path": "patches/ootfa-supported-bank-v0.3.bps",
+      "exists": true,
+      "bytes": 1609555,
+      "sha256": "957f8e85a2327fd9adaf4b8107bda6571f24016d871e77d1809e25be13cedb64"
+    },
+    {
+      "path": "patches/ootfa-supported-bank-v0.3.json",
+      "exists": true,
+      "bytes": 1693,
+      "sha256": "a5a305dfe2f16e5734a7d6ef28b7170f905ce299b0843cd1cb32e8c03bb287e9"
+    },
+    {
+      "path": "patches/ootfa-ui-sample-v0.4.bps",
+      "exists": true,
+      "bytes": 1685764,
+      "sha256": "356b4bea24064f66abb169dd840edd7ac19521d400d6605fd69a9d449a21e4c1"
+    },
+    {
+      "path": "patches/ootfa-ui-sample-v0.4.json",
+      "exists": true,
+      "bytes": 2514,
+      "sha256": "7bf64015844bacba6927270fa9da6732c5da89b47eb5db372d9bb8934d85b63e"
+    },
+    {
       "path": "private/checkpoints/oot-build-trees.tar.gz",
       "exists": true,
       "bytes": 1306094468,
@@ -126,6 +150,66 @@
       "exists": true,
       "bytes": 2590,
       "sha256": "a5ede6a33bd905960bb9ab2baa3b55dcb2d1e5691ccd02c1be2b7da1bb57ff85"
+    },
+    {
+      "path": "private/ootfa-v2-supported.z64",
+      "exists": true,
+      "bytes": 33554432,
+      "sha256": "5d3ed8e619d806a645f97725567a8ad40793a2f5d8cdeb28e3628d09cb983d7d"
+    },
+    {
+      "path": "private/ootfa-v2-supported-build.json",
+      "exists": true,
+      "bytes": 9868,
+      "sha256": "b2f619cb53577a88582900d03cdf2d68ff4fb0f00390a6540722ad41e26e154a"
+    },
+    {
+      "path": "private/ootfa-v2-supported.optimized.bps",
+      "exists": true,
+      "bytes": 1609555,
+      "sha256": "957f8e85a2327fd9adaf4b8107bda6571f24016d871e77d1809e25be13cedb64"
+    },
+    {
+      "path": "private/ootfa-v2-supported-readback.json",
+      "exists": true,
+      "bytes": 272177,
+      "sha256": "4436fcbba7f75172be23ab5be847b9a47d2910f345a1a33bd0c15c9528c611a2"
+    },
+    {
+      "path": "private/ootfa-v2-ui.z64",
+      "exists": true,
+      "bytes": 33554432,
+      "sha256": "355761875460d8ea59c2fd1d43f8b64e596e93e6d3fc31dfbeb46fea0d07dec6"
+    },
+    {
+      "path": "private/ootfa-v2-ui-build.json",
+      "exists": true,
+      "bytes": 48622,
+      "sha256": "ac027ac2af9717ea4c2935ebaae8f46f9e33b055e30c1cbf4601673c4a635963"
+    },
+    {
+      "path": "private/ootfa-v2-ui.optimized.bps",
+      "exists": true,
+      "bytes": 1685764,
+      "sha256": "356b4bea24064f66abb169dd840edd7ac19521d400d6605fd69a9d449a21e4c1"
+    },
+    {
+      "path": "private/ootfa-v2-ui-readback.json",
+      "exists": true,
+      "bytes": 22963,
+      "sha256": "8850c28b6864ed1b56b85fed48a173799e35ad675631ce4483248537f7280245"
+    },
+    {
+      "path": "private/ui-font/simple-labels-v1/manifest.json",
+      "exists": true,
+      "bytes": 54897,
+      "sha256": "678e79a88b4c5fccb76cd3b2b93fd88e8535c627554d2193a5d41e6950219b45"
+    },
+    {
+      "path": "private/ui-font/simple-labels-v1/fit-report.json",
+      "exists": true,
+      "bytes": 75419,
+      "sha256": "dd053e1466b7f39868cef3e9ef0757a1dc275b52d9f3fafd2f90dc64dcaa5be2"
     },
     {
       "path": "private/native-stream-v2/corpus-fit/summary.json",
@@ -202,7 +286,8 @@
   "temporary_build_trees": {
     "/tmp/zelda-oot-reference": true,
     "/tmp/zelda-oot-persian": true,
-    "/tmp/zelda-oot-v2": true
+    "/tmp/zelda-oot-v2": true,
+    "/tmp/zelda-oot-v2-supported": true
   },
   "emulator_validation": {
     "format": "ootfa-observed-game-validation-v1",
@@ -290,7 +375,20 @@
     },
     "output_format": "Standard original N64 z64 ROM plus version-bound BPS",
     "actual_android_tested": false,
-    "actual_windows_tested": false
+    "actual_windows_tested": false,
+    "android_devices": [
+      {
+        "model": "Nothing Phone 3a",
+        "android_version": "not yet specified"
+      },
+      {
+        "model": "Samsung Galaxy A02s",
+        "android_version": "not yet specified"
+      }
+    ],
+    "emulator_version_preference": "Latest available stable versions; exact versions not yet verified",
+    "windows_emulator_preference": "Project64 or another compatible emulator",
+    "windows_version": "not yet specified"
   },
   "translation_assignments": [
     {
@@ -602,7 +700,563 @@
   "ui_localization": {
     "catalog": "translations/fa/ui-labels.json",
     "labels": 356,
-    "status": "draft_inventory_not_in_rom",
-    "report": "docs/MENU_INVENTORY_FA.md"
+    "status": "experimental29labelUIbuilt_and_scoped_observed",
+    "report": "docs/MENU_INVENTORY_FA.md",
+    "installed_simple_labels": 29,
+    "generator": "src/ootfa/ui_font.py",
+    "build_adapter": "native/ui_adapter/build.py",
+    "remaining_simple_combining_mark_labels": 5
+  },
+  "user_supplied_roadmap": {
+    "path": "docs/USER_ROADMAP_FA.md",
+    "original_filename": "دستورعمل ترجمه فارسی Zelda Ocarina of Time.md",
+    "sha256": "0ac912078b18828db3193aa1e72e9ebc8fbd738a85dfc3461bc532ff743ef9ff",
+    "review": "docs/ROADMAP_REVIEW_FA.md",
+    "received_local_date": "2026-10-27",
+    "execution_status_source": "PROJECT_STATE.json and docs/PROGRESS_FA.md"
+  },
+  "native_v2_supported": {
+    "build": {
+      "format": "ootfa-supported-native-v2-build-v1",
+      "status": "built-all-selected-streams-verified-awaiting-gameplay",
+      "complete_translation": false,
+      "source_revision": "14759abf9abb4295de142cdc1452998630ea70fb",
+      "source_tree": "/tmp/zelda-oot-reference",
+      "build_tree": "/tmp/zelda-oot-v2-supported",
+      "generated_output": "private/ootfa-v2-supported-generated",
+      "selected_ids": 1089,
+      "selected_id_sha256": "aa42a0fc4e2bcfeb18399fe5bd0c1b4c88a8ba9395d52913521b309b82699d58",
+      "id_hash_encoding": "uppercase message IDs in fit-report order, ASCII newline separators and terminal newline",
+      "fit_report_sha256": "10f998510b86fe1a4994fbdcb55ca6118c3003765633be0b2e6095cc76810fc9",
+      "translation_files": [
+        "translations/fa/items-0001-0064.json",
+        "translations/fa/kokiri-1000-106f.json",
+        "translations/fa/kokiri-1070-10df.json",
+        "translations/fa/rest-01.json",
+        "translations/fa/rest-02.json",
+        "translations/fa/rest-03.json",
+        "translations/fa/rest-04.json",
+        "translations/fa/rest-05.json",
+        "translations/fa/rest-06.json"
+      ],
+      "immutable_snapshot": {
+        "format": "ootfa-supported-build-snapshot-v2",
+        "protected_files": {
+          "/workspace/zelda/private/base-us-10.z64": "c916ab315fbe82a22169bff13d6b866e9fddc907461eb6b0a227b82acdf5b506",
+          "/workspace/zelda/private/base-pal-11.z64": "74f9266fd7fa23cc700b5b46a21fbe99cdc6ea10438bc4b48eeb625763b8611c",
+          "/workspace/zelda/private/ootfa-proof.z64": "eb9bc7accd49c7214907b5774093d776b754fa58253fbcccc03627103406a23f",
+          "/workspace/zelda/private/ootfa-v2-name.z64": "d2ff16eb875c66558d24fcd19f76450251df784986cf3ed7e52a838a915428f5",
+          "/tmp/zelda-oot-reference/src/code/z_message.c": "3fa1499928a708a90981aeeffc923eaf339bb36fd022ebb4e5ea8a286fecc161",
+          "/tmp/zelda-oot-reference/extracted/ntsc-1.0/text/message_data.h": "bb5a6b6beb471669a55e59306c698daf6780f073a5a402f16af5109b468f95ed",
+          "/tmp/zelda-oot-reference/build/ntsc-1.0/oot-ntsc-1.0.z64": "287fa2b8641725679229decef7f7b61459e795ad3c15ab0f69e0b818fc0ec762",
+          "/tmp/zelda-oot-reference/build/ntsc-1.0/oot-ntsc-1.0-compressed.z64": "c916ab315fbe82a22169bff13d6b866e9fddc907461eb6b0a227b82acdf5b506"
+        },
+        "optional_protected_files": {
+          "/tmp/zelda-oot-persian/src/code/z_message.c": {
+            "present": true,
+            "sha256": "76a5631d82e098578b6266f4858df68bf437318b7236ece39ca30afddcfa17d1"
+          },
+          "/tmp/zelda-oot-v2/src/code/z_message.c": {
+            "present": true,
+            "sha256": "4705e5866cea6a1073f9c7f897291cb6c3020b6a5e8904181035250a4ef94a04"
+          },
+          "/tmp/zelda-oot-v2/src/code/ootfa_v2_runtime.inc": {
+            "present": true,
+            "sha256": "857fdc4928afa6715304559d873988107ff27aa64f8804a5551e6f407430607b"
+          },
+          "/tmp/zelda-oot-v2/src/code/ootfa_v2_data.inc": {
+            "present": true,
+            "sha256": "f9afcf866cb9730591cd3d82f8f5100870fc6531dec37b42e2a920da325d546d"
+          }
+        },
+        "input_files": {
+          "/workspace/zelda/translations/fa/items-0001-0064.json": "4dcbe90ab23333c3f6a9d35cb8c602c4b0f1b605ec29a18beb2e0fecacc5b3cc",
+          "/workspace/zelda/translations/fa/kokiri-1000-106f.json": "5fe37e50a10a4496fab766181d2decb7b92c52b05ff6dfe216caf12279e3f97d",
+          "/workspace/zelda/translations/fa/kokiri-1070-10df.json": "0c600bcf52a1b900105ac0522e762f4e93e2b9a77b9a3ff8fd72b63e0fd55019",
+          "/workspace/zelda/translations/fa/rest-01.json": "3e86d016ce3ee1c3a9a35f02191c7b7302fa03adf8406a357bb2e6f0c79dcdf0",
+          "/workspace/zelda/translations/fa/rest-02.json": "e8db2b89c0b42a679b0afe5030513c345ba6898f3d248346a074e75405579c62",
+          "/workspace/zelda/translations/fa/rest-03.json": "4ca949a514e0a63db1b95f2bb0c202897daf5cc8c6f4b51f7c53d65006375af7",
+          "/workspace/zelda/translations/fa/rest-04.json": "31ace2343dd4b1320ff476b68d5bedc36f2d33795fd6eb5e908d2c8994b85948",
+          "/workspace/zelda/translations/fa/rest-05.json": "f0f0f5df66a1928a4572ae61007e40704a8f755a5d68be2f145df637d7dab1d0",
+          "/workspace/zelda/translations/fa/rest-06.json": "e17a9b07dcec04b1ea5699cb742318ac2cc689f935aff01261d11fb60b3e3e59",
+          "/workspace/zelda/native/oot_v2/supported-ids.json": "7ad64ef78dd6b45c14000f1b461ed4fa64bbe9d9512dfa75b8f78e82171ea852",
+          "/workspace/zelda/private/messages-catalog.json": "0e8b617788756a273b0132116950ab3bdbf5f6f0f91869941c332c91e558d9e7",
+          "/workspace/zelda/native/oot_v2/prepare.py": "482dc78781c376e7a8bebbc817ab1b2c7b135b96baf8dcb654b448aa4421f80e",
+          "/workspace/zelda/native/oot_v2/ootfa_v2_runtime.inc": "857fdc4928afa6715304559d873988107ff27aa64f8804a5551e6f407430607b",
+          "/workspace/zelda/src/ootfa/stream.py": "e5d4f151e9e50aabedbbf1b454b317d4d1fc32c98d0e9c9e827ad92c7e06eeeb",
+          "/workspace/zelda/src/ootfa/font.py": "51aa0ec8b79255196bef9148666d56541a8dd7b5d91177dbaed2e0c844db2348",
+          "/workspace/zelda/src/ootfa/text.py": "19eb6340e8abb0f0aa8530ee9cf9ea73e172471111ba068bf907438b0f3062dc",
+          "/workspace/zelda/assets/fonts/Vazirmatn-Regular.ttf": "b69fd4c680b8f3f225feabcc655a2c585d97627b8f5f5c0f9985e894069f3a56"
+        }
+      },
+      "in_game_validated": false,
+      "actual_android_tested": false,
+      "actual_windows_tested": false,
+      "independent_clone": {
+        "regular_files_checked": 77727,
+        "symlinks_preserved": 5,
+        "regular_files_have_distinct_inodes": true,
+        "copy_method": "shutil.copytree/copy2"
+      },
+      "updated_at_utc": "2026-10-27T00:00:01.051391+00:00",
+      "generator_compatibility_fix": {
+        "reason": "Preserve same-ID Japanese declaration and replace English-only DEFINE_MESSAGE_NES macro",
+        "previous_prepare_sha256": "178d8be079e8484d8412a9350ea1428a8edae5596a2f3bdf28a5ce1ea3e614b2",
+        "current_prepare_sha256": "482dc78781c376e7a8bebbc817ab1b2c7b135b96baf8dcb654b448aa4421f80e",
+        "runtime_changed": false,
+        "generator_regression_tests_passed": 5
+      },
+      "generated": {
+        "messages": 1089,
+        "pages": 1398,
+        "glyph_count": 248,
+        "atlas_bytes": 31744,
+        "total_raw_message_bytes": 344612,
+        "max_raw_message_bytes": 1273,
+        "max_decoded_page_upper_bound": 109,
+        "max_stock_texture_page_upper_bound": 16,
+        "all_source_control_skeletons_preserved": true,
+        "runtime_sha256": "857fdc4928afa6715304559d873988107ff27aa64f8804a5551e6f407430607b",
+        "manifest_sha256": "18938ef55a1dd9cb4a8e8436ea61bdb263745de0d13a9e8a8159f11cc5e56654"
+      },
+      "target_path": "private/ootfa-v2-supported.z64",
+      "target_bytes": 33554432,
+      "target_sha256": "5d3ed8e619d806a645f97725567a8ad40793a2f5d8cdeb28e3628d09cb983d7d",
+      "target_md5": "fe69c922dee2d787d245b1fa8a65439d",
+      "header_crc": [
+        "768DB681",
+        "1D7BEA76"
+      ],
+      "recomputed_crc6105_matches_header": true,
+      "message_bank_validation": {
+        "messages": 2115,
+        "selected_messages_matched": 1089,
+        "selected_messages_differing_from_original": 1089,
+        "unselected_messages_byte_identical": 1025,
+        "internal_final_padding_only_change": {
+          "id": "0xFFFD",
+          "original_zero_padding": 11,
+          "rebuilt_zero_padding": 15
+        },
+        "relocated_table_offset": 1041804,
+        "english_dma_bytes": 501760,
+        "max_selected_dma_message_bytes": 1276,
+        "other_text_assets_unchanged": [
+          {
+            "segment": "jpn_message_data_static",
+            "dma_index": 19,
+            "bytes": 238416,
+            "sha256": "999e5d7e5e8e4d6289a8bb1ee3d1e1bc2680be2a7b1aec24ec493e5d29b304da",
+            "byte_identical_to_original": true
+          },
+          {
+            "segment": "staff_message_data_static",
+            "dma_index": 23,
+            "bytes": 3936,
+            "sha256": "b813b7e1dd101199eae873fd767a99dfe14ee8beea636edc85c57890293a9294",
+            "byte_identical_to_original": true
+          },
+          {
+            "segment": "nes_font_static",
+            "dma_index": 21,
+            "bytes": 17792,
+            "sha256": "2b84863bec464eafae7220c663d9f9897503e173f79ed1090ff89147670e88b5",
+            "byte_identical_to_original": true
+          },
+          {
+            "segment": "message_static",
+            "dma_index": 18,
+            "bytes": 16768,
+            "sha256": "832fe59cd83a0049b76276c0d9010423d0d86cd5cf6f92a82eb81d8adf3041b0",
+            "byte_identical_to_original": true
+          },
+          {
+            "segment": "message_texture_static",
+            "dma_index": 20,
+            "bytes": 4608,
+            "sha256": "64c976d5882d9fad8b617a45e393cbd32ef192e382e14b6d79532fef341136c0",
+            "byte_identical_to_original": true
+          }
+        ],
+        "detailed_readback": "private/ootfa-v2-supported-readback.json",
+        "detailed_readback_sha256": "4436fcbba7f75172be23ab5be847b9a47d2910f345a1a33bd0c15c9528c611a2"
+      },
+      "protected_hashes_unchanged": true,
+      "build_commands": [
+        "make VERSION=ntsc-1.0 REGION=US COMPARE=0 N_THREADS=4 -j4",
+        "make compress VERSION=ntsc-1.0 REGION=US COMPARE=0 N_THREADS=4 -j4"
+      ],
+      "snapshot_schema_upgrade": {
+        "reason": "Tracked selected IDs permit reconstruction without private fit report; prior mod source trees protected when present",
+        "previous_snapshot_sha256": "c24cc34b737fa16c575a0cbef630b1458f70c2c6e7aed5d7afbc19646f550b28",
+        "existing_hashes_checked_before_upgrade": true
+      },
+      "optional_protected_sources_current": {
+        "/tmp/zelda-oot-persian/src/code/z_message.c": {
+          "present": true,
+          "sha256": "76a5631d82e098578b6266f4858df68bf437318b7236ece39ca30afddcfa17d1"
+        },
+        "/tmp/zelda-oot-v2/src/code/z_message.c": {
+          "present": true,
+          "sha256": "4705e5866cea6a1073f9c7f897291cb6c3020b6a5e8904181035250a4ef94a04"
+        },
+        "/tmp/zelda-oot-v2/src/code/ootfa_v2_runtime.inc": {
+          "present": true,
+          "sha256": "857fdc4928afa6715304559d873988107ff27aa64f8804a5551e6f407430607b"
+        },
+        "/tmp/zelda-oot-v2/src/code/ootfa_v2_data.inc": {
+          "present": true,
+          "sha256": "f9afcf866cb9730591cd3d82f8f5100870fc6531dec37b42e2a920da325d546d"
+        }
+      },
+      "resolved_errors": [
+        {
+          "type": "ValueError",
+          "message": "Expected one ordinary message definition: 0x00F8"
+        }
+      ]
+    },
+    "status": "built-all-selected-streams-verified-awaiting-gameplay",
+    "crc6105_matches": true,
+    "emulator_validation": {
+      "format": "ootfa-observed-supported-v2-validation-v1",
+      "rom_sha256": "5d3ed8e619d806a645f97725567a8ad40793a2f5d8cdeb28e3628d09cb983d7d",
+      "emulator": "Mupen64Plus2.6/Rice/Linux/Xvfb/Mesa",
+      "standard_4mb": true,
+      "evidence": "private/emulator/runs/v2-supported-01/evidence.json",
+      "input_script": "examples/new-game-frame-input.txt",
+      "input_sha256": "e9dc42f40c9f5872092efcc8981f87bfc3b2aed015cfd66077484eb337e09fd8",
+      "persian_dialogues_observed": true,
+      "observed_ids": [
+        "0x1095",
+        "0x1096",
+        "0x1000"
+      ],
+      "observed_pages": {
+        "0x1095": [
+          0,
+          1
+        ],
+        "0x1096": [
+          0,
+          1
+        ],
+        "0x1000": [
+          0,
+          1
+        ]
+      },
+      "selected_messages_in_rom": 1089,
+      "all_selected_messages_game_tested": false,
+      "new_save_created": true,
+      "saved_name": "K",
+      "save_checksum_matches": true,
+      "sram_path": "private/emulator/runs/v2-supported-01/saves/THE LEGEND OF ZELDA-FE69C922.sra",
+      "sram_sha256": "1f3efc245cd06a93cb4968744ee4c244c57c279fc4fdaadcc0c1b0952679af39",
+      "screenshots": [
+        {
+          "frame": 14000,
+          "path": "private/emulator/runs/v2-supported-01/screenshots/the_legend_of_zelda-002.png",
+          "sha256": "0e52d17e2ad68a249ce7a7e2ce440256297bb4bdfda8a4729a7f1e590654fc39"
+        },
+        {
+          "frame": 14200,
+          "path": "private/emulator/runs/v2-supported-01/screenshots/the_legend_of_zelda-003.png",
+          "sha256": "9094f1f08f1187e395f721b700086e195f7768eace703cba763a3bad1f55bf9a"
+        },
+        {
+          "frame": 14400,
+          "path": "private/emulator/runs/v2-supported-01/screenshots/the_legend_of_zelda-004.png",
+          "sha256": "51a7d43181d836557ed0d059db7bdbaefef60374af78f26bbf8bf0525781ab8b"
+        },
+        {
+          "frame": 15000,
+          "path": "private/emulator/runs/v2-supported-01/screenshots/the_legend_of_zelda-005.png",
+          "sha256": "33d06c1646d32dacad37210120c6dd10fd9460dc5c55b44ced7abeaafb592120"
+        },
+        {
+          "frame": 15400,
+          "path": "private/emulator/runs/v2-supported-01/screenshots/the_legend_of_zelda-006.png",
+          "sha256": "c3f1732c18001db3b77459241a339be5a5cd527657d12ec45c2329ff0e35740d"
+        },
+        {
+          "frame": 15800,
+          "path": "private/emulator/runs/v2-supported-01/screenshots/the_legend_of_zelda-008.png",
+          "sha256": "3c9ba04a814127c12d79baaadfaf9ab28ad53fdd4632c3b0f52fbca8dc7660fb"
+        },
+        {
+          "frame": 16000,
+          "path": "private/emulator/runs/v2-supported-01/screenshots/the_legend_of_zelda-009.png",
+          "sha256": "88d6e84fff869b9d382f1a36c18d7bc6c5526f1b8567aadeae1c0b733ea95809"
+        }
+      ],
+      "observations": [
+        "Both0x1095pages retain saved K, red/blue colors and right alignment.",
+        "Both0x1096pages show connected Persian; Link progresses from sleeping toward sitting.",
+        "Both0x1000pages show Persian Navi introduction; colored Navi and partner emphasis preserved.",
+        "Opening SHIFT messages remain original English in this supported subset.",
+        "Extended run reaches overhead Link-house gameplay; ordinary stick input moves Link across room by22000."
+      ],
+      "unverified": [
+        "Whole1089message corpus in game",
+        "Choices/icons/other dynamic inserts",
+        "Menus and textures",
+        "Audio",
+        "Full playthrough",
+        "Android/M64Plus FZ",
+        "Windows"
+      ],
+      "complete_translation": false,
+      "android_tested": false,
+      "windows_tested": false,
+      "extended_progression": {
+        "evidence": "private/emulator/runs/v2-supported-02/evidence.json",
+        "input_script": "examples/new-game-frame-input-extended.txt",
+        "input_sha256": "d2f4417c1d99ce2a9742f6f9d700a50dbfd97b36f81bc352d6540e450cfcda5c",
+        "dialogue_closed": true,
+        "house_gameplay_reached": true,
+        "normal_stick_input_moves_link": true,
+        "observed_images": [
+          {
+            "frame": 17000,
+            "path": "private/emulator/runs/v2-supported-02/screenshots/the_legend_of_zelda-001.png",
+            "sha256": "c66caa4ad874b91128efdab9676a52ca0575c9e0b3c071b48af88bb49781c626"
+          },
+          {
+            "frame": 20000,
+            "path": "private/emulator/runs/v2-supported-02/screenshots/the_legend_of_zelda-005.png",
+            "sha256": "f96b357ea8884553dae42b0edcb553c8cf2bc2336d64c925c7cb63621c8dd68e"
+          },
+          {
+            "frame": 21100,
+            "path": "private/emulator/runs/v2-supported-02/screenshots/the_legend_of_zelda-006.png",
+            "sha256": "ce3c89d984ae920860409740ff32eb7091285fa746b3de0a3895b22d9de83e61"
+          },
+          {
+            "frame": 22000,
+            "path": "private/emulator/runs/v2-supported-02/screenshots/the_legend_of_zelda-007.png",
+            "sha256": "9c65f595caeebb9105ca9c84e9a0b642fd973b772c590e95a0bf09fa133cac80"
+          }
+        ],
+        "limitation": "Within Link house only; does not establish save/load, combat, fullHUDrendering or complete story."
+      },
+      "baseline_house_comparison": {
+        "evidence": "private/emulator/runs/baseline-house-01/evidence.json",
+        "same_plain_hud_buttons_observed_in_original": true,
+        "scope": "Original and supported bank both reach overhead Link-house gameplay and respond to same movement; does not establish all HUD elements on other graphics plugins."
+      }
+    },
+    "opening_gameplay_verified": true
+  },
+  "effort_estimate": {
+    "recorded_local_date": "2026-10-27",
+    "experimental_build_active_days": [
+      1,
+      3
+    ],
+    "fully_reviewed_and_platform_tested_active_weeks": [
+      2,
+      4
+    ],
+    "confidence": "rough estimate, not a delivery deadline",
+    "depends_on": [
+      "Native controls/dynamic/choice and layout fixes",
+      "UI texture and name entry work",
+      "Linguistic QA and full playthrough",
+      "Actual Android/Windows device testing"
+    ],
+    "continuous_unattended_background_execution_promised": false
+  },
+  "latest_development_rom": {
+    "path": "private/ootfa-v2-ui.z64",
+    "sha256": "355761875460d8ea59c2fd1d43f8b64e596e93e6d3fc31dfbeb46fea0d07dec6",
+    "complete_translation": false
+  },
+  "native_ui": {
+    "build": {
+      "format": "ootfa-combined-ui-native-v2-build-v1",
+      "source_revision": "14759abf9abb4295de142cdc1452998630ea70fb",
+      "status": "built-ui-and-dialogue-readback-verified-awaiting-gameplay",
+      "build_tree": "/workspace/zelda/private/builds/oot-v2-ui",
+      "source_tree": "/tmp/zelda-oot-v2-supported",
+      "manifest_path": "/workspace/zelda/private/ui-font/simple-labels-v1/manifest.json",
+      "manifest_sha256": "678e79a88b4c5fccb76cd3b2b93fd88e8535c627554d2193a5d41e6950219b45",
+      "bulk_rom_sha256": "5d3ed8e619d806a645f97725567a8ad40793a2f5d8cdeb28e3628d09cb983d7d",
+      "complete_translation": false,
+      "in_game_validated": false,
+      "actual_android_tested": false,
+      "actual_windows_tested": false,
+      "independent_clone": {
+        "method": "shutil.copytree/copy2",
+        "regular_files_checked": 77729,
+        "symlinks_preserved": 5,
+        "regular_files_have_distinct_inodes": true
+      },
+      "updated_at_utc": "2026-10-27T06:14:11.213010+00:00",
+      "target_path": "private/ootfa-v2-ui.z64",
+      "target_sha256": "355761875460d8ea59c2fd1d43f8b64e596e93e6d3fc31dfbeb46fea0d07dec6",
+      "target_bytes": 33554432,
+      "recomputed_crc6105_matches_header": true,
+      "header_crc": [
+        "75658821",
+        "0B6917B6"
+      ],
+      "installed_label_count": 29,
+      "rom_readback_all_exported_ia_bytes_match": true,
+      "unselected_title_static_bytes_identical": true,
+      "non_ui_dma_files_identical_count": 1508,
+      "english_message_bank_unchanged": true,
+      "readback_path": "private/ootfa-v2-ui-readback.json",
+      "readback_sha256": "8850c28b6864ed1b56b85fed48a173799e35ad675631ce4483248537f7280245",
+      "protected_hashes_unchanged": true,
+      "build_commands": [
+        "make VERSION=ntsc-1.0 REGION=US COMPARE=0 N_THREADS=4 -j4",
+        "make compress VERSION=ntsc-1.0 REGION=US COMPARE=0 N_THREADS=4 -j4"
+      ]
+    },
+    "installed_label_ids": [
+      "file_select.select",
+      "file_select.open",
+      "file_select.copy_source",
+      "file_select.copy_destination",
+      "file_select.copy_confirm",
+      "file_select.copied",
+      "file_select.erase_source",
+      "file_select.erase_confirm",
+      "file_select.erased",
+      "file_select.no_copy_source",
+      "file_select.no_erase_source",
+      "file_select.empty_slot",
+      "file_select.copy",
+      "file_select.erase",
+      "file_select.yes",
+      "file_select.quit",
+      "file_select.options",
+      "options.heading",
+      "options.sound",
+      "options.targeting",
+      "options.brightness",
+      "options.stereo",
+      "options.mono",
+      "options.headset",
+      "options.surround",
+      "options.switch",
+      "options.hold",
+      "name_entry.name",
+      "name_entry.done"
+    ],
+    "crc6105_matches": true,
+    "emulator_validation": {
+      "format": "ootfa-observed-ui-v1",
+      "rom_sha256": "355761875460d8ea59c2fd1d43f8b64e596e93e6d3fc31dfbeb46fea0d07dec6",
+      "evidence": "private/emulator/runs/v2-ui-menus-01/evidence.json",
+      "standard_4mb": true,
+      "emulator": "Linux/Mupen64Plus2.6/Rice/Xvfb/Mesa",
+      "persian_ui_observed": true,
+      "installed_labels": 29,
+      "all_installed_labels_visually_reviewed": false,
+      "observed_labels": [
+        "file_select.select",
+        "file_select.copy",
+        "file_select.erase",
+        "file_select.options",
+        "name_entry.name",
+        "name_entry.done",
+        "options.heading",
+        "options.sound",
+        "options.targeting",
+        "options.brightness",
+        "options.stereo",
+        "options.mono",
+        "options.headset",
+        "options.surround",
+        "options.switch",
+        "options.hold"
+      ],
+      "input_script": "examples/new-game-frame-input.txt",
+      "screenshots": [
+        {
+          "frame": 1000,
+          "path": "private/emulator/runs/v2-ui-menus-01/screenshots/the_legend_of_zelda-001.png",
+          "sha256": "8545da3c9ec94d9fc3a4199d9c77edd36f0da693be6034b14e5c1e6595ba08ea"
+        },
+        {
+          "frame": 3000,
+          "path": "private/emulator/runs/v2-ui-menus-01/screenshots/the_legend_of_zelda-003.png",
+          "sha256": "5f09d7d1685e059e60bd35a9e2eb7da3ecc6467f9946158fab456d46fa86a058"
+        },
+        {
+          "frame": 4000,
+          "path": "private/emulator/runs/v2-ui-menus-01/screenshots/the_legend_of_zelda-004.png",
+          "sha256": "61ca6b02911fe278784c4403e6ddf3ccfa6e9ca9098651dfa8cbe558df58967f"
+        },
+        {
+          "frame": 4200,
+          "path": "private/emulator/runs/v2-ui-menus-01/screenshots/the_legend_of_zelda-005.png",
+          "sha256": "089fce31e5da82b6cb3bd9b4eec6e21c7f494fd2d107f2f292aa52dd6839031b"
+        }
+      ],
+      "observations": [
+        "Persian file-select heading and Copy/Erase/Options labels visible.",
+        "Persian Name and Confirm labels visible in actual name-entry screen.",
+        "Ordinary input enters actual saved-name K in the Latin keyboard.",
+        "File1/2/3 labels and bottom controllerhelp stay original; five combining-mark labels excluded by current renderer.",
+        "Options screen Persian labels inspected; selection changes Stereo→Mono and Switch→Hold, and B returns to file select. Dummy audio means no audible output was tested."
+      ],
+      "unverified": [
+        "Every29label state",
+        "Full menu localization",
+        "Persian keyboard/8byte saved-name encoding",
+        "Remaining dialogue features",
+        "Full playthrough",
+        "Android/Windows"
+      ],
+      "complete_translation": false,
+      "actual_android_tested": false,
+      "actual_windows_tested": false,
+      "options_menu_test": {
+        "evidence": "private/emulator/runs/v2-ui-options-02/evidence.json",
+        "input_script": "examples/options-frame-input-v2.txt",
+        "input_sha256": "b9cca9d70755c6476b9ebcc766c3c5479dd6ea64eecb9f210de1cb9f3e78458b",
+        "screen_visually_inspected": true,
+        "sound_selection_changed_stereo_to_mono": true,
+        "targeting_selection_changed_switch_to_hold": true,
+        "returned_to_file_select_with_b": true,
+        "audio_output_verified": false,
+        "screenshots": [
+          {
+            "frame": 2800,
+            "path": "private/emulator/runs/v2-ui-options-02/screenshots/the_legend_of_zelda-001.png",
+            "sha256": "c8db2afc19d72f0b16fc5ba9b28d9a54b87b02ee096139e413964a3f8901b937"
+          },
+          {
+            "frame": 3500,
+            "path": "private/emulator/runs/v2-ui-options-02/screenshots/the_legend_of_zelda-002.png",
+            "sha256": "59ed952fb646c2fd702071cd1aae31117b978068da0d4b0f5af1dcee7a19e955"
+          },
+          {
+            "frame": 4200,
+            "path": "private/emulator/runs/v2-ui-options-02/screenshots/the_legend_of_zelda-003.png",
+            "sha256": "cadd0f2596755453ee9f0832860c1b868014593e651409c5074eaef8392dbf27"
+          },
+          {
+            "frame": 5500,
+            "path": "private/emulator/runs/v2-ui-options-02/screenshots/the_legend_of_zelda-004.png",
+            "sha256": "b56addfd623b3073da36adf9a796b15b5740b8063394877489fb3def31e78849"
+          },
+          {
+            "frame": 6500,
+            "path": "private/emulator/runs/v2-ui-options-02/screenshots/the_legend_of_zelda-005.png",
+            "sha256": "d0dc1cd31f0ad6a210bcb86a422e02af35804c71333613db7ff460fc1ed6cc1c"
+          }
+        ],
+        "prior_attempt": {
+          "evidence": "private/emulator/runs/v2-ui-options-01/evidence.json",
+          "source_script": "examples/options-frame-input-attempt1.txt",
+          "result": "Remained at title; input timing attempt, not accepted as an options test."
+        }
+      }
+    },
+    "persian_ui_observed": true
   }
 }

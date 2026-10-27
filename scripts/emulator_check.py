@@ -55,7 +55,9 @@ def main():
     input_plugin = "mupen64plus-input-sdl.so" if args.input_sdl else "dummy"
     if args.input_script:
         script = args.input_script.resolve(strict=True)
-        plugin = directory / "scripted-input.so"
+        # Keep the loaded shared object immutable for every emulator process.
+        # Concurrent runs must not truncate another process's mapped plugin.
+        plugin = output / "scripted-input.so"
         subprocess.run(["cc", "-std=c99", "-shared", "-fPIC", "-O2", "-Wall", "-Wextra", "-Werror",
                         str(project / "native/scripted_input.c"), "-o", str(plugin)], check=True)
         copied = output / "input-events.txt"
