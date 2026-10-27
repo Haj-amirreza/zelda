@@ -1,6 +1,6 @@
 {
   "format": "ootfa-checkpoint-v1",
-  "updated_at_utc": "2026-10-27T06:26:23.095399+00:00",
+  "updated_at_utc": "2026-10-27T06:36:44.873976+00:00",
   "goal": "Complete original N64 OoT Persian translation with Vazirmatn and native RTL",
   "complete_translation": false,
   "source_revision": "14759abf9abb4295de142cdc1452998630ea70fb",
@@ -11,7 +11,7 @@
     "in_game_persian_verified": true,
     "all_proof_pages_verified": false
   },
-  "next_step": "Preserve/push observed1089message+29UI checkpoint; inspect latest options schedule evidence. Next implement UI combining-mark support then nativeSHIFT/icons/choices/otherinserts and raw/layout bounds for remaining1025messages; Persian keyboard, linguisticQA, save/load/fullplaythrough and actualNothingPhone3a/GalaxyA02s/Windows tests remain.",
+  "next_step": "Current UI/options checkpoint is saved and observed. Next extend renderer/compiler for SHIFT and stock controller/item icons, then choices/otherinserts and raw/layout limits for remaining1025messages. Address5combining-mark UIlabels using offline RAQM. Preserve prioroutputs; Persian keyboard/fullQA/actualdevices remain.",
   "artifacts": [
     {
       "path": "private/base-us-10.z64",
@@ -124,8 +124,8 @@
     {
       "path": "private/checkpoints/project.bundle",
       "exists": true,
-      "bytes": 1429532,
-      "sha256": "f8ec05b3d697f5463b30dcc3c8412cb01e8df56558a4588c26d69bdf879cc708"
+      "bytes": 3807741,
+      "sha256": "688d7d70b27cc108973ae514c6246fe80fa948695f42ea7c3996cf6969ae0625"
     },
     {
       "path": "private/ootfa-v2-name.z64",
@@ -440,11 +440,12 @@
       "url": "https://github.com/Haj-amirreza/zelda/tree/codex/ootfa-progress",
       "source_persistence_confirmed": true,
       "scope": "Source, continuation documents, all saved Persian drafts, and experimental v1 BPS checkpoint. User original ROMs/assets stay private; no full ROM upload.",
-      "verified_at_utc": "2026-10-26T23:41:14.675971+00:00",
+      "verified_at_utc": "2026-10-27T06:34:53.070646+00:00",
       "remote_ref": "refs/heads/codex/ootfa-progress",
-      "confirmed_head": "c77e2690f9f3dcaea83ba8cfd68e6c64fc0d577c"
+      "confirmed_head": "72bed0516f930fa059b3dd5cbef1d3a0b1a15437"
     },
-    "build_archive": "private/checkpoints/oot-build-trees.tar.gz"
+    "build_archive": "private/checkpoints/oot-build-trees.tar.gz",
+    "latest_local_bundle": "private/checkpoints/project-72bed05.bundle"
   },
   "native_v2": {
     "status": "native-v2-name-dialogue-observed-in-game",
@@ -572,7 +573,11 @@
     "reusable_install_and_start_draft_saved": true,
     "requires_user_publish_in_environment_settings": true,
     "fresh_environment_restoration_confirmed": false,
-    "existing_archive_restore_confirmed": true
+    "existing_archive_restore_confirmed": true,
+    "current_python_tests_passed": 92,
+    "native_generator_and_recovery_tests_passed": 9,
+    "ui_adapter_tests_passed": 3,
+    "configured_repository_commit": "72bed0516f930fa059b3dd5cbef1d3a0b1a15437"
   },
   "native_v2_corpus_fit": {
     "translation_files": [
@@ -1258,5 +1263,27 @@
       }
     },
     "persian_ui_observed": true
+  },
+  "native_v3": {
+    "status": "implementation_in_progress",
+    "compiler": "src/ootfa/stream_v3.py",
+    "adapter": "native/oot_v3/",
+    "goals": [
+      "Preserve sourceSHIFT with explicit Persian layout",
+      "Inline stockcontrollericon positions and cacheparity",
+      "Stock ITEM_ICON popup with reserved artarea"
+    ],
+    "rom_built": false,
+    "in_game_verified": false
+  },
+  "ui_raqm": {
+    "status": "implementation_in_progress",
+    "backend_available": true,
+    "module": "src/ootfa/ui_font_raqm.py",
+    "goals": [
+      "Support5combining-mark simple labels without deletingmarks",
+      "Generate34safe simplelabels in a separateimmutable output"
+    ],
+    "installed_in_rom": false
   }
 }
