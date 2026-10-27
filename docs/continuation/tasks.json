@@ -1,0 +1,827 @@
+{
+  "format": "ootfa-continuation-v1",
+  "updated_at_utc": "2026-10-27T20:19:38.320325+00:00",
+  "active_task": "R01",
+  "last_completed_task": "L10",
+  "purpose": "Durable per-stage general and detailed instructions; update after every meaningful substep",
+  "gates": {
+    "G0": {
+      "status": "not_passed",
+      "criterion": "منبع قابل‌بررسی و قابل‌ساخت، پایهٔ بازیابی‌شده و خروجی‌های قبلی محفوظ باشند."
+    },
+    "G1": {
+      "status": "not_passed",
+      "criterion": "نمونهٔ نمایندهٔ همهٔ ویژگی‌های موتور، با شواهد واقعی و حدود دادهٔ کنترل‌شده وجود داشته باشد."
+    },
+    "G2": {
+      "status": "not_passed",
+      "criterion": "هر ۲۱۱۴ پیام نصب و بازخوانی شده باشد؛ ویژگی پشتیبانی‌نشده یا overflow باز باقی نماند."
+    },
+    "G3": {
+      "status": "not_passed",
+      "criterion": "رابط، تصاویر متنی و نام فارسی در محدودهٔ نهایی قابل استفاده باشند."
+    },
+    "G4": {
+      "status": "not_passed",
+      "criterion": "پذیرش زبان، پلی‌ترو، ذخیره و دستگاه‌های واقعی تأیید شده باشند."
+    },
+    "G5": {
+      "status": "not_passed",
+      "criterion": "بستهٔ نسخه‌دار و راهنمای مستقل، قابل بازتولید و آزموده باشند."
+    }
+  },
+  "tasks": [
+    {
+      "id": "R00",
+      "title": "ممیزی و برنامه",
+      "status": "completed",
+      "runbook": "docs/continuation/00_RECOVERY_FA.md",
+      "depends_on": [],
+      "read_first": [
+        "docs/EXECUTION_PLAN_FA.md"
+      ],
+      "inputs": [
+        "دو ریپو و گزارش‌های موجود"
+      ],
+      "outputs": [
+        "برنامه، هش‌ها و نقطهٔ ادامه"
+      ],
+      "validation": [
+        "بررسی metadata و هش‌ها؛ تفکیک شواهد واقعی"
+      ],
+      "evidence": [
+        "docs/EXECUTION_PLAN_FA.md"
+      ],
+      "last_detail": "ممیزی و برنامه در ef681db ثبت شده؛ بازنویسی main انجام نشد.",
+      "next_action": "فقط هنگام تغییر محیط یا مبنا، کنترل شروع را تکرار کنید؛ برنامه را از صفر بازنویسی نکنید.",
+      "reviewed_at_utc": "2026-10-27T20:19:38.320325+00:00"
+    },
+    {
+      "id": "R01",
+      "title": "بازیابی منبع نیمه‌تمام",
+      "status": "ready",
+      "runbook": "docs/continuation/00_RECOVERY_FA.md",
+      "depends_on": [
+        "R00"
+      ],
+      "read_first": [
+        "docs/NATIVE_V3_INK_ACCEPTANCE.md"
+      ],
+      "inputs": [
+        "تاریخچه و refها، manifestها، cacheهای محفوظ و گزارش‌های خصوصی v3/RAQM"
+      ],
+      "outputs": [
+        "گزارش فایل‌های موجود/غایب و منشأ source؛ source و تست قابل‌نگهداری"
+      ],
+      "validation": [
+        "source بازیابی‌شده با هش manifest برابر باشد یا بازسازی تازه صریحاً ثبت شود"
+      ],
+      "evidence": [
+        "docs/PROGRESS_FA.md"
+      ],
+      "last_detail": "sourceهای stream_v3 و ui_font_raqm و adapterها/تست‌های متناظر غایب‌اند؛ گزارش ۱۳۱۹پیامی، candidate با ۳۴ برچسب RAQM و cacheها محفوظ‌اند. L10 انجام شده و دوباره اعمال نمی‌شود.",
+      "next_action": "از /workspace/zelda، دستورهای R01 در docs/continuation/00_RECOVERY_FA.md را اجرا و تاریخچه/ref/آرشیوهای موجود را فقط برای یافتن source جست‌وجو کنید؛ یافته‌ها را با هش manifest تطبیق دهید. اگر source دقیق موجود نبود، تصمیم و قرارداد بازسازی تازه از v2 را ثبت کنید؛ پیش از build بعدی E09 الزامی است. L11/L12 مستقل ادامه می‌یابند.",
+      "reviewed_at_utc": "2026-10-27T20:19:38.320325+00:00"
+    },
+    {
+      "id": "R02",
+      "title": "آماده‌سازی درخت build ماندگار",
+      "status": "planned",
+      "runbook": "docs/continuation/00_RECOVERY_FA.md",
+      "depends_on": [
+        "R00"
+      ],
+      "read_first": [
+        "docs/NATIVE_V2_SUPPORTED.md"
+      ],
+      "inputs": [
+        "اصل USA1.0، آرشیو معتبر و toolchain"
+      ],
+      "outputs": [
+        "درخت پایه/v1 در مقصد جدید private/builds با revision ثبت‌شده"
+      ],
+      "validation": [
+        "هش اصل و source ثابت بماند؛ درخت‌ها واقعاً قابل‌استفاده باشند"
+      ],
+      "evidence": [],
+      "last_detail": "چهار درخت tmp غایب‌اند؛ درخت‌های UI در private/builds موجود و آرشیو قدیمی اعتبارسنجی شده است؛ restore تازه انجام نشده.",
+      "next_action": "آرشیو را verify و فقط در مقصدی که هر دو درختش غایب است restore کنید؛ مسیرهای generator را پیش از build تطبیق دهید.",
+      "reviewed_at_utc": "2026-10-27T20:19:38.320325+00:00"
+    },
+    {
+      "id": "R03",
+      "title": "بازتولید ۳۴ برچسب RAQM",
+      "status": "blocked",
+      "runbook": "docs/continuation/00_RECOVERY_FA.md",
+      "depends_on": [
+        "R01",
+        "R02"
+      ],
+      "read_first": [
+        "docs/UI_FONT_PIPELINE.md",
+        "docs/NATIVE_UI_BUILD.md"
+      ],
+      "inputs": [
+        "candidate خصوصی ۳۴تایی، manifest/readback و source بازیابی‌شده"
+      ],
+      "outputs": [
+        "generator و خروجی جدید؛ ROM مستقل و شواهد"
+      ],
+      "validation": [
+        "صحت PNG/IA و علامت‌های ترکیبی؛ readback و تصویر هر حالت تازه؛ حفاظت بانک v2"
+      ],
+      "evidence": [],
+      "last_detail": "ROM candidate و گزارش readback قدیمی موجود است؛ source و مشاهدهٔ تازه داخل بازی غایب است.",
+      "next_action": "پس از بازیابی generator، متن منطقی را با RAQM مستقیم و بدون shaping دوباره در مقصد تازه تولید و با مرجع مقایسه کنید.",
+      "reviewed_at_utc": "2026-10-27T20:19:38.320325+00:00"
+    },
+    {
+      "id": "L10",
+      "title": "اصلاح یکدستی پیش‌نویس‌ها",
+      "status": "completed",
+      "runbook": "docs/continuation/01_TRANSLATION_FA.md",
+      "depends_on": [
+        "R00"
+      ],
+      "read_first": [
+        "docs/L10_REVIEW_FA.md"
+      ],
+      "inputs": [
+        "helper@d03f657، ترجمه‌های قبل و candidate"
+      ],
+      "outputs": [
+        "۸۲ قطعه در ۷۶ پیام و ۲۹ اصطلاح؛ ۲۲ پیشنهاد موکول‌شده"
+      ],
+      "validation": [
+        "۹۲ تست؛ همهٔ کنترل‌ها ثابت؛ fit برابر ۱۰۸۹ با IDهای یکسان؛ صفر خطا و ۷ هشدار"
+      ],
+      "evidence": [
+        "docs/L10_REVIEW_FA.md"
+      ],
+      "last_detail": "در 688e6fb ثبت و remote تأیید شده؛ تمام پیام‌ها draft و اصلاح‌ها هنوز در ROMهای قدیمی نصب نشده‌اند.",
+      "next_action": "L10 را دوباره اعمال نکنید؛ برای L11 تصمیم‌های خنده/جغد و نام جابوجابو را از پروندهٔ موکول‌ها بردارید.",
+      "reviewed_at_utc": "2026-10-27T20:19:38.320325+00:00"
+    },
+    {
+      "id": "L11",
+      "title": "واژه‌نامه و شیوه‌نامه",
+      "status": "ready",
+      "runbook": "docs/continuation/01_TRANSLATION_FA.md",
+      "depends_on": [
+        "L10"
+      ],
+      "read_first": [
+        "docs/COLLABORATION_FA.md",
+        "docs/L10_REVIEW_FA.md"
+      ],
+      "inputs": [
+        "واژه‌نامهٔ ۱۳۴مدخلی، موارد موکول‌شده و ترجمه‌های گفتگو/UI"
+      ],
+      "outputs": [
+        "شیوه‌نامه و تصمیم‌های ثبت‌شده با استثناها"
+      ],
+      "validation": [
+        "حفظ معنا، لحن، نام‌ها و مرز قطعه؛ fit تازه برای تغییرهای پذیرفته‌شده"
+      ],
+      "evidence": [],
+      "last_detail": "۲۹ اصطلاح افزوده شده؛ تصمیم یکپارچهٔ Jabu و سبک خنده/جغد هنوز باز است.",
+      "next_action": "صورت‌های نام در کل گفتگو/UI و صدای شخصیت‌ها را جمع‌آوری کنید؛ تصمیم کوچک و قابل‌بررسی ثبت و فقط تغییر پذیرفته‌شده را اعمال کنید.",
+      "reviewed_at_utc": "2026-10-27T20:19:38.320325+00:00"
+    },
+    {
+      "id": "L12",
+      "title": "بستهٔ بازبین دوم",
+      "status": "planned",
+      "runbook": "docs/continuation/01_TRANSLATION_FA.md",
+      "depends_on": [
+        "L11"
+      ],
+      "read_first": [
+        "docs/COLLABORATION_FA.md"
+      ],
+      "inputs": [
+        "۲۰–۳۰ پیام مقدمه/آیتم، زمینه و واژه‌نامه"
+      ],
+      "outputs": [
+        "بستهٔ خصوصی و پیشنهادهای old/new با ID"
+      ],
+      "validation": [
+        "منبع، تعداد قطعه‌ها و کنترل‌ها ثابت؛ status همچنان draft؛ پذیرش انسانی جداگانه"
+      ],
+      "evidence": [],
+      "last_detail": "قالب کمک آماده است؛ بستهٔ واقعی برای ارسال کاربر هنوز ساخته نشده.",
+      "next_action": "پس از شیوه‌نامه، بستهٔ محدود با هش و زمینه بسازید؛ کاربر انتخاب می‌کند به کدام ابزار بدهد؛ ارسال خودکار انجام نشود.",
+      "reviewed_at_utc": "2026-10-27T20:19:38.320325+00:00"
+    },
+    {
+      "id": "L13",
+      "title": "بازبینی تمام محتوا",
+      "status": "planned",
+      "runbook": "docs/continuation/01_TRANSLATION_FA.md",
+      "depends_on": [
+        "L12"
+      ],
+      "read_first": [
+        "docs/TRANSLATION_QA_FA.md"
+      ],
+      "inputs": [
+        "بانک ۲۱۱۴پیامی، نگاشت صحنه/ID و شیوه‌نامه"
+      ],
+      "outputs": [
+        "دفتر بازبینی دسته‌های داستانی و اصلاح‌ها"
+      ],
+      "validation": [
+        "پوشش همهٔ IDها؛ تأکید رنگ/طول/معنا و شواهد بازی در پذیرش نهایی"
+      ],
+      "evidence": [],
+      "last_detail": "۲۱۱۴ پیش‌نویس و صفر completed؛ restها دستهٔ ذخیره‌اند، فصل داستان نیستند.",
+      "next_action": "نگاشت ID به صحنه/شرط بسازید و دسته‌های ۲۰–۴۰تایی را از کوکیری تا مسیر اصلی/فرعی بازبینی کنید.",
+      "reviewed_at_utc": "2026-10-27T20:19:38.320325+00:00"
+    },
+    {
+      "id": "E09",
+      "title": "حریم واقعی جوهر",
+      "status": "blocked",
+      "runbook": "docs/continuation/02_ENGINE_FA.md",
+      "depends_on": [
+        "G0"
+      ],
+      "read_first": [
+        "docs/NATIVE_V3_INK_ACCEPTANCE.md"
+      ],
+      "inputs": [
+        "فونت سفارشی، سنجهٔ NAME اصلی و source جدید"
+      ],
+      "outputs": [
+        "bbox و advance مستقل؛ قرارداد shrink و تست‌های دارای source"
+      ],
+      "validation": [
+        "oracle پیکسل I4؛ j در دو سوی NAME/آیکون و f/T در نام کوتاه؛ Python/C و سپس ROM"
+      ],
+      "evidence": [],
+      "last_detail": "محدودیت از source و proof مربوط به v2 تأیید شد؛ هنوز اصلاح یا runtime تازه آزموده نشده است.",
+      "next_action": "پس از R01، سنجهٔ pen و ink را جدا کنید و ماتریس NATIVE_V3_INK_ACCEPTANCE را قبل از هر ROM تازه به تست و پیاده‌سازی تبدیل کنید.",
+      "reviewed_at_utc": "2026-10-27T20:19:38.320325+00:00"
+    },
+    {
+      "id": "E10",
+      "title": "SHIFT بومی",
+      "status": "blocked",
+      "runbook": "docs/continuation/02_ENGINE_FA.md",
+      "depends_on": [
+        "G0",
+        "E09"
+      ],
+      "read_first": [
+        "docs/NATIVE_V2_COMPILER.md"
+      ],
+      "inputs": [
+        "اسکلت اصلی و جای‌گذاری فارسی"
+      ],
+      "outputs": [
+        "compiler/runtime و نمونهٔ مستقل SHIFT"
+      ],
+      "validation": [
+        "کنترل و آرگومان ثابت؛ مختصات، رنگ، چندخط و مقدمه در ۴MB"
+      ],
+      "evidence": [],
+      "last_detail": "v2 این کنترل را صریحاً رد می‌کند؛ گزارش خصوصی v3 جای source کامل را نمی‌گیرد.",
+      "next_action": "سیاست مختصات SHIFT فارسی را طراحی کنید؛ صرف حذف refusal کافی نیست؛ سپس نمونهٔ محدود و شواهد واقعی.",
+      "reviewed_at_utc": "2026-10-27T20:19:38.320325+00:00"
+    },
+    {
+      "id": "E11",
+      "title": "آیکون دکمه",
+      "status": "blocked",
+      "runbook": "docs/continuation/02_ENGINE_FA.md",
+      "depends_on": [
+        "E10"
+      ],
+      "read_first": [
+        "docs/NATIVE_V2_RUNTIME.md"
+      ],
+      "inputs": [
+        "توکن آیکون، font cache و wire جدید"
+      ],
+      "outputs": [
+        "واحد bidi اتمیک و draw/decode سازگار"
+      ],
+      "validation": [
+        "cache parity، جوهر، reveal و راهنمای واقعی کنترلر"
+      ],
+      "evidence": [],
+      "last_detail": "در v2 پشتیبانی نمی‌شود.",
+      "next_action": "بعد از SHIFT، مسیر آیکون اصلی را با موقعیت بصری و حساب cache دقیق متصل و در پیام واقعی بررسی کنید.",
+      "reviewed_at_utc": "2026-10-27T20:19:38.320325+00:00"
+    },
+    {
+      "id": "E12",
+      "title": "ITEM_ICON",
+      "status": "blocked",
+      "runbook": "docs/continuation/02_ENGINE_FA.md",
+      "depends_on": [
+        "E11"
+      ],
+      "read_first": [
+        "docs/NATIVE_V2_RUNTIME.md"
+      ],
+      "inputs": [
+        "کنترل ITEM_ICON و popup اصلی"
+      ],
+      "outputs": [
+        "منطقهٔ رزروشدهٔ تصویر و متن فارسی"
+      ],
+      "validation": [
+        "عدم هم‌پوشانی، palette و رویداد دریافت آیتم سالم"
+      ],
+      "evidence": [],
+      "last_detail": "گزارش v3 آزمایشی است؛ ROM آیتم فارسی تأییدشده نداریم.",
+      "next_action": "فضای تصویر و حریم جوهر را در layout رزرو و دریافت آیتم واقعی را با رفتار اصل مقایسه کنید.",
+      "reviewed_at_utc": "2026-10-27T20:19:38.320325+00:00"
+    },
+    {
+      "id": "E13",
+      "title": "انتخاب دو و سه گزینه",
+      "status": "blocked",
+      "runbook": "docs/continuation/02_ENGINE_FA.md",
+      "depends_on": [
+        "E10"
+      ],
+      "read_first": [
+        "docs/NATIVE_V2_PLAN.md"
+      ],
+      "inputs": [
+        "TWO_CHOICE/THREE_CHOICE و state machine"
+      ],
+      "outputs": [
+        "cursor و branch واقعی RTL"
+      ],
+      "validation": [
+        "انتخاب هر گزینه و نتیجه؛ ورودی، رنگ و bounds درست"
+      ],
+      "evidence": [],
+      "last_detail": "پشتیبانی عمومی هنوز پیاده‌سازی و در بازی تأیید نشده است.",
+      "next_action": "ابتدا TWO_CHOICE، سپس THREE_CHOICE؛ ID کاندید را با کاتالوگ واقعی تأیید و هر branch را تست کنید.",
+      "reviewed_at_utc": "2026-10-27T20:19:38.320325+00:00"
+    },
+    {
+      "id": "E14",
+      "title": "نام و عدد/زمان پویا",
+      "status": "blocked",
+      "runbook": "docs/continuation/02_ENGINE_FA.md",
+      "depends_on": [
+        "E11"
+      ],
+      "read_first": [
+        "docs/NATIVE_V3_INK_ACCEPTANCE.md"
+      ],
+      "inputs": [
+        "handlerهای اصلی، NAME و دادهٔ واقعی"
+      ],
+      "outputs": [
+        "درج‌های پویا و عرض واقعی چند run"
+      ],
+      "validation": [
+        "حداقل، حداکثر و چند درج؛ ارقام LTR؛ نام‌های ۱ و ۸حرفی و صحنهٔ تایمر"
+      ],
+      "evidence": [],
+      "last_detail": "نمونهٔ NAME با نام K دیده شده؛ سایر خانواده‌ها و همهٔ نام‌ها تأیید جامع ندارند.",
+      "next_action": "خانواده‌ها را جداگانه اضافه کنید؛ از متغیر واقعی بازی استفاده کنید و آزمون رگرسیون E09 و NAME قدیمی را انجام دهید.",
+      "reviewed_at_utc": "2026-10-27T20:19:38.320325+00:00"
+    },
+    {
+      "id": "E15",
+      "title": "حالت‌های ویژه و رویداد",
+      "status": "blocked",
+      "runbook": "docs/continuation/02_ENGINE_FA.md",
+      "depends_on": [
+        "E12",
+        "E13",
+        "E14"
+      ],
+      "read_first": [
+        "docs/NATIVE_V2_PLAN.md"
+      ],
+      "inputs": [
+        "OCARINA/BACKGROUND و کنترل‌های خاص"
+      ],
+      "outputs": [
+        "مسیرهای اصلی حفظ‌شده و شواهد هر خانواده"
+      ],
+      "validation": [
+        "ساز، staff، fade، سرعت، SFX، زنجیره و ادامه/لغو سالم"
+      ],
+      "evidence": [],
+      "last_detail": "حالت‌های ویژه هنوز دروازهٔ باز هستند.",
+      "next_action": "هر خانوادهٔ کنترل را یک تسک کوچک با سناریوی واقعی و fallback صریح نگه دارید؛ سپس corpus-fit را دوباره اجرا کنید.",
+      "reviewed_at_utc": "2026-10-27T20:19:38.320325+00:00"
+    },
+    {
+      "id": "B10",
+      "title": "اندازه‌گیری corpus-fit",
+      "status": "ready",
+      "runbook": "docs/continuation/03_LAYOUT_MEMORY_FA.md",
+      "depends_on": [
+        "R00"
+      ],
+      "read_first": [
+        "docs/NATIVE_V2_COMPILER.md",
+        "docs/L10_REVIEW_FA.md"
+      ],
+      "inputs": [
+        "catalog، draft، font و compiler پین‌شده"
+      ],
+      "outputs": [
+        "گزارش تازه با ID، علت و bounds"
+      ],
+      "validation": [
+        "همان API پروژه، قبل/بعد و مجموعهٔ IDها؛ fit برابر مشاهده نیست"
+      ],
+      "evidence": [
+        "docs/L10_REVIEW_FA.md"
+      ],
+      "last_detail": "fit پیش/پس L10 برابر ۱۰۸۹ با IDهای یکسان بود؛ پس از هر تغییر موتور باید گزارش تازه گرفته شود.",
+      "next_action": "هنگام تغییر مرتبط، گزارش در مسیر تازه با هش ورودی تولید و unsupported/layout/raw را جدا کنید؛ L10 بی‌علت تکرار نشود.",
+      "reviewed_at_utc": "2026-10-27T20:19:38.320325+00:00"
+    },
+    {
+      "id": "B11",
+      "title": "صفحه‌های چهارخطی",
+      "status": "blocked",
+      "runbook": "docs/continuation/03_LAYOUT_MEMORY_FA.md",
+      "depends_on": [
+        "G0",
+        "B10"
+      ],
+      "read_first": [
+        "docs/NATIVE_V2_COMPILER.md"
+      ],
+      "inputs": [
+        "۳۸۸ مورد چهارخطی در منبع و نوع textbox/رویداد"
+      ],
+      "outputs": [
+        "سیاست reflow/split یا حالت فونت با شواهد"
+      ],
+      "validation": [
+        "حفظ عرض/ارتفاع واقعی و زمان‌بندی؛ برچسب تخمینی split_safe اثبات نیست"
+      ],
+      "evidence": [],
+      "last_detail": "کوتاه‌کردن draft به‌تنهایی NEWLINEهای منبع را حذف نمی‌کند.",
+      "next_action": "دو نمونهٔ محدود صفحه‌بندی و فونت را ارزیابی کنید؛ اضافه‌کردن صفحه فقط با سیاست تبدیل و آزمون actor/cutscene.",
+      "reviewed_at_utc": "2026-10-27T20:19:38.320325+00:00"
+    },
+    {
+      "id": "B12",
+      "title": "پیام بلند و بودجهٔ RAM",
+      "status": "blocked",
+      "runbook": "docs/continuation/03_LAYOUT_MEMORY_FA.md",
+      "depends_on": [
+        "B11"
+      ],
+      "read_first": [
+        "docs/NATIVE_V2_COMPILER.md"
+      ],
+      "inputs": [
+        "گزارش raw/decoded/cache و مصرف حافظه در ۴MB"
+      ],
+      "outputs": [
+        "wire فشرده یا بارگذاری صفحه‌ای نسخه‌دار"
+      ],
+      "validation": [
+        "دادهٔ خراب، DMA/padding و همهٔ مصرف‌کننده‌ها؛ بافر کورکورانه افزایش نیابد"
+      ],
+      "evidence": [],
+      "last_detail": "۲۷ مورد به علت اندازهٔ raw رد شده‌اند؛ بزرگ‌ترین DMA فعلی ۱۲۷۶ از ۱۲۸۰ بایت است.",
+      "next_action": "بعد از fit تازه راهکار بودجه را مستند کنید؛ protocol و ABI و مصرف حافظه را همراه تست مرزی تغییر دهید.",
+      "reviewed_at_utc": "2026-10-27T20:19:38.320325+00:00"
+    },
+    {
+      "id": "B13",
+      "title": "نصب کل بانک",
+      "status": "blocked",
+      "runbook": "docs/continuation/03_LAYOUT_MEMORY_FA.md",
+      "depends_on": [
+        "G1",
+        "B11",
+        "B12"
+      ],
+      "read_first": [
+        "docs/NATIVE_V2_SUPPORTED.md"
+      ],
+      "inputs": [
+        "انتخاب ID و source قابل‌بازتولید"
+      ],
+      "outputs": [
+        "ROM مستقل با همهٔ ۲۱۱۴ پیام قابل‌ترجمه"
+      ],
+      "validation": [
+        "readback همهٔ streamها و حفاظت بانک/فونت اصلی؛ CRC و bounds"
+      ],
+      "evidence": [],
+      "last_detail": "بانک موجود فقط ۱۰۸۹ پیام است؛ اصلاح‌های L10 هنوز نصب نشده‌اند.",
+      "next_action": "پس از تکمیل ویژگی/بودجه، بانک جدید را در مقصد تازه بسازید و همهٔ streamها را از ROM واقعی بازخوانی کنید.",
+      "reviewed_at_utc": "2026-10-27T20:19:38.320325+00:00"
+    },
+    {
+      "id": "U10",
+      "title": "تمام حالت‌های منوی اولیه",
+      "status": "partial",
+      "runbook": "docs/continuation/04_UI_NAME_FA.md",
+      "depends_on": [
+        "R03"
+      ],
+      "read_first": [
+        "docs/NATIVE_UI_BUILD.md"
+      ],
+      "inputs": [
+        "۲۹ نمونهٔ تثبیت‌شده و candidate دارای ۳۴ برچسب RAQM"
+      ],
+      "outputs": [
+        "۳۴ حالت مرتبط، خوانا و کاربردی با تصویر"
+      ],
+      "validation": [
+        "کپی، پاک‌کردن، خانهٔ خالی/پُر، تنظیمات و بازگشت؛ حفظ save"
+      ],
+      "evidence": [],
+      "last_detail": "بخشی از ۲۹ برچسب دیده شده؛ همهٔ حالت‌ها و candidate دارای ۳۴ برچسب تأیید نشده‌اند.",
+      "next_action": "پس از R03 همهٔ حالت‌های منو را با ورودی واقعی و دفتر label→frame مرور کنید؛ شمار نصب با مشاهده فرق دارد.",
+      "reviewed_at_utc": "2026-10-27T20:19:38.320325+00:00"
+    },
+    {
+      "id": "U11",
+      "title": "توقف، ذخیره، Game Over و HUD",
+      "status": "blocked",
+      "runbook": "docs/continuation/04_UI_NAME_FA.md",
+      "depends_on": [
+        "U10"
+      ],
+      "read_first": [
+        "docs/MENU_INVENTORY_FA.md"
+      ],
+      "inputs": [
+        "کاتالوگ UI، قالب/ابعاد دارایی‌ها و محل‌های فراخوانی"
+      ],
+      "outputs": [
+        "دسته‌های رابط قابل‌استفادهٔ فارسی"
+      ],
+      "validation": [
+        "cursor، نقشه و اعداد درست؛ SRAM save/load سالم؛ قالب texture صحیح"
+      ],
+      "evidence": [],
+      "last_detail": "بیشتر UI هنوز اصلی است.",
+      "next_action": "دسته‌ها را بر حسب مسیر کاربر جدا کنید؛ متن ساده و texture چندتکه را بدون تحقیق یکسان فرض نکنید.",
+      "reviewed_at_utc": "2026-10-27T20:19:38.320325+00:00"
+    },
+    {
+      "id": "U12",
+      "title": "تصاویر و عنوان‌های ثابت",
+      "status": "blocked",
+      "runbook": "docs/continuation/04_UI_NAME_FA.md",
+      "depends_on": [
+        "U11"
+      ],
+      "read_first": [
+        "docs/MENU_INVENTORY_FA.md"
+      ],
+      "inputs": [
+        "عنوان مناطق، bossها و پایان؛ inventory تکمیل‌شده"
+      ],
+      "outputs": [
+        "تصاویر فارسی با قالب اصلی و دفتر پوشش"
+      ],
+      "validation": [
+        "خوانایی و پالت/stride/صحنهٔ سالم؛ کشف تمام متن‌های خارج از شمار ۳۵۶"
+      ],
+      "evidence": [],
+      "last_detail": "۱۰ عنوان boss بیرون از شمار ۳۵۶ هستند؛ یکدستی برخی نام‌های UI هنوز باز است.",
+      "next_action": "inventory را کامل و نام‌ها را با L11 هماهنگ کنید؛ هر گروه texture را مستقل بسازید، readback بگیرید و در بازی ببینید.",
+      "reviewed_at_utc": "2026-10-27T20:19:38.320325+00:00"
+    },
+    {
+      "id": "U13",
+      "title": "نام فارسی و SRAM",
+      "status": "blocked",
+      "runbook": "docs/continuation/04_UI_NAME_FA.md",
+      "depends_on": [
+        "E14",
+        "U10"
+      ],
+      "read_first": [
+        "docs/NATIVE_V3_INK_ACCEPTANCE.md"
+      ],
+      "inputs": [
+        "ذخیرهٔ هشت‌بایتی، کیبورد و checksum اصلی"
+      ],
+      "outputs": [
+        "encoding مستند، کیبورد و پیش‌نمایش متصل"
+      ],
+      "validation": [
+        "نام‌های ۱ و ۸حرفی/مختلط؛ حذف، کپی و reload؛ سازگاری با ذخیره‌های لاتین قبلی"
+      ],
+      "evidence": [],
+      "last_detail": "فارسی‌شدن برچسب نام، پشتیبانی نام فارسی نیست.",
+      "next_action": "ابتدا قرارداد encoding و سازگاری را طراحی کنید؛ پس از تست منطق، کیبورد، draw و save/load واقعی اضافه شوند.",
+      "reviewed_at_utc": "2026-10-27T20:19:38.320325+00:00"
+    },
+    {
+      "id": "Q10",
+      "title": "رگرسیون Linux با ۴MB",
+      "status": "partial",
+      "runbook": "docs/continuation/05_VALIDATION_FA.md",
+      "depends_on": [],
+      "read_first": [
+        "docs/COMPATIBILITY_FA.md"
+      ],
+      "inputs": [
+        "هر ROM با هش معلوم؛ harness و ورودی پین‌شده"
+      ],
+      "outputs": [
+        "شواهد و تصویر سناریوی مشخص"
+      ],
+      "validation": [
+        "بوت عنوان کافی نیست؛ پیام، branch، آیتم و save بررسی و با پایه مقایسه شوند"
+      ],
+      "evidence": [],
+      "last_detail": "شواهد محدود قدیمی موجود است؛ ROM تازه در L10 ساخته نشد.",
+      "next_action": "برای هر ROM تازه، سناریوی مرتبط را در مسیر خروجی جدید اجرا کنید؛ تصاویر را واقعاً ببینید و دامنهٔ تأیید را بنویسید.",
+      "reviewed_at_utc": "2026-10-27T20:19:38.320325+00:00"
+    },
+    {
+      "id": "Q11",
+      "title": "Android واقعی",
+      "status": "planned",
+      "runbook": "docs/continuation/05_VALIDATION_FA.md",
+      "depends_on": [],
+      "read_first": [
+        "docs/COLLABORATION_FA.md"
+      ],
+      "inputs": [
+        "نمونهٔ پایدار و دو گوشی کاربر با FZ"
+      ],
+      "outputs": [
+        "گزارش واقعی هر گوشی، نسخه و تنظیمات"
+      ],
+      "validation": [
+        "صدا، ورودی، خوانایی، کارایی و SRAM save/load"
+      ],
+      "evidence": [],
+      "last_detail": "کاربر ابزار تست دارد؛ اجرای واقعی هنوز ثبت نشده.",
+      "next_action": "هنگام آماده‌شدن نمونهٔ معتبر، هش و چک‌لیست محدود را برای کاربر آماده کنید؛ نتیجهٔ هر گوشی را مستقل ثبت کنید.",
+      "reviewed_at_utc": "2026-10-27T20:19:38.320325+00:00"
+    },
+    {
+      "id": "Q12",
+      "title": "Windows واقعی",
+      "status": "planned",
+      "runbook": "docs/continuation/05_VALIDATION_FA.md",
+      "depends_on": [],
+      "read_first": [
+        "docs/COMPATIBILITY_FA.md"
+      ],
+      "inputs": [
+        "نمونهٔ پایدار و شبیه‌ساز کاربر"
+      ],
+      "outputs": [
+        "نسخه، plugin، تنظیمات و شواهد واقعی"
+      ],
+      "validation": [
+        "سناریو و هش یکسان؛ صدا و ذخیره/بارگذاری"
+      ],
+      "evidence": [],
+      "last_detail": "نتیجهٔ Linux، آزمون Windows نیست؛ آزمون واقعی باقی است.",
+      "next_action": "نسخهٔ دقیق Project64 یا Mupen64Plus موجود را ثبت و سناریوی یکسان را اجرا کنید.",
+      "reviewed_at_utc": "2026-10-27T20:19:38.320325+00:00"
+    },
+    {
+      "id": "Q13",
+      "title": "پلی‌ترو و مسیرهای فرعی",
+      "status": "blocked",
+      "runbook": "docs/continuation/05_VALIDATION_FA.md",
+      "depends_on": [
+        "G2",
+        "G3"
+      ],
+      "read_first": [
+        "docs/COMPATIBILITY_FA.md"
+      ],
+      "inputs": [
+        "بانک و UI کامل؛ ذخیرهٔ تازه و دفتر صحنه‌ها"
+      ],
+      "outputs": [
+        "اتمام داستان و پوشش مسیرهای فرعی/مشکلات"
+      ],
+      "validation": [
+        "صفر باگ مسدودکنندهٔ باز؛ save سالم؛ سناریوهای ویژه"
+      ],
+      "evidence": [],
+      "last_detail": "پلی‌ترو کامل انجام نشده.",
+      "next_action": "پس از G2/G3، مسیر از new game تا پایان و مسیرهای حساس را با ID/build/evidence ثبت کنید.",
+      "reviewed_at_utc": "2026-10-27T20:19:38.320325+00:00"
+    },
+    {
+      "id": "Q14",
+      "title": "پذیرش نهایی زبان",
+      "status": "blocked",
+      "runbook": "docs/continuation/05_VALIDATION_FA.md",
+      "depends_on": [
+        "L13",
+        "G2",
+        "G3"
+      ],
+      "read_first": [
+        "docs/L10_REVIEW_FA.md"
+      ],
+      "inputs": [
+        "دفتر بازبین و خروجی نصب‌شده"
+      ],
+      "outputs": [
+        "تأیید هر ID با معنا، fit، build و صحنه"
+      ],
+      "validation": [
+        "هیچ متن انتشار بدون بازبینی نباشد؛ استثناها و موارد نامعلوم صریح باشند"
+      ],
+      "evidence": [],
+      "last_detail": "همهٔ ۲۱۱۴ پیام هنوز draft هستند.",
+      "next_action": "نتیجهٔ بازبینی انسانی را با صحنهٔ واقعی تطبیق دهید؛ lint یا fit به‌تنهایی وضعیت completed ایجاد نمی‌کند.",
+      "reviewed_at_utc": "2026-10-27T20:19:38.320325+00:00"
+    },
+    {
+      "id": "P10",
+      "title": "بستهٔ ROM و BPS نهایی",
+      "status": "blocked",
+      "runbook": "docs/continuation/06_RELEASE_FA.md",
+      "depends_on": [
+        "G4"
+      ],
+      "read_first": [
+        "patches/README.md"
+      ],
+      "inputs": [
+        "source پین‌شده، اصل USA1.0 و build نهایی"
+      ],
+      "outputs": [
+        "ROM خصوصی و BPS نسخه‌دار با هش‌ها"
+      ],
+      "validation": [
+        "CRC/DMA/readback و round-trip بایت‌به‌بایت؛ ورودی غلط رد شود"
+      ],
+      "evidence": [],
+      "last_detail": "فقط چهار پچ آزمایشی مستقل داریم.",
+      "next_action": "پس از G4 خروجی نهایی مستقل بسازید؛ پچ فقط روی اصل اعمال شود و با نمونه‌های قبلی روی هم انباشته نشود.",
+      "reviewed_at_utc": "2026-10-27T20:19:38.320325+00:00"
+    },
+    {
+      "id": "P11",
+      "title": "پچ‌کنندهٔ مرورگر",
+      "status": "planned",
+      "runbook": "docs/continuation/06_RELEASE_FA.md",
+      "depends_on": [
+        "P10"
+      ],
+      "read_first": [
+        "docs/COLLABORATION_FA.md"
+      ],
+      "inputs": [
+        "ابزار وب helper، پچ نهایی و مرورگر گوشی"
+      ],
+      "outputs": [
+        "آزمون چهار opcode مربوط به BPS و سه ترتیب بایت"
+      ],
+      "validation": [
+        "CRC، ورودی خراب، حافظهٔ گوشی و دانلود؛ ROM آپلود نشود"
+      ],
+      "evidence": [],
+      "last_detail": "محصول موجود است؛ تست قبلی Node با خطای EPERM مسدود شد.",
+      "next_action": "در محیط مجاز تست وب را تکرار کنید؛ blocked را passed نشمارید؛ hosting تسک جداگانه است.",
+      "reviewed_at_utc": "2026-10-27T20:19:38.320325+00:00"
+    },
+    {
+      "id": "P12",
+      "title": "راهنمای نصب و مجوز/انتشار",
+      "status": "blocked",
+      "runbook": "docs/continuation/06_RELEASE_FA.md",
+      "depends_on": [
+        "P10",
+        "P11",
+        "Q11",
+        "Q12"
+      ],
+      "read_first": [
+        "docs/COMPATIBILITY_FA.md"
+      ],
+      "inputs": [
+        "نسخه‌های واقعاً آزموده‌شده و مجوز وابستگی‌ها"
+      ],
+      "outputs": [
+        "راهنمای فارسی، changelog و known issues؛ بسته فقط شامل patch/docs"
+      ],
+      "validation": [
+        "نصب مستقل طبق راهنما؛ ROM، assets و secret در بستهٔ عمومی نباشند"
+      ],
+      "evidence": [],
+      "last_detail": "انتشار نهایی آماده نیست؛ لینک ROM برای بعد است.",
+      "next_action": "راهنما را بر حسب شواهد واقعی بنویسید؛ بستهٔ قابل‌بازبینی تهیه و انتشار را طبق مجوز جاری انجام دهید.",
+      "reviewed_at_utc": "2026-10-27T20:19:38.320325+00:00"
+    }
+  ]
+}

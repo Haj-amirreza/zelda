@@ -4,6 +4,14 @@ Read `docs/PROGRESS_FA.md` and `PROJECT_STATE.json` before doing any work. The
 current feature plan is `docs/EXECUTION_PLAN_FA.md`; historical roadmap counts
 must not override the current state. Record intermediate implementation source
 before long builds; bytecode and generated reports do not replace saved source.
+At every resume, read `docs/continuation/README_FA.md` and the active task's
+section runbook, then run `python3 scripts/resume.py --check`. Update the relevant
+task card in `docs/continuation/tasks.json`, its section instructions and
+`docs/PROGRESS_FA.md` after every meaningful substep. The registry's active card
+is authoritative for the operational next action; checkpoint.py copies it into
+PROJECT_STATE and regenerates CURRENT_FA.md/snapshot.json. Do not edit generated
+summaries by hand or reapply completed work. Interrupted/failed work must also
+have a saved next action and explicit evidence status before ending the session.
 The user explicitly requests durable checkpoints after each meaningful milestone.
 Run `.venv/bin/python scripts/checkpoint.py` to refresh artifact hashes and
 translation coverage; update the progress document's exact next step as well.

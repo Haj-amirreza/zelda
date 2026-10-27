@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from ootfa.translation import translation_stats, TRANSLATION_FORMAT
 from ootfa.checksum import verify_crc6105
+from resume import sync_resume
 
 
 def describe(relative: str) -> dict:
@@ -146,6 +147,9 @@ def main() -> None:
     fit_summary = ROOT / "private/native-stream-v2/corpus-fit/summary.json"
     if fit_summary.exists():
         state["native_v2_corpus_fit"] = json.loads(fit_summary.read_text())
+    # Task cards are the authoritative operational next action. Save source and
+    # instruction fingerprints so a resumed session can detect unsaved drift.
+    sync_resume(ROOT, state)
     temporary = target.with_suffix(".json.tmp")
     with temporary.open("w", encoding="utf-8") as stream:
         stream.write(json.dumps(state, ensure_ascii=False, indent=2) + "\n")

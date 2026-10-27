@@ -1,6 +1,6 @@
 {
   "format": "ootfa-checkpoint-v1",
-  "updated_at_utc": "2026-10-27T20:06:02.411166+00:00",
+  "updated_at_utc": "2026-10-27T20:24:35.733216+00:00",
   "goal": "Complete original N64 OoT Persian translation with Vazirmatn and native RTL",
   "complete_translation": false,
   "source_revision": "14759abf9abb4295de142cdc1452998630ea70fb",
@@ -11,7 +11,7 @@
     "in_game_persian_verified": true,
     "all_proof_pages_verified": false
   },
-  "next_step": "R01: search Git history/refs and saved archives for missing stream_v3/ui_font_raqm/adapters/tests; match recovered source to manifest hashes or reconstruct explicitly from v2 with new provenance. Preserve old outputs. E09 actual-ink j/NAME f,T boundary tests must pass before next native ROM build. Independently continue L11 style/Jabu review and L12 human-review packet. L10 completed; do not reapply.",
+  "next_step": "از /workspace/zelda، دستورهای R01 در docs/continuation/00_RECOVERY_FA.md را اجرا و تاریخچه/ref/آرشیوهای موجود را فقط برای یافتن source جست‌وجو کنید؛ یافته‌ها را با هش manifest تطبیق دهید. اگر source دقیق موجود نبود، تصمیم و قرارداد بازسازی تازه از v2 را ثبت کنید؛ پیش از build بعدی E09 الزامی است. L11/L12 مستقل ادامه می‌یابند.",
   "artifacts": [
     {
       "path": "private/base-us-10.z64",
@@ -448,7 +448,8 @@
     "fallback_port_started": false,
     "device_test_help_confirmed": true,
     "additional_subscription_purchase_needed_now": false,
-    "quality_goal": "Full fluent Persian game, smooth gameplay and no known blocking bugs; exhaustive testing required, no zero-bug guarantee"
+    "quality_goal": "Full fluent Persian game, smooth gameplay and no known blocking bugs; exhaustive testing required, no zero-bug guarantee",
+    "save_every_meaningful_substep_and_update_general_and_section_instructions": true
   },
   "translation_assignments": [
     {
@@ -555,6 +556,17 @@
       "base_private_snapshot_manifest": "private/checkpoints/planning-2026-10-27/manifest.json",
       "source_bundle_receipt": "private/checkpoints/L10-20261027/git-remote-receipt.json",
       "private_files_uploaded": false
+    },
+    "continuation_workflow": {
+      "manifest": "private/checkpoints/continuation-20261027/manifest.json",
+      "scope": "continuation workflow validation; source, task cards and guides in post-commit git bundle; unchanged private data uses referenced M0/L10 snapshots",
+      "source_bundle_receipt": "private/checkpoints/continuation-20261027/git-remote-receipt.json",
+      "evidence_archive": {
+        "path": "private/checkpoints/continuation-20261027/validation-evidence.tar.gz",
+        "sha256": "6d6dd3ce9c135fab499af46d9452218830b1a13bc66585139e90766088c21787",
+        "bytes": 552,
+        "contents_read_verified": true
+      }
     }
   },
   "native_v2": {
@@ -1426,7 +1438,7 @@
     "collaboration": "docs/COLLABORATION_FA.md",
     "date_utc": "2026-10-27",
     "authorization": "User requests planning first, then feature-by-feature continuation and durable backups",
-    "milestone": "L10 accepted draft consistency changes; source recovery and ink gate next",
+    "milestone": "L10 complete; per-task continuation workflow added and verified; R01 remains next",
     "next_task": "R01",
     "main_repository_baseline": "11200b05c45d79be45fc649cc4467deb10ed5931",
     "helper_repository": "Haj-amirreza/ootfa-helper",
@@ -1582,5 +1594,50 @@
     "private_raqm_candidate_more_advanced_than_prior_handoff": true,
     "new_ink_gate": "E09; docs/NATIVE_V3_INK_ACCEPTANCE.md",
     "ink_gate_passed": false
+  },
+  "continuation_policy": {
+    "general_guide": "docs/continuation/README_FA.md",
+    "per_section_guides": "docs/continuation/00_RECOVERY_FA.md through 06_RELEASE_FA.md",
+    "task_registry": "docs/continuation/tasks.json",
+    "tasks": 31,
+    "save_triggers": [
+      "each meaningful substep, including failed or unfinished work",
+      "before long build",
+      "every 30-45 minutes during extended work",
+      "before ending a session, context handoff or environment change"
+    ],
+    "update_required": [
+      "task card status/detail/next_action/evidence",
+      "relevant section runbook",
+      "PROGRESS_FA.md",
+      "execution plan when scope/dependencies change",
+      "checkpoint and read-only consistency check",
+      "git commit/push verified; bundle/private snapshot as appropriate"
+    ],
+    "generated_files_do_not_edit": [
+      "docs/continuation/CURRENT_FA.md",
+      "docs/continuation/snapshot.json"
+    ],
+    "state_next_step_source": "active task card next_action",
+    "private_backups_are_local_unless_explicitly_verified_elsewhere": true
+  },
+  "continuation_validation": {
+    "targeted_python_tests_passed": 7,
+    "all_31_tasks_match_execution_plan": true,
+    "runbook_shell_and_python_snippets_parse": true,
+    "instruction_commands_executed_by_static_check": false,
+    "new_engine_rom_or_platform_validation": false,
+    "real_checkpoint_and_readonly_resume_check": "passed",
+    "all_relative_links_verified": true,
+    "protected_rom_patch_files_unchanged": 15,
+    "validation_report": "private/checkpoints/continuation-20261027/validation.json"
+  },
+  "continuation": {
+    "registry": "docs/continuation/tasks.json",
+    "current": "docs/continuation/CURRENT_FA.md",
+    "snapshot": "docs/continuation/snapshot.json",
+    "guide": "docs/continuation/README_FA.md",
+    "active_task": "R01",
+    "updated_at_utc": "2026-10-27T20:24:35.733216+00:00"
   }
 }
