@@ -1,6 +1,6 @@
 {
   "format": "ootfa-continuation-v1",
-  "updated_at_utc": "2026-10-27T20:19:38.320325+00:00",
+  "updated_at_utc": "2026-10-28T00:56:23.681872+00:00",
   "active_task": "R01",
   "last_completed_task": "L10",
   "purpose": "Durable per-stage general and detailed instructions; update after every meaningful substep",
@@ -59,7 +59,7 @@
     {
       "id": "R01",
       "title": "بازیابی منبع نیمه‌تمام",
-      "status": "ready",
+      "status": "in_progress",
       "runbook": "docs/continuation/00_RECOVERY_FA.md",
       "depends_on": [
         "R00"
@@ -77,11 +77,12 @@
         "source بازیابی‌شده با هش manifest برابر باشد یا بازسازی تازه صریحاً ثبت شود"
       ],
       "evidence": [
-        "docs/PROGRESS_FA.md"
+        "docs/PAUSE_2026-10-28_FA.md",
+        "docs/DRIVE_ROM_AUDIT_FA.md"
       ],
-      "last_detail": "sourceهای stream_v3 و ui_font_raqm و adapterها/تست‌های متناظر غایب‌اند؛ گزارش ۱۳۱۹پیامی، candidate با ۳۴ برچسب RAQM و cacheها محفوظ‌اند. L10 انجام شده و دوباره اعمال نمی‌شود.",
-      "next_action": "از /workspace/zelda، دستورهای R01 در docs/continuation/00_RECOVERY_FA.md را اجرا و تاریخچه/ref/آرشیوهای موجود را فقط برای یافتن source جست‌وجو کنید؛ یافته‌ها را با هش manifest تطبیق دهید. اگر source دقیق موجود نبود، تصمیم و قرارداد بازسازی تازه از v2 را ثبت کنید؛ پیش از build بعدی E09 الزامی است. L11/L12 مستقل ادامه می‌یابند.",
-      "reviewed_at_utc": "2026-10-27T20:19:38.320325+00:00"
+      "last_detail": "جست‌وجوی source تاریخی تمام شد؛ RAQM و compiler/native v3 با منشأ بازسازی تازه و تست‌های sourceدار محفوظ‌اند. ۳۴ بافت برابر مرجع و fit۱۳۱۹/۱۷۰۶ است؛ یکپارچه‌سازی native و helper batch build باقی است. کاربر درخواست توقف و ذخیره داد.",
+      "next_action": "از docs/PAUSE_2026-10-28_FA.md ادامه بده: کد و شواهد R01 را بازبینی و native/oot_v3/prepare.py را از source فعلی در مقصد تازه generate کن؛ خروجی قبلی پیش از آخرین guardهاست. سپس R01/R02 و ماتریس کامل E09 را ادامه بده؛ ROM تازه هنوز ساخته نشده است. ZIP عربی محفوظ و فقط فهرست شده؛ پیش از پژوهش تکراری با پچ قبلی مقایسه شود.",
+      "reviewed_at_utc": "2026-10-28T00:56:23.681872+00:00"
     },
     {
       "id": "R02",
@@ -131,9 +132,9 @@
         "صحت PNG/IA و علامت‌های ترکیبی؛ readback و تصویر هر حالت تازه؛ حفاظت بانک v2"
       ],
       "evidence": [],
-      "last_detail": "ROM candidate و گزارش readback قدیمی موجود است؛ source و مشاهدهٔ تازه داخل بازی غایب است.",
+      "last_detail": "source RAQM و adapter بازسازی شده، ۱۳+۸ تست گذشت و هر۳۴ IA/PNG/metrics برابر مرجع است؛ ROM/readback/مشاهدهٔ تازه باقی است.",
       "next_action": "پس از بازیابی generator، متن منطقی را با RAQM مستقیم و بدون shaping دوباره در مقصد تازه تولید و با مرجع مقایسه کنید.",
-      "reviewed_at_utc": "2026-10-27T20:19:38.320325+00:00"
+      "reviewed_at_utc": "2026-10-28T00:56:23.681872+00:00"
     },
     {
       "id": "L10",
@@ -241,7 +242,7 @@
     {
       "id": "E09",
       "title": "حریم واقعی جوهر",
-      "status": "blocked",
+      "status": "in_progress",
       "runbook": "docs/continuation/02_ENGINE_FA.md",
       "depends_on": [
         "G0"
@@ -259,9 +260,9 @@
         "oracle پیکسل I4؛ j در دو سوی NAME/آیکون و f/T در نام کوتاه؛ Python/C و سپس ROM"
       ],
       "evidence": [],
-      "last_detail": "محدودیت از source و proof مربوط به v2 تأیید شد؛ هنوز اصلاح یا runtime تازه آزموده نشده است.",
+      "last_detail": "NAME stock از اصلUSA/DMA21 سنجیده و f/T overhang در runtime تازه لحاظ شد؛ هشت تست native و C99/ASan/UBSan گذشت. ماتریس کامل، shadow و مشاهدهٔ۴MB باقی است؛ gate باز است.",
       "next_action": "پس از R01، سنجهٔ pen و ink را جدا کنید و ماتریس NATIVE_V3_INK_ACCEPTANCE را قبل از هر ROM تازه به تست و پیاده‌سازی تبدیل کنید.",
-      "reviewed_at_utc": "2026-10-27T20:19:38.320325+00:00"
+      "reviewed_at_utc": "2026-10-28T00:56:23.681872+00:00"
     },
     {
       "id": "E10",

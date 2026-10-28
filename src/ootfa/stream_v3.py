@@ -1,0 +1,444 @@
+"""Reconstructed experimental v3 compiler; no recovered-source identity claimed.
+
+Reconstructed 2026-10-28 from the unchanged v2 source, read-only Python 3.12
+bytecode disassembly and preserved private stream examples. Historical cache
+code was never executed. This source has new provenance and does not restore
+the absent native v3 runtime or establish ROM/gameplay compatibility.
+
+Glyph/NAME records retain v2's six-byte format. A positioned stock icon is
+03 03 stock_code x y 00. SHIFT bytes are retained but legacy English indentation
+does not move positioned Persian text. A single leading ITEM_ICON retains its
+stock art rectangle with a left exclusion region. Other inserts, choices,
+BACKGROUND and OCARINA remain explicitly refused. No extra page is invented.
+
+Unlike the historical compiler, atomic NAME reserves also receive clearance
+for adjacent custom-glyph ink. Actual stock NAME ink and the native draw-time
+bounds still require E09; a compiled stream is not a validated runtime.
+"""
+from __future__ import annotations
+
+from copy import deepcopy
+from dataclasses import dataclass
+
+from .messages import CONTROLS, ICONS, decode_message, encode_message
+from .stream import (
+    ANCHOR, DECODED_LIMIT, ESCAPE, FONT_CACHE_LIMIT, GLYPH, MAX_ANCHORS,
+    MAX_X, MAX_Y, NAME_RESERVED_WIDTH, RAW_LIMIT, RECORD_BYTES, StreamError,
+    _bounded, _font_index, _translated, compile_font_for_stream,
+    verify_escape_unused,
+)
+from .text import normalize_persian, visual_glyphs
+
+STOCK_ICON = 0x03
+STOCK_ICON_WIDTH = 16
+ITEM_QUEST_THRESHOLD = 0x66
+ITEM_GAP = 4
+FORMAT = "ootfa-message-stream-v3"
+PROVENANCE = "reconstructed-2026-10-28-from-v2-and-read-only-artifacts"
+_JOINERS = {"\u200c", "\u200d"}
+_UNSUPPORTED_CONTROLS = {"BACKGROUND", "OCARINA", "TWO_CHOICE", "THREE_CHOICE"}
+_CONTROL_CODES = {name: (code, width) for code, (name, width) in CONTROLS.items()}
+_ICON_CODES = {name: code for code, name in ICONS.items()}
+
+
+def _descriptor(record: dict) -> bytes:
+    x = _bounded(record.get("x"), 0, MAX_X, "x")
+    y = _bounded(record.get("y"), 0, MAX_Y, "y")
+    kind = record.get("type")
+    if kind == "glyph":
+        index = _bounded(record.get("glyph_index"), 0, 65535, "glyph_index")
+        return bytes((ESCAPE, GLYPH, index >> 8, index & 255, x, y))
+    if kind == "stock_icon":
+        _bounded(x, 0, 240 - STOCK_ICON_WIDTH, "stock icon x")
+        code = _bounded(record.get("stock_code"), 0x9F, 0xAB, "stock icon code")
+        if code not in ICONS:
+            raise StreamError("Unknown stock icon code")
+        reserved = _bounded(record.get("reserved", 0), 0, 0, "stock icon reserved byte")
+        return bytes((ESCAPE, STOCK_ICON, code, x, y, reserved))
+    if kind != "anchor":
+        raise StreamError("Unknown positioned record type")
+    run = _bounded(record.get("run_id"), 0, MAX_ANCHORS - 1, "run_id")
+    reserve = _bounded(record.get("reserved_width"), 1, 255, "reserved_width")
+    return bytes((ESCAPE, ANCHOR, run, x, y, reserve))
+
+
+def encode_stream(records: list[dict]) -> bytes:
+    """Lossless typed codec; operand bytes remain atomic, even when equal to 03."""
+    if not isinstance(records, list):
+        raise StreamError("Stream records must be a list")
+    output, ended, padded = bytearray(), False, False
+    for record in records:
+        if not isinstance(record, dict):
+            raise StreamError("Stream records must be objects")
+        kind = record.get("type")
+        if ended:
+            if kind != "padding" or padded:
+                raise StreamError("Only one padding token is allowed after END")
+            output.extend(encode_message([{"type": "control", "name": "END"}, record])[1:])
+            padded = True
+        elif kind in {"glyph", "anchor", "stock_icon"}:
+            output.extend(_descriptor(record))
+        elif kind == "raw":
+            raise StreamError("Unknown raw bytes are not allowed in a typed stream")
+        elif kind == "control" and record.get("name") == "END":
+            output.extend(encode_message([record]))
+            ended = True
+        else:
+            try:
+                output.extend(encode_message([record, {"type": "control", "name": "END"}])[:-1])
+            except ValueError as error:
+                raise StreamError(str(error)) from error
+    if not ended:
+        raise StreamError("Stream has no END terminator")
+    return bytes(output)
+
+
+def decode_stream(data: bytes) -> list[dict]:
+    if not isinstance(data, bytes):
+        raise StreamError("Stream data must be bytes")
+    records, stock, offset = [], bytearray(), 0
+
+    def flush():
+        if stock:
+            try:
+                records.extend(decode_message(bytes(stock) + b"\x02")[:-1])
+            except ValueError as error:
+                raise StreamError(str(error)) from error
+            stock.clear()
+
+    while offset < len(data):
+        code = data[offset]
+        if code == ESCAPE:
+            flush()
+            if offset + RECORD_BYTES > len(data):
+                raise StreamError(f"Truncated descriptor at byte {offset}")
+            _, subtype, a, b, x, y = data[offset:offset + RECORD_BYTES]
+            if subtype == GLYPH:
+                record = {"type": "glyph", "glyph_index": (a << 8) | b, "x": x, "y": y}
+            elif subtype == ANCHOR:
+                record = {"type": "anchor", "run_id": a, "x": b, "y": x, "reserved_width": y}
+            elif subtype == STOCK_ICON:
+                record = {"type": "stock_icon", "stock_code": a, "x": b, "y": x, "reserved": y}
+            else:
+                raise StreamError(f"Unknown descriptor subtype {subtype} at byte {offset}")
+            _descriptor(record)
+            records.append(record)
+            offset += RECORD_BYTES
+        elif code in CONTROLS:
+            name, width = CONTROLS[code]
+            if offset + 1 + width > len(data):
+                raise StreamError(f"Truncated {name} operands at byte {offset}")
+            if name == "END":
+                flush()
+                records.append({"type": "control", "name": "END"})
+                offset += 1
+                if offset < len(data):
+                    records.append({"type": "padding", "data_hex": data[offset:].hex()})
+                return records
+            stock.extend(data[offset:offset + 1 + width])
+            offset += 1 + width
+        else:
+            stock.append(code)
+            offset += 1
+    raise StreamError("Stream has no END terminator")
+
+
+@dataclass
+class CompiledStream:
+    data: bytes
+    records: list[dict]
+    report: dict
+
+    def to_dict(self):
+        return {"format": FORMAT, "data_hex": self.data.hex(),
+                "records": deepcopy(self.records), "report": deepcopy(self.report)}
+
+
+def _layout(items: list[dict], font: dict[str, dict]):
+    logical = "".join(item["char"] for item in items)
+    visible = [item for item in items if item["char"] not in _JOINERS]
+    shaped = visual_glyphs(logical)
+    if len(shaped) != len(visible) or sorted(i for _, i in shaped) != list(range(len(visible))):
+        raise StreamError("Shaping did not preserve a dense one-glyph mapping; cluster support is required")
+    positioned, advance, left, right = [], 0.0, 0, 0
+    last_atomic_right = None
+    for character, index in shaped:
+        item = visible[index]
+        if item["kind"] in {"insert", "icon"}:
+            placed = round(advance)
+            # An atom must clear earlier ink, including a positive overhang.
+            if placed < right:
+                advance += right - placed
+                placed = right
+            extent = item["reserved_width"] if item["kind"] == "insert" else STOCK_ICON_WIDTH
+            left, right = min(left, placed), max(right, placed + extent)
+            last_atomic_right = placed + extent
+        else:
+            if character not in font:
+                raise StreamError(f"Font bank lacks U+{ord(character):04X}; regenerate it from joined logical lines")
+            glyph = font[character]
+            placed, extent = round(advance) - glyph["texture_shift_x"], glyph["advance"]
+            box = glyph["ink_bbox"]
+            if box is not None:
+                if last_atomic_right is not None and placed + box[0] < last_atomic_right:
+                    correction = last_atomic_right - (placed + box[0])
+                    advance += correction
+                    placed += correction
+                left, right = min(left, placed + box[0]), max(right, placed + box[2])
+        positioned.append((item, character, placed))
+        advance += extent
+    right = max(right, round(advance))
+    return positioned, right - left, right
+
+
+def _wrap(items, font, width, auto_wrap):
+    if _layout(items, font)[1] <= width:
+        return [items]
+    if not auto_wrap:
+        raise StreamError(f"Line is {_layout(items, font)[1]}px wide, exceeds {width}px; rephrase or enable word wrapping")
+    # Same source-bound wrapping policy as v2; atomic placeholders never split.
+    import re
+    logical = "".join(item["char"] for item in items)
+    words = [items[m.start():m.end()] for m in re.finditer(r"\S+\s*|\s+", logical)]
+    lines, current = [], []
+    for word in words:
+        if _layout(word, font)[1] > width:
+            raise StreamError(f"Atomic word/run is {_layout(word, font)[1]}px wide, exceeds {width}px; rephrase it")
+        if current and _layout(current + word, font)[1] > width:
+            lines.append(current)
+            current = word
+        else:
+            current += word
+    return lines + ([current] if current else []) or [[]]
+
+
+def _validate_ink(records, font, width, left_limit=0):
+    """Check actual static ink and atomic intervals; glyph joining may overlap."""
+    indexed = {glyph["index"]: glyph for glyph in font.values()}
+    spans = []
+    for record in records:
+        kind = record.get("type")
+        if kind not in {"glyph", "anchor", "stock_icon"}:
+            continue
+        x, y = record["x"], record["y"]
+        if kind == "glyph":
+            if record["glyph_index"] not in indexed:
+                raise StreamError("Positioned glyph index is absent from font")
+            box = indexed[record["glyph_index"]]["ink_bbox"]
+            if box is None:
+                continue
+            left, right, top, bottom = x + box[0], x + box[2], y + box[1], y + box[3]
+        else:
+            extent = STOCK_ICON_WIDTH if kind == "stock_icon" else record.get("actual_width", record["reserved_width"])
+            left, right, top, bottom = x, x + extent, y, y + 16
+        if left < left_limit or right > width or top < 0 or bottom > MAX_Y + 16:
+            raise StreamError("Actual ink or atomic rectangle exceeds layout bounds")
+        if left < right:
+            spans.append((left, right, top, bottom, kind))
+    for index, a in enumerate(spans):
+        for b in spans[index + 1:]:
+            if a[4] == b[4] == "glyph":
+                continue  # Connected letterforms intentionally share pixels.
+            if max(a[0], b[0]) < min(a[1], b[1]) and max(a[2], b[2]) < min(a[3], b[3]):
+                raise StreamError("Actual glyph ink overlaps a NAME reserve or stock icon")
+
+
+def compile_stream(source_tokens: list[dict], translation_tokens: list,
+                   font_metadata: dict, *, width=240, line_height=16,
+                   max_lines=3, auto_wrap=False, message_id=None) -> CompiledStream:
+    _bounded(width, 16, 240, "width")
+    _bounded(line_height, 16, 40, "line_height")
+    _bounded(max_lines, 1, 6, "max_lines")
+    if (max_lines - 1) * line_height > MAX_Y:
+        raise StreamError("Last line exceeds the descriptor's bounded Y range")
+    if not isinstance(auto_wrap, bool):
+        raise StreamError("auto_wrap must be boolean")
+    tokens, font = _translated(source_tokens, translation_tokens), _font_index(font_metadata)
+    report = {"format": FORMAT, "provenance": PROVENANCE, "message_id": message_id,
+              "status": "compiling", "game_validated": False, "native_runtime_validated": False,
+              "width": width, "line_height": line_height,
+              "limits": {"raw_bytes": RAW_LIMIT, "decoded_bytes_per_page": DECODED_LIMIT,
+                         "stock_textures_per_page": FONT_CACHE_LIMIT, "anchors_per_page": MAX_ANCHORS},
+              "pages": [], "unsupported": [],
+              "shift_policy": "preserve-source-bytes-ignore-legacy-indent-for-positioned-rtl",
+              "source_shifts": [t["args_hex"] for t in tokens if t.get("name") == "SHIFT"],
+              "item_icon_policy": "preserve-stock-leading-art-reserve-original-left-region",
+              "ink_policy": "actual-custom-ink-with-atomic-clearance-stock-NAME-runtime-pending-E09"}
+    unsupported = sorted({t.get("name", t["type"]) for t in tokens if t["type"] == "raw" or
+                          (t["type"] == "control" and t["name"] in _UNSUPPORTED_CONTROLS) or
+                          (t["type"] == "insert" and t["name"] != "NAME")})
+    if unsupported:
+        report.update(status="unsupported", unsupported=unsupported,
+                      reason="Runtime/layout support required: " + ", ".join(unsupported))
+        raise StreamError(report["reason"], report)
+
+    def new_page():
+        return {"lines": [[]], "events": [], "item_icons": [], "source_cursor_changed": False}
+
+    pages, sequence, padding = [new_page()], 0, None
+    for token_index, token in enumerate(tokens):
+        page, kind = pages[-1], token["type"]
+        if kind == "text":
+            # Source text, even if translated empty, already moved the stock cursor.
+            page["source_cursor_changed"] |= bool(source_tokens[token_index]["text"] or token["text"])
+            for char in normalize_persian(token["text"]):
+                page["lines"][-1].append({"kind": "glyph", "char": char, "sequence": sequence,
+                                           "source_token": token_index})
+                sequence += 1
+        elif kind in {"insert", "icon"}:
+            page["source_cursor_changed"] = True
+            item = {"kind": kind, "char": "A" if kind == "insert" else "\ufffc", "sequence": sequence,
+                    "token": token, "source_token": token_index}
+            if kind == "insert":
+                item["reserved_width"] = NAME_RESERVED_WIDTH
+            page["lines"][-1].append(item)
+            sequence += 1
+        elif kind == "padding":
+            padding = token
+        else:
+            if token["name"] == "ITEM_ICON":
+                if page["source_cursor_changed"] or page["item_icons"]:
+                    report.update(status="unsupported", unsupported=["ITEM_ICON_LAYOUT"],
+                                  reason="ITEM_ICON requires one leading icon per source page before text, SHIFT or NEWLINE")
+                    raise StreamError(report["reason"], report)
+                item_id = int(token["args_hex"], 16)
+                dimension = 32 if item_id < ITEM_QUEST_THRESHOLD else 24
+                left, top = (16, 8) if dimension == 32 else (18, 12)
+                page["item_icons"].append({"source_token": token_index, "item_id": item_id,
+                                           "x": left, "y": top, "width": dimension, "height": dimension,
+                                           "reserved_left": left + dimension + ITEM_GAP})
+            page["events"].append((sequence, deepcopy(token)))
+            sequence += 1
+            if token["name"] == "NEWLINE":
+                page["source_cursor_changed"] = True
+                page["lines"].append([])
+            elif token["name"] == "SHIFT":
+                page["source_cursor_changed"] = True
+            elif token["name"] in {"BOX_BREAK", "BOX_BREAK_DELAYED"}:
+                pages.append(new_page())
+
+    records = []
+    try:
+        for page_index, page in enumerate(pages):
+            lines, extra_newlines = [], []
+            reserved_left = max((i["reserved_left"] for i in page["item_icons"]), default=0)
+            available_width = width - reserved_left
+            if available_width < 16:
+                raise StreamError(f"Page {page_index + 1} leaves less than 16px beside original ITEM_ICON art")
+            for hard_line in page["lines"]:
+                wrapped = _wrap(hard_line, font, available_width, auto_wrap)
+                for continuation in wrapped[1:]:
+                    extra_newlines.append((continuation[0]["sequence"] - 0.5,
+                                           {"type": "control", "name": "NEWLINE", "generated_wrap": True}))
+                lines.extend(wrapped)
+            if len(lines) > max_lines:
+                raise StreamError(f"Page {page_index + 1} needs {len(lines)} lines, permits {max_lines}; rephrase without moving its page/event controls")
+            events = list(page["events"]) + extra_newlines
+            logical_indices = {item["sequence"]: rank for rank, item in enumerate(
+                item for line in lines for item in line if item["char"] not in _JOINERS)}
+            anchor_count, stock_slots, line_metrics = 0, 0, []
+            for row, line in enumerate(lines):
+                positioned, occupied, ink_right = _layout(line, font)
+                line_metrics.append({"line": row, "y": row * line_height, "occupied_width": occupied,
+                                     "logical_atoms": len(positioned), "left_limit": reserved_left, "right_limit": width})
+                for item, char, placed in positioned:
+                    common = {"x": placed + width - ink_right, "y": row * line_height, "page": page_index,
+                              "logical_index": logical_indices[item["sequence"]], "source_token": item["source_token"]}
+                    if item["kind"] == "insert":
+                        if anchor_count >= MAX_ANCHORS:
+                            raise StreamError(f"Page {page_index + 1} exceeds {MAX_ANCHORS} dynamic anchors")
+                        record = {"type": "anchor", "run_id": anchor_count, "reserved_width": NAME_RESERVED_WIDTH,
+                                  "name": item["token"]["name"], **common}
+                        anchor_count, stock_slots = anchor_count + 1, stock_slots + 8
+                        events.extend(((item["sequence"], record), (item["sequence"] + 0.25, deepcopy(item["token"]))))
+                    elif item["kind"] == "icon":
+                        record = {"type": "stock_icon", "stock_code": _ICON_CODES[item["token"]["name"]],
+                                  "reserved": 0, "name": item["token"]["name"], **common}
+                        stock_slots += 1
+                        events.append((item["sequence"], record))
+                    else:
+                        record = {"type": "glyph", "glyph_index": font[char]["index"], **common}
+                        events.append((item["sequence"], record))
+                    _descriptor(record)
+            ordered = [event for _, event in sorted(events, key=lambda event: event[0])]
+            _validate_ink(ordered, font, width, reserved_left)
+            decoded_bytes = sum(1 if e["type"] in {"glyph", "stock_icon"} else
+                                0 if e["type"] == "anchor" else 8 if e["type"] == "insert" else
+                                1 + _CONTROL_CODES[e["name"]][1] for e in ordered)
+            if decoded_bytes > DECODED_LIMIT:
+                raise StreamError(f"Page {page_index + 1} needs at most {decoded_bytes} decoded bytes, exceeds {DECODED_LIMIT}")
+            if stock_slots > FONT_CACHE_LIMIT:
+                raise StreamError(f"Page {page_index + 1} needs {stock_slots} stock textures, exceeds {FONT_CACHE_LIMIT}")
+            report["pages"].append({"page": page_index, "lines": line_metrics,
+                                     "glyphs": sum(e["type"] == "glyph" for e in ordered),
+                                     "stock_icons": sum(e["type"] == "stock_icon" for e in ordered),
+                                     "item_icons": deepcopy(page["item_icons"]), "reserved_left": reserved_left,
+                                     "anchors": anchor_count, "decoded_bytes_upper_bound": decoded_bytes,
+                                     "stock_texture_slots_upper_bound": stock_slots, "generated_newlines": len(extra_newlines)})
+            records.extend(ordered)
+        if padding is not None:
+            records.append(deepcopy(padding))
+        data = encode_stream(records)
+        report["raw_bytes"] = len(data)
+        if len(data) > RAW_LIMIT:
+            raise StreamError(f"Message requires {len(data)} raw bytes, exceeds stock {RAW_LIMIT}; split/rephrase or implement page-wise ROM loads")
+        report["status"] = "compiled-not-game-validated"
+        return CompiledStream(data, records, report)
+    except (StreamError, ValueError) as error:
+        report.update(status="does-not-fit", reason=str(error))
+        raise StreamError(str(error), report) from error
+
+
+def resolve_anchor_positions(records, actual_widths, *, font_metadata=None, width=240, left_limit=0):
+    """Reference shrink for glyphs/icons; measured widths must include stock ink.
+
+    This does not measure actual saved-name textures. Passing advance sums for
+    stock f/T remains unsafe; native stock NAME measurement is the separate E09
+    gate. Supplying font_metadata additionally validates resolved custom ink.
+    """
+    anchors = [r for r in records if r.get("type") == "anchor"]
+    if len(anchors) > MAX_ANCHORS or len({a["run_id"] for a in anchors}) != len(anchors):
+        raise StreamError("Anchor ids must be unique within one bounded page")
+    if set(actual_widths) != {a["run_id"] for a in anchors}:
+        raise StreamError("Provide exactly one measured width for every page anchor")
+    deltas = {}
+    for anchor in anchors:
+        _descriptor(anchor)
+        actual = _bounded(actual_widths[anchor["run_id"]], 0, anchor["reserved_width"], "actual occupied dynamic width")
+        deltas[anchor["run_id"]] = anchor["reserved_width"] - actual
+    result = deepcopy(records)
+    for original, adjusted in zip(records, result):
+        if original.get("type") not in {"glyph", "anchor", "stock_icon"}:
+            continue
+        shift = sum(deltas[a["run_id"]] for a in anchors if a["y"] == original["y"] and a["x"] > original["x"])
+        if original["type"] == "anchor":
+            shift += deltas[original["run_id"]]
+            adjusted["actual_width"] = actual_widths[original["run_id"]]
+        adjusted["x"] = original["x"] + shift
+        _descriptor(adjusted)
+    if font_metadata is not None:
+        _validate_ink(result, _font_index(font_metadata), width, left_limit)
+    return result
+
+
+def corpus_fit_report(catalog: dict, font_metadata: dict, **options):
+    escape = verify_escape_unused(catalog)
+    results = []
+    for entry in catalog["entries"]:
+        if entry.get("translation_tokens") is None or entry.get("internal"):
+            results.append({"message_id": entry["id"], "status": "skipped-internal-or-untranslated"})
+            continue
+        try:
+            result = compile_stream(entry["source_tokens"], entry["translation_tokens"], font_metadata,
+                                    message_id=entry["id"], **options)
+            results.append(result.report)
+        except StreamError as error:
+            report = deepcopy(error.report)
+            report.setdefault("message_id", entry["id"])
+            report.setdefault("game_validated", False)
+            results.append(report)
+    compiled = sum(r["status"] == "compiled-not-game-validated" for r in results)
+    return {"format": "ootfa-stream-fit-report-v3", "provenance": PROVENANCE, "escape_verification": escape,
+            "messages": len(results), "compiled": compiled, "refused_or_skipped": len(results) - compiled,
+            "results": results, "game_validated": False, "native_runtime_validated": False,
+            "font_glyph_count": font_metadata["glyph_count"], "atlas_bytes": font_metadata["glyph_count"] * 128}

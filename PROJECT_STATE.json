@@ -1,6 +1,6 @@
 {
   "format": "ootfa-checkpoint-v1",
-  "updated_at_utc": "2026-10-27T20:24:35.733216+00:00",
+  "updated_at_utc": "2026-10-28T00:57:13.407696+00:00",
   "goal": "Complete original N64 OoT Persian translation with Vazirmatn and native RTL",
   "complete_translation": false,
   "source_revision": "14759abf9abb4295de142cdc1452998630ea70fb",
@@ -11,7 +11,7 @@
     "in_game_persian_verified": true,
     "all_proof_pages_verified": false
   },
-  "next_step": "از /workspace/zelda، دستورهای R01 در docs/continuation/00_RECOVERY_FA.md را اجرا و تاریخچه/ref/آرشیوهای موجود را فقط برای یافتن source جست‌وجو کنید؛ یافته‌ها را با هش manifest تطبیق دهید. اگر source دقیق موجود نبود، تصمیم و قرارداد بازسازی تازه از v2 را ثبت کنید؛ پیش از build بعدی E09 الزامی است. L11/L12 مستقل ادامه می‌یابند.",
+  "next_step": "از docs/PAUSE_2026-10-28_FA.md ادامه بده: کد و شواهد R01 را بازبینی و native/oot_v3/prepare.py را از source فعلی در مقصد تازه generate کن؛ خروجی قبلی پیش از آخرین guardهاست. سپس R01/R02 و ماتریس کامل E09 را ادامه بده؛ ROM تازه هنوز ساخته نشده است. ZIP عربی محفوظ و فقط فهرست شده؛ پیش از پژوهش تکراری با پچ قبلی مقایسه شود.",
   "artifacts": [
     {
       "path": "private/base-us-10.z64",
@@ -567,6 +567,12 @@
         "bytes": 552,
         "contents_read_verified": true
       }
+    },
+    "pause_20261028": {
+      "directory": "private/checkpoints/pause-20261028",
+      "private_data_manifest": "private/checkpoints/pause-20261028/manifest.json",
+      "source_bundle_receipt": "private/checkpoints/pause-20261028/git-remote-receipt.json",
+      "private_data_uploaded": false
     }
   },
   "native_v2": {
@@ -1387,7 +1393,7 @@
     "persian_ui_observed": true
   },
   "native_v3": {
-    "status": "source_missing_recovery_required",
+    "status": "reconstructed_source_host_tested_not_rom_validated",
     "compiler": "src/ootfa/stream_v3.py",
     "adapter": "native/oot_v3/",
     "goals": [
@@ -1408,14 +1414,28 @@
       "report_rerun_this_session": false
     },
     "blockers": [
-      "Recover/reconstruct durable source and source tests",
-      "Actual ink envelope of custom j adjacent to NAME/icons",
-      "Stock NAME f/T overhang; include per-string ink_left/right in shrink/alignment",
-      "Host Python/C then new independent ROM and actual gameplay validation"
-    ]
+      "Review and complete reconstructed native integration and batch build helper",
+      "Complete E09 multi-NAME/edge/invalid-input matrix and original drop-shadow verification",
+      "Prepare persistent pinned build tree R02",
+      "IDO build, ROM readback/checksum/patch and real4MBgameplay; actualAndroid/Windows"
+    ],
+    "reconstruction_20261028": {
+      "compiler_tests_passed": 16,
+      "main_suite_passed": 128,
+      "native_python_tests_passed": 8,
+      "strict_c99_asan_ubsan": "passed",
+      "corpus_messages": 1319,
+      "corpus_pages": 1706,
+      "wrap_messages": 1320,
+      "wrap_pages": 1707,
+      "native_generation": "four-message source generated before final runtime guards; regenerate fresh next session",
+      "name_ink_f_t_host_fix": true,
+      "E09_gate_passed": false,
+      "native_batch_build_helper_missing": true
+    }
   },
   "ui_raqm": {
-    "status": "private_candidate_built_source_recovery_and_visual_validation_required",
+    "status": "source_reconstructed_34_pixel_outputs_match_reference_rom_validation_pending",
     "backend_available": true,
     "module": "src/ootfa/ui_font_raqm.py",
     "goals": [
@@ -1431,14 +1451,23 @@
     "candidate_report_says_installed_and_readback": true,
     "candidate_rom_manifest_readback_hashes_verified_this_session": true,
     "readback_rerun_this_session": false,
-    "in_game_verified": false
+    "in_game_verified": false,
+    "source_available": true,
+    "reconstruction_20261028": {
+      "generator_tests_passed": 13,
+      "adapter_tests_passed": 8,
+      "binary_png_metrics_match_all_34": true,
+      "evidence": "private/reviews/R01-raqm-nszzxnec/recovery-and-validation.json",
+      "new_rom_built": false,
+      "new_gameplay_observed": false
+    }
   },
   "execution_plan": {
     "path": "docs/EXECUTION_PLAN_FA.md",
     "collaboration": "docs/COLLABORATION_FA.md",
     "date_utc": "2026-10-27",
     "authorization": "User requests planning first, then feature-by-feature continuation and durable backups",
-    "milestone": "L10 complete; per-task continuation workflow added and verified; R01 remains next",
+    "milestone": "Paused at user request; R01 source reconstruction saved; native integration/E09/R02 remain",
     "next_task": "R01",
     "main_repository_baseline": "11200b05c45d79be45fc649cc4467deb10ed5931",
     "helper_repository": "Haj-amirreza/ootfa-helper",
@@ -1495,12 +1524,9 @@
     "existing_git_bundle_verify": "passed"
   },
   "recovery": {
-    "status": "required_before_new_engine_build",
+    "status": "core_sources_reconstructed_integration_pending",
     "missing_source_files": [
-      "src/ootfa/stream_v3.py",
-      "native/oot_v3/prepare.py",
-      "src/ootfa/ui_font_raqm.py",
-      "native/ui_adapter_raqm/build_raqm.py"
+      "native/oot_v3/build.py"
     ],
     "private_outputs_and_bytecode_preserved": true,
     "tmp_build_trees_present": false,
@@ -1511,19 +1537,27 @@
   "continuation_sources": [
     {
       "path": "src/ootfa/stream_v3.py",
-      "exists": false
+      "exists": true,
+      "bytes": 23872,
+      "sha256": "317b885b2875acce6847d794a048b7d9e11b66924ad0801c9606285fcefb7ed5"
     },
     {
       "path": "native/oot_v3/prepare.py",
-      "exists": false
+      "exists": true,
+      "bytes": 15011,
+      "sha256": "db6ba256ed79c9550f84cd4ac2bb8ddc13d9b170216d1d108f36f4f4233dd9f9"
     },
     {
       "path": "src/ootfa/ui_font_raqm.py",
-      "exists": false
+      "exists": true,
+      "bytes": 15190,
+      "sha256": "6198b7ed01e57a824a51ee4384754320af1cfe808ae92d3955830896092d33c5"
     },
     {
       "path": "native/ui_adapter_raqm/build_raqm.py",
-      "exists": false
+      "exists": true,
+      "bytes": 13320,
+      "sha256": "7d7f6f8ed68a63e9f056dcafd03c16e08fe906ceb00e7625f4d169d440177cef"
     }
   ],
   "collaboration_resources": {
@@ -1638,6 +1672,30 @@
     "snapshot": "docs/continuation/snapshot.json",
     "guide": "docs/continuation/README_FA.md",
     "active_task": "R01",
-    "updated_at_utc": "2026-10-27T20:24:35.733216+00:00"
+    "updated_at_utc": "2026-10-28T00:57:13.407696+00:00"
+  },
+  "pause": {
+    "requested_by_user": true,
+    "reason": "Approximately3percent weekly quota left; save and stop development now",
+    "guide": "docs/PAUSE_2026-10-28_FA.md",
+    "date_utc": "2026-10-28",
+    "next_task": "R01"
+  },
+  "drive_audit": {
+    "report": "docs/DRIVE_ROM_AUDIT_FA.md",
+    "private_manifest": "private/drive-audit-20261028/manifest.json",
+    "files_listed": 66,
+    "actual_base_roms_identical": true,
+    "drive_modified": false,
+    "base_remains": "USA NTSC1.0"
+  },
+  "arabic_upload": {
+    "path": "private/user-supplied-20261028/oot-arabic-translation.zip",
+    "sha256": "626d98f00336fcb44ca097eb0bbfac0806fa7c9b81f5b9e5f4136fe5d3751520",
+    "bytes": 895116,
+    "members": 1,
+    "content": "xdelta only",
+    "applied": false,
+    "private_manifest": "private/user-supplied-20261028/manifest.json"
   }
 }
