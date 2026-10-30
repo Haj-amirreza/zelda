@@ -10,6 +10,7 @@ from ootfa.rom import FONT_DMA_INDEX, extract_dma_file, read_dma_table
 
 BASE_SHA256 = 'c916ab315fbe82a22169bff13d6b866e9fddc907461eb6b0a227b82acdf5b506'
 STOCK_FONT_SHA256 = '2b84863bec464eafae7220c663d9f9897503e173f79ed1090ff89147670e88b5'
+MESSAGE_SOURCE_SHA256 = '3fa1499928a708a90981aeeffc923eaf339bb36fd022ebb4e5ea8a286fecc161'
 NAME_CHARACTERS = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz.- '
 
 
@@ -44,6 +45,8 @@ def name_extent(text: str, metrics: list[dict]) -> dict:
 def derive_name_metrics(rom: bytes, message_source: str) -> dict:
     if hashlib.sha256(rom).hexdigest() != BASE_SHA256:
         raise ValueError('Stock NAME metrics require original big-endian USA1.0 ROM')
+    if hashlib.sha256(message_source.encode('utf-8')).hexdigest() != MESSAGE_SOURCE_SHA256:
+        raise ValueError('Stock NAME metrics require the pinned original message source')
     font = extract_dma_file(rom, read_dma_table(rom)[FONT_DMA_INDEX])
     if hashlib.sha256(font).hexdigest() != STOCK_FONT_SHA256:
         raise ValueError('Unexpected original USA stock font')
@@ -65,4 +68,6 @@ def derive_name_metrics(rom: bytes, message_source: str) -> dict:
     return {'format':'ootfa-stock-name-ink-metrics-v1', 'rom_sha256':BASE_SHA256,
             'font_dma_index':FONT_DMA_INDEX, 'stock_font_sha256':STOCK_FONT_SHA256,
             'allowed_name_characters':NAME_CHARACTERS, 'metrics':metrics,
-            'scope':'I4 colored ink and advance; stock drop-shadow game observation remains required'}
+            'scope':'I4 colored ink and advance; unchanged stock shadow uses a separate 1px outer border',
+            'shadow_policy':{'offset':1,'direction':'right/down','allowance_pixels':1,
+                             'per_character_advance_expanded':False,'in_game_observed':False}}

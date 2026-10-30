@@ -9,6 +9,7 @@
 #define OOTFA_V3_DYNAMIC 2
 #define OOTFA_V3_ICON 3
 #define OOTFA_V3_HEIGHT 64
+#define OOTFA_V3_SHADOW_ALLOWANCE 1
 
 typedef struct {
     u16 glyph;
@@ -69,8 +70,10 @@ static s32 OotfaV3_CheckDecode(MessageContext* msgCtx, s16 decodedPos, s32 charT
     if (!sOotfaV3Active) {
         return true;
     }
-    if (decodedPos < 0 || decodedPos >= OOTFA_V3_DECODED || msgCtx->msgBufPos >= sOotfaV3RawLength ||
-        msgCtx->msgBufPos >= sizeof(msgCtx->font.msgBuf)) {
+    if (decodedPos < 0 || decodedPos >= OOTFA_V3_DECODED || sOotfaV3RawLength == 0 ||
+        sOotfaV3RawLength > sizeof(msgCtx->font.msgBuf) || msgCtx->msgBufPos >= sOotfaV3RawLength ||
+        msgCtx->msgBufPos >= sizeof(msgCtx->font.msgBuf) || charTexIdx < 0 ||
+        charTexIdx > (s32)sizeof(msgCtx->font.charTexBuf) || charTexIdx % FONT_CHAR_TEX_SIZE != 0) {
         return false;
     }
     ch = msgCtx->font.msgBuf[msgCtx->msgBufPos];
@@ -87,8 +90,11 @@ static s32 OotfaV3_CheckDecode(MessageContext* msgCtx, s16 decodedPos, s32 charT
     } else if (ch == MESSAGE_COLOR || ch == MESSAGE_SHIFT || ch == MESSAGE_BOX_BREAK_DELAYED ||
                ch == MESSAGE_FADE || ch == MESSAGE_ITEM_ICON || ch == MESSAGE_TEXT_SPEED) {
         extra = 1;
-    } else if (ch == MESSAGE_BACKGROUND) {
-        extra = 3;
+    } else if (ch != 0x03 && ch != MESSAGE_NEWLINE && ch != MESSAGE_END && ch != 0x04 &&
+               ch != 0x08 && ch != 0x09 && ch != 0x0A && ch != 0x0B && ch != 0x0D && ch != 0x1A) {
+        /* All visible glyphs/icons in an active v3 stream are typed records.
+         * Reject unexpected stock text/inserts before their stock DMA handler. */
+        return false;
     }
     if (ch != MESSAGE_NAME) {
         rawExtra = extra;
@@ -119,7 +125,8 @@ static s32 OotfaV3_DecodeEscape(MessageContext* msgCtx, s16 decodedPos, s32 char
     OotfaV3Position* entry;
 
     if (!sOotfaV3Active || decodedPos < 0 || decodedPos >= OOTFA_V3_DECODED ||
-        pos + 6 > sOotfaV3RawLength || pos + 6 > (s32)sizeof(msgCtx->font.msgBuf)) {
+        sOotfaV3PendingRun >= 0 || sOotfaV3RawLength > sizeof(msgCtx->font.msgBuf) ||
+        pos + 6 > sOotfaV3RawLength || pos + 6 > (s32)sizeof(msgCtx->font.msgBuf) || raw[pos] != 0x03) {
         return -1;
     }
     entry = &sOotfaV3Positions[decodedPos];
@@ -128,7 +135,9 @@ static s32 OotfaV3_DecodeEscape(MessageContext* msgCtx, s16 decodedPos, s32 char
         if (glyph >= OOTFA_V3_GLYPH_COUNT || raw[pos + 4] > 240 || raw[pos + 5] > 80) {
             return -1;
         }
-        if (sOotfaV3GlyphInk[glyph][2] > 16 || sOotfaV3GlyphInk[glyph][3] > 16 ||
+        if (sOotfaV3GlyphInk[glyph][0] > sOotfaV3GlyphInk[glyph][2] ||
+            sOotfaV3GlyphInk[glyph][1] > sOotfaV3GlyphInk[glyph][3] ||
+            sOotfaV3GlyphInk[glyph][2] > 16 || sOotfaV3GlyphInk[glyph][3] > 16 ||
             raw[pos + 4] + sOotfaV3GlyphInk[glyph][2] > 240 ||
             raw[pos + 5] + sOotfaV3GlyphInk[glyph][3] > OOTFA_V3_HEIGHT) {
             return -1;
@@ -144,7 +153,8 @@ static s32 OotfaV3_DecodeEscape(MessageContext* msgCtx, s16 decodedPos, s32 char
     if (raw[pos + 1] == OOTFA_V3_ICON) {
         if (raw[pos + 2] < 0x9F || raw[pos + 2] > 0xAB || raw[pos + 3] + 16 > 240 ||
             raw[pos + 4] + 16 > OOTFA_V3_HEIGHT || raw[pos + 5] != 0 || charTexIdx < 0 ||
-            charTexIdx + FONT_CHAR_TEX_SIZE > (s32)sizeof(msgCtx->font.charTexBuf)) {
+            charTexIdx + FONT_CHAR_TEX_SIZE > (s32)sizeof(msgCtx->font.charTexBuf) ||
+            charTexIdx % FONT_CHAR_TEX_SIZE != 0) {
             return -1;
         }
         entry->kind = OOTFA_V3_ICON;
@@ -158,8 +168,9 @@ static s32 OotfaV3_DecodeEscape(MessageContext* msgCtx, s16 decodedPos, s32 char
     if (raw[pos + 1] == OOTFA_V3_DYNAMIC) {
         run = raw[pos + 2];
         if (run >= OOTFA_V3_RUNS || sOotfaV3Runs[run].present || raw[pos + 3] > 240 ||
-            raw[pos + 4] > 80 || raw[pos + 5] == 0 || raw[pos + 3] + raw[pos + 5] > 240 ||
-            pos + 6 >= sOotfaV3RawLength || raw[pos + 6] != MESSAGE_NAME) {
+            raw[pos + 4] + 16 > OOTFA_V3_HEIGHT || raw[pos + 5] == 0 || raw[pos + 3] + raw[pos + 5] > 240 ||
+            pos + 6 >= sOotfaV3RawLength || pos + 6 >= (s32)sizeof(msgCtx->font.msgBuf) ||
+            raw[pos + 6] != MESSAGE_NAME) {
             return -1;
         }
         sOotfaV3Runs[run].present = true;
@@ -191,11 +202,15 @@ static s32 OotfaV3_EndName(MessageContext* msgCtx, s16 endPos) {
     if (!sOotfaV3Active) {
         return true;
     }
-    if (sOotfaV3PendingRun < 0 || endPos < sOotfaV3NameStart || endPos > OOTFA_V3_DECODED ||
+    if (sOotfaV3PendingRun < 0 || sOotfaV3PendingRun >= OOTFA_V3_RUNS || sOotfaV3NameStart < 0 ||
+        endPos < sOotfaV3NameStart || endPos > OOTFA_V3_DECODED ||
         endPos - sOotfaV3NameStart > 8) {
         return false;
     }
     run = &sOotfaV3Runs[sOotfaV3PendingRun];
+    if (!run->present) {
+        return false;
+    }
     for (i = sOotfaV3NameStart; i < endPos; i++) {
         ch = msgCtx->msgBufDecoded[i];
         if (ch < ' ' || ch > '~' || !sOotfaV3NameAllowed[ch - ' ']) {
@@ -207,6 +222,9 @@ static s32 OotfaV3_EndName(MessageContext* msgCtx, s16 endPos) {
         entry->x = width;
         entry->y = run->y;
         bounds = sOotfaV3NameInk[ch - ' '];
+        if (bounds[0] > bounds[2] || bounds[1] > bounds[3] || bounds[2] > 16 || bounds[3] > 16) {
+            return false;
+        }
         if (bounds[2] > bounds[0] && width + bounds[2] > inkRight) {
             inkRight = width + bounds[2];
         }
@@ -270,6 +288,21 @@ static u16 OotfaV3_QuicktextEnd(MessageContext* msgCtx, u16 start) {
     return end;
 }
 
+/* Keep the original draw helper, including its 1px right/down shadow. Colored
+ * ink obeys the 240x64 layout. Shadow may occupy the explicit outer 1px border;
+ * it is not counted as a second character or added to every NAME advance.
+ * The pinned initialization sets R_TEXT_DROP_SHADOW_OFFSET=1. No-shadow boxes
+ * retain their stock behavior. Reject unsupported debug offsets, never crop. */
+static s32 OotfaV3_DrawBounds(MessageContext* msgCtx, s16 x, u8 y, const u8* bounds) {
+    s32 shadow = msgCtx->textBoxType == TEXTBOX_TYPE_NONE_NO_SHADOW ? 0 : R_TEXT_DROP_SHADOW_OFFSET;
+
+    return bounds[0] <= bounds[2] && bounds[1] <= bounds[3] && bounds[2] <= 16 && bounds[3] <= 16 &&
+           shadow >= 0 && shadow <= OOTFA_V3_SHADOW_ALLOWANCE && x >= 0 &&
+           x + bounds[2] <= 240 && y + bounds[3] <= OOTFA_V3_HEIGHT &&
+           x + bounds[2] + shadow <= 240 + OOTFA_V3_SHADOW_ALLOWANCE &&
+           y + bounds[3] + shadow <= OOTFA_V3_HEIGHT + OOTFA_V3_SHADOW_ALLOWANCE;
+}
+
 /* Returns 0 for a stock/control byte, 1 for an atlas/space byte, and 2 for a
  * dynamic nonspace byte which consumed exactly one stock cached texture.
  */
@@ -292,35 +325,49 @@ static s32 OotfaV3_DrawPosition(PlayState* play, s16 pos, u16 charTexIdx, Gfx** 
     }
     entry = &sOotfaV3Positions[pos];
     if (entry->kind == OOTFA_V3_GLYPH) {
+        if (entry->glyph >= OOTFA_V3_GLYPH_COUNT) {
+            sOotfaV3DecodeError = true;
+            return 1;
+        }
         x = OotfaV3_Shift(entry->x, entry->y, -1);
         texture = (u8*)sOotfaV3Atlas + entry->glyph * FONT_CHAR_TEX_SIZE;
         bounds = sOotfaV3GlyphInk[entry->glyph];
     } else if (entry->kind == OOTFA_V3_ICON) {
-        if (charTexIdx + FONT_CHAR_TEX_SIZE > (s32)sizeof(msgCtx->font.charTexBuf)) {
+        if (charTexIdx + FONT_CHAR_TEX_SIZE > (s32)sizeof(msgCtx->font.charTexBuf) ||
+            charTexIdx % FONT_CHAR_TEX_SIZE != 0) {
+            sOotfaV3DecodeError = true;
             return 2;
         }
         x = OotfaV3_Shift(entry->x, entry->y, -1);
         bounds = iconBounds;
         texture = &msgCtx->font.charTexBuf[charTexIdx];
         result = 2;
-    } else {
+    } else if (entry->kind == OOTFA_V3_DYNAMIC) {
         if (msgCtx->msgBufDecoded[pos] == MESSAGE_CHAR_SPACE) {
             return 1;
         }
-        if (charTexIdx + FONT_CHAR_TEX_SIZE > (s32)sizeof(msgCtx->font.charTexBuf)) {
-            return 1;
+        if (entry->run >= OOTFA_V3_RUNS || !sOotfaV3Runs[entry->run].present ||
+            charTexIdx + FONT_CHAR_TEX_SIZE > (s32)sizeof(msgCtx->font.charTexBuf) ||
+            charTexIdx % FONT_CHAR_TEX_SIZE != 0) {
+            sOotfaV3DecodeError = true;
+            return 2; /* Preserve the stock cache sequence even when not drawn. */
         }
         run = &sOotfaV3Runs[entry->run];
         x = OotfaV3_Shift(run->x, run->y, entry->run) + entry->x;
         texture = &msgCtx->font.charTexBuf[charTexIdx];
         result = 2;
-        if (msgCtx->msgBufDecoded[pos] < ' ' || msgCtx->msgBufDecoded[pos] > '~') {
+        if (msgCtx->msgBufDecoded[pos] < ' ' || msgCtx->msgBufDecoded[pos] > '~' ||
+            !sOotfaV3NameAllowed[msgCtx->msgBufDecoded[pos] - ' ']) {
+            sOotfaV3DecodeError = true;
             return result;
         }
         bounds = sOotfaV3NameInk[msgCtx->msgBufDecoded[pos] - ' '];
+    } else {
+        sOotfaV3DecodeError = true;
+        return 1;
     }
-    if (bounds[0] > bounds[2] || bounds[1] > bounds[3] || bounds[2] > 16 || bounds[3] > 16 ||
-        x < 0 || x + bounds[2] > 240 || entry->y + bounds[3] > OOTFA_V3_HEIGHT) {
+    if (!OotfaV3_DrawBounds(msgCtx, x, entry->y, bounds)) {
+        sOotfaV3DecodeError = true;
         return result;
     }
     savedX = msgCtx->textPosX;

@@ -3,7 +3,7 @@
 
 Reconstruction with new provenance, not exact recovery.
 Reads the pinned pristine tree; optionally installs generated files in a separate
-v2 tree. Original ROM, atlas, extracted dialogue and patched game source stay in
+v3 tree. Original ROM, atlas, extracted dialogue and patched game source stay in
 ignored build directories. The v1 and pristine trees are never modified.
 """
 from __future__ import annotations
@@ -164,6 +164,9 @@ def prepare(source_tree: Path, catalog_path: Path, translations: list[Path], out
         raise ValueError('Select nonempty unique message IDs')
     original = _checked(source_tree / "src/code/z_message.c", MESSAGE_SHA)
     extracted = _checked(source_tree / EXTRACTED_PATH, EXTRACTED_SHA)
+    if apply_to is not None:
+        _checked(apply_to / "src/code/z_message.c", MESSAGE_SHA)
+        _checked(apply_to / EXTRACTED_PATH, EXTRACTED_SHA)
     catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
     escape_proof = verify_escape_unused(catalog)
     by_id = {entry["id"]: entry for entry in catalog["entries"]}
@@ -240,7 +243,8 @@ def prepare(source_tree: Path, catalog_path: Path, translations: list[Path], out
                 "escape_proof": escape_proof, "atlas_bytes": len(atlas), "glyph_count": font["glyph_count"],
                 "messages": compiled, "reconstruction": True,
                 "source_provenance": "Reconstructed from saved v2 source and historical v3 artifacts; new hashes",
-                "native_gameplay_verified": False, "stock_name_ink_metrics": "stock-name-metrics.json"}
+                "native_gameplay_verified": False, "stock_name_ink_metrics": "stock-name-metrics.json",
+                "shadow_policy": name_metrics['shadow_policy']}
     (output / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
     if apply_to is not None:
         _checked(apply_to / "src/code/z_message.c", MESSAGE_SHA)

@@ -1,6 +1,6 @@
 {
   "format": "ootfa-checkpoint-v1",
-  "updated_at_utc": "2026-10-28T00:57:13.407696+00:00",
+  "updated_at_utc": "2026-10-30T20:38:21.361812+00:00",
   "goal": "Complete original N64 OoT Persian translation with Vazirmatn and native RTL",
   "complete_translation": false,
   "source_revision": "14759abf9abb4295de142cdc1452998630ea70fb",
@@ -11,7 +11,7 @@
     "in_game_persian_verified": true,
     "all_proof_pages_verified": false
   },
-  "next_step": "از docs/PAUSE_2026-10-28_FA.md ادامه بده: کد و شواهد R01 را بازبینی و native/oot_v3/prepare.py را از source فعلی در مقصد تازه generate کن؛ خروجی قبلی پیش از آخرین guardهاست. سپس R01/R02 و ماتریس کامل E09 را ادامه بده؛ ROM تازه هنوز ساخته نشده است. ZIP عربی محفوظ و فقط فهرست شده؛ پیش از پژوهش تکراری با پچ قبلی مقایسه شود.",
+  "next_step": "اول docs/HANDOFF_MAIN_CHAT_2026-10-30_FA.md را بخوان؛ fixture test_runtime.c را برای textBoxType و TEXTBOX_TYPE_NONE_NO_SHADOW و R_TEXT_DROP_SHADOW_OFFSET تطبیق بده و ماتریس مستقل E09 را اجرا کن. سپس helper تازه native/oot_v3/build.py را review و فقط بعد از passing، در مقصد جدا generate/build/verify کن؛ راهنمای USER_TEST_SAMPLE_FA هنوز کارت build خالی دارد.",
   "artifacts": [
     {
       "path": "private/base-us-10.z64",
@@ -573,6 +573,12 @@
       "private_data_manifest": "private/checkpoints/pause-20261028/manifest.json",
       "source_bundle_receipt": "private/checkpoints/pause-20261028/git-remote-receipt.json",
       "private_data_uploaded": false
+    },
+    "handoff_20261030": {
+      "directory": "private/checkpoints/handoff-20261030",
+      "receipt": "private/checkpoints/handoff-20261030/git-remote-receipt.json",
+      "restored_build_tree_recoverable_from": "private/checkpoints/oot-build-trees.tar.gz",
+      "private_roms_uploaded": false
     }
   },
   "native_v2": {
@@ -1393,7 +1399,7 @@
     "persian_ui_observed": true
   },
   "native_v3": {
-    "status": "reconstructed_source_host_tested_not_rom_validated",
+    "status": "wip_shadow_and_guard_edits_untested_fixture_update_required",
     "compiler": "src/ootfa/stream_v3.py",
     "adapter": "native/oot_v3/",
     "goals": [
@@ -1432,6 +1438,22 @@
       "name_ink_f_t_host_fix": true,
       "E09_gate_passed": false,
       "native_batch_build_helper_missing": true
+    },
+    "work_20261030": {
+      "builder": "native/oot_v3/build.py",
+      "selected_ids": 1319,
+      "ui_labels_planned": 34,
+      "builder_verification": "--help/parser only; full pipeline unrun",
+      "runtime_guard_shadow_edits": "saved; no tests after edit",
+      "fixture_blockers": [
+        "textBoxType",
+        "TEXTBOX_TYPE_NONE_NO_SHADOW",
+        "R_TEXT_DROP_SHADOW_OFFSET"
+      ],
+      "new_generate_run": false,
+      "new_rom_built": false,
+      "test_package_created": false,
+      "guide": "docs/USER_TEST_SAMPLE_FA.md"
     }
   },
   "ui_raqm": {
@@ -1467,7 +1489,7 @@
     "collaboration": "docs/COLLABORATION_FA.md",
     "date_utc": "2026-10-27",
     "authorization": "User requests planning first, then feature-by-feature continuation and durable backups",
-    "milestone": "Paused at user request; R01 source reconstruction saved; native integration/E09/R02 remain",
+    "milestone": "User-requested stop; R02 source restored, v3 sample pipeline saved as untested WIP; fixture fix first",
     "next_task": "R01",
     "main_repository_baseline": "11200b05c45d79be45fc649cc4467deb10ed5931",
     "helper_repository": "Haj-amirreza/ootfa-helper",
@@ -1544,8 +1566,8 @@
     {
       "path": "native/oot_v3/prepare.py",
       "exists": true,
-      "bytes": 15011,
-      "sha256": "db6ba256ed79c9550f84cd4ac2bb8ddc13d9b170216d1d108f36f4f4233dd9f9"
+      "bytes": 15228,
+      "sha256": "194721ea2f8b85efcf8f7f56d28d751ec93d8b9d30974778c71eaa1bbd7546c9"
     },
     {
       "path": "src/ootfa/ui_font_raqm.py",
@@ -1672,13 +1694,13 @@
     "snapshot": "docs/continuation/snapshot.json",
     "guide": "docs/continuation/README_FA.md",
     "active_task": "R01",
-    "updated_at_utc": "2026-10-28T00:57:13.407696+00:00"
+    "updated_at_utc": "2026-10-30T20:38:21.361812+00:00"
   },
   "pause": {
     "requested_by_user": true,
-    "reason": "Approximately3percent weekly quota left; save and stop development now",
-    "guide": "docs/PAUSE_2026-10-28_FA.md",
-    "date_utc": "2026-10-28",
+    "reason": "Stop all work, save/push and transfer to main chat",
+    "date_utc": "2026-10-30",
+    "guide": "docs/HANDOFF_MAIN_CHAT_2026-10-30_FA.md",
     "next_task": "R01"
   },
   "drive_audit": {
@@ -1697,5 +1719,26 @@
     "content": "xdelta only",
     "applied": false,
     "private_manifest": "private/user-supplied-20261028/manifest.json"
+  },
+  "R02": {
+    "status": "restored-and-source-tool-readiness-verified-no-build",
+    "source": "/workspace/zelda/private/builds/restored-20261030/zelda-oot-reference",
+    "v1": "/workspace/zelda/private/builds/restored-20261030/zelda-oot-persian",
+    "revision": "14759abf9abb4295de142cdc1452998630ea70fb",
+    "source_pristine_clean": true,
+    "message_sha256": "3fa1499928a708a90981aeeffc923eaf339bb36fd022ebb4e5ea8a286fecc161",
+    "extracted_sha256": "bb5a6b6beb471669a55e59306c698daf6780f073a5a402f16af5109b468f95ed",
+    "object_files": 2681,
+    "symlinks_verified": 5,
+    "build_run": false,
+    "verification_json_separate": "not-written before user stop; agent results recorded here and in handoff"
+  },
+  "remote_review_20261030": {
+    "zelda_head_before_work": "ce2b863cab25b242b2ad4b23f6191b01bbe5627c",
+    "helper_head": "d03f657a524edcfa711e114a829c90aa1c49872a",
+    "new_remote_commits": false,
+    "helper_python_tests_passed": 16,
+    "helper_node_bps_tests_passed": 8,
+    "real_browser_device_tested": false
   }
 }

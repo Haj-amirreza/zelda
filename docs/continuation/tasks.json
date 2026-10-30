@@ -1,6 +1,6 @@
 {
   "format": "ootfa-continuation-v1",
-  "updated_at_utc": "2026-10-28T00:56:23.681872+00:00",
+  "updated_at_utc": "2026-10-30T20:38:21.235084+00:00",
   "active_task": "R01",
   "last_completed_task": "L10",
   "purpose": "Durable per-stage general and detailed instructions; update after every meaningful substep",
@@ -65,6 +65,7 @@
         "R00"
       ],
       "read_first": [
+        "docs/HANDOFF_MAIN_CHAT_2026-10-30_FA.md",
         "docs/NATIVE_V3_INK_ACCEPTANCE.md"
       ],
       "inputs": [
@@ -77,17 +78,16 @@
         "source بازیابی‌شده با هش manifest برابر باشد یا بازسازی تازه صریحاً ثبت شود"
       ],
       "evidence": [
-        "docs/PAUSE_2026-10-28_FA.md",
-        "docs/DRIVE_ROM_AUDIT_FA.md"
+        "docs/HANDOFF_MAIN_CHAT_2026-10-30_FA.md"
       ],
-      "last_detail": "جست‌وجوی source تاریخی تمام شد؛ RAQM و compiler/native v3 با منشأ بازسازی تازه و تست‌های sourceدار محفوظ‌اند. ۳۴ بافت برابر مرجع و fit۱۳۱۹/۱۷۰۶ است؛ یکپارچه‌سازی native و helper batch build باقی است. کاربر درخواست توقف و ذخیره داد.",
-      "next_action": "از docs/PAUSE_2026-10-28_FA.md ادامه بده: کد و شواهد R01 را بازبینی و native/oot_v3/prepare.py را از source فعلی در مقصد تازه generate کن؛ خروجی قبلی پیش از آخرین guardهاست. سپس R01/R02 و ماتریس کامل E09 را ادامه بده؛ ROM تازه هنوز ساخته نشده است. ZIP عربی محفوظ و فقط فهرست شده؛ پیش از پژوهش تکراری با پچ قبلی مقایسه شود.",
-      "reviewed_at_utc": "2026-10-28T00:56:23.681872+00:00"
+      "last_detail": "توقف صریح کاربر برای انتقال به چت اصلی. helper build۱۳۱۹+۳۴ و ID list ذخیره‌اند؛ R02 آماده است. WIP guard/سایه پس از ویرایش آزمون نشده و fixture C برای فیلد/ماکروهای تازه آماده نیست؛ هیچ نمونهٔ جدید ساخته نشده.",
+      "next_action": "اول docs/HANDOFF_MAIN_CHAT_2026-10-30_FA.md را بخوان؛ fixture test_runtime.c را برای textBoxType و TEXTBOX_TYPE_NONE_NO_SHADOW و R_TEXT_DROP_SHADOW_OFFSET تطبیق بده و ماتریس مستقل E09 را اجرا کن. سپس helper تازه native/oot_v3/build.py را review و فقط بعد از passing، در مقصد جدا generate/build/verify کن؛ راهنمای USER_TEST_SAMPLE_FA هنوز کارت build خالی دارد.",
+      "reviewed_at_utc": "2026-10-30T20:38:21.235084+00:00"
     },
     {
       "id": "R02",
       "title": "آماده‌سازی درخت build ماندگار",
-      "status": "planned",
+      "status": "completed",
       "runbook": "docs/continuation/00_RECOVERY_FA.md",
       "depends_on": [
         "R00"
@@ -104,10 +104,12 @@
       "validation": [
         "هش اصل و source ثابت بماند؛ درخت‌ها واقعاً قابل‌استفاده باشند"
       ],
-      "evidence": [],
-      "last_detail": "چهار درخت tmp غایب‌اند؛ درخت‌های UI در private/builds موجود و آرشیو قدیمی اعتبارسنجی شده است؛ restore تازه انجام نشده.",
-      "next_action": "آرشیو را verify و فقط در مقصدی که هر دو درختش غایب است restore کنید؛ مسیرهای generator را پیش از build تطبیق دهید.",
-      "reviewed_at_utc": "2026-10-27T20:19:38.320325+00:00"
+      "evidence": [
+        "docs/HANDOFF_MAIN_CHAT_2026-10-30_FA.md"
+      ],
+      "last_detail": "پایه و v1 به private/builds/restored-20261030 بازگردانی و hash/revision/ابزار بررسی شدند؛ make اجرا نشد.",
+      "next_action": "برای build تازه از pristine ماندگار استفاده و آن را فقط read-only نگه دارید؛ قبل از generate ابتدا WIP E09 و fixture C رفع شود.",
+      "reviewed_at_utc": "2026-10-30T20:38:21.235084+00:00"
     },
     {
       "id": "R03",
@@ -260,9 +262,9 @@
         "oracle پیکسل I4؛ j در دو سوی NAME/آیکون و f/T در نام کوتاه؛ Python/C و سپس ROM"
       ],
       "evidence": [],
-      "last_detail": "NAME stock از اصلUSA/DMA21 سنجیده و f/T overhang در runtime تازه لحاظ شد؛ هشت تست native و C99/ASan/UBSan گذشت. ماتریس کامل، shadow و مشاهدهٔ۴MB باقی است؛ gate باز است.",
-      "next_action": "پس از R01، سنجهٔ pen و ink را جدا کنید و ماتریس NATIVE_V3_INK_ACCEPTANCE را قبل از هر ROM تازه به تست و پیاده‌سازی تبدیل کنید.",
-      "reviewed_at_utc": "2026-10-28T00:56:23.681872+00:00"
+      "last_detail": "guard و سیاست shadow1px به شکل WIP ذخیره شد؛ پس از ویرایش تست اجرا نشده. fixture C به سه مورد جدید نیاز دارد و gate باز است.",
+      "next_action": "fixture و ماتریس NAME/آیکون/سایه را مطابق سند انتقال کامل کن؛ C فعلی را passed فرض نکن و تا تأیید به build نرو.",
+      "reviewed_at_utc": "2026-10-30T20:38:21.235084+00:00"
     },
     {
       "id": "E10",
