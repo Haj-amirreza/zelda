@@ -54,6 +54,17 @@ class PrepareTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "hash mismatch"):
                 prepare._checked(path, prepare.MESSAGE_SHA)
 
+    def test_source_symlink_refuses_even_when_bytes_match(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            original, link = root / 'original.c', root / 'linked.c'
+            original.write_text('protected source')
+            link.symlink_to(original)
+            digest = hashlib.sha256(original.read_bytes()).hexdigest()
+            with self.assertRaisesRegex(ValueError, 'symlink'):
+                prepare._checked(link, digest)
+            self.assertEqual(original.read_text(), 'protected source')
+
     def test_pinned_stock_source_edit_is_local_and_has_typed_quicktext(self):
         source_path = HERE.parents[1] / 'private/v3-incomplete-before-ink-fix/oot-v3/src/code/z_message.c'
         if not source_path.exists():

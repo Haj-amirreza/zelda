@@ -32,7 +32,7 @@ typedef int Gfx;
 #define MESSAGE_CHAR_SPACE 0x20
 #define MESSAGE_SPACE_WIDTH 6
 #define MSGMODE_TEXT_DISPLAYING 6
-#define OOTFA_V3_GLYPH_COUNT 3
+#define TEXTBOX_TYPE_NONE_NO_SHADOW 5
 
 typedef struct {
     u8 charTexBuf[120 * FONT_CHAR_TEX_SIZE];
@@ -46,6 +46,7 @@ typedef struct {
     u16 decodedTextLen;
     u16 textDrawPos;
     u16 msgMode;
+    u8 textBoxType;
     s16 textPosX;
     s16 textPosY;
 } MessageContext;
@@ -54,20 +55,30 @@ static struct { int language; } gSaveContext;
 static int sTextIsCredits;
 static s16 testScale;
 static s16 testBoxY;
+static s16 testShadowOffset = 1;
 #define R_TEXT_CHAR_SCALE testScale
 #define R_TEXTBOX_Y testBoxY
+#define R_TEXT_DROP_SHADOW_OFFSET testShadowOffset
+#ifdef OOTFA_V3_PIXEL_FIXTURE
+#include OOTFA_V3_PIXEL_FIXTURE
+#else
+#define OOTFA_V3_GLYPH_COUNT 3
+#define OOTFA_V3_STOCK_CELL_COUNT 144
 static float sFontWidths[144];
-static const struct { u16 textId; u16 rawLength; } sOotfaV3Messages[] = {{0x1095, 412}};
-static const u64 sOotfaV3Atlas[3 * 16] = {0};
-static const u8 sOotfaV3GlyphInk[3][4] = {{0,0,16,16},{0,0,16,16},{0,0,8,16}};
-static const u8 sOotfaV3NameInk[95][4] = {
-    ['W'-' '] = {0,0,14,16}, ['A'-' '] = {0,0,12,16},
-    ['f'-' '] = {0,0,8,16}, ['T'-' '] = {0,0,10,16}
+static u8 sOotfaV3Atlas[3 * 128];
+static u8 sOotfaV3GlyphInk[3][4] = {{0,2,3,14},{0,1,5,11},{1,2,8,11}};
+static u8 sOotfaV3NameInk[95][4];
+static u8 sOotfaV3NameAllowed[95];
+static u8 sOotfaV3StockPixels[144 * 128];
+#endif
+static const struct { u16 textId; u16 rawLength; } sOotfaV3Messages[] = {
+    {0x1095, 412}, {0x1097, 0}, {0x1098, 1281}
 };
-static const u8 sOotfaV3NameAllowed[95] = {['W'-' ']=1,['A'-' ']=1,['f'-' ']=1,['T'-' ']=1,[0]=1};
 static s32 loadedCode;
 static void Font_LoadChar(Font* font, u8 code, s32 pos) {
     assert(pos >= 0 && pos +128 <= (s32)sizeof(font->charTexBuf));
+    assert(code < OOTFA_V3_STOCK_CELL_COUNT);
+    memcpy(font->charTexBuf + pos, sOotfaV3StockPixels + code * 128, 128);
     loadedCode = code;
 }
 static void* drawnTexture;
@@ -75,6 +86,9 @@ static s16 drawnX;
 static s16 drawnY;
 static int drawnScale;
 static int drawCalls;
+static int coloredLeft;
+static int coloredRight;
+static int shadowRight;
 
 static void Message_DrawTextChar(PlayState* play, void* texture, Gfx** gfx) {
     (void)gfx;
@@ -83,11 +97,39 @@ static void Message_DrawTextChar(PlayState* play, void* texture, Gfx** gfx) {
     drawnY = play->msgCtx.textPosY;
     drawnScale = R_TEXT_CHAR_SCALE;
     drawCalls++;
+    /* Independent draw oracle: inspect both I4 nibbles actually handed to
+     * the stock draw helper. No generated bbox or runtime shrink formula is
+     * used here. Coordinates are half-open colored-ink extents. */
+    {
+        const u8* pixels = texture;
+        int x;
+        int y;
+        int shadow = play->msgCtx.textBoxType == TEXTBOX_TYPE_NONE_NO_SHADOW ? 0 : testShadowOffset;
+        coloredLeft = 32767;
+        coloredRight = -32767;
+        shadowRight = -32767;
+        for (y = 0; y < 16; y++) {
+            for (x = 0; x < 16; x++) {
+                u8 byte = pixels[(y * 16 + x) / 2];
+                if ((x & 1) ? (byte & 15) : (byte >> 4)) {
+                    int actualX = drawnX + x;
+                    int actualY = drawnY + y;
+                    assert(actualX >= 40 && actualX < 280);
+                    assert(actualY >= testBoxY + 8 && actualY < testBoxY + 8 + 64);
+                    assert(actualX + shadow >= 40 && actualX + shadow < 281);
+                    assert(actualY + shadow >= testBoxY + 8 && actualY + shadow < testBoxY + 8 + 65);
+                    if (actualX < coloredLeft) coloredLeft = actualX;
+                    if (actualX + 1 > coloredRight) coloredRight = actualX + 1;
+                    if (actualX + 1 + shadow > shadowRight) shadowRight = actualX + 1 + shadow;
+                }
+            }
+        }
+    }
 }
 
 #include "ootfa_v3_runtime.inc"
 
-int main(void) {
+static void legacy_checks(void) {
     PlayState play;
     MessageContext* msg = &play.msgCtx;
     Gfx* gfx = NULL;
@@ -237,6 +279,415 @@ int main(void) {
     sTextIsCredits = true;
     OotfaV3_BeginDecode(&play);
     assert(!sOotfaV3Active);
-    puts("native v3 exact runtime checks passed");
+    puts("native v3 original protocol checks passed");
+}
+
+/* Synthetic fixtures keep the C-only smoke test portable. The separate
+ * test_runtime_pixels.py runner replaces these with actual pinned ROM pixels
+ * and a freshly rendered Vazirmatn atlas; its evidence is labeled separately. */
+static void initialize_fixture(void) {
+#ifndef OOTFA_V3_REAL_PIXELS
+    const char* allowed = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz.- ";
+    int i;
+    int x;
+    int y;
+    for (i = 0; allowed[i]; i++) {
+        int index = allowed[i] - ' ';
+        sOotfaV3NameAllowed[index] = 1;
+        sFontWidths[index] = 8;
+        if (allowed[i] != ' ') {
+            sOotfaV3NameInk[index][2] = 8;
+            sOotfaV3NameInk[index][3] = 13;
+        }
+    }
+    sFontWidths['W'-' '] = 15;
+    sFontWidths['A'-' '] = 12;
+    sFontWidths['K'-' '] = 10;
+    sFontWidths['B'-' '] = 9;
+    sFontWidths['f'-' '] = 6;
+    sFontWidths['T'-' '] = 9;
+    sOotfaV3NameInk['W'-' '][0] = 1;
+    sOotfaV3NameInk['W'-' '][2] = 14;
+    sOotfaV3NameInk['A'-' '][0] = 1;
+    sOotfaV3NameInk['A'-' '][2] = 12;
+    sOotfaV3NameInk['K'-' '][2] = 10;
+    sOotfaV3NameInk['B'-' '][2] = 9;
+    sOotfaV3NameInk['f'-' '][2] = 8;
+    sOotfaV3NameInk['T'-' '][2] = 10;
+    for (i = 0; i < 95; i++) {
+        for (y = sOotfaV3NameInk[i][1]; y < sOotfaV3NameInk[i][3]; y++) {
+            for (x = sOotfaV3NameInk[i][0]; x < sOotfaV3NameInk[i][2]; x++) {
+                sOotfaV3StockPixels[i * 128 + (y * 16 + x) / 2] |= (x & 1) ? 15 : 240;
+            }
+        }
+    }
+    for (i = 0; i < 3; i++) {
+        for (y = sOotfaV3GlyphInk[i][1]; y < sOotfaV3GlyphInk[i][3]; y++) {
+            for (x = sOotfaV3GlyphInk[i][0]; x < sOotfaV3GlyphInk[i][2]; x++) {
+                sOotfaV3Atlas[i * 128 + (y * 16 + x) / 2] |= (x & 1) ? 15 : 240;
+            }
+        }
+    }
+    memset(sOotfaV3StockPixels + (0x9F - ' ') * 128, 255, (0xAA - 0x9F + 1) * 128);
+#endif
+}
+
+static void fresh_play(PlayState* play) {
+    memset(play, 0, sizeof(*play));
+    play->msgCtx.textId = 0x1095;
+    play->msgCtx.textPosX = 65;
+    play->msgCtx.textPosY = 90;
+    gSaveContext.language = LANGUAGE_ENG;
+    sTextIsCredits = false;
+    testScale = 75;
+    testBoxY = 40;
+    testShadowOffset = 1;
+    OotfaV3_BeginDecode(play);
+    assert(sOotfaV3Active);
+}
+
+/* Test oracle deliberately recomputes occupied width from actual pixel bytes,
+ * rather than generated metadata or OotfaV3_EndName's bbox table. */
+static int reference_occupied(const char* text) {
+    int pen = 0;
+    int farthest = 0;
+    int i;
+    for (i = 0; text[i]; i++) {
+        int x;
+        int y;
+        const u8* texture = sOotfaV3StockPixels + (text[i] - ' ') * 128;
+        for (y = 0; y < 16; y++) {
+            for (x = 0; x < 16; x++) {
+                u8 byte = texture[(y * 16 + x) / 2];
+                if (((x & 1) ? (byte & 15) : (byte >> 4)) && pen + x + 1 > farthest) {
+                    farthest = pen + x + 1;
+                }
+            }
+        }
+        pen += text[i] == ' ' ? MESSAGE_SPACE_WIDTH : (int)sFontWidths[text[i] - ' '];
+    }
+    return pen > farthest ? pen : farthest;
+}
+
+/* Emulate only the unchanged stock NAME output contract: decoded ASCII and
+ * one loaded stock texture per nonspace. The v3 include itself is tested. */
+static int decode_name(PlayState* play, const char* text, u8 run, u8 x, u8 y,
+                       u8 reserve, int decodedStart, int cacheStart) {
+    MessageContext* msg = &play->msgCtx;
+    u8 anchor[] = {3, 2, 0, 0, 0, 0, MESSAGE_NAME, MESSAGE_END};
+    int i;
+    int cache = cacheStart;
+    size_t length = strlen(text);
+    assert(length >= 1 && length <= 8);
+    anchor[2] = run;
+    anchor[3] = x;
+    anchor[4] = y;
+    anchor[5] = reserve;
+    msg->msgBufPos = 0;
+    memcpy(msg->font.msgBuf, anchor, sizeof(anchor));
+    assert(OotfaV3_DecodeEscape(msg, (s16)decodedStart, cacheStart) == 2);
+    assert(OotfaV3_CheckDecode(msg, (s16)decodedStart, cacheStart));
+    for (i = 0; i < (int)length; i++) {
+        msg->msgBufDecoded[decodedStart + i] = (u8)text[i];
+        if (text[i] != ' ') {
+            Font_LoadChar(&msg->font, (u8)(text[i] - ' '), cache);
+            cache += FONT_CHAR_TEX_SIZE;
+        }
+    }
+    assert(OotfaV3_EndName(msg, (s16)(decodedStart + length)));
+    assert(sOotfaV3Runs[run].actual == reference_occupied(text));
+    return cache;
+}
+
+static void draw_name(PlayState* play, const char* text, int decodedStart,
+                      int cacheStart, int minimum, int maximum) {
+    MessageContext* msg = &play->msgCtx;
+    Gfx* gfx = NULL;
+    int cache = cacheStart;
+    int i;
+    for (i = 0; text[i]; i++) {
+        int before = drawCalls;
+        int result = OotfaV3_DrawPosition(play, (s16)(decodedStart + i), (u16)cache, &gfx);
+        if (text[i] == ' ') {
+            assert(result == 1 && drawCalls == before);
+        } else {
+            assert(result == 2 && drawCalls == before + 1);
+            assert(drawnTexture == msg->font.charTexBuf + cache);
+            assert(coloredLeft >= minimum && coloredRight <= maximum);
+            assert(shadowRight <= maximum + 1);
+            cache += FONT_CHAR_TEX_SIZE;
+        }
+    }
+    assert(!sOotfaV3DecodeError);
+    assert(msg->textPosX == 65 && msg->textPosY == 90 && testScale == 75);
+}
+
+static void set_glyph(int pos, int glyph, int x, int y) {
+    sOotfaV3Positions[pos].kind = OOTFA_V3_GLYPH;
+    sOotfaV3Positions[pos].glyph = (u16)glyph;
+    sOotfaV3Positions[pos].x = (u8)x;
+    sOotfaV3Positions[pos].y = (u8)y;
+}
+
+static void name_ink_matrix(void) {
+    const char* names[] = {"f", "T", "Wf", "WT", "fffffffT", "WWWWWWWW", "K", "A B", "K ", "        "};
+    PlayState play;
+    Gfx* gfx = NULL;
+    size_t caseIndex;
+    int character;
+    int singleCharacters = 0;
+    for (caseIndex = 0; caseIndex < ARRAY_COUNT(names); caseIndex++) {
+        int leftRight;
+        int rightLeft;
+        const char* name = names[caseIndex];
+        fresh_play(&play);
+        decode_name(&play, name, 0, 40, 0, 120, 1, 0);
+        /* These texture origins include j's negative bearing relative to
+         * the pen. Colored ink has a 2px gap; shadow has a separate 1px rim. */
+        set_glyph(0, 0, 35, 0);
+        set_glyph(12, 0, 162, 0);
+        assert(OotfaV3_DrawPosition(&play, 0, 0, &gfx) == 1);
+        leftRight = coloredRight;
+        assert(leftRight <= 40 + OotfaV3_Shift(40, 0, 0) - 2);
+        draw_name(&play, name, 1, 0, 40 + OotfaV3_Shift(40, 0, 0), 200);
+        assert(OotfaV3_DrawPosition(&play, 12, 0, &gfx) == 1);
+        rightLeft = coloredLeft;
+        assert(rightLeft >= 202);
+        assert(rightLeft - 200 >= 2);
+        assert(!sOotfaV3DecodeError);
+
+        /* Right edge: f/T overhang is part of shrink, so colored ink fits
+         * exactly inside the 240px layout and shadow in the explicit border. */
+        fresh_play(&play);
+        decode_name(&play, name, 0, 120, 0, 120, 0, 0);
+        draw_name(&play, name, 0, 0, 160, 280);
+    }
+    for (character = ' '; character <= '~'; character++) {
+        if (sOotfaV3NameAllowed[character - ' ']) {
+            char name[2] = {(char)character, 0};
+            fresh_play(&play);
+            decode_name(&play, name, 0, 120, 0, 120, 0, 0);
+            draw_name(&play, name, 0, 0, 160, 280);
+            singleCharacters++;
+        }
+    }
+    assert(singleCharacters == 65);
+    assert(reference_occupied("f") == 8);
+    assert(reference_occupied("T") == 10);
+    assert(reference_occupied("WWWWWWWW") == 120);
+    printf("NAME matrix: %lu strings on both j sides/right edge; %d allowed single characters\n",
+           (unsigned long)ARRAY_COUNT(names), singleCharacters);
+}
+
+static void multiple_names_and_icons(void) {
+    PlayState play;
+    Gfx* gfx = NULL;
+    u8 icon[] = {3, 3, 0x9F, 200, 0, 0};
+    int leftRight;
+    int code;
+    fresh_play(&play);
+    /* Logical run0 is visually right of run1; both are decoded before draw.
+     * A glyph logically earlier than both still receives both adjustments. */
+    decode_name(&play, "T", 0, 120, 0, 60, 1, 0);
+    decode_name(&play, "f", 1, 20, 0, 60, 5, 128);
+    play.msgCtx.msgBufDecoded[2] = MESSAGE_COLOR;
+    play.msgCtx.msgBufDecoded[3] = 0x41;
+    set_glyph(0, 0, 15, 0);
+    set_glyph(8, 0, 182, 0);
+    assert(OotfaV3_Shift(15, 0, -1) == 117);
+    assert(OotfaV3_Shift(20, 0, 1) == 122);
+    assert(OotfaV3_Shift(120, 0, 0) == 170);
+    assert(OotfaV3_Shift(182, 0, -1) == 182);
+    assert(OotfaV3_DrawPosition(&play, 0, 0, &gfx) == 1);
+    leftRight = coloredRight;
+    assert(leftRight <= 160);
+    draw_name(&play, "T", 1, 0, 210, 220);
+    assert(OotfaV3_DrawPosition(&play, 2, 128, &gfx) == 0);
+    assert(play.msgCtx.msgBufDecoded[2] == MESSAGE_COLOR && play.msgCtx.msgBufDecoded[3] == 0x41);
+    draw_name(&play, "f", 5, 128, 162, 170);
+    assert(OotfaV3_DrawPosition(&play, 8, 0, &gfx) == 1);
+    assert(coloredLeft >= 222);
+    /* A second draw must produce the same coordinates, not shrink again. */
+    draw_name(&play, "T", 1, 0, 210, 220);
+    draw_name(&play, "f", 5, 128, 162, 170);
+
+    for (code = 0x9F; code <= 0xAA; code++) {
+        fresh_play(&play);
+        icon[2] = (u8)code;
+        memcpy(play.msgCtx.font.msgBuf, icon, sizeof(icon));
+        assert(OotfaV3_DecodeEscape(&play.msgCtx, 1, 119 * 128) == 3);
+        assert(loadedCode == code - ' ' && play.msgCtx.msgBufDecoded[1] == code);
+        set_glyph(0, 0, 195, 0);
+        set_glyph(2, 0, 218, 0);
+        assert(OotfaV3_DrawPosition(&play, 0, 0, &gfx) == 1);
+        assert(coloredRight <= 238);
+        assert(OotfaV3_DrawPosition(&play, 1, 119 * 128, &gfx) == 2);
+        assert(drawnTexture == play.msgCtx.font.charTexBuf + 119 * 128);
+        assert(coloredLeft >= 240 && coloredLeft < coloredRight && coloredRight <= 256);
+        assert(OotfaV3_DrawPosition(&play, 2, 0, &gfx) == 1);
+        assert(coloredLeft >= 258);
+        assert(!sOotfaV3DecodeError);
+    }
+    puts("Multiple NAME transforms and all 12 stock icon/j cache cases passed");
+}
+
+static void shadow_and_edge_matrix(void) {
+    PlayState play;
+    Gfx* gfx = NULL;
+    int before;
+    int shadow;
+    for (shadow = 0; shadow <= 1; shadow++) {
+        fresh_play(&play);
+        play.msgCtx.textBoxType = shadow ? 0 : TEXTBOX_TYPE_NONE_NO_SHADOW;
+        set_glyph(0, 2, 232, 53);
+        before = drawCalls;
+        assert(OotfaV3_DrawPosition(&play, 0, 0, &gfx) == 1);
+        assert(drawCalls == before + 1 && coloredRight == 280);
+        assert(shadowRight == 280 + shadow);
+        set_glyph(0, 2, 233, 53);
+        assert(OotfaV3_DrawPosition(&play, 0, 0, &gfx) == 1);
+        assert(drawCalls == before + 1 && sOotfaV3DecodeError);
+        fresh_play(&play);
+        set_glyph(0, 2, 232, 54);
+        before = drawCalls;
+        OotfaV3_DrawPosition(&play, 0, 0, &gfx);
+        assert(drawCalls == before && sOotfaV3DecodeError);
+    }
+    fresh_play(&play);
+    set_glyph(0, 0, 0, 0);
+    OotfaV3_DrawPosition(&play, 0, 0, &gfx);
+    assert(coloredLeft == 40 && !sOotfaV3DecodeError);
+    fresh_play(&play);
+    set_glyph(0, 2, 0, 0);
+    before = drawCalls;
+    testShadowOffset = 2;
+    OotfaV3_DrawPosition(&play, 0, 0, &gfx);
+    assert(drawCalls == before && sOotfaV3DecodeError);
+    play.msgCtx.textBoxType = TEXTBOX_TYPE_NONE_NO_SHADOW;
+    sOotfaV3DecodeError = false;
+    OotfaV3_DrawPosition(&play, 0, 0, &gfx);
+    assert(drawCalls == before + 1 && !sOotfaV3DecodeError);
+    play.msgCtx.textBoxType = 0;
+    testShadowOffset = -1;
+    OotfaV3_DrawPosition(&play, 0, 0, &gfx);
+    assert(drawCalls == before + 1 && sOotfaV3DecodeError);
+    testShadowOffset = 1;
+    puts("Colored ink and separate stock shadow edge matrix passed");
+}
+
+static void malformed_and_cache_matrix(void) {
+    PlayState play;
+    MessageContext* msg = &play.msgCtx;
+    Gfx* gfx = NULL;
+    const u8 glyph[] = {3, 1, 0, 0, 10, 0};
+    const u8 icon[] = {3, 3, 0x9F, 200, 0, 0};
+    const u8 anchor[] = {3, 2, 0, 20, 0, 120, MESSAGE_NAME, MESSAGE_END};
+    u8 savedBounds[4];
+    int i;
+    int before;
+    fresh_play(&play);
+    for (i = 0; i < 6; i++) {
+        static const u8 invalid[] = {4, 4, 1, 3, 255, 81};
+        memcpy(msg->font.msgBuf, glyph, sizeof(glyph));
+        msg->font.msgBuf[i] = invalid[i];
+        msg->msgBufPos = 0;
+        assert(OotfaV3_DecodeEscape(msg, 0, 0) == -1);
+    }
+    memcpy(msg->font.msgBuf + 407, glyph, sizeof(glyph));
+    msg->msgBufPos = 407;
+    assert(OotfaV3_DecodeEscape(msg, 0, 0) == -1);
+    msg->msgBufPos = 0;
+    memcpy(msg->font.msgBuf, glyph, sizeof(glyph));
+    memcpy(savedBounds, sOotfaV3GlyphInk[0], sizeof(savedBounds));
+    sOotfaV3GlyphInk[0][0] = 4;
+    assert(OotfaV3_DecodeEscape(msg, 0, 0) == -1);
+    memcpy(sOotfaV3GlyphInk[0], savedBounds, sizeof(savedBounds));
+    sOotfaV3GlyphInk[0][2] = 17;
+    assert(OotfaV3_DecodeEscape(msg, 0, 0) == -1);
+    memcpy(sOotfaV3GlyphInk[0], savedBounds, sizeof(savedBounds));
+    memcpy(msg->font.msgBuf, icon, sizeof(icon));
+    assert(OotfaV3_DecodeEscape(msg, 0, -128) == -1);
+    assert(OotfaV3_DecodeEscape(msg, 0, 1) == -1);
+    assert(OotfaV3_DecodeEscape(msg, 0, 120 * 128) == -1);
+    msg->font.msgBuf[2] = 0x9E;
+    assert(OotfaV3_DecodeEscape(msg, 0, 0) == -1);
+    msg->font.msgBuf[2] = 0xAB; /* The pinned font has only139 cells: index139 is outside it. */
+    loadedCode = -1;
+    assert(OotfaV3_DecodeEscape(msg, 0, 0) == -1);
+    assert(loadedCode == -1);
+    msg->font.msgBuf[2] = 0xAC;
+    assert(OotfaV3_DecodeEscape(msg, 0, 0) == -1);
+    memcpy(msg->font.msgBuf, icon, sizeof(icon));
+    assert(OotfaV3_DecodeEscape(msg, 0, 119 * 128) == 3);
+    before = drawCalls;
+    assert(OotfaV3_DrawPosition(&play, 0, 119 * 128, &gfx) == 2);
+    assert(drawCalls == before + 1);
+    assert(OotfaV3_DrawPosition(&play, 0, 120 * 128, &gfx) == 2);
+    assert(OotfaV3_DrawPosition(&play, 0, 129, &gfx) == 2);
+    assert(drawCalls == before + 1);
+
+    fresh_play(&play);
+    memcpy(msg->font.msgBuf, anchor, sizeof(anchor));
+    msg->font.msgBuf[2] = 8;
+    assert(OotfaV3_DecodeEscape(msg, 0, 0) == -1);
+    memcpy(msg->font.msgBuf, anchor, sizeof(anchor));
+    msg->font.msgBuf[5] = 0;
+    assert(OotfaV3_DecodeEscape(msg, 0, 0) == -1);
+    memcpy(msg->font.msgBuf, anchor, sizeof(anchor));
+    msg->font.msgBuf[3] = 121;
+    assert(OotfaV3_DecodeEscape(msg, 0, 0) == -1);
+    memcpy(msg->font.msgBuf, anchor, sizeof(anchor));
+    msg->font.msgBuf[6] = 'A';
+    assert(OotfaV3_DecodeEscape(msg, 0, 0) == -1);
+    memcpy(msg->font.msgBuf, anchor, sizeof(anchor));
+    assert(OotfaV3_DecodeEscape(msg, 0, 112 * 128) == 2);
+    assert(OotfaV3_CheckDecode(msg, 0, 112 * 128));
+    assert(!OotfaV3_CheckDecode(msg, 0, 113 * 128));
+    assert(!OotfaV3_CheckDecode(msg, 0, -1));
+    assert(!OotfaV3_CheckDecode(msg, 0, 1));
+    msg->font.msgBuf[6] = 'A';
+    assert(!OotfaV3_CheckDecode(msg, 0, 0));
+    msg->font.msgBuf[6] = MESSAGE_NAME;
+    memset(msg->msgBufDecoded, 'W', 9);
+    assert(!OotfaV3_EndName(msg, 9));
+    assert(!OotfaV3_EndName(msg, -1));
+    msg->msgBufDecoded[0] = '?';
+    assert(!OotfaV3_EndName(msg, 1));
+    msg->msgBufDecoded[0] = 'f';
+    sOotfaV3Runs[0].reserved = 7;
+    assert(!OotfaV3_EndName(msg, 1));
+    sOotfaV3Runs[0].reserved = 120;
+    assert(OotfaV3_EndName(msg, 1));
+    msg->msgBufPos = 0;
+    assert(OotfaV3_DecodeEscape(msg, 1, 128) == -1);
+
+    fresh_play(&play);
+    msg->font.msgBuf[0] = 'A';
+    assert(!OotfaV3_CheckDecode(msg, 0, 0));
+    assert(!OotfaV3_CheckDecode(msg, -1, 0));
+    assert(!OotfaV3_CheckDecode(msg, 200, 0));
+    assert(OotfaV3_DrawPosition(&play, -1, 0, &gfx) == 0);
+    assert(OotfaV3_DrawPosition(&play, 200, 0, &gfx) == 0);
+    msg->textId = 0x1097;
+    OotfaV3_BeginDecode(&play);
+    assert(sOotfaV3Active && !OotfaV3_CheckDecode(msg, 0, 0));
+    msg->textId = 0x1098;
+    OotfaV3_BeginDecode(&play);
+    assert(sOotfaV3Active && !OotfaV3_CheckDecode(msg, 0, 0));
+    puts("Malformed descriptors, metadata, NAME length, raw/cache/decoded guards passed");
+}
+
+int main(void) {
+    initialize_fixture();
+    legacy_checks();
+    name_ink_matrix();
+    multiple_names_and_icons();
+    shadow_and_edge_matrix();
+    malformed_and_cache_matrix();
+#ifdef OOTFA_V3_REAL_PIXELS
+    puts("native v3 exact runtime REAL ROM/Vazirmatn pixel matrix passed");
+#else
+    puts("native v3 exact runtime synthetic portable matrix passed; real pixels not asserted");
+#endif
     return 0;
 }

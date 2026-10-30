@@ -1,5 +1,9 @@
 # دستورکار ادامهٔ موتور بومی فارسی — E09 و E10 تا E15
 
+> ادامهٔ چت اصلی: fixture و آزمون پیکسل واقعی C/ASan/UBSan تکمیل و پاس شدند؛ [گزارش نمونه](../SAMPLE_20261030_BUILD_FA.md). R01 کامل و E09 فعال است. قبل از build طولانی source و checkpoint حفظ شود؛ سپس pipeline مرحله‌ای `native/oot_v3/build.py` از generate ادامه یابد. E09 داخل بازی هنوز پذیرفته نیست.
+
+فرمان آزمون پیکسل واقعی (دارایی خصوصی آمریکا لازم است): `.venv/bin/python -m unittest discover -s native/oot_v3 -p 'test_runtime_pixels.py' -v`. آزمون‌های عمومی C بدون دارایی نیز با `cc -std=c99 -Wall -Wextra -Werror -pedantic native/oot_v3/test_runtime.c -o /tmp/ootfa-v3-runtime-check` و اجرای خروجی در دسترس‌اند. دستور ناموجودِ تاریخی پایین سند اکنون با این entrypoint جایگزین شده است.
+
 > آخرین وضعیت ۳۰ اکتبر: [تحویل به چت اصلی](../HANDOFF_MAIN_CHAT_2026-10-30_FA.md). source R02 آماده و WIP سایه/guard ذخیره شده، ولی fixture C و آزمون‌ها هنوز تکمیل نیستند؛ قبل از generate آن را رفع کنید.
 
 > به‌روزرسانی ۲۸ اکتبر: sourceهای تازه با provenance بازسازی ذخیره شده‌اند؛ شرح source غایب در بخش‌های قدیمی، خط مبنای تاریخی است. وضعیت و اقدام دقیق فعلی در [سند توقف](../PAUSE_2026-10-28_FA.md) است. هیچ ROM تازه یا پذیرش کامل E09/R03 وجود ندارد.

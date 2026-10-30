@@ -31,6 +31,9 @@ from .text import normalize_persian, visual_glyphs
 
 STOCK_ICON = 0x03
 STOCK_ICON_WIDTH = 16
+# The pinned USA1.0 DMA21 contains cells through CONTROL_PAD (0xAA).
+# D_PAD (0xAB) is a codec name but has no stock texture and is unused here.
+STOCK_ICON_MAX = 0xAA
 ITEM_QUEST_THRESHOLD = 0x66
 ITEM_GAP = 4
 FORMAT = "ootfa-message-stream-v3"
@@ -50,7 +53,7 @@ def _descriptor(record: dict) -> bytes:
         return bytes((ESCAPE, GLYPH, index >> 8, index & 255, x, y))
     if kind == "stock_icon":
         _bounded(x, 0, 240 - STOCK_ICON_WIDTH, "stock icon x")
-        code = _bounded(record.get("stock_code"), 0x9F, 0xAB, "stock icon code")
+        code = _bounded(record.get("stock_code"), 0x9F, STOCK_ICON_MAX, "stock icon code")
         if code not in ICONS:
             raise StreamError("Unknown stock icon code")
         reserved = _bounded(record.get("reserved", 0), 0, 0, "stock icon reserved byte")

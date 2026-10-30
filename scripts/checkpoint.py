@@ -69,7 +69,15 @@ def main() -> None:
              "private/native-stream-v3/corpus_fit.py",
              "private/native-stream-v3/corpus-fit/summary.json",
              "private/v3-incomplete-before-ink-fix/ootfa-v3-build.json",
-             "private/v3-incomplete-before-ink-fix/ootfa-v3-selection.json"]
+             "private/v3-incomplete-before-ink-fix/ootfa-v3-selection.json",
+             "private/ootfa-v3-sample-20261030.z64",
+             "private/ootfa-v3-sample-20261030-build.json",
+             "private/ootfa-v3-sample-20261030-readback.json",
+             "private/ootfa-v3-sample-20261030-ui-readback.json",
+             "private/ootfa-v3-sample-20261030-generated/manifest.json",
+             "private/ui-font/sample-20261030-raqm/manifest.json",
+             "private/ui-font/sample-20261030-raqm/reference-comparison.json",
+             "patches/ootfa-test-sample-v0.5.bps", "patches/ootfa-test-sample-v0.5.json"]
     state["artifacts"] = [describe(path) for path in paths]
     # Reports and bytecode can survive when uncommitted implementation source
     # does not. Keep actual source availability distinct from build claims.
@@ -144,6 +152,29 @@ def main() -> None:
                 raise ValueError("UI observation belongs to a different ROM")
             ui["emulator_validation"] = observation
             ui["persian_ui_observed"] = bool(observation.get("persian_ui_observed"))
+    sample_build = ROOT / 'private/ootfa-v3-sample-20261030-build.json'
+    if sample_build.exists():
+        build_record = json.loads(sample_build.read_text())
+        sample = state.setdefault('sample_20261030', {})
+        sample['build'] = {key: value for key, value in build_record.items()
+                           if key not in {'immutable_snapshot', 'generated_snapshot', 'installation_plan'}}
+        sample['status'] = build_record['status']
+        sample_rom = ROOT / build_record.get('target_path', 'private/ootfa-v3-sample-20261030.z64')
+        verified = (build_record['status'] == 'built-all-selected-streams-verified-awaiting-gameplay'
+                    and sample_rom.is_file() and build_record.get('target_sha256') == describe(str(sample_rom.relative_to(ROOT))).get('sha256')
+                    and verify_crc6105(sample_rom.read_bytes()))
+        sample['rom_built'] = bool(verified)
+        sample['installed_label_ids'] = [row['id'] for row in build_record.get('installation_plan', [])]
+        if verified:
+            state['latest_development_rom'] = {'path': str(sample_rom.relative_to(ROOT)),
+                                               'sha256': build_record['target_sha256'], 'complete_translation': False}
+        observed_path = ROOT / 'private/emulator/v3-sample-20261030-validation.json'
+        if observed_path.exists():
+            observation = json.loads(observed_path.read_text())
+            if observation.get('rom_sha256') != build_record.get('target_sha256'):
+                raise ValueError('Sample observation belongs to a different ROM')
+            sample['emulator_validation'] = observation
+            sample['in_game_verified'] = bool(observation.get('scoped_persian_observed'))
     fit_summary = ROOT / "private/native-stream-v2/corpus-fit/summary.json"
     if fit_summary.exists():
         state["native_v2_corpus_fit"] = json.loads(fit_summary.read_text())

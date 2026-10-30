@@ -41,6 +41,8 @@ def _protect_destination(destination: Path, source_tree: Path) -> None:
 
 
 def _checked(path: Path, digest: str) -> str:
+    if path.is_symlink():
+        raise ValueError(f'Refusing a symlink for a pinned source file: {path}')
     data = path.read_bytes()
     if hashlib.sha256(data).hexdigest() != digest:
         raise ValueError(f"Pinned source hash mismatch: {path}")

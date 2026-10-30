@@ -1,13 +1,14 @@
 {
   "format": "ootfa-continuation-v1",
-  "updated_at_utc": "2026-10-30T20:38:21.235084+00:00",
-  "active_task": "R01",
-  "last_completed_task": "L10",
+  "updated_at_utc": "2026-10-30T21:12:35.051351+00:00",
+  "active_task": "E09",
+  "last_completed_task": "R01",
   "purpose": "Durable per-stage general and detailed instructions; update after every meaningful substep",
   "gates": {
     "G0": {
-      "status": "not_passed",
-      "criterion": "منبع قابل‌بررسی و قابل‌ساخت، پایهٔ بازیابی‌شده و خروجی‌های قبلی محفوظ باشند."
+      "status": "host_ready_build_validation_pending",
+      "criterion": "منبع قابل‌بررسی و قابل‌ساخت، پایهٔ بازیابی‌شده و خروجی‌های قبلی محفوظ باشند.",
+      "detail": "سورس، پایه، حفاظت خروجی و آزمون میزبان تأیید؛ IDO/readback نمونه در گام بعد."
     },
     "G1": {
       "status": "not_passed",
@@ -59,7 +60,7 @@
     {
       "id": "R01",
       "title": "بازیابی منبع نیمه‌تمام",
-      "status": "in_progress",
+      "status": "completed",
       "runbook": "docs/continuation/00_RECOVERY_FA.md",
       "depends_on": [
         "R00"
@@ -78,11 +79,12 @@
         "source بازیابی‌شده با هش manifest برابر باشد یا بازسازی تازه صریحاً ثبت شود"
       ],
       "evidence": [
-        "docs/HANDOFF_MAIN_CHAT_2026-10-30_FA.md"
+        "docs/SAMPLE_20261030_BUILD_FA.md",
+        "private/reviews/sample-host-validation-20261030.json"
       ],
-      "last_detail": "توقف صریح کاربر برای انتقال به چت اصلی. helper build۱۳۱۹+۳۴ و ID list ذخیره‌اند؛ R02 آماده است. WIP guard/سایه پس از ویرایش آزمون نشده و fixture C برای فیلد/ماکروهای تازه آماده نیست؛ هیچ نمونهٔ جدید ساخته نشده.",
-      "next_action": "اول docs/HANDOFF_MAIN_CHAT_2026-10-30_FA.md را بخوان؛ fixture test_runtime.c را برای textBoxType و TEXTBOX_TYPE_NONE_NO_SHADOW و R_TEXT_DROP_SHADOW_OFFSET تطبیق بده و ماتریس مستقل E09 را اجرا کن. سپس helper تازه native/oot_v3/build.py را review و فقط بعد از passing، در مقصد جدا generate/build/verify کن؛ راهنمای USER_TEST_SAMPLE_FA هنوز کارت build خالی دارد.",
-      "reviewed_at_utc": "2026-10-30T20:38:21.235084+00:00"
+      "last_detail": "منبع بازسازی‌شدهٔ ذخیره‌شده ادامه یافت؛ fixture سایه و ماتریس پیکسل واقعی C تکمیل شد. ۱۲۸ تست اصلی، ۷ تست pipeline و آزمون‌های strict C99/ASan/UBSan گذشتند. ابزار ساخت برای snapshot خروجی/نصب و ترتیب مراحل اصلاح و بازبینی شد.",
+      "next_action": "R01 تکرار نشود؛ E09 ساخت نمونهٔ مستقل و آزمون درون‌بازی را ادامه دهید.",
+      "reviewed_at_utc": "2026-10-30T21:12:35.051351+00:00"
     },
     {
       "id": "R02",
@@ -105,16 +107,17 @@
         "هش اصل و source ثابت بماند؛ درخت‌ها واقعاً قابل‌استفاده باشند"
       ],
       "evidence": [
-        "docs/HANDOFF_MAIN_CHAT_2026-10-30_FA.md"
+        "docs/HANDOFF_MAIN_CHAT_2026-10-30_FA.md",
+        "private/reviews/main-chat-preflight-u7lp516h/preflight.json"
       ],
-      "last_detail": "پایه و v1 به private/builds/restored-20261030 بازگردانی و hash/revision/ابزار بررسی شدند؛ make اجرا نشد.",
+      "last_detail": "در snapshot این محیط مسیر R02 غایب بود؛ از همان آرشیو دارای هش دوباره در مقصد ماندگار تحویل بازیابی شد؛ revision، پاکی سورس، پنج symlink و هش‌های پایه/Makefile تطبیق یافت. ساخت پایه تکرار نشد.",
       "next_action": "برای build تازه از pristine ماندگار استفاده و آن را فقط read-only نگه دارید؛ قبل از generate ابتدا WIP E09 و fixture C رفع شود.",
-      "reviewed_at_utc": "2026-10-30T20:38:21.235084+00:00"
+      "reviewed_at_utc": "2026-10-30T21:12:35.051351+00:00"
     },
     {
       "id": "R03",
       "title": "بازتولید ۳۴ برچسب RAQM",
-      "status": "blocked",
+      "status": "partial",
       "runbook": "docs/continuation/00_RECOVERY_FA.md",
       "depends_on": [
         "R01",
@@ -133,10 +136,12 @@
       "validation": [
         "صحت PNG/IA و علامت‌های ترکیبی؛ readback و تصویر هر حالت تازه؛ حفاظت بانک v2"
       ],
-      "evidence": [],
-      "last_detail": "source RAQM و adapter بازسازی شده، ۱۳+۸ تست گذشت و هر۳۴ IA/PNG/metrics برابر مرجع است؛ ROM/readback/مشاهدهٔ تازه باقی است.",
-      "next_action": "پس از بازیابی generator، متن منطقی را با RAQM مستقیم و بدون shaping دوباره در مقصد تازه تولید و با مرجع مقایسه کنید.",
-      "reviewed_at_utc": "2026-10-28T00:56:23.681872+00:00"
+      "evidence": [
+        "private/ui-font/sample-20261030-raqm/reference-comparison.json"
+      ],
+      "last_detail": "مولد بازسازی‌شده در private/ui-font/sample-20261030-raqm دوباره اجرا شد؛ هر۳۴ PNG/IA بایت‌به‌بایت با مرجع محفوظ برابر است. این بازسازی ورودیِ غایب محیط بود؛ ROM تازه هنوز ساخته نشده.",
+      "next_action": "همین34label را با pipeline نمونه نصب و readback و در Linux/Rice مشاهده کنید؛ candidate قدیمی جای آزمون تازه نیست.",
+      "reviewed_at_utc": "2026-10-30T21:12:35.051351+00:00"
     },
     {
       "id": "L10",
@@ -261,10 +266,13 @@
       "validation": [
         "oracle پیکسل I4؛ j در دو سوی NAME/آیکون و f/T در نام کوتاه؛ Python/C و سپس ROM"
       ],
-      "evidence": [],
-      "last_detail": "guard و سیاست shadow1px به شکل WIP ذخیره شد؛ پس از ویرایش تست اجرا نشده. fixture C به سه مورد جدید نیاز دارد و gate باز است.",
-      "next_action": "fixture و ماتریس NAME/آیکون/سایه را مطابق سند انتقال کامل کن؛ C فعلی را passed فرض نکن و تا تأیید به build نرو.",
-      "reviewed_at_utc": "2026-10-30T20:38:21.235084+00:00"
+      "evidence": [
+        "private/reviews/v3-runtime-pixels-c5bbd_pv/validation-summary.json",
+        "docs/SAMPLE_20261030_BUILD_FA.md"
+      ],
+      "last_detail": "دروازهٔ میزبان گذشت: oracle واقعی I4 فونت USA/وزیرمتن، 10نام و65نویسه، j دو طرف، چند NAME،12آیکون، سایه/داده خراب با strict C99 و ASan/UBSan. آیکون خارج از فونت AB که در corpus نیست رد شد. پذیرش درون‌بازی هنوز باز است.",
+      "next_action": "PYTHONDONTWRITEBYTECODE=1 .venv/bin/python native/oot_v3/build.py --stage generate را در مقصد تازه اجرا کن؛ سپس --stage build و --stage verify با snapshot ثابت؛ CRC/readback/BPS و مشاهدهٔ Linux/Rice/4MB و کارت USER_TEST_SAMPLE_FA را تکمیل کن.",
+      "reviewed_at_utc": "2026-10-30T21:12:35.051351+00:00"
     },
     {
       "id": "E10",
@@ -441,11 +449,12 @@
         "همان API پروژه، قبل/بعد و مجموعهٔ IDها؛ fit برابر مشاهده نیست"
       ],
       "evidence": [
-        "docs/L10_REVIEW_FA.md"
+        "docs/L10_REVIEW_FA.md",
+        "private/reviews/sample-corpus-fit-pzzztqm4/corpus-fit/summary.json"
       ],
-      "last_detail": "fit پیش/پس L10 برابر ۱۰۸۹ با IDهای یکسان بود؛ پس از هر تغییر موتور باید گزارش تازه گرفته شود.",
-      "next_action": "هنگام تغییر مرتبط، گزارش در مسیر تازه با هش ورودی تولید و unsupported/layout/raw را جدا کنید؛ L10 بی‌علت تکرار نشود.",
-      "reviewed_at_utc": "2026-10-27T20:19:38.320325+00:00"
+      "last_detail": "fit تازهٔ کامپایلر اصلاح‌شده:1319پیام/1706صفحه، همان هش IDپین‌شده؛571layout/195unsupported/29raw و1internal. حالت wrap1320 است ولی وارد نمونه نمی‌شود.",
+      "next_action": "نمونه با همان1319ID و preserve-newlines ساخته شود؛ اندازه‌گیری را جای نصب یا مشاهده فرض نکنید.",
+      "reviewed_at_utc": "2026-10-30T21:12:35.051351+00:00"
     },
     {
       "id": "B11",

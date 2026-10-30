@@ -1,6 +1,6 @@
 {
   "format": "ootfa-checkpoint-v1",
-  "updated_at_utc": "2026-10-30T20:38:21.361812+00:00",
+  "updated_at_utc": "2026-10-30T21:13:10.103786+00:00",
   "goal": "Complete original N64 OoT Persian translation with Vazirmatn and native RTL",
   "complete_translation": false,
   "source_revision": "14759abf9abb4295de142cdc1452998630ea70fb",
@@ -11,7 +11,7 @@
     "in_game_persian_verified": true,
     "all_proof_pages_verified": false
   },
-  "next_step": "اول docs/HANDOFF_MAIN_CHAT_2026-10-30_FA.md را بخوان؛ fixture test_runtime.c را برای textBoxType و TEXTBOX_TYPE_NONE_NO_SHADOW و R_TEXT_DROP_SHADOW_OFFSET تطبیق بده و ماتریس مستقل E09 را اجرا کن. سپس helper تازه native/oot_v3/build.py را review و فقط بعد از passing، در مقصد جدا generate/build/verify کن؛ راهنمای USER_TEST_SAMPLE_FA هنوز کارت build خالی دارد.",
+  "next_step": "PYTHONDONTWRITEBYTECODE=1 .venv/bin/python native/oot_v3/build.py --stage generate را در مقصد تازه اجرا کن؛ سپس --stage build و --stage verify با snapshot ثابت؛ CRC/readback/BPS و مشاهدهٔ Linux/Rice/4MB و کارت USER_TEST_SAMPLE_FA را تکمیل کن.",
   "artifacts": [
     {
       "path": "private/base-us-10.z64",
@@ -270,6 +270,46 @@
       "exists": true,
       "bytes": 18929,
       "sha256": "8e37bc7799ee431af11fb725d9f1952fc707c332b9bf086da8d72342f0385a83"
+    },
+    {
+      "path": "private/ootfa-v3-sample-20261030.z64",
+      "exists": false
+    },
+    {
+      "path": "private/ootfa-v3-sample-20261030-build.json",
+      "exists": false
+    },
+    {
+      "path": "private/ootfa-v3-sample-20261030-readback.json",
+      "exists": false
+    },
+    {
+      "path": "private/ootfa-v3-sample-20261030-ui-readback.json",
+      "exists": false
+    },
+    {
+      "path": "private/ootfa-v3-sample-20261030-generated/manifest.json",
+      "exists": false
+    },
+    {
+      "path": "private/ui-font/sample-20261030-raqm/manifest.json",
+      "exists": true,
+      "bytes": 81926,
+      "sha256": "d995011fecdb6aedb0bf8b79bb9dea79100065a7a8935acf47e7bd391c2ebeb5"
+    },
+    {
+      "path": "private/ui-font/sample-20261030-raqm/reference-comparison.json",
+      "exists": true,
+      "bytes": 277,
+      "sha256": "b4b871f1c8737b5617cb4c11e8b50c696a563022d28a554c82fcddb9251a6a5f"
+    },
+    {
+      "path": "patches/ootfa-test-sample-v0.5.bps",
+      "exists": false
+    },
+    {
+      "path": "patches/ootfa-test-sample-v0.5.json",
+      "exists": false
     }
   ],
   "proof_crc6105_matches": true,
@@ -1399,7 +1439,7 @@
     "persian_ui_observed": true
   },
   "native_v3": {
-    "status": "wip_shadow_and_guard_edits_untested_fixture_update_required",
+    "status": "host_gate_passed_sample_build_pending",
     "compiler": "src/ootfa/stream_v3.py",
     "adapter": "native/oot_v3/",
     "goals": [
@@ -1420,10 +1460,9 @@
       "report_rerun_this_session": false
     },
     "blockers": [
-      "Review and complete reconstructed native integration and batch build helper",
-      "Complete E09 multi-NAME/edge/invalid-input matrix and original drop-shadow verification",
-      "Prepare persistent pinned build tree R02",
-      "IDO build, ROM readback/checksum/patch and real4MBgameplay; actualAndroid/Windows"
+      "IDO sample build and CRC/readback/BPS",
+      "Linux/Rice actual4MB representative observations",
+      "Full engine features/remaining795messages and actualAndroid/Windows"
     ],
     "reconstruction_20261028": {
       "compiler_tests_passed": 16,
@@ -1454,6 +1493,48 @@
       "new_rom_built": false,
       "test_package_created": false,
       "guide": "docs/USER_TEST_SAMPLE_FA.md"
+    },
+    "host_validation": {
+      "format": "ootfa-sample-host-validation-v1",
+      "recorded_at_utc": "2026-10-30T21:12:35.051351+00:00",
+      "new_rom_built": false,
+      "checks": [
+        {
+          "command": ".venv/bin/python -m unittest discover -s tests -q",
+          "passed": 128,
+          "failed": 0,
+          "skipped": 0,
+          "exit_code": 0
+        },
+        {
+          "command": ".venv/bin/python -m unittest discover -s native/oot_v3 -p test_build.py -v",
+          "passed": 7,
+          "failed": 0,
+          "skipped": 0,
+          "exit_code": 0
+        },
+        {
+          "command": ".venv/bin/python -m unittest discover -s native/ui_adapter_raqm -p test_*.py -q",
+          "passed": 8,
+          "failed": 0,
+          "skipped": 0,
+          "exit_code": 0
+        }
+      ],
+      "engine_evidence": "private/reviews/v3-runtime-pixels-c5bbd_pv/validation-summary.json",
+      "portable_and_name_prepare_evidence": "private/reviews/v3-engine-gate-trurqjai/results.json",
+      "pipeline_review": "private/reviews/sample-pipeline-review-dk0q4tma/review.json",
+      "fit_report": "private/reviews/sample-corpus-fit-pzzztqm4/corpus-fit/summary.json",
+      "raqm_manifest": "private/ui-font/sample-20261030-raqm/manifest.json",
+      "raqm_reference_check": "private/ui-font/sample-20261030-raqm/reference-comparison.json",
+      "source_hashes": {
+        "native/oot_v3/build.py": "9c1c4292e5ab5476d0569694cc99c0e843fd947a290ea14b11732466c8a02fb3",
+        "native/oot_v3/prepare.py": "e37ac3ebe91392b4896376b53e12fac119d09768d584363016c599df4fe9aed4",
+        "native/oot_v3/ootfa_v3_runtime.inc": "7233ab72062a1b7073eb790fc32dbc3631174c2d468c02c73fe2654d3ed47dd8",
+        "native/oot_v3/test_runtime.c": "4dc915d866bc3c148d33e1bd9ea1791f7c91083be764fb9d59d7d4dd702c1d6a",
+        "native/oot_v3/test_runtime_pixels.py": "92a80ef7fd3b8264e8bcf57058512deb81e19fd2c972c44bceaea6fb2fd83884",
+        "src/ootfa/stream_v3.py": "f53461b203abafefe82e65d560c1f0ed0385fe18f0897568f9c6816c54c46a1f"
+      }
     }
   },
   "ui_raqm": {
@@ -1490,7 +1571,7 @@
     "date_utc": "2026-10-27",
     "authorization": "User requests planning first, then feature-by-feature continuation and durable backups",
     "milestone": "User-requested stop; R02 source restored, v3 sample pipeline saved as untested WIP; fixture fix first",
-    "next_task": "R01",
+    "next_task": "E09",
     "main_repository_baseline": "11200b05c45d79be45fc649cc4467deb10ed5931",
     "helper_repository": "Haj-amirreza/ootfa-helper",
     "helper_revision": "d03f657a524edcfa711e114a829c90aa1c49872a",
@@ -1546,10 +1627,8 @@
     "existing_git_bundle_verify": "passed"
   },
   "recovery": {
-    "status": "core_sources_reconstructed_integration_pending",
-    "missing_source_files": [
-      "native/oot_v3/build.py"
-    ],
+    "status": "tracked_sources_restored_host_tests_passed",
+    "missing_source_files": [],
     "private_outputs_and_bytecode_preserved": true,
     "tmp_build_trees_present": false,
     "persistent_ui_tree": "private/builds/oot-v2-ui",
@@ -1560,14 +1639,14 @@
     {
       "path": "src/ootfa/stream_v3.py",
       "exists": true,
-      "bytes": 23872,
-      "sha256": "317b885b2875acce6847d794a048b7d9e11b66924ad0801c9606285fcefb7ed5"
+      "bytes": 24049,
+      "sha256": "f53461b203abafefe82e65d560c1f0ed0385fe18f0897568f9c6816c54c46a1f"
     },
     {
       "path": "native/oot_v3/prepare.py",
       "exists": true,
-      "bytes": 15228,
-      "sha256": "194721ea2f8b85efcf8f7f56d28d751ec93d8b9d30974778c71eaa1bbd7546c9"
+      "bytes": 15335,
+      "sha256": "e37ac3ebe91392b4896376b53e12fac119d09768d584363016c599df4fe9aed4"
     },
     {
       "path": "src/ootfa/ui_font_raqm.py",
@@ -1693,8 +1772,8 @@
     "current": "docs/continuation/CURRENT_FA.md",
     "snapshot": "docs/continuation/snapshot.json",
     "guide": "docs/continuation/README_FA.md",
-    "active_task": "R01",
-    "updated_at_utc": "2026-10-30T20:38:21.361812+00:00"
+    "active_task": "E09",
+    "updated_at_utc": "2026-10-30T21:13:10.103786+00:00"
   },
   "pause": {
     "requested_by_user": true,
@@ -1740,5 +1819,21 @@
     "helper_python_tests_passed": 16,
     "helper_node_bps_tests_passed": 8,
     "real_browser_device_tested": false
+  },
+  "sample_20261030": {
+    "status": "host-tested-ready-to-generate",
+    "messages_planned": 1319,
+    "ui_labels_planned": 34,
+    "build_helper": "native/oot_v3/build.py",
+    "host_evidence": "private/reviews/sample-host-validation-20261030.json",
+    "rom_built": false,
+    "in_game_verified": false,
+    "actual_android_tested": false,
+    "actual_windows_tested": false
+  },
+  "resume_20261030": {
+    "base_head": "2512376",
+    "untracked_preservation": "private/checkpoints/pre-handoff-20261030T210206Z",
+    "snapshot_drift_reviewed": "Only ignored generated src/ootfa.egg-info/SOURCES.txt differed initially; no tracked local edits. Other-chat private paths absent; verified archive restore and freshRAQM generation performed."
   }
 }

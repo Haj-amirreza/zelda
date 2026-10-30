@@ -18,6 +18,7 @@ import shlex
 import shutil
 import struct
 import subprocess
+import tempfile
 
 from ootfa.checksum import verify_crc6105
 from ootfa.rom import (CODE_DMA_INDEX, ENGLISH_DMA_INDEX, extract_dma_file,
@@ -39,7 +40,9 @@ CATALOG = ROOT / 'private/messages-catalog.json'
 FIT_SHA = '174dbbcde1b1fd54b69798f1f9dd0ac7840ddd53207dab21dac74f707bbe6d3c'
 IDS_SHA = '53a6d0566d1375c1afd02118ddc36325c876e7b4b3faf65f4946273274c5e91b'
 EXPECTED_IDS = 1319
-TEXTURES = ROOT / 'private/reviews/R01-raqm-nszzxnec/generated'
+SOURCE_REVISION = '14759abf9abb4295de142cdc1452998630ea70fb'
+MAKEFILE_SHA = '41497f8d5c3c0b11d944582e4f3e3fc7e7cd11988b28b788aeeafddfa9f21b6f'
+TEXTURES = ROOT / 'private/ui-font/sample-20261030-raqm'
 EXPECTED_ROMS = {
     'private/ootfa-v2-ui.z64': '355761875460d8ea59c2fd1d43f8b64e596e93e6d3fc31dfbeb46fea0d07dec6',
     'private/ootfa-v2-ui-raqm.z64': 'eea271f074a79b2ab5901d4ce6790fd0d542224f827538b58795ae3bd10df126',
@@ -75,17 +78,14 @@ def install_ui() -> list[dict]:
     plan = adapter.installation_plan(TEXTURES, sha(TEXTURES / 'manifest.json'), inventory)
     if len(plan) != 34:
         raise ValueError('Expected exactly34 safe reconstructed UI labels')
-    for entry in plan:
-        destination = TARGET / entry['target_png']
-        if sha(destination) != entry['original_png_sha256']:
-            raise ValueError('UI target changed before installation')
-        shutil.copyfile(entry['png_path'],destination)
+    adapter.core.TARGET = TARGET
+    adapter.core.install(plan)
     return plan
 
 
 def verify_ui(plan: list[dict]) -> dict:
     adapter = ui_adapter()
-    rom = ROM.read_bytes()
+    rom = (TARGET / 'build/ntsc-1.0/oot-ntsc-1.0-compressed.z64').read_bytes()
     dma = read_dma_table(rom)
     linker = (TARGET / 'build/ntsc-1.0/oot-ntsc-1.0.map').read_text()
     match = re.search(r'0x([0-9a-fA-F]+)\s+_title_staticSegmentRomStart(?:\s|$)',linker)
@@ -94,12 +94,38 @@ def verify_ui(plan: list[dict]) -> dict:
     index = next(i for i,e in enumerate(dma) if e.vrom_start == int(match[1],16))
     base = (ROOT / 'private/base-us-10.z64').read_bytes()
     original = extract_dma_file(base,read_dma_table(base)[index])
+    for entry in plan:
+        relative = Path(entry['target_png']).relative_to('extracted/ntsc-1.0')
+        converted = TARGET / 'build/ntsc-1.0' / relative.with_suffix('.inc.c')
+        if adapter.core.inc_bytes(converted) != Path(entry['binary_path']).read_bytes():
+            raise ValueError('Stock PNG conversion differs from exported IA bytes: ' + entry['id'])
     textures = adapter.core.verify_title_data(extract_dma_file(rom,dma[index]),original,plan)
+    old_dma = read_dma_table(base)
+    if len(dma) != len(old_dma):
+        raise ValueError('Sample changed the number of DMA files')
+    unrelated = []
+    exceptions = {2, CODE_DMA_INDEX, ENGLISH_DMA_INDEX, index}
+    for i, (entry, previous) in enumerate(zip(dma, old_dma)):
+        if i in exceptions:
+            continue
+        if entry.is_syms != previous.is_syms:
+            raise ValueError('Sample changed a DMA file kind: ' + str(i))
+        if entry.is_syms:
+            continue
+        actual_data, original_data = extract_dma_file(rom, entry), extract_dma_file(base, previous)
+        if i == 0:
+            actual_data = actual_data[:0x10] + original_data[0x10:0x18] + actual_data[0x18:]
+        if actual_data != original_data:
+            raise ValueError('Unrelated original DMA bytes changed: ' + str(i))
+        unrelated.append(i)
     result={'format':'ootfa-v3-ui-rom-readback-v1','labels':len(textures),
             'all_exported_ia_bytes_match':True,'unselected_title_static_bytes_identical':True,
-            'title_static_dma_index':index,'textures':textures}
+            'title_static_dma_index':index,'stock_converter_outputs_match':True,'textures':textures,
+            'unrelated_dma_byte_identical': unrelated,
+            'explicit_changed_dma_indices': sorted(exceptions), 'header_crc_words_excluded': True}
     save(ROOT/'private/ootfa-v3-sample-20261030-ui-readback.json',result)
-    return {k:v for k,v in result.items() if k!='textures'}
+    return {**{k:v for k,v in result.items() if k not in {'textures','unrelated_dma_byte_identical'}},
+            'unrelated_dma_byte_identical_count': len(unrelated)}
 
 
 def sha(path: Path) -> str:
@@ -165,8 +191,13 @@ def check_optional(expected: dict, actual: dict) -> None:
 
 
 def snapshot(files: list[Path]) -> dict:
+    revision = subprocess.check_output(['git', '-C', str(SOURCE), 'rev-parse', 'HEAD'], text=True).strip()
+    dirty = subprocess.check_output(['git', '-C', str(SOURCE), 'status', '--porcelain', '--untracked-files=no'], text=True)
+    if revision != SOURCE_REVISION or dirty:
+        raise ValueError('Pristine source must be clean and at the pinned upstream revision')
+    _checked(SOURCE / 'Makefile', MAKEFILE_SHA)
     protected = [ROOT / name for name in EXPECTED_ROMS]
-    protected += [SOURCE / 'src/code/z_message.c', SOURCE / EXTRACTED_PATH,
+    protected += [SOURCE / 'src/code/z_message.c', SOURCE / EXTRACTED_PATH, SOURCE / 'Makefile',
                   SOURCE / 'build/ntsc-1.0/oot-ntsc-1.0.z64',
                   SOURCE / 'build/ntsc-1.0/oot-ntsc-1.0-compressed.z64']
     optional = [Path('/tmp/zelda-oot-persian/src/code/z_message.c'),
@@ -184,6 +215,8 @@ def snapshot(files: list[Path]) -> dict:
               ROOT / 'src/ootfa/ui_font.py', ROOT / 'src/ootfa/ui_font_raqm.py',
               ROOT / 'native/ui_adapter_raqm/build_raqm.py',
               ROOT / 'native/ui_adapter/build.py', TEXTURES / 'manifest.json',
+              TEXTURES / 'fit-report.json', ROOT / 'translations/fa/ui-labels.json',
+              ROOT / 'native/ui_adapter/pristine-assets.json',
               ROOT / 'src/ootfa/font.py', ROOT / 'src/ootfa/text.py',
               ROOT / 'assets/fonts/Vazirmatn-Regular.ttf']
     return {'format': 'ootfa-supported-build-snapshot-v3',
@@ -221,6 +254,7 @@ def check_snapshot(expected: dict, files: list[Path]) -> None:
 def clone_independently() -> dict:
     # copy2 copies file contents; no copytree hardlink function is used. Preserve
     # normal toolchain symlinks but verify every regular file has a new inode.
+    TARGET.parent.mkdir(parents=True, exist_ok=True)
     shutil.copytree(SOURCE, TARGET, symlinks=True, copy_function=shutil.copy2)
     regular = 0
     symbolic = 0
@@ -240,6 +274,54 @@ def clone_independently() -> dict:
             regular += 1
     return {'regular_files_checked': regular, 'symlinks_preserved': symbolic,
             'regular_files_have_distinct_inodes': True, 'copy_method': 'shutil.copytree/copy2'}
+
+
+def generated_snapshot(plan: list[dict]) -> dict:
+    """Freeze the actual generated and installed build inputs, not only their recipe."""
+    paths = list(OUTPUT.rglob('*'))
+    if not paths:
+        raise ValueError('Generated output is absent or empty')
+    paths = [path for path in paths if path.is_file() or path.is_symlink()]
+    counterparts = {
+        'src/code/z_message.c': 'z_message.c',
+        'src/code/ootfa_v3_data.inc': 'ootfa_v3_data.inc',
+        'src/code/ootfa_v3_runtime.inc': 'ootfa_v3_runtime.inc',
+        str(EXTRACTED_PATH): 'message_data.h',
+    }
+    for installed, generated in counterparts.items():
+        target, output = TARGET / installed, OUTPUT / generated
+        if target.is_symlink() or output.is_symlink() or sha(target) != sha(output):
+            raise ValueError('Installed input differs from generated output: ' + installed)
+    paths += [TARGET / 'Makefile', TARGET / 'src/code/z_message.c',
+              TARGET / 'src/code/ootfa_v3_data.inc', TARGET / 'src/code/ootfa_v3_runtime.inc',
+              TARGET / EXTRACTED_PATH]
+    for entry in plan:
+        target = TARGET / entry['target_png']
+        if not target.resolve().is_relative_to(TARGET.resolve()):
+            raise ValueError('Installed texture escapes the independent build tree')
+        if sha(target) != entry['png_sha256'] or sha(Path(entry['png_path'])) != entry['png_sha256']:
+            raise ValueError('Installed PNG differs from its reviewed installation plan: ' + entry['id'])
+        if sha(Path(entry['binary_path'])) != entry['binary_sha256']:
+            raise ValueError('Generated IA differs from its reviewed installation plan: ' + entry['id'])
+        paths += [target, Path(entry['png_path']), Path(entry['binary_path'])]
+    result = {}
+    for path in sorted(set(paths)):
+        if path.is_symlink() or not path.is_file():
+            raise ValueError('Generated/installed input must be a regular non-symlink file: ' + str(path))
+        result[str(path)] = sha(path)
+    return {'format': 'ootfa-v3-generated-installed-snapshot-v1', 'files': result}
+
+
+def check_generated_snapshot(expected: dict) -> None:
+    if expected.get('format') != 'ootfa-v3-generated-installed-snapshot-v1' or not expected.get('files'):
+        raise ValueError('Missing generated/installed input snapshot; regenerate in a fresh destination')
+    changed = [name for name, digest in expected['files'].items()
+               if Path(name).is_symlink() or not Path(name).is_file() or sha(Path(name)) != digest]
+    output_files = {str(path) for path in OUTPUT.rglob('*') if path.is_file() or path.is_symlink()}
+    expected_output = {name for name in expected['files'] if Path(name).is_relative_to(OUTPUT)}
+    changed += sorted(output_files.symmetric_difference(expected_output))
+    if changed:
+        raise ValueError('Generated/installed build inputs changed: ' + ', '.join(sorted(set(changed))))
 
 
 def no_padding(data: bytes) -> bytes:
@@ -350,9 +432,6 @@ def verify_readback(ids: list[str]) -> dict:
     readback_path = ROOT / 'private/ootfa-v3-sample-20261030-readback.json'
     save(readback_path, {'format': 'ootfa-all-selected-streams-rom-readback-v1',
                          'selected_id_sha256': IDS_SHA, 'messages': readbacks})
-    if ROM.exists() and ROM.read_bytes() != rom:
-        raise FileExistsError('Refusing to overwrite an existing distinct supported-build ROM')
-    ROM.write_bytes(rom)
     return {'target_path': str(ROM.relative_to(ROOT)), 'target_bytes': len(rom),
             'target_sha256': hashlib.sha256(rom).hexdigest(), 'target_md5': hashlib.md5(rom).hexdigest(),
             'header_crc': [f'{value:08X}' for value in struct.unpack_from('>II', rom, 0x10)],
@@ -374,6 +453,8 @@ def run(stage: str, tree: Path = TARGET) -> dict:
     for protected in (SOURCE.resolve(), Path('/tmp/zelda-oot-persian'), Path('/tmp/zelda-oot-v2')):
         if TARGET == protected or protected in TARGET.parents or TARGET in protected.parents:
             raise ValueError('Build tree overlaps a protected original or observed tree')
+    if stage in {'build', 'verify'} and not RECORD.is_file():
+        raise ValueError('Generate a fresh sample before build/verify; no build record exists')
     ids = selected_ids()
     files = translation_files()
     current_snapshot = snapshot(files)
@@ -383,6 +464,18 @@ def run(stage: str, tree: Path = TARGET) -> dict:
             raise ValueError('Existing build record belongs to another selected ID set')
         if record.get('build_tree') != str(TARGET):
             raise ValueError('Existing checkpoint uses another build tree; pass its exact --tree path')
+        allowed = {
+            'generate': {'planned-not-generated', 'cloned-not-generated'},
+            'build': {'generated-not-built', 'building-with-original-ido-flags',
+                      'compiled-awaiting-compression', 'compressed-awaiting-full-bank-readback',
+                      'built-all-selected-streams-verified-awaiting-gameplay'},
+            'verify': {'compressed-awaiting-full-bank-readback',
+                       'built-all-selected-streams-verified-awaiting-gameplay'},
+        }
+        if stage in allowed and record.get('status') not in allowed[stage]:
+            raise ValueError('Build stage is not valid for the saved status: ' + str(record.get('status')))
+        if stage in {'build', 'verify'}:
+            check_generated_snapshot(record.get('generated_snapshot', {}))
         check_snapshot(record['immutable_snapshot'], files)
         if record['immutable_snapshot'].get('format') != 'ootfa-supported-build-snapshot-v3':
             record['snapshot_schema_upgrade'] = {
@@ -427,20 +520,41 @@ def run(stage: str, tree: Path = TARGET) -> dict:
             prepare(SOURCE, CATALOG, files, OUTPUT, ids, apply_to=TARGET)
             record['installation_plan'] = install_ui()
             record['generated'] = generated_summary(ids)
+            record['generated_snapshot'] = generated_snapshot(record['installation_plan'])
             check_snapshot(record['immutable_snapshot'], files)
             checkpoint('generated-not-built')
         if stage in {'all', 'build'}:
+            check_generated_snapshot(record.get('generated_snapshot', {}))
             record['generated'] = generated_summary(ids)
             check_snapshot(record['immutable_snapshot'], files)
             checkpoint('building-with-original-ido-flags')
             make(False, ROOT / 'private/ootfa-v3-sample-20261030-build.log')
             checkpoint('compiled-awaiting-compression')
             make(True, ROOT / 'private/ootfa-v3-sample-20261030-compress.log')
+            check_generated_snapshot(record['generated_snapshot'])
             checkpoint('compressed-awaiting-full-bank-readback')
         if stage in {'all', 'build', 'verify'}:
+            check_generated_snapshot(record.get('generated_snapshot', {}))
             record.update(verify_readback(ids))
             record['ui_readback'] = verify_ui(record['installation_plan'])
             check_snapshot(record['immutable_snapshot'], files)
+            check_generated_snapshot(record['generated_snapshot'])
+            # Publish only after both message and UI checks pass. An interrupted
+            # write leaves only a temporary file, never a partial sample ROM.
+            built = TARGET / 'build/ntsc-1.0/oot-ntsc-1.0-compressed.z64'
+            if ROM.exists():
+                if sha(ROM) != record['target_sha256']:
+                    raise FileExistsError('Refusing to overwrite an existing distinct sample ROM')
+            else:
+                with tempfile.NamedTemporaryFile(dir=ROM.parent, prefix='.' + ROM.name, delete=False) as stream:
+                    temporary = Path(stream.name)
+                    try:
+                        stream.write(built.read_bytes())
+                        stream.flush()
+                        os.fsync(stream.fileno())
+                        os.link(temporary, ROM)
+                    finally:
+                        temporary.unlink(missing_ok=True)
             record['protected_hashes_unchanged'] = True
             record['optional_protected_sources_current'] = snapshot(files)['optional_protected_files']
             record['build_commands'] = ['make VERSION=ntsc-1.0 REGION=US COMPARE=0 N_THREADS=4 -j4',

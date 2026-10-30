@@ -34,16 +34,19 @@ class StreamV3ReconstructionTests(unittest.TestCase):
         self.assertEqual(encode_stream(records), wire)
         self.assertEqual(decode_stream(wire), records)
         for code, label in ICONS.items():
+            if label == 'D_PAD':
+                continue  # USA1.0 has no texture for this unused codec value.
             record = {"type": "stock_icon", "stock_code": code, "x": 224, "y": 0, "reserved": 0}
             self.assertEqual(encode_stream([record, control("END")])[:3], bytes((3, 3, code)))
 
     def test_invalid_icon_descriptor_and_truncation_refused(self):
         record = {"type": "stock_icon", "stock_code": 0x9F, "x": 0, "y": 0, "reserved": 0}
-        for changes in ({"stock_code": 0x9E}, {"stock_code": 0xAC}, {"stock_code": True},
+        for changes in ({"stock_code": 0x9E}, {"stock_code": 0xAB}, {"stock_code": 0xAC}, {"stock_code": True},
                         {"reserved": 1}, {"x": 225}, {"y": 81}):
             with self.subTest(changes=changes), self.assertRaises(StreamError):
                 encode_stream([{**record, **changes}, control("END")])
-        for wire in (b"\x03\x03\x9f", b"\x03\x03\x9f\x00\x00\x01\x02", b"\x12\x03"):
+        for wire in (b"\x03\x03\x9f", b"\x03\x03\xab\x00\x00\x00\x02",
+                     b"\x03\x03\x9f\x00\x00\x01\x02", b"\x12\x03"):
             with self.subTest(wire=wire), self.assertRaises(StreamError):
                 decode_stream(wire)
 

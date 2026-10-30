@@ -151,7 +151,7 @@ static s32 OotfaV3_DecodeEscape(MessageContext* msgCtx, s16 decodedPos, s32 char
         return 1;
     }
     if (raw[pos + 1] == OOTFA_V3_ICON) {
-        if (raw[pos + 2] < 0x9F || raw[pos + 2] > 0xAB || raw[pos + 3] + 16 > 240 ||
+        if (raw[pos + 2] < 0x9F || raw[pos + 2] > 0xAA || raw[pos + 3] + 16 > 240 ||
             raw[pos + 4] + 16 > OOTFA_V3_HEIGHT || raw[pos + 5] != 0 || charTexIdx < 0 ||
             charTexIdx + FONT_CHAR_TEX_SIZE > (s32)sizeof(msgCtx->font.charTexBuf) ||
             charTexIdx % FONT_CHAR_TEX_SIZE != 0) {
