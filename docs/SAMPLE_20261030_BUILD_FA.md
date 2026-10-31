@@ -39,3 +39,9 @@ PYTHONDONTWRITEBYTECODE=1 .venv/bin/python native/oot_v3/build.py --stage verify
 ## نتیجهٔ generate؛ انجام‌شده
 
 مرحلهٔ generate با exit0 تمام شد؛1319stream/1706صفحه و34PNG در درخت مستقل نصب شدند. اطلس همین زیرمجموعه248glyph/31744بایت است؛ فونت249تایی گزارش کل corpus با فونت زیرمجموعه اشتباه نشود. raw حداکثر1273، decoded109 و cache16 است؛ skeleton همهٔ کنترل‌های منبع تطبیق یافت. گزارش `private/ootfa-v3-sample-20261030-build.json` با status=`generated-not-built` ذخیره شد. این مرحله هنوز ROM قابل‌بازی نمی‌سازد. فرمان بعدی `--stage build` با همان ورودی ثابت است.
+
+## نخستین ساخت و اصلاح بررسی relocation
+
+IDO و فشرده‌سازی موفق بود.1319پیام و34IA تطبیق یافتند؛ مقایسهٔ خام همهٔ DMAها، تغییر آدرس‌های عادی ناشی از linker را رد کرد. verifier تازه همسانی linker script، partiallink و589object ورودی را کنترل و97914relocation در430segment را با حساب دقیق HI16/LO16/32/26 اثبات کرد؛7تست و crosscheck مستقل GNUobjdump گذشت.1076DMA دیگر برابرند. گزارش `private/reviews/sample-ui-linked-audit-20261031.json` این مسیر یکپارچه را هم تأیید کرد.
+
+attemptاول، generated، درخت کامل، record و لاگ‌ها در `private/checkpoints/sample-attempt1-20261031/` حفظ شدند. snapshot قدیمی دور زده نشد؛ با recipeاصلاح‌شده از مقصد تازه generate/build/verify انجام می‌شود. مشاهدهٔ محدود K/ناوی/رنگ/منو/حرکت درLinux/Rice/4MB برای SHA=`26090e79e419e5782604755fe652abc09895b35f5a3b2f922e3a2a2d0a6787f6` ثبت شده؛ frame11000 پیام انگلیسی0x109A خارج از نمونه است. این مشاهده پذیرش کل E09 یا دستگاه واقعی نیست.

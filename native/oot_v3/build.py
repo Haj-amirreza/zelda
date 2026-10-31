@@ -27,6 +27,7 @@ from ootfa.stream_v3 import decode_stream, encode_stream
 from ootfa.messages import ICONS
 
 from prepare import EXTRACTED_PATH, EXTRACTED_SHA, MESSAGE_SHA, ROOT, _checked, prepare
+from boot_relocations import RelocationVerifier
 
 SOURCE = ROOT / 'private/builds/restored-20261030/zelda-oot-reference'
 TARGET = ROOT / 'private/builds/oot-v3-sample-20261030'
@@ -104,28 +105,46 @@ def verify_ui(plan: list[dict]) -> dict:
     if len(dma) != len(old_dma):
         raise ValueError('Sample changed the number of DMA files')
     unrelated = []
+    relocated = []
     exceptions = {2, CODE_DMA_INDEX, ENGLISH_DMA_INDEX, index}
-    for i, (entry, previous) in enumerate(zip(dma, old_dma)):
-        if i in exceptions:
-            continue
-        if entry.is_syms != previous.is_syms:
-            raise ValueError('Sample changed a DMA file kind: ' + str(i))
-        if entry.is_syms:
-            continue
-        actual_data, original_data = extract_dma_file(rom, entry), extract_dma_file(base, previous)
-        if i == 0:
-            actual_data = actual_data[:0x10] + original_data[0x10:0x18] + actual_data[0x18:]
-        if actual_data != original_data:
-            raise ValueError('Unrelated original DMA bytes changed: ' + str(i))
-        unrelated.append(i)
+    segments = {}
+    for start, name in re.findall(r'0x([0-9a-fA-F]+)\s+_([A-Za-z0-9_]+)SegmentRomStart(?:\s|$)', linker):
+        segments.setdefault(int(start, 16), []).append(name)
+    verifier = RelocationVerifier(SOURCE, TARGET)
+    try:
+        for i, (entry, previous) in enumerate(zip(dma, old_dma)):
+            if i in exceptions:
+                continue
+            if entry.is_syms != previous.is_syms:
+                raise ValueError('Sample changed a DMA file kind: ' + str(i))
+            if entry.is_syms:
+                continue
+            actual_data, original_data = extract_dma_file(rom, entry), extract_dma_file(base, previous)
+            if i == 0:
+                actual_data = actual_data[:0x10] + original_data[0x10:0x18] + actual_data[0x18:]
+            if actual_data == original_data:
+                unrelated.append(i)
+            else:
+                names = [name for name in segments.get(entry.vrom_start, [])
+                         if '..' + name in verifier.new.by_name
+                         and verifier.new.by_name['..' + name][1] != 8
+                         and verifier.new.by_name['..' + name][5] == len(actual_data)]
+                if len(names) != 1:
+                    raise ValueError('Changed DMA file has no unique emitted ELF section: ' + str(i))
+                proof = verifier.verify('..' + names[0], original_data, actual_data)
+                relocated.append({'dma_index': i, **proof})
+    finally:
+        verifier.close()
     result={'format':'ootfa-v3-ui-rom-readback-v1','labels':len(textures),
             'all_exported_ia_bytes_match':True,'unselected_title_static_bytes_identical':True,
             'title_static_dma_index':index,'stock_converter_outputs_match':True,'textures':textures,
             'unrelated_dma_byte_identical': unrelated,
+            'linked_relocation_proofs': relocated,
             'explicit_changed_dma_indices': sorted(exceptions), 'header_crc_words_excluded': True}
     save(ROOT/'private/ootfa-v3-sample-20261030-ui-readback.json',result)
-    return {**{k:v for k,v in result.items() if k not in {'textures','unrelated_dma_byte_identical'}},
-            'unrelated_dma_byte_identical_count': len(unrelated)}
+    return {**{k:v for k,v in result.items() if k not in {'textures','unrelated_dma_byte_identical','linked_relocation_proofs'}},
+            'unrelated_dma_byte_identical_count': len(unrelated),
+            'linked_segments_verified': len(relocated), 'all_linked_changes_proven': True}
 
 
 def sha(path: Path) -> str:
@@ -212,6 +231,7 @@ def snapshot(files: list[Path]) -> dict:
     inputs = [*files, TRACKED_IDS, CATALOG, ROOT / 'native/oot_v3/prepare.py',
               ROOT / 'native/oot_v3/ootfa_v3_runtime.inc', ROOT / 'src/ootfa/stream_v3.py', ROOT / 'src/ootfa/stream.py',
               ROOT / 'native/oot_v3/name_metrics.py', ROOT / 'native/oot_v3/build.py',
+              ROOT / 'native/oot_v3/boot_relocations.py',
               ROOT / 'src/ootfa/ui_font.py', ROOT / 'src/ootfa/ui_font_raqm.py',
               ROOT / 'native/ui_adapter_raqm/build_raqm.py',
               ROOT / 'native/ui_adapter/build.py', TEXTURES / 'manifest.json',

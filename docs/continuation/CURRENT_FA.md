@@ -2,7 +2,7 @@
 
 این فایل توسط scripts/checkpoint.py تولید می‌شود؛ دستی ویرایش نشود.
 
-زمان checkpoint: `2026-10-31T17:30:16.438439+00:00`
+زمان checkpoint: `2026-10-31T17:46:05.812399+00:00`
 
 تسک بعدی: **E09 — حریم واقعی جوهر**؛ وضعیت: `in_progress`
 
@@ -10,11 +10,11 @@
 
 ## آخرین جزئیات
 
-generate نمونهٔ مستقل موفق شد:1319پیام/1706صفحه،248glyph و31744بایت atlas؛ کنترل‌های تمام پیام‌های منتخب حفظ شدند و34بافت نصب شد. ROM هنوز build نشده است.
+IDO/فشرده‌سازی و1319stream/34IA موفق بود؛ checker مقایسهٔ خام، relocationهای عادی را رد کرد. بررسی دقیق ELF هر430segment/97914relocation را پذیرفت؛7تست verifier پاس شد. اولین attempt کامل حفظ شد و نمونهٔ تازه با recipeاصلاح‌شده باید ساخته شود. تصاویرK/ناوی/منو/حرکت در4MB مشاهده شده ولی پذیرش نهایی هنوز باز است.
 
 ## اقدام بعدی
 
-PYTHONDONTWRITEBYTECODE=1 .venv/bin/python native/oot_v3/build.py --stage build را اجرا کن؛ snapshot تولید/نصب ثابت بماند. سپس --stage verify، CRC/BPS و مشاهدهٔ Linux/Rice/4MB و تکمیل کارت تست.
+ابتدا --stage generate سپس --stage build و --stage verify با native/oot_v3/build.py اجرا کن؛ مقصد پیش‌فرض اکنون خالی و attemptاول در private/checkpoints/sample-attempt1-20261031 محفوظ است. SHAخروجی با مشاهدات26090e79... تطبیق شود؛ سپس BPS، کارت تست و package.
 
 ## وضعیت متن
 

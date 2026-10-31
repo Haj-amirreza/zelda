@@ -1,0 +1,58 @@
+"""Packet readiness and privacy regressions; no game assets or Flips execution."""
+import importlib.util
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+import zipfile
+
+
+SCRIPT = Path(__file__).resolve().parents[1] / 'scripts/package_test_sample.py'
+SPEC = importlib.util.spec_from_file_location('ootfa_test_packet', SCRIPT)
+packet = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(packet)
+
+
+class SamplePacketTests(unittest.TestCase):
+    def test_unverified_build_cannot_touch_rom_tool_or_create_output(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            record = root / 'record.json'
+            record.write_text(json.dumps({'status': 'generated-not-built'}))
+            output = root / 'private/user-test-packets/test'
+            with patch.object(packet, 'ROOT', root), patch.object(
+                    packet, 'checked_rom', side_effect=AssertionError('Must refuse before ROM access')), patch.object(
+                    packet, 'check_flips', side_effect=AssertionError('Must refuse before tool access')):
+                with self.assertRaisesRegex(ValueError, 'has not passed build/readback'):
+                    packet.package(record, 'test', output, base=root/'missing.z64',
+                                   flips=root/'missing-tool', guide=root/'missing.md', ui_readback=root/'missing.json')
+            self.assertFalse(output.parent.exists())
+
+    def test_fit_counts_cannot_stand_in_for_actual_readback(self):
+        record = {'status': packet.READY, 'source_revision': packet.REVISION,
+                  'complete_translation': False, 'selected_ids': 1319,
+                  'selected_id_sha256': packet.IDS_SHA, 'target_bytes': packet.ROM_BYTES,
+                  'recomputed_crc6105_matches_header': True,
+                  'generated': {'messages': 1319, 'pages': 1706},
+                  'message_bank_validation': {}, 'ui_readback': {}}
+        with self.assertRaisesRegex(ValueError, 'actual 1319-message and 34-label ROM readback'):
+            packet.require_ready(record)
+
+    def test_portable_zip_omits_extra_rom_base_header_and_logs(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            for name in packet.PAYLOAD:
+                (root / name).write_bytes(b'public patch or text')
+            for name in ('base.z64', 'target.z64', 'actual_pixels.h', 'flips.log', 'private-save.sra'):
+                (root / name).write_bytes(b'private material')
+            result = packet.portable_archive(root)
+            with zipfile.ZipFile(root / result['path']) as archive:
+                self.assertEqual(tuple(archive.namelist()), packet.PAYLOAD)
+                self.assertTrue(all(archive.read(name) == b'public patch or text' for name in packet.PAYLOAD))
+            with self.assertRaises(FileExistsError):
+                packet.portable_archive(root)
+
+
+if __name__ == '__main__':
+    unittest.main()

@@ -208,3 +208,9 @@ checkpoint پایدار بانک ۱۰۸۹پیامی و ۲۹ منو در commit `
 ### نمونهٔ تازه: generate تمام شد
 
 پس از دروازهٔ موتور، generate نمونهٔ1319پیام/1706صفحه+34بافت در مقصد مستقل موفق شد. اطلس248glyph و تمام control skeletonها تأیید شدند؛ status=`generated-not-built` و ROM هنوز ساخته نشده است. گام بعد: `native/oot_v3/build.py --stage build`؛ نسخهٔ کد ورودی `e19972ead0877ccf9025b82e5311cfb8dfb2e406` روی remote تأیید شد.
+
+## نخستین ساخت و اصلاح بررسی relocation
+
+IDO و فشرده‌سازی موفق بود.1319پیام و34IA تطبیق یافتند؛ مقایسهٔ خام همهٔ DMAها، تغییر آدرس‌های عادی ناشی از linker را رد کرد. verifier تازه همسانی linker script، partiallink و589object ورودی را کنترل و97914relocation در430segment را با حساب دقیق HI16/LO16/32/26 اثبات کرد؛7تست و crosscheck مستقل GNUobjdump گذشت.1076DMA دیگر برابرند. گزارش `private/reviews/sample-ui-linked-audit-20261031.json` این مسیر یکپارچه را هم تأیید کرد.
+
+attemptاول، generated، درخت کامل، record و لاگ‌ها در `private/checkpoints/sample-attempt1-20261031/` حفظ شدند. snapshot قدیمی دور زده نشد؛ با recipeاصلاح‌شده از مقصد تازه generate/build/verify انجام می‌شود. مشاهدهٔ محدود K/ناوی/رنگ/منو/حرکت درLinux/Rice/4MB برای SHA=`26090e79e419e5782604755fe652abc09895b35f5a3b2f922e3a2a2d0a6787f6` ثبت شده؛ frame11000 پیام انگلیسی0x109A خارج از نمونه است. این مشاهده پذیرش کل E09 یا دستگاه واقعی نیست.
