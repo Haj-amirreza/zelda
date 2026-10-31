@@ -2,7 +2,7 @@
 
 این فایل توسط scripts/checkpoint.py تولید می‌شود؛ دستی ویرایش نشود.
 
-زمان checkpoint: `2026-10-30T21:13:10.103786+00:00`
+زمان checkpoint: `2026-10-31T17:30:16.438439+00:00`
 
 تسک بعدی: **E09 — حریم واقعی جوهر**؛ وضعیت: `in_progress`
 
@@ -10,11 +10,11 @@
 
 ## آخرین جزئیات
 
-دروازهٔ میزبان گذشت: oracle واقعی I4 فونت USA/وزیرمتن، 10نام و65نویسه، j دو طرف، چند NAME،12آیکون، سایه/داده خراب با strict C99 و ASan/UBSan. آیکون خارج از فونت AB که در corpus نیست رد شد. پذیرش درون‌بازی هنوز باز است.
+generate نمونهٔ مستقل موفق شد:1319پیام/1706صفحه،248glyph و31744بایت atlas؛ کنترل‌های تمام پیام‌های منتخب حفظ شدند و34بافت نصب شد. ROM هنوز build نشده است.
 
 ## اقدام بعدی
 
-PYTHONDONTWRITEBYTECODE=1 .venv/bin/python native/oot_v3/build.py --stage generate را در مقصد تازه اجرا کن؛ سپس --stage build و --stage verify با snapshot ثابت؛ CRC/readback/BPS و مشاهدهٔ Linux/Rice/4MB و کارت USER_TEST_SAMPLE_FA را تکمیل کن.
+PYTHONDONTWRITEBYTECODE=1 .venv/bin/python native/oot_v3/build.py --stage build را اجرا کن؛ snapshot تولید/نصب ثابت بماند. سپس --stage verify، CRC/BPS و مشاهدهٔ Linux/Rice/4MB و تکمیل کارت تست.
 
 ## وضعیت متن
 

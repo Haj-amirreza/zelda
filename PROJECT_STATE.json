@@ -1,6 +1,6 @@
 {
   "format": "ootfa-checkpoint-v1",
-  "updated_at_utc": "2026-10-30T21:13:10.103786+00:00",
+  "updated_at_utc": "2026-10-31T17:30:16.438439+00:00",
   "goal": "Complete original N64 OoT Persian translation with Vazirmatn and native RTL",
   "complete_translation": false,
   "source_revision": "14759abf9abb4295de142cdc1452998630ea70fb",
@@ -11,7 +11,7 @@
     "in_game_persian_verified": true,
     "all_proof_pages_verified": false
   },
-  "next_step": "PYTHONDONTWRITEBYTECODE=1 .venv/bin/python native/oot_v3/build.py --stage generate را در مقصد تازه اجرا کن؛ سپس --stage build و --stage verify با snapshot ثابت؛ CRC/readback/BPS و مشاهدهٔ Linux/Rice/4MB و کارت USER_TEST_SAMPLE_FA را تکمیل کن.",
+  "next_step": "PYTHONDONTWRITEBYTECODE=1 .venv/bin/python native/oot_v3/build.py --stage build را اجرا کن؛ snapshot تولید/نصب ثابت بماند. سپس --stage verify، CRC/BPS و مشاهدهٔ Linux/Rice/4MB و تکمیل کارت تست.",
   "artifacts": [
     {
       "path": "private/base-us-10.z64",
@@ -277,7 +277,9 @@
     },
     {
       "path": "private/ootfa-v3-sample-20261030-build.json",
-      "exists": false
+      "exists": true,
+      "bytes": 260320,
+      "sha256": "465dce5eadf65eeb7efba5cb2339dc66f8481bf67234838caf0bfdbe57d34ed3"
     },
     {
       "path": "private/ootfa-v3-sample-20261030-readback.json",
@@ -289,7 +291,9 @@
     },
     {
       "path": "private/ootfa-v3-sample-20261030-generated/manifest.json",
-      "exists": false
+      "exists": true,
+      "bytes": 2958565,
+      "sha256": "ede7e2be86591975d5bb08e2baa6675234d8db6764ff065d8658f4fca4237058"
     },
     {
       "path": "private/ui-font/sample-20261030-raqm/manifest.json",
@@ -1773,7 +1777,7 @@
     "snapshot": "docs/continuation/snapshot.json",
     "guide": "docs/continuation/README_FA.md",
     "active_task": "E09",
-    "updated_at_utc": "2026-10-30T21:13:10.103786+00:00"
+    "updated_at_utc": "2026-10-31T17:30:16.438439+00:00"
   },
   "pause": {
     "requested_by_user": true,
@@ -1821,7 +1825,7 @@
     "real_browser_device_tested": false
   },
   "sample_20261030": {
-    "status": "host-tested-ready-to-generate",
+    "status": "generated-not-built",
     "messages_planned": 1319,
     "ui_labels_planned": 34,
     "build_helper": "native/oot_v3/build.py",
@@ -1829,7 +1833,91 @@
     "rom_built": false,
     "in_game_verified": false,
     "actual_android_tested": false,
-    "actual_windows_tested": false
+    "actual_windows_tested": false,
+    "build": {
+      "format": "ootfa-supported-native-v3-build-v1",
+      "status": "generated-not-built",
+      "complete_translation": false,
+      "source_revision": "14759abf9abb4295de142cdc1452998630ea70fb",
+      "source_tree": "/workspace/zelda/private/builds/restored-20261030/zelda-oot-reference",
+      "build_tree": "/workspace/zelda/private/builds/oot-v3-sample-20261030",
+      "generated_output": "private/ootfa-v3-sample-20261030-generated",
+      "selected_ids": 1319,
+      "selected_id_sha256": "53a6d0566d1375c1afd02118ddc36325c876e7b4b3faf65f4946273274c5e91b",
+      "id_hash_encoding": "uppercase message IDs in fit-report order, ASCII newline separators and terminal newline",
+      "fit_report_sha256": "174dbbcde1b1fd54b69798f1f9dd0ac7840ddd53207dab21dac74f707bbe6d3c",
+      "translation_files": [
+        "translations/fa/items-0001-0064.json",
+        "translations/fa/kokiri-1000-106f.json",
+        "translations/fa/kokiri-1070-10df.json",
+        "translations/fa/rest-01.json",
+        "translations/fa/rest-02.json",
+        "translations/fa/rest-03.json",
+        "translations/fa/rest-04.json",
+        "translations/fa/rest-05.json",
+        "translations/fa/rest-06.json"
+      ],
+      "fit_report_present_at_start": false,
+      "in_game_validated": false,
+      "actual_android_tested": false,
+      "actual_windows_tested": false,
+      "independent_clone": {
+        "regular_files_checked": 77727,
+        "symlinks_preserved": 5,
+        "regular_files_have_distinct_inodes": true,
+        "copy_method": "shutil.copytree/copy2"
+      },
+      "updated_at_utc": "2026-10-31T17:28:27.090346+00:00",
+      "generated": {
+        "messages": 1319,
+        "pages": 1706,
+        "glyph_count": 248,
+        "atlas_bytes": 31744,
+        "total_raw_message_bytes": 410839,
+        "max_raw_message_bytes": 1273,
+        "max_decoded_page_upper_bound": 109,
+        "max_stock_texture_page_upper_bound": 16,
+        "all_source_control_skeletons_preserved": true,
+        "runtime_sha256": "7233ab72062a1b7073eb790fc32dbc3631174c2d468c02c73fe2654d3ed47dd8",
+        "manifest_sha256": "ede7e2be86591975d5bb08e2baa6675234d8db6764ff065d8658f4fca4237058"
+      }
+    },
+    "installed_label_ids": [
+      "file_select.select",
+      "file_select.open",
+      "file_select.copy_source",
+      "file_select.copy_destination",
+      "file_select.copy_confirm",
+      "file_select.copied",
+      "file_select.erase_source",
+      "file_select.erase_confirm",
+      "file_select.erased",
+      "file_select.no_copy_source",
+      "file_select.no_erase_source",
+      "file_select.no_empty_slot",
+      "file_select.empty_slot",
+      "file_select.used_slot",
+      "file_select.slot_1",
+      "file_select.slot_2",
+      "file_select.slot_3",
+      "file_select.copy",
+      "file_select.erase",
+      "file_select.yes",
+      "file_select.quit",
+      "file_select.options",
+      "options.heading",
+      "options.sound",
+      "options.targeting",
+      "options.brightness",
+      "options.stereo",
+      "options.mono",
+      "options.headset",
+      "options.surround",
+      "options.switch",
+      "options.hold",
+      "name_entry.name",
+      "name_entry.done"
+    ]
   },
   "resume_20261030": {
     "base_head": "2512376",

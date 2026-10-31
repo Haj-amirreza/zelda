@@ -1,6 +1,6 @@
 {
   "format": "ootfa-continuation-v1",
-  "updated_at_utc": "2026-10-30T21:13:10.103786+00:00",
+  "updated_at_utc": "2026-10-31T17:30:16.438439+00:00",
   "active_task": "E09",
   "inputs_sha256": {
     ".gitignore": "b0581496f76b0999454841781e7a506546f05aa6fbfd281256d3fe949bb4743e",
@@ -26,9 +26,9 @@
     "docs/NATIVE_V2_SUPPORTED.md": "a8deb6423b2f2f5e4130788d48aab1fa70110aa052a5263e3e8fbd482f2fc073",
     "docs/NATIVE_V3_INK_ACCEPTANCE.md": "3c12011527df57d294279da2758b28a7ce70dbc4170c210e443ed4f4a3e7ba47",
     "docs/PAUSE_2026-10-28_FA.md": "4d51265f0ef2da707094f19e9068fbb3e3a8061b22924e4d1bc89c1c0dca37bc",
-    "docs/PROGRESS_FA.md": "decd371833861a4f7eef70c743248977a7c0d925a63d910475f3309a5248ae3a",
+    "docs/PROGRESS_FA.md": "7a81ce9b7756b5929c2ebfd250b3a6f359f49e7955fa32c11be0cc9a6deedf90",
     "docs/ROADMAP_REVIEW_FA.md": "16e4fdb7e3247428ed7f146054493935d7f174621f4a307b0ab855e401b73308",
-    "docs/SAMPLE_20261030_BUILD_FA.md": "715549a4cf787f900202032d85ff33da4b6df0dde21a70b90b9af53b20d2126d",
+    "docs/SAMPLE_20261030_BUILD_FA.md": "9cd8fca17a4df71d6ba05f86fa6fcc9e0cfd7a980126b9799f9e109d15d030f7",
     "docs/TRANSLATION_QA_FA.md": "49e4e8ff1664d32c98cdc3b96eb86c044bcc86e0bd560c7532968f94d2c92ab9",
     "docs/UI_FONT_PIPELINE.md": "645cac5b6e725e85212342e526afbf006405e1fa54c9e5d2912a0f62e7270c18",
     "docs/USER_ROADMAP_FA.md": "0ac912078b18828db3193aa1e72e9ebc8fbd738a85dfc3461bc532ff743ef9ff",
@@ -41,7 +41,7 @@
     "docs/continuation/05_VALIDATION_FA.md": "91acd16690ce7c56a4d8324636a59037a5bcf8f72ffe622fd88f34475ff1cb5a",
     "docs/continuation/06_RELEASE_FA.md": "576c7fd21f2029346af15896ce81417644b0e2e81cc056977b0c65f4926b0a06",
     "docs/continuation/README_FA.md": "7bbd2ab1a837b9e9c72cd2649a04e8acf04457c4ab952187d8ab349fb0312447",
-    "docs/continuation/tasks.json": "327428ef64b34ba3ce3fc116f1bb0dd4a1430e63ff050e3f2ad1ba6040b38706",
+    "docs/continuation/tasks.json": "c01d8a57ef86f7cfc83c3ba99c99d288da633236c61b6ffc09aca96fcb16de6b",
     "docs/emulator-validation.md": "3e92372e248919276bda20ce62e1baf2f1762aa8fc35f04b02e4b0a43e19cc5a",
     "docs/research-fa.md": "88ef7839acde26481e6b780b694c51537464d87801368f59d97fc94a39a936af",
     "docs/technical-plan.md": "e1ba51aa532d64fbb531d6dfd2f9127007e2510ddc0c1737e6c965ad83af7726",
@@ -138,6 +138,6 @@
     "translations/fa/ui-labels.json": "dceac76c0f3f57c3279b0a53795d1020c4a7ffd50b16876ab661aa0e66c10e81",
     "uv.lock": "e3805a8a9938152472f2a2853849555b4225d2f4e51aabecacd408d7bfb2428e"
   },
-  "state_sha256": "b51b684d440a5984a9541ec224231fc9e631bd8eb297fd53a4a0481d102514e5",
-  "current_sha256": "680f8da5185f101afd413a41be19ad941779bb2c225772bf1c8a0777283218b3"
+  "state_sha256": "7dda0da3fd531ee91eef5d95e71a51963e4890ba21f1224bc5be39d8a2031fe4",
+  "current_sha256": "5b889796a1cfa3aec9c17882cc0bf117a5ef16a2a5bf8738209a15077b985aba"
 }

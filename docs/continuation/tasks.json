@@ -1,6 +1,6 @@
 {
   "format": "ootfa-continuation-v1",
-  "updated_at_utc": "2026-10-30T21:12:35.051351+00:00",
+  "updated_at_utc": "2026-10-31T17:29:57.127902+00:00",
   "active_task": "E09",
   "last_completed_task": "R01",
   "purpose": "Durable per-stage general and detailed instructions; update after every meaningful substep",
@@ -268,11 +268,12 @@
       ],
       "evidence": [
         "private/reviews/v3-runtime-pixels-c5bbd_pv/validation-summary.json",
-        "docs/SAMPLE_20261030_BUILD_FA.md"
+        "docs/SAMPLE_20261030_BUILD_FA.md",
+        "private/ootfa-v3-sample-20261030-build.json"
       ],
-      "last_detail": "دروازهٔ میزبان گذشت: oracle واقعی I4 فونت USA/وزیرمتن، 10نام و65نویسه، j دو طرف، چند NAME،12آیکون، سایه/داده خراب با strict C99 و ASan/UBSan. آیکون خارج از فونت AB که در corpus نیست رد شد. پذیرش درون‌بازی هنوز باز است.",
-      "next_action": "PYTHONDONTWRITEBYTECODE=1 .venv/bin/python native/oot_v3/build.py --stage generate را در مقصد تازه اجرا کن؛ سپس --stage build و --stage verify با snapshot ثابت؛ CRC/readback/BPS و مشاهدهٔ Linux/Rice/4MB و کارت USER_TEST_SAMPLE_FA را تکمیل کن.",
-      "reviewed_at_utc": "2026-10-30T21:12:35.051351+00:00"
+      "last_detail": "generate نمونهٔ مستقل موفق شد:1319پیام/1706صفحه،248glyph و31744بایت atlas؛ کنترل‌های تمام پیام‌های منتخب حفظ شدند و34بافت نصب شد. ROM هنوز build نشده است.",
+      "next_action": "PYTHONDONTWRITEBYTECODE=1 .venv/bin/python native/oot_v3/build.py --stage build را اجرا کن؛ snapshot تولید/نصب ثابت بماند. سپس --stage verify، CRC/BPS و مشاهدهٔ Linux/Rice/4MB و تکمیل کارت تست.",
+      "reviewed_at_utc": "2026-10-31T17:29:57.127902+00:00"
     },
     {
       "id": "E10",

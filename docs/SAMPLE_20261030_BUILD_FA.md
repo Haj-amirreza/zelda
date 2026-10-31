@@ -35,3 +35,7 @@ PYTHONDONTWRITEBYTECODE=1 .venv/bin/python native/oot_v3/build.py --stage verify
 درخت: `private/builds/oot-v3-sample-20261030`؛ خروجی: `private/ootfa-v3-sample-20261030.z64`؛ گزارش: `private/ootfa-v3-sample-20261030-build.json`. مراحل با snapshot ثابت ادامه می‌یابند؛ فایل ورودی پس از generate تغییر نکند. این فرمان‌ها تا وجود گزارش واقعی، نتیجهٔ موفق محسوب نمی‌شوند.
 
 بعد: CRC6105، تطبیق stream همهٔ IDها و۳۴IA، roundtrip مستقل BPS، مشاهدهٔ Linux/Rice/۴MB، سپس تکمیل کارت `USER_TEST_SAMPLE_FA.md` و بستهٔ تست. اجرای Android/Windows و پذیرش کامل E09/تمام بازی هنوز انجام نشده‌اند.
+
+## نتیجهٔ generate؛ انجام‌شده
+
+مرحلهٔ generate با exit0 تمام شد؛1319stream/1706صفحه و34PNG در درخت مستقل نصب شدند. اطلس همین زیرمجموعه248glyph/31744بایت است؛ فونت249تایی گزارش کل corpus با فونت زیرمجموعه اشتباه نشود. raw حداکثر1273، decoded109 و cache16 است؛ skeleton همهٔ کنترل‌های منبع تطبیق یافت. گزارش `private/ootfa-v3-sample-20261030-build.json` با status=`generated-not-built` ذخیره شد. این مرحله هنوز ROM قابل‌بازی نمی‌سازد. فرمان بعدی `--stage build` با همان ورودی ثابت است.
