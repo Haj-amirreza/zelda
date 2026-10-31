@@ -1,5 +1,15 @@
 # Continuing this project
 
+Current built sample:1319messages/1706pages+34RAQMlabels, SHA256
+`26090e79e419e5782604755fe652abc09895b35f5a3b2f922e3a2a2d0a6787f6`.
+Read `docs/SAMPLE_20261030_BUILD_FA.md` and the task registry for current status;
+the v1/v2 paragraphs below describe preserved historical checkpoints. Natural
+Linux/Rice4MB opening/options plus copied-SRAM f/T/8W NAME cases were observed.
+ActualAndroid/Windows, audio, full save/playthrough, and all message/UI states
+remain unrun. Public v0.5 BPS and patch-only ZIP reconstruct this sample from
+originalUSA1.0; no full ROM is in Git. Do not regenerate this completed sample
+unless a concrete change requires it; continue the active task instead.
+
 Read `docs/PROGRESS_FA.md` and `PROJECT_STATE.json` before doing any work. The
 current feature plan is `docs/EXECUTION_PLAN_FA.md`; historical roadmap counts
 must not override the current state. Record intermediate implementation source

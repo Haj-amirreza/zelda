@@ -1,14 +1,14 @@
 {
   "format": "ootfa-continuation-v1",
-  "updated_at_utc": "2026-10-31T17:46:05.411435+00:00",
-  "active_task": "E09",
-  "last_completed_task": "R01",
+  "updated_at_utc": "2026-10-31T18:00:29.268039+00:00",
+  "active_task": "E10",
+  "last_completed_task": "E09",
   "purpose": "Durable per-stage general and detailed instructions; update after every meaningful substep",
   "gates": {
     "G0": {
-      "status": "host_ready_build_validation_pending",
+      "status": "passed",
       "criterion": "منبع قابل‌بررسی و قابل‌ساخت، پایهٔ بازیابی‌شده و خروجی‌های قبلی محفوظ باشند.",
-      "detail": "سورس، پایه، حفاظت خروجی و آزمون میزبان تأیید؛ IDO/readback نمونه در گام بعد."
+      "detail": "Pinned pristine+IDO build, exact protected hashes, CRC/readback and source-backed pipeline verified; sample remains partial."
     },
     "G1": {
       "status": "not_passed",
@@ -139,9 +139,9 @@
       "evidence": [
         "private/ui-font/sample-20261030-raqm/reference-comparison.json"
       ],
-      "last_detail": "مولد بازسازی‌شده در private/ui-font/sample-20261030-raqm دوباره اجرا شد؛ هر۳۴ PNG/IA بایت‌به‌بایت با مرجع محفوظ برابر است. این بازسازی ورودیِ غایب محیط بود؛ ROM تازه هنوز ساخته نشده.",
-      "next_action": "همین34label را با pipeline نمونه نصب و readback و در Linux/Rice مشاهده کنید؛ candidate قدیمی جای آزمون تازه نیست.",
-      "reviewed_at_utc": "2026-10-30T21:12:35.051351+00:00"
+      "last_detail": "۳۴ بافت RAQM در نمونهٔ ۱۳۱۹پیامی نصب و همهٔ IAها از ROM خوانده شدند. انتخاب فایل، نام، تنظیمات و سه برچسب ذخیرهٔ دارای علامت دیده شدند. تمام حالت‌ها و دو برچسب خطای دارای علامت هنوز مشاهده نشده‌اند.",
+      "next_action": "نمونهٔ آماده را دوباره نساز؛ حالت‌های Copy/Erase و no_empty_slot/used_slot را با ذخیرهٔ آزمایشی مشاهده و شواهد UI را تکمیل کن.",
+      "reviewed_at_utc": "2026-10-31T18:00:29.268039+00:00"
     },
     {
       "id": "L10",
@@ -249,7 +249,7 @@
     {
       "id": "E09",
       "title": "حریم واقعی جوهر",
-      "status": "in_progress",
+      "status": "completed",
       "runbook": "docs/continuation/02_ENGINE_FA.md",
       "depends_on": [
         "G0"
@@ -272,16 +272,19 @@
         "private/ootfa-v3-sample-20261030-build.json",
         "private/reviews/boot-relocation-verifier-20261031/summary.json",
         "private/reviews/sample-ui-linked-audit-20261031.json",
-        "private/checkpoints/sample-attempt1-20261031/preservation.json"
+        "private/checkpoints/sample-attempt1-20261031/preservation.json",
+        "private/emulator/v3-sample-20261030-validation.json",
+        "private/emulator/name-fixtures-20261031-1umngtz2/observations.json",
+        "patches/ootfa-test-sample-v0.5.json"
       ],
-      "last_detail": "IDO/فشرده‌سازی و1319stream/34IA موفق بود؛ checker مقایسهٔ خام، relocationهای عادی را رد کرد. بررسی دقیق ELF هر430segment/97914relocation را پذیرفت؛7تست verifier پاس شد. اولین attempt کامل حفظ شد و نمونهٔ تازه با recipeاصلاح‌شده باید ساخته شود. تصاویرK/ناوی/منو/حرکت در4MB مشاهده شده ولی پذیرش نهایی هنوز باز است.",
-      "next_action": "ابتدا --stage generate سپس --stage build و --stage verify با native/oot_v3/build.py اجرا کن؛ مقصد پیش‌فرض اکنون خالی و attemptاول در private/checkpoints/sample-attempt1-20261031 محفوظ است. SHAخروجی با مشاهدات26090e79... تطبیق شود؛ سپس BPS، کارت تست و package.",
-      "reviewed_at_utc": "2026-10-31T17:46:05.411435+00:00"
+      "last_detail": "معیار حریم جوهر برای همین موتور پذیرفته شد: آزمون مستقل I4، strict C99 و ASan/UBSan، fit تازه، ROM مستقل و مشاهدهٔ دو صفحه با K، f، T و 8W در ۴MB. نمونهٔ ۱۳۱۹ پیام و ۳۴ منو، CRC، همهٔ stream/IAها و relocationهای ۴۳۰ بخش تأیید شدند. این پذیرش، تمام بازی یا دستگاه واقعی را تأیید نمی‌کند.",
+      "next_action": "E09 و ساخت نمونهٔ v0.5 بدون تغییر مرتبط یا شکست تازه تکرار نشوند؛ E10 و مشاهدهٔ طبیعی آیکون‌ها، آیتم‌ها و مراحل باقی را ادامه دهید.",
+      "reviewed_at_utc": "2026-10-31T18:00:29.268039+00:00"
     },
     {
       "id": "E10",
       "title": "SHIFT بومی",
-      "status": "blocked",
+      "status": "partial",
       "runbook": "docs/continuation/02_ENGINE_FA.md",
       "depends_on": [
         "G0",
@@ -299,10 +302,14 @@
       "validation": [
         "کنترل و آرگومان ثابت؛ مختصات، رنگ، چندخط و مقدمه در ۴MB"
       ],
-      "evidence": [],
-      "last_detail": "v2 این کنترل را صریحاً رد می‌کند؛ گزارش خصوصی v3 جای source کامل را نمی‌گیرد.",
-      "next_action": "سیاست مختصات SHIFT فارسی را طراحی کنید؛ صرف حذف refusal کافی نیست؛ سپس نمونهٔ محدود و شواهد واقعی.",
-      "reviewed_at_utc": "2026-10-27T20:19:38.320325+00:00"
+      "evidence": [
+        "docs/SAMPLE_20261030_BUILD_FA.md",
+        "patches/ootfa-test-sample-v0.5.json",
+        "private/emulator/v3-sample-20261030-validation.json"
+      ],
+      "last_detail": "SHIFT در compiler/runtime پیاده و در ۱۹۶ پیام نمونهٔ v0.5 نصب شده است. کنترل‌های همهٔ ۱۳۱۹ پیام از ROM تطبیق یافته‌اند و 0x1099 در Linux/Rice/۴MB فارسی دیده شد. نمونه آماده و بسته‌بندی شده است؛ L10 یا ساخت آن دوباره اعمال نشود.",
+      "next_action": "نمونهٔ تأییدشده را حفظ کن. بخش E10 از 02_ENGINE_FA و مسیر طبیعی 0x000F یا یک SHIFT ترکیبی را بررسی و شواهد تعامل را تکمیل کن؛ سپس E11 آیکون کنترلر و E12 دریافت ITEM_ICON را روی همین ROM مشاهده کن. نامزد کنترلر: 0x1004/0x1017/0x1037؛ نامزد آیتم: 0x0004/0x0017/0x0034. پیش از تغییر موتور، نیاز واقعی و کارت تسک ثبت شود.",
+      "reviewed_at_utc": "2026-10-31T18:00:29.268039+00:00"
     },
     {
       "id": "E11",
@@ -434,7 +441,7 @@
     {
       "id": "B10",
       "title": "اندازه‌گیری corpus-fit",
-      "status": "ready",
+      "status": "completed",
       "runbook": "docs/continuation/03_LAYOUT_MEMORY_FA.md",
       "depends_on": [
         "R00"
@@ -456,9 +463,9 @@
         "docs/L10_REVIEW_FA.md",
         "private/reviews/sample-corpus-fit-pzzztqm4/corpus-fit/summary.json"
       ],
-      "last_detail": "fit تازهٔ کامپایلر اصلاح‌شده:1319پیام/1706صفحه، همان هش IDپین‌شده؛571layout/195unsupported/29raw و1internal. حالت wrap1320 است ولی وارد نمونه نمی‌شود.",
-      "next_action": "نمونه با همان1319ID و preserve-newlines ساخته شود؛ اندازه‌گیری را جای نصب یا مشاهده فرض نکنید.",
-      "reviewed_at_utc": "2026-10-30T21:12:35.051351+00:00"
+      "last_detail": "fit تازهٔ ۱۳۱۹ پیام/۱۷۰۶ صفحه با IDهای پین‌شده پذیرفته و همهٔ streamهای منتخب از ROM تطبیق شد. حالت wrap با ۱۳۲۰ پیام وارد نسخه نشده است.",
+      "next_action": "فقط پس از تغییر مرتبط در compiler، layout یا ترجمه، fit تازه با مقایسهٔ IDها و علت‌ها بگیر؛ compiled به معنی آزمون درون‌بازی نیست.",
+      "reviewed_at_utc": "2026-10-31T18:00:29.268039+00:00"
     },
     {
       "id": "B11",

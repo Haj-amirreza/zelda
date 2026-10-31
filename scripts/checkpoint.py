@@ -77,7 +77,11 @@ def main() -> None:
              "private/ootfa-v3-sample-20261030-generated/manifest.json",
              "private/ui-font/sample-20261030-raqm/manifest.json",
              "private/ui-font/sample-20261030-raqm/reference-comparison.json",
-             "patches/ootfa-test-sample-v0.5.bps", "patches/ootfa-test-sample-v0.5.json"]
+             "patches/ootfa-test-sample-v0.5.bps", "patches/ootfa-test-sample-v0.5.json",
+             "patches/ootfa-test-sample-v0.5.zip",
+             "private/user-test-packets/ootfa-v3-sample-20261030/manifest.json",
+             "private/user-test-packets/ootfa-v3-sample-20261030/packet-validation.json",
+             "private/emulator/v3-sample-20261030-validation.json"]
     state["artifacts"] = [describe(path) for path in paths]
     # Reports and bytecode can survive when uncommitted implementation source
     # does not. Keep actual source availability distinct from build claims.
@@ -156,6 +160,7 @@ def main() -> None:
     if sample_build.exists():
         build_record = json.loads(sample_build.read_text())
         sample = state.setdefault('sample_20261030', {})
+        sample['pipeline_status'] = build_record['status']
         sample['build'] = {key: value for key, value in build_record.items()
                            if key not in {'immutable_snapshot', 'generated_snapshot', 'installation_plan'}}
         sample['status'] = build_record['status']
@@ -175,6 +180,8 @@ def main() -> None:
                 raise ValueError('Sample observation belongs to a different ROM')
             sample['emulator_validation'] = observation
             sample['in_game_verified'] = bool(observation.get('scoped_persian_observed'))
+            if verified and sample['in_game_verified']:
+                sample['status'] = 'built-readback-and-scoped-gameplay-verified-user-test-ready'
     fit_summary = ROOT / "private/native-stream-v2/corpus-fit/summary.json"
     if fit_summary.exists():
         state["native_v2_corpus_fit"] = json.loads(fit_summary.read_text())

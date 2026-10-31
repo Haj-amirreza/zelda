@@ -2,19 +2,19 @@
 
 این فایل توسط scripts/checkpoint.py تولید می‌شود؛ دستی ویرایش نشود.
 
-زمان checkpoint: `2026-10-31T17:46:05.812399+00:00`
+زمان checkpoint: `2026-10-31T18:03:24.895163+00:00`
 
-تسک بعدی: **E09 — حریم واقعی جوهر**؛ وضعیت: `in_progress`
+تسک بعدی: **E10 — SHIFT بومی**؛ وضعیت: `partial`
 
 دستورکار: [02_ENGINE_FA.md](02_ENGINE_FA.md)
 
 ## آخرین جزئیات
 
-IDO/فشرده‌سازی و1319stream/34IA موفق بود؛ checker مقایسهٔ خام، relocationهای عادی را رد کرد. بررسی دقیق ELF هر430segment/97914relocation را پذیرفت؛7تست verifier پاس شد. اولین attempt کامل حفظ شد و نمونهٔ تازه با recipeاصلاح‌شده باید ساخته شود. تصاویرK/ناوی/منو/حرکت در4MB مشاهده شده ولی پذیرش نهایی هنوز باز است.
+SHIFT در compiler/runtime پیاده و در ۱۹۶ پیام نمونهٔ v0.5 نصب شده است. کنترل‌های همهٔ ۱۳۱۹ پیام از ROM تطبیق یافته‌اند و 0x1099 در Linux/Rice/۴MB فارسی دیده شد. نمونه آماده و بسته‌بندی شده است؛ L10 یا ساخت آن دوباره اعمال نشود.
 
 ## اقدام بعدی
 
-ابتدا --stage generate سپس --stage build و --stage verify با native/oot_v3/build.py اجرا کن؛ مقصد پیش‌فرض اکنون خالی و attemptاول در private/checkpoints/sample-attempt1-20261031 محفوظ است. SHAخروجی با مشاهدات26090e79... تطبیق شود؛ سپس BPS، کارت تست و package.
+نمونهٔ تأییدشده را حفظ کن. بخش E10 از 02_ENGINE_FA و مسیر طبیعی 0x000F یا یک SHIFT ترکیبی را بررسی و شواهد تعامل را تکمیل کن؛ سپس E11 آیکون کنترلر و E12 دریافت ITEM_ICON را روی همین ROM مشاهده کن. نامزد کنترلر: 0x1004/0x1017/0x1037؛ نامزد آیتم: 0x0004/0x0017/0x0034. پیش از تغییر موتور، نیاز واقعی و کارت تسک ثبت شود.
 
 ## وضعیت متن
 
@@ -25,7 +25,7 @@ draft: 2114؛ completed: 0؛ missing: 0
 ```bash
 cd /workspace/zelda
 python3 scripts/resume.py --check
-python3 scripts/resume.py --task E09
+python3 scripts/resume.py --task E10
 ```
 
 ## مراجع
