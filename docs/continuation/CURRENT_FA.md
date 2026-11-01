@@ -2,19 +2,19 @@
 
 این فایل توسط scripts/checkpoint.py تولید می‌شود؛ دستی ویرایش نشود.
 
-زمان checkpoint: `2026-11-01T12:28:46.265451+00:00`
+زمان checkpoint: `2026-11-01T17:41:22.155958+00:00`
 
-تسک بعدی: **E13 — انتخاب دو و سه گزینه**؛ وضعیت: `in_progress`
+تسک بعدی: **E14 — نام و عدد/زمان پویا**؛ وضعیت: `in_progress`
 
 دستورکار: [02_ENGINE_FA.md](02_ENGINE_FA.md)
 
 ## آخرین جزئیات
 
-v0.7 ساخته و2057stream/nativeجداول/CRC/trim/relocation پاس؛ROMf4190961حجم33882112. 1035دوشاخه،خریدواقعی004Cوفروشگاه0083/0089/006Bدوشاخه،دکو1016بله درRice4MBدیده‌شدند؛ سه‌گزینه/دکونه درآزمون‌اند.
+v0.7 بسته‌بندی شد. ممیزی TOKENS در DYNAMIC_TOKENS_AUDIT_V08: handler واقعی، نوع s16، رفتار 1..3 رقم، خطر زیر0/بیش999، سه ID نخست و تفکیک57مانع ثبت شد. قرارداد/سنجه و runtime خانوادهٔ عدد هنوز پیاده نشده است.
 
 ## اقدام بعدی
 
-ساخت v07تکرار نشود. trace/imageهایv07-deku-no-a1 وکارسه‌گزینهagent را جمع/ببین؛ sword/signدرونبازیهنوزباز. سپسراهنمایUSER_TEST_V07،پچBPSجدید وroundtrip،backup/checkpoint/push؛scopefixture وAndroid/Windowsunrunروشن بماند.
+HANDOFF_V07 و ممیزی DYNAMIC_TOKENS_AUDIT_V08 را بخوان؛ نخست reserve رقم را با پیکسل stock/advance/scale/shadow و قرارداد anchor نسخه‌دار/حد decoded/cache تثبیت کن. سپس runtime/adapter مستقل نسخهٔ تازه برای TOKENS0024/0028/0029 و تست‌های مرزی Python/C؛ v0.7 و اصلاح44draft دوباره ساخته/اعمال نشوند.
 
 ## وضعیت متن
 
@@ -25,7 +25,7 @@ draft: 2114؛ completed: 0؛ missing: 0
 ```bash
 cd /workspace/zelda
 python3 scripts/resume.py --check
-python3 scripts/resume.py --task E13
+python3 scripts/resume.py --task E14
 ```
 
 ## مراجع

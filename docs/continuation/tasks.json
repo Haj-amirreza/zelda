@@ -1,8 +1,8 @@
 {
   "format": "ootfa-continuation-v1",
-  "updated_at_utc": "2026-11-01T06:25:31.057024+00:00",
-  "active_task": "E13",
-  "last_completed_task": "E09",
+  "updated_at_utc": "2026-11-01T17:41:14.426546+00:00",
+  "active_task": "E14",
+  "last_completed_task": "E13",
   "purpose": "Durable per-stage general and detailed instructions; update after every meaningful substep",
   "gates": {
     "G0": {
@@ -331,10 +331,13 @@
       "validation": [
         "cache parity، جوهر، reveal و راهنمای واقعی کنترلر"
       ],
-      "evidence": [],
-      "last_detail": "مسیرpositioned stock-icon وITEM_ICON/reserved-left درcompiler/runtime وROMنصب است؛ آزمون طبیعی دریافت آیتم/راهنمایدکمه هنوز لازم است.",
+      "evidence": [
+        "private/emulator/v07-sign-validation.json",
+        "private/emulator/v07-shop-validation.json"
+      ],
+      "last_detail": "در v0.7 تابلوی0338 با B/Z و معرفی سپر004C با تصویر واقعی پس از خرید در Rice4MB مشاهده شدند؛ host pixel/CRC/readback پاس. دریافت شمشیر00A4 هنوز سناریوی موفق ندارد؛ همهٔ حالت‌های آیتم/دستگاه/صدا کامل آزموده نشده‌اند.",
       "next_action": "درQ10پیام‌های0037/0034/00DC یا0310را باcontroller به‌صورت طبیعی ببین؛ اتصال متن،حریم تصویر وcache وپیشروی را ثبت کن. صرف نصب/hosttest کافی نیست.",
-      "reviewed_at_utc": "2026-11-01T06:47:31.912772+00:00"
+      "reviewed_at_utc": "2026-11-01T17:36:39.616949+00:00"
     },
     {
       "id": "E12",
@@ -356,15 +359,18 @@
       "validation": [
         "عدم هم‌پوشانی، palette و رویداد دریافت آیتم سالم"
       ],
-      "evidence": [],
-      "last_detail": "مسیرpositioned stock-icon وITEM_ICON/reserved-left درcompiler/runtime وROMنصب است؛ آزمون طبیعی دریافت آیتم/راهنمایدکمه هنوز لازم است.",
+      "evidence": [
+        "private/emulator/v07-sign-validation.json",
+        "private/emulator/v07-shop-validation.json"
+      ],
+      "last_detail": "در v0.7 تابلوی0338 با B/Z و معرفی سپر004C با تصویر واقعی پس از خرید در Rice4MB مشاهده شدند؛ host pixel/CRC/readback پاس. دریافت شمشیر00A4 هنوز سناریوی موفق ندارد؛ همهٔ حالت‌های آیتم/دستگاه/صدا کامل آزموده نشده‌اند.",
       "next_action": "درQ10پیام‌های0037/0034/00DC یا0310را باcontroller به‌صورت طبیعی ببین؛ اتصال متن،حریم تصویر وcache وپیشروی را ثبت کن. صرف نصب/hosttest کافی نیست.",
-      "reviewed_at_utc": "2026-11-01T06:47:31.912772+00:00"
+      "reviewed_at_utc": "2026-11-01T17:36:39.616949+00:00"
     },
     {
       "id": "E13",
       "title": "انتخاب دو و سه گزینه",
-      "status": "in_progress",
+      "status": "completed",
       "runbook": "docs/continuation/02_ENGINE_FA.md",
       "depends_on": [
         "E10"
@@ -381,35 +387,43 @@
       "validation": [
         "انتخاب هر گزینه و نتیجه؛ ورودی، رنگ و bounds درست"
       ],
-      "evidence": [],
-      "last_detail": "v0.7 ساخته و2057stream/nativeجداول/CRC/trim/relocation پاس؛ROMf4190961حجم33882112. 1035دوشاخه،خریدواقعی004Cوفروشگاه0083/0089/006Bدوشاخه،دکو1016بله درRice4MBدیده‌شدند؛ سه‌گزینه/دکونه درآزمون‌اند.",
-      "next_action": "ساخت v07تکرار نشود. trace/imageهایv07-deku-no-a1 وکارسه‌گزینهagent را جمع/ببین؛ sword/signدرونبازیهنوزباز. سپسراهنمایUSER_TEST_V07،پچBPSجدید وroundtrip،backup/checkpoint/push؛scopefixture وAndroid/Windowsunrunروشن بماند.",
-      "reviewed_at_utc": "2026-11-01T11:45:21.020718+00:00"
+      "evidence": [
+        "private/emulator/v07-three-choice-validation.json",
+        "private/emulator/v07-house-deku-validation.json",
+        "private/emulator/v07-shop-validation.json"
+      ],
+      "last_detail": "v0.7:138choiceصفحه نصب وmetadataبازخوانی؛C/Python وماتریسخرابی passed؛1035هردوشاخه،1038هرسهشاخه،دکو1016بله/خیر وفروشگاه0083/0089/006Bهردوشاخه در4MB/actorواقعی مشاهدهشدند. fixtureصحنه/جایگذاریفقطآزمون بود.",
+      "next_action": "E13ومواردپاس‌شدهتکرارنشوند؛57پیامدرج‌پویا/موسیقی/پس‌زمینه را ازNEXT_V08_FA برایE14/E15 ادامهده. تمام138نمونهبازیمیانکنش‌نشده/دستگاههنوزاثباتنشده.",
+      "reviewed_at_utc": "2026-11-01T17:36:39.616949+00:00"
     },
     {
       "id": "E14",
       "title": "نام و عدد/زمان پویا",
-      "status": "blocked",
+      "status": "in_progress",
       "runbook": "docs/continuation/02_ENGINE_FA.md",
       "depends_on": [
         "E11"
       ],
       "read_first": [
+        "docs/HANDOFF_V07_20261101_FA.md",
+        "docs/NEXT_V08_FA.md",
+        "docs/DYNAMIC_TOKENS_AUDIT_V08_FA.md",
         "docs/NATIVE_V3_INK_ACCEPTANCE.md"
       ],
       "inputs": [
         "handlerهای اصلی، NAME و دادهٔ واقعی"
       ],
       "outputs": [
-        "درج‌های پویا و عرض واقعی چند run"
+        "docs/DYNAMIC_TOKENS_AUDIT_V08_FA.md",
+        "درج‌های پویا و عرض واقعی چند run؛ پیاده‌سازی هنوز باقی است"
       ],
       "validation": [
         "حداقل، حداکثر و چند درج؛ ارقام LTR؛ نام‌های ۱ و ۸حرفی و صحنهٔ تایمر"
       ],
       "evidence": [],
-      "last_detail": "نمونهٔ NAME با نام K دیده شده؛ سایر خانواده‌ها و همهٔ نام‌ها تأیید جامع ندارند.",
-      "next_action": "خانواده‌ها را جداگانه اضافه کنید؛ از متغیر واقعی بازی استفاده کنید و آزمون رگرسیون E09 و NAME قدیمی را انجام دهید.",
-      "reviewed_at_utc": "2026-10-27T20:19:38.320325+00:00"
+      "last_detail": "v0.7 بسته‌بندی شد. ممیزی TOKENS در DYNAMIC_TOKENS_AUDIT_V08: handler واقعی، نوع s16، رفتار 1..3 رقم، خطر زیر0/بیش999، سه ID نخست و تفکیک57مانع ثبت شد. قرارداد/سنجه و runtime خانوادهٔ عدد هنوز پیاده نشده است.",
+      "next_action": "HANDOFF_V07 و ممیزی DYNAMIC_TOKENS_AUDIT_V08 را بخوان؛ نخست reserve رقم را با پیکسل stock/advance/scale/shadow و قرارداد anchor نسخه‌دار/حد decoded/cache تثبیت کن. سپس runtime/adapter مستقل نسخهٔ تازه برای TOKENS0024/0028/0029 و تست‌های مرزی Python/C؛ v0.7 و اصلاح44draft دوباره ساخته/اعمال نشوند.",
+      "reviewed_at_utc": "2026-11-01T17:41:14.426546+00:00"
     },
     {
       "id": "E15",
@@ -489,9 +503,9 @@
         "حفظ عرض/ارتفاع واقعی و زمان‌بندی؛ برچسب تخمینی split_safe اثبات نیست"
       ],
       "evidence": [],
-      "last_detail": "v0.6 ساخته و1862پیام/2958صفحه بازخوانی شد؛4خط در109A وتمام10صفحه درRice4MB دیده شدند.543جدید/0حذف؛ فونت قبلی و1319wire بایت‌یکسان. خوانایی گوشی/باقی ارتفاع‌ها هنوز باز است.",
+      "last_detail": "v0.7 با2057پیام/3319صفحه،138choice و13dense ساخته/بازخوانی شد؛ همهٔ57رد قبلیِ صرفاً چیدمان رفع شدند. 57پیام فعلی ویژگی runtime بی‌پشتیبان دارند. فونت12px حفظ،44draft اصلاح و یک blankNEWLINE در507B با hash/policy صریح بازچینی شد. خوانایی دستگاه/تمام صفحات باز است.",
       "next_action": "ساخت v0.6 را تکرار نکن؛ Q10 برای میدو/آیتم و بازخورد خوانایی compact رویA02s؛27مورد ارتفاع و29عرض و1پنج‌خطیِ باقیمانده درmanifest بررسی شوند.",
-      "reviewed_at_utc": "2026-11-01T06:47:31.912772+00:00"
+      "reviewed_at_utc": "2026-11-01T17:36:39.616949+00:00"
     },
     {
       "id": "B12",
@@ -649,7 +663,7 @@
     {
       "id": "Q10",
       "title": "رگرسیون Linux با ۴MB",
-      "status": "in_progress",
+      "status": "partial",
       "runbook": "docs/continuation/05_VALIDATION_FA.md",
       "depends_on": [],
       "read_first": [
@@ -665,12 +679,13 @@
         "بوت عنوان کافی نیست؛ پیام، branch، آیتم و save بررسی و با پایه مقایسه شوند"
       ],
       "evidence": [
-        "private/emulator/v4-sample-20261101-validation.json",
-        "private/emulator/runs/v4-sample-20261101-opening-01/evidence.json"
+        "private/emulator/v5-sample-20261101-validation.json",
+        "private/emulator/v07-sign-validation.json",
+        "private/emulator/v07-sword-attempts.json"
       ],
-      "last_detail": "v0.6 باSHA b744f29d ساخته شد؛تمام10صفحه109Aشاملچهارخط و1099/1095نامKورنگ/1000ورفتنبهخانه درLinux/Rice4MB دیده شدند؛ میدو/آیتم وتمامUIوsave/audio هنوز مشاهده نشده‌اند.",
-      "next_action": "docs/HANDOFF_V06_20261101_FA.md و05_VALIDATION_FA را بخوان؛ مسیر controller ازخانهبه‌میدو و0x102F→10D0→10D1→1030 و0037/0034/00DC را درrunتازه بساز و واقعاً ببین. ورودی فعلی فقط تاخانه است؛ routeمیدو هنوز موجود نیست. v0.6تکمیل‌شده دوباره build نشود.",
-      "reviewed_at_utc": "2026-11-01T06:47:31.912772+00:00"
+      "last_detail": "v0.7 f4190961: مقدمه/NAME، همهٔ شاخه‌های سؤال نمایندهٔ دو/سه گزینه، فروشگاه/خرید واقعی سپر و دکو بله/خیر و تابلوی0338 در Rice4MB با fixture مشاهده شدند. شش تلاش شمشیر به صندوق نرسید؛ دریافت00A4 مشاهده نشده. packet/readback/CRC/BPS مستقل پاس؛ مسیر طبیعی/save/audio/devices باز است.",
+      "next_action": "آزمون‌های پذیرفته‌شده را تکرار نکن. گزارش v07-sword-attempts و تشخیص فقط‌خواندنی را بخوان؛ برای دریافت واقعی00A4 مسیر کنترلر معتبر بساز، flags/action/inventory را اجباراً تغییر نده. سپس میدو/ذخیره/صدا و دستگاه‌ها را با SHA معلوم تکمیل کن.",
+      "reviewed_at_utc": "2026-11-01T17:36:39.616949+00:00"
     },
     {
       "id": "Q11",

@@ -4,14 +4,21 @@ Latest build is **v0.7 / nativev5**,2057messages/3319pages+34UIlabels,138choice
 pages,33,882,112bytes, SHA256
 `f4190961022cbd1e07f30b54d23a7bdbaa1b0ff857225d9052aefb8a714a7713`.
 All selected streams/native tables/UI/relocations and compact-prefix CRC passed.
-Read `docs/FEEDBACK_V06_SCREENSHOTS_FA.md` and activeE13 task. Actual tests are
-in progress:4MB opening plus scene-fixture/controller house1035bothbranches,
-shop/shield004C and0083/0089/006Bbothbranches, Deku1016Yes→1017 observed.
-Three-choice/DekuNo, sword/sign, finalBPS/guide/checkpoint remain at this substep.
-Do not regenerate this completed build; use its saved record/trace results.
-v0.6 below is historical. All originals/old samples stay immutable/private.
+Read `docs/HANDOFF_V07_20261101_FA.md`, `docs/NEXT_V08_FA.md` and active task E14.
+Versioned v0.7 BPS/ZIP and Persian guide are packaged; independent application
+reproduces this exact ROM. Linux/Rice4MB observed opening/NAME, both house1035
+branches, all three1038 branches, shop0083/0089/006B both branches, actual shield
+004C acquisition, Deku1016 Yes/No and sign0338. Tests used explicit scene-entry
+fixtures and some initial player placement; this is not a natural full journey.
+Sword00A4 is installed/read back but actual acquisition remains unobserved:
+six test-placement attempts failed to reach the chest. Keep those failures honest.
+57 special-runtime messages, most UI/image actions, Persian keyboard, full review,
+save/audio/playthrough and actual v0.7 Android/Windows tests remain. E13 is complete
+for its representative branch tests. Do not regenerate this completed build.
+The user allows a smaller/bolder/custom font if helpful; current12px fits tested
+cases and stays unchanged. All samples below are historical, originals immutable.
 
-Latest sample is **v0.6**:1862messages/2958pages+34labels,40MiB, SHA256
+Historical sample **v0.6**:1862messages/2958pages+34labels,40MiB, SHA256
 `b744f29da3a34a3532fb2787e9a95a31ea0fc42432731c34e6d404d7f6d2051b`.
 Read `docs/HANDOFF_V06_20261101_FA.md` first. All selected streams/UI and
 unrelated relocations were read back; CRC and independentBPS apply passed.
@@ -24,7 +31,7 @@ Actual approved atlas was12px, not14:14was the generator upperbound. Preserve
 byte-exact old atlas/1319wires.252messages and mostUI/Persian keyboard remain.
 
 
-Current built sample:1319messages/1706pages+34RAQMlabels, SHA256
+Historical v0.5 sample:1319messages/1706pages+34RAQMlabels, SHA256
 `26090e79e419e5782604755fe652abc09895b35f5a3b2f922e3a2a2d0a6787f6`.
 Read `docs/SAMPLE_20261030_BUILD_FA.md` and the task registry for current status;
 the v1/v2 paragraphs below describe preserved historical checkpoints. Natural

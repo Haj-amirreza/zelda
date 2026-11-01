@@ -26,22 +26,33 @@ typedef uint16_t (*DebugRead16)(uint32_t);
 typedef uint32_t (*DebugRead32)(uint32_t);
 typedef void (*DebugWrite8)(uint32_t, uint8_t);
 typedef void (*DebugWrite16)(uint32_t, uint16_t);
+typedef void (*DebugWrite32)(uint32_t, uint32_t);
 static DebugRead8 debug_read8;
 static DebugRead16 debug_read16;
 static DebugRead32 debug_read32;
 static DebugWrite8 debug_write8;
 static DebugWrite16 debug_write16;
+static DebugWrite32 debug_write32;
 static uint32_t fixture_play_main, fixture_play_destroy, fixture_save_context;
 static uint32_t observed_play;
 static unsigned fixture_first, fixture_last, fixture_scene, fixture_entrance;
 static int fixture_enabled, scene_fixture_enabled, scene_fixture_done;
+static unsigned position_first, position_last, position_scene, position_yaw;
+static float position_xyz[3];
+static int position_fixture_enabled, position_fixture_done;
+static struct {
+    unsigned first, last, scene, room, yaw;
+    float xyz[3];
+} next_position;
+static int next_position_enabled, next_position_active;
+static unsigned position_required_room = 255;
 static FILE *trace_file;
 typedef struct {
     uint32_t play, frames;
     uint32_t player, player_x, player_y, player_z, held_actor, player_state;
     uint16_t scene, text_id, raw_pos, entrance;
     uint16_t text_x, text_y, player_yaw;
-    uint8_t mode, choice, choices, end_type, transition, held_action;
+    uint8_t mode, choice, choices, end_type, transition, held_action, room, room_status;
 } Observation;
 static Observation last_observation;
 static int have_observation;
@@ -61,6 +72,9 @@ static void close_fixture(void) {
     if (trace_file) fclose(trace_file);
     trace_file = NULL;
     fixture_enabled = scene_fixture_enabled = scene_fixture_done = 0;
+    position_fixture_enabled = position_fixture_done = 0;
+    next_position_enabled = next_position_active = 0;
+    position_required_room = 255;
     observed_play = 0;
     have_observation = 0;
 }
@@ -89,6 +103,45 @@ static int open_fixture(void) {
             scene_fixture_enabled = 1;
             continue;
         }
+        if (!strcmp(key, "position")) {
+            unsigned axis;
+            if ((fields & 16U) || sscanf(line, "%31s %u %u %x %f %f %f %x %c", key,
+                &position_first, &position_last, &position_scene, &position_xyz[0],
+                &position_xyz[1], &position_xyz[2], &position_yaw, &extra) != 8 ||
+                !position_first || position_first > position_last || position_last > 1000000 ||
+                position_scene > 0x6D || position_yaw > 65535 || !debug_write32 || !debug_write16) {
+                fclose(input); return 0;
+            }
+            for (axis = 0; axis < 3; ++axis) {
+                if (!(position_xyz[axis] >= -32768.0f && position_xyz[axis] <= 32768.0f)) {
+                    fclose(input); return 0;
+                }
+            }
+            fields |= 16U;
+            position_fixture_enabled = 1;
+            continue;
+        }
+        if (!strcmp(key, "position2")) {
+            unsigned axis;
+            if (!(fields & 16U) || (fields & 32U) ||
+                sscanf(line, "%31s %u %u %x %x %f %f %f %x %c", key,
+                    &next_position.first, &next_position.last, &next_position.scene,
+                    &next_position.room, &next_position.xyz[0], &next_position.xyz[1],
+                    &next_position.xyz[2], &next_position.yaw, &extra) != 9 ||
+                next_position.first <= position_last || next_position.first > next_position.last ||
+                next_position.last > 1000000 || next_position.scene > 0x6D || next_position.room > 63 ||
+                next_position.yaw > 65535 || !debug_write32 || !debug_write16) {
+                fclose(input); return 0;
+            }
+            for (axis = 0; axis < 3; ++axis) {
+                if (!(next_position.xyz[axis] >= -32768.0f && next_position.xyz[axis] <= 32768.0f)) {
+                    fclose(input); return 0;
+                }
+            }
+            fields |= 32U;
+            next_position_enabled = 1;
+            continue;
+        }
         if (sscanf(line, "%31s %x %c", key, &value, &extra) != 2 ||
             !fixture_address(value) || (value & 3U)) { fclose(input); return 0; }
         if (!strcmp(key, "play_main") && !(fields & 1U)) {
@@ -102,8 +155,8 @@ static int open_fixture(void) {
     fclose(input);
     if ((fields & 7U) != 7U || !(trace_file = fopen(trace_path, "wx"))) return 0;
     fixture_enabled = 1;
-    fprintf(trace_file, "{\"kind\":\"external_fixture_config\",\"scene_injection_requested\":%s}\n",
-            scene_fixture_enabled ? "true" : "false");
+    fprintf(trace_file, "{\"kind\":\"external_fixture_config\",\"scene_injection_requested\":%s,\"position_injection_requested\":%s}\n",
+            scene_fixture_enabled ? "true" : "false", position_fixture_enabled ? "true" : "false");
     fflush(trace_file);
     return 1;
 }
@@ -155,6 +208,8 @@ static void observe_fixture(unsigned frame) {
     current.text_x = debug_read16(message + 0xE3D8U);
     current.text_y = debug_read16(message + 0xE3DAU);
     current.transition = debug_read8(observed_play + 0x11E15U);
+    current.room = debug_read8(observed_play + 0x11CBCU);
+    current.room_status = debug_read8(observed_play + 0x11CEDU);
     current.entrance = (uint16_t)debug_read32(fixture_save_context);
     /* gameplayFrames changes constantly; report semantic state changes, with
      * periodic heartbeat for proving that no message/scene transition froze.
@@ -163,11 +218,11 @@ static void observe_fixture(unsigned frame) {
     if (!have_observation || memcmp(&current, &last_observation, sizeof(current)) || !(frame % 600U)) {
         fprintf(trace_file, "{\"kind\":\"observation\",\"frame\":%u,\"play\":%u,\"gameplay_frames\":%u,"
             "\"scene\":%u,\"text_id\":%u,\"raw_pos\":%u,\"mode\":%u,\"choice_index\":%u,"
-            "\"choice_count\":%u,\"end_type\":%u,\"cursor_x\":%u,\"cursor_y\":%u,\"entrance\":%u,\"transition\":%u,"
+            "\"choice_count\":%u,\"end_type\":%u,\"cursor_x\":%u,\"cursor_y\":%u,\"entrance\":%u,\"transition\":%u,\"room\":%u,\"room_status\":%u,"
             "\"player\":%u,\"player_xyz_bits\":[%u,%u,%u],\"player_yaw\":%u,\"held_actor\":%u,\"player_state\":%u,\"held_action\":%u}\n",
             frame, current.play, current.frames, current.scene, current.text_id, current.raw_pos,
             current.mode, current.choice, current.choices, current.end_type, current.text_x,
-            current.text_y, current.entrance, current.transition, current.player,
+            current.text_y, current.entrance, current.transition, current.room, current.room_status, current.player,
             current.player_x, current.player_y, current.player_z, current.player_yaw,
             current.held_actor, current.player_state, current.held_action);
         last_observation = current;
@@ -186,6 +241,45 @@ static void observe_fixture(unsigned frame) {
         scene_fixture_done = 1;
         fprintf(trace_file, "{\"kind\":\"injected_scene_transition\",\"frame\":%u,\"from_scene\":%u,\"entrance\":%u}\n",
                 frame, current.scene, fixture_entrance);
+        fflush(trace_file);
+    }
+    if (next_position_enabled && !next_position_active && position_fixture_done) {
+        position_first = next_position.first;
+        position_last = next_position.last;
+        position_scene = next_position.scene;
+        position_yaw = next_position.yaw;
+        memcpy(position_xyz, next_position.xyz, sizeof(position_xyz));
+        position_required_room = next_position.room;
+        next_position_active = 1;
+        position_fixture_done = 0;
+    }
+    if (position_fixture_enabled && !position_fixture_done && frame >= position_first && frame <= position_last &&
+        current.scene == position_scene && current.mode == 0 && current.transition == 0 &&
+        (position_required_room == 255 || (current.room == position_required_room && current.room_status == 0)) &&
+        current.player && current.held_actor == 0 && current.player_state == 0) {
+        unsigned axis;
+        for (axis = 0; axis < 3; ++axis) {
+            uint32_t bits;
+            memcpy(&bits, &position_xyz[axis], sizeof(bits));
+            debug_write32(current.player + 0x24U + axis * 4U, bits); /* world.pos */
+            /* Player_Update copies home.pos back to prevPos before collision
+             * each frame. Keep that previous-position cache coherent too;
+             * otherwise the normal wall sweep snaps a test placement back. */
+            debug_write32(current.player + 0x08U + axis * 4U, bits); /* home.pos */
+            debug_write32(current.player + 0x100U + axis * 4U, bits); /* prevPos */
+            debug_write32(current.player + 0x5CU + axis * 4U, 0); /* velocity */
+        }
+        debug_write32(current.player + 0x68U, 0); /* Actor.speed */
+        debug_write32(current.player + 0x828U, 0); /* retail Player.speedXZ */
+        debug_write16(current.player + 0x32U, (uint16_t)position_yaw); /* world.rot.y */
+        debug_write16(current.player + 0xB6U, (uint16_t)position_yaw); /* shape.rot.y */
+        debug_write16(current.player + 0x82CU, (uint16_t)position_yaw); /* retail Player.yaw */
+        position_fixture_done = 1;
+        fprintf(trace_file, "{\"kind\":\"injected_player_position\",\"frame\":%u,\"scene\":%u,"
+                "\"player\":%u,\"xyz\":[%.7g,%.7g,%.7g],\"yaw\":%u,\"room\":%u,\"sequence\":%u}\n",
+                frame, current.scene, current.player, (double)position_xyz[0],
+                (double)position_xyz[1], (double)position_xyz[2], position_yaw, current.room,
+                next_position_active ? 2U : 1U);
         fflush(trace_file);
     }
 }
@@ -210,6 +304,7 @@ int PluginStartup(void *core, void *context, void (*debug)(void *, int, const ch
     debug_read32 = core ? (DebugRead32)dlsym(core, "DebugMemRead32") : NULL;
     debug_write8 = core ? (DebugWrite8)dlsym(core, "DebugMemWrite8") : NULL;
     debug_write16 = core ? (DebugWrite16)dlsym(core, "DebugMemWrite16") : NULL;
+    debug_write32 = core ? (DebugWrite32)dlsym(core, "DebugMemWrite32") : NULL;
     return 0;
 }
 int PluginShutdown(void) { close_fixture(); return 0; }
@@ -280,6 +375,12 @@ void RomClosed(void) {
     fprintf(stderr, "OoTFA total input polls: %u\n", poll_count);
     if (scene_fixture_enabled && !scene_fixture_done && trace_file) {
         fprintf(trace_file, "{\"kind\":\"scene_fixture_not_applied\"}\n");
+    }
+    if (position_fixture_enabled && !position_fixture_done && trace_file) {
+        fprintf(trace_file, "{\"kind\":\"position_fixture_not_applied\"}\n");
+    }
+    if (next_position_enabled && (!next_position_active || !position_fixture_done) && trace_file) {
+        fprintf(trace_file, "{\"kind\":\"second_position_fixture_not_applied\"}\n");
     }
     close_fixture();
 }

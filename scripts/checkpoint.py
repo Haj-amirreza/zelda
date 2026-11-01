@@ -91,14 +91,32 @@ def main() -> None:
              "private/user-test-packets/ootfa-v4-sample-20261101/manifest.json",
              "private/user-test-packets/ootfa-v4-sample-20261101/packet-validation.json",
              "patches/ootfa-test-sample-v0.6.bps", "patches/ootfa-test-sample-v0.6.json",
-             "patches/ootfa-test-sample-v0.6.zip"]
+             "patches/ootfa-test-sample-v0.6.zip",
+             "private/ootfa-v5-sample-20261101.z64",
+             "private/ootfa-v5-sample-20261101-build.json",
+             "private/ootfa-v5-sample-20261101-readback.json",
+             "private/ootfa-v5-sample-20261101-ui-readback.json",
+             "private/ootfa-v5-sample-20261101-generated/manifest.json",
+             "private/ootfa-v5-fit-20261101-a2-generated/manifest.json",
+             "private/emulator/v5-sample-20261101-validation.json",
+             "private/emulator/v07-sign-validation.json",
+             "private/emulator/v07-sword-attempts.json",
+             "private/emulator/v07-sword-readonly-diagnostic.json",
+             "private/checkpoints/v07-sample-20261101/manifest.json",
+             "private/user-test-packets/ootfa-v5-sample-20261101/manifest.json",
+             "private/user-test-packets/ootfa-v5-sample-20261101/packet-validation.json",
+             "patches/ootfa-test-sample-v0.7.bps", "patches/ootfa-test-sample-v0.7.json",
+             "patches/ootfa-test-sample-v0.7.zip"]
     state["artifacts"] = [describe(path) for path in paths]
     # Reports and bytecode can survive when uncommitted implementation source
     # does not. Keep actual source availability distinct from build claims.
     state["continuation_sources"] = [describe(path) for path in (
         "src/ootfa/stream_v3.py", "native/oot_v3/prepare.py",
         "src/ootfa/ui_font_raqm.py", "native/ui_adapter_raqm/build_raqm.py",
-        "native/oot_v4/prepare.py", "native/oot_v4/build.py", "native/oot_v4/ootfa_v4_runtime.inc")]
+        "native/oot_v4/prepare.py", "native/oot_v4/build.py", "native/oot_v4/ootfa_v4_runtime.inc",
+        "native/oot_v5/prepare.py", "native/oot_v5/build.py", "native/oot_v5/ootfa_v5_runtime.inc",
+        "native/oot_v5/name_metrics.py", "native/oot_v5/supported-ids.json",
+        "src/ootfa/rom_padding.py", "native/scripted_input.c", "scripts/emulator_fixture.py")]
     proof = ROOT / "private/ootfa-proof.z64"
     state["proof_crc6105_matches"] = verify_crc6105(proof.read_bytes()) if proof.exists() else None
     catalog = ROOT / "private/messages-catalog.json"
@@ -193,6 +211,31 @@ def main() -> None:
             sample['in_game_verified'] = bool(observation.get('scoped_persian_observed'))
             if verified and sample['in_game_verified']:
                 sample['status'] = 'built-readback-and-scoped-gameplay-verified-user-test-ready'
+    # Historical sample refresh above must not replace the newest verified ROM
+    # with v0.5. Keep data verification distinct from scoped gameplay evidence.
+    v5_build = ROOT / "private/ootfa-v5-sample-20261101-build.json"
+    if v5_build.exists():
+        build_record = json.loads(v5_build.read_text())
+        sample = state.setdefault("sample_v07", {})
+        sample["pipeline_status"] = build_record["status"]
+        sample["build_record"] = describe(str(v5_build.relative_to(ROOT)))
+        sample["rom"] = describe(build_record["target_path"])
+        sample_rom = ROOT / build_record["target_path"]
+        verified = (build_record["status"] == "built-all-selected-streams-verified-awaiting-gameplay"
+                    and sample["rom"].get("sha256") == build_record["target_sha256"]
+                    and verify_crc6105(sample_rom.read_bytes()))
+        sample["rom_hash_and_crc_verified"] = bool(verified)
+        if verified:
+            state["latest_development_rom"] = {
+                "path": build_record["target_path"], "sha256": build_record["target_sha256"],
+                "complete_translation": False}
+        observed_path = ROOT / "private/emulator/v5-sample-20261101-validation.json"
+        if observed_path.exists():
+            observation = json.loads(observed_path.read_text())
+            if observation.get("rom_sha256") != build_record["target_sha256"]:
+                raise ValueError("v0.7 observation belongs to a different ROM")
+            sample["emulator_validation"] = observation
+            sample["scoped_in_game_verified"] = bool(observation.get("scoped_persian_observed"))
     fit_summary = ROOT / "private/native-stream-v2/corpus-fit/summary.json"
     if fit_summary.exists():
         state["native_v2_corpus_fit"] = json.loads(fit_summary.read_text())

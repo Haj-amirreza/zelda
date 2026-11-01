@@ -1,6 +1,6 @@
 {
   "format": "ootfa-checkpoint-v1",
-  "updated_at_utc": "2026-11-01T12:28:46.265451+00:00",
+  "updated_at_utc": "2026-11-01T17:41:22.155958+00:00",
   "goal": "Complete original N64 OoT Persian translation with Vazirmatn and native RTL",
   "complete_translation": false,
   "source_revision": "14759abf9abb4295de142cdc1452998630ea70fb",
@@ -11,7 +11,7 @@
     "in_game_persian_verified": true,
     "all_proof_pages_verified": false
   },
-  "next_step": "ساخت v07تکرار نشود. trace/imageهایv07-deku-no-a1 وکارسه‌گزینهagent را جمع/ببین؛ sword/signدرونبازیهنوزباز. سپسراهنمایUSER_TEST_V07،پچBPSجدید وroundtrip،backup/checkpoint/push؛scopefixture وAndroid/Windowsunrunروشن بماند.",
+  "next_step": "HANDOFF_V07 و ممیزی DYNAMIC_TOKENS_AUDIT_V08 را بخوان؛ نخست reserve رقم را با پیکسل stock/advance/scale/shadow و قرارداد anchor نسخه‌دار/حد decoded/cache تثبیت کن. سپس runtime/adapter مستقل نسخهٔ تازه برای TOKENS0024/0028/0029 و تست‌های مرزی Python/C؛ v0.7 و اصلاح44draft دوباره ساخته/اعمال نشوند.",
   "artifacts": [
     {
       "path": "private/base-us-10.z64",
@@ -414,6 +414,102 @@
       "exists": true,
       "bytes": 1342381,
       "sha256": "501fc5057b3e6f8d2e41722926b1107dda5f8b810aac28db753fa3f9695e3772"
+    },
+    {
+      "path": "private/ootfa-v5-sample-20261101.z64",
+      "exists": true,
+      "bytes": 33882112,
+      "sha256": "f4190961022cbd1e07f30b54d23a7bdbaa1b0ff857225d9052aefb8a714a7713"
+    },
+    {
+      "path": "private/ootfa-v5-sample-20261101-build.json",
+      "exists": true,
+      "bytes": 382730,
+      "sha256": "e51075a4b89aca80b24a0b2ec008bc267b9f031e392e92f2bd337928c160db5e"
+    },
+    {
+      "path": "private/ootfa-v5-sample-20261101-readback.json",
+      "exists": true,
+      "bytes": 514497,
+      "sha256": "5f439e57b9799166f5198a7196c3dd9c4663ace2874fa751511527e0c4e703d1"
+    },
+    {
+      "path": "private/ootfa-v5-sample-20261101-ui-readback.json",
+      "exists": true,
+      "bytes": 2258009,
+      "sha256": "290b25944c366c2844225004e6c0e796a0761c518d2c7dc81235370336865722"
+    },
+    {
+      "path": "private/ootfa-v5-sample-20261101-generated/manifest.json",
+      "exists": true,
+      "bytes": 7193220,
+      "sha256": "95172253b257d97c96b5b0f81769d56de7b320956604c7d3d341515e6009266c"
+    },
+    {
+      "path": "private/ootfa-v5-fit-20261101-a2-generated/manifest.json",
+      "exists": true,
+      "bytes": 7193220,
+      "sha256": "95172253b257d97c96b5b0f81769d56de7b320956604c7d3d341515e6009266c"
+    },
+    {
+      "path": "private/emulator/v5-sample-20261101-validation.json",
+      "exists": true,
+      "bytes": 2350,
+      "sha256": "280b1106a954f4ec4a9c0bcfd3089c5f8417218f7b03f66d1a11c6b91135e11e"
+    },
+    {
+      "path": "private/emulator/v07-sign-validation.json",
+      "exists": true,
+      "bytes": 1269,
+      "sha256": "16eb58f4f04cc83d68c6175e43a022b2c8089fcf4efc58a6e3781c6393c0c81b"
+    },
+    {
+      "path": "private/emulator/v07-sword-attempts.json",
+      "exists": true,
+      "bytes": 12420,
+      "sha256": "6b9f3e0be7af4d85b5877a333efe445ae96348b80d2b103fa7b5104d5a35b117"
+    },
+    {
+      "path": "private/emulator/v07-sword-readonly-diagnostic.json",
+      "exists": true,
+      "bytes": 10555,
+      "sha256": "5cc4bc3925fc6f1312129ee613a133018b456f4728a69f2133dd6ad9bbc7eab8"
+    },
+    {
+      "path": "private/checkpoints/v07-sample-20261101/manifest.json",
+      "exists": true,
+      "bytes": 21020080,
+      "sha256": "08f45b2159ffb6d7feeda070c3d2900264062c15e77206d0f042b4908e0f5586"
+    },
+    {
+      "path": "private/user-test-packets/ootfa-v5-sample-20261101/manifest.json",
+      "exists": true,
+      "bytes": 37309,
+      "sha256": "991a5d54dc617a60ea701f6378d175dc535f2ad5486e4c443c9a18ecd1fa8bbd"
+    },
+    {
+      "path": "private/user-test-packets/ootfa-v5-sample-20261101/packet-validation.json",
+      "exists": true,
+      "bytes": 491,
+      "sha256": "1b21c5561231e6f42695b40623d5abac3b77bb8888f7388991b96b761397ef69"
+    },
+    {
+      "path": "patches/ootfa-test-sample-v0.7.bps",
+      "exists": true,
+      "bytes": 2142804,
+      "sha256": "af02c818ef4b95668868a57e6c795b235c241c5f77731ae46b90a3289a8bb66d"
+    },
+    {
+      "path": "patches/ootfa-test-sample-v0.7.json",
+      "exists": true,
+      "bytes": 37309,
+      "sha256": "991a5d54dc617a60ea701f6378d175dc535f2ad5486e4c443c9a18ecd1fa8bbd"
+    },
+    {
+      "path": "patches/ootfa-test-sample-v0.7.zip",
+      "exists": true,
+      "bytes": 1548273,
+      "sha256": "d02002792cd392e3a290a252ebf9af770a5ff6f56900b4fddad0bad6eddc6e20"
     }
   ],
   "proof_crc6105_matches": true,
@@ -596,7 +692,20 @@
     "save_every_meaningful_substep_and_update_general_and_section_instructions": true,
     "android_test_provenance": "User-reported limited GalaxyA02s/M64PlusFZ success on assumedv0.5; exact build/versions not verified",
     "sample_font_and_tone_approved": false,
-    "font_approved_for_sample": true
+    "font_approved_for_sample": true,
+    "font_change_authorization": {
+      "allowed_if_improves_fit_or_readability": true,
+      "smaller_bolder_custom_font_allowed": true,
+      "current_decision": "Keep approved12px family forv07: all reported cases and2057messages fit;57remaining are unsupported runtime features, not font size."
+    },
+    "font_change_authorized_if_better": {
+      "smaller": true,
+      "bolder": true,
+      "custom": true,
+      "goal": "Improve readability and fit in original boxes",
+      "v07_decision": "Retain original 12px regular: reported cases fit; size growth was padding, remaining 57 need runtime features"
+    },
+    "actual_android_test_scope": "User limited previous-sample A02s/M64Plus FZ report; exact ROM hash, Android and emulator versions unspecified; v0.7 unrun"
   },
   "translation_assignments": [
     {
@@ -726,6 +835,12 @@
       "receipt": "private/checkpoints/handoff-20261030/git-remote-receipt.json",
       "restored_build_tree_recoverable_from": "private/checkpoints/oot-build-trees.tar.gz",
       "private_roms_uploaded": false
+    },
+    "v07": {
+      "directory": "private/checkpoints/v07-sample-20261101",
+      "manifest": "private/checkpoints/v07-sample-20261101/manifest.json",
+      "receipt": "private/checkpoints/v07-sample-20261101/push-receipt.json",
+      "private_files_uploaded": false
     }
   },
   "native_v2": {
@@ -1355,8 +1470,8 @@
     "last_reaffirmed_at_utc": "2026-11-01T05:56:57.593897+00:00"
   },
   "latest_development_rom": {
-    "path": "private/ootfa-v3-sample-20261030.z64",
-    "sha256": "26090e79e419e5782604755fe652abc09895b35f5a3b2f922e3a2a2d0a6787f6",
+    "path": "private/ootfa-v5-sample-20261101.z64",
+    "sha256": "f4190961022cbd1e07f30b54d23a7bdbaa1b0ff857225d9052aefb8a714a7713",
     "complete_translation": false
   },
   "native_ui": {
@@ -1681,7 +1796,7 @@
     "date_utc": "2026-10-27",
     "authorization": "User requests planning first, then feature-by-feature continuation and durable backups",
     "milestone": "User-requested stop; R02 source restored, v3 sample pipeline saved as untested WIP; fixture fix first",
-    "next_task": "E13",
+    "next_task": "E14",
     "main_repository_baseline": "11200b05c45d79be45fc649cc4467deb10ed5931",
     "helper_repository": "Haj-amirreza/ootfa-helper",
     "helper_revision": "d03f657a524edcfa711e114a829c90aa1c49872a",
@@ -1787,6 +1902,54 @@
       "exists": true,
       "bytes": 17923,
       "sha256": "77564b33f4ae4b3f374e25499ebf46435aa31bdafa6a9ab99e570daf80728f00"
+    },
+    {
+      "path": "native/oot_v5/prepare.py",
+      "exists": true,
+      "bytes": 22862,
+      "sha256": "fc7ad50aead59724b4598cd60e6519dadddce0d0abf6b0eb9aaaa59e97fd56dd"
+    },
+    {
+      "path": "native/oot_v5/build.py",
+      "exists": true,
+      "bytes": 38652,
+      "sha256": "898034e65ed5e7cab1ca2485060c8611ce677ec8e5c9a82f9eabbdeb6e6eae80"
+    },
+    {
+      "path": "native/oot_v5/ootfa_v5_runtime.inc",
+      "exists": true,
+      "bytes": 20722,
+      "sha256": "dd47c008e9de36f20e3f55044efb103443d75f6426a87fae39b23a23b45c90da"
+    },
+    {
+      "path": "native/oot_v5/name_metrics.py",
+      "exists": true,
+      "bytes": 3975,
+      "sha256": "261b45be61ada7ffa01130ad45e338494def391759c3636be87806624bf455d6"
+    },
+    {
+      "path": "native/oot_v5/supported-ids.json",
+      "exists": true,
+      "bytes": 29198,
+      "sha256": "24c46014571b5cce9e77235b580a4ef2b1d39fc439b9dceffa247c0a3fe873d2"
+    },
+    {
+      "path": "src/ootfa/rom_padding.py",
+      "exists": true,
+      "bytes": 4793,
+      "sha256": "d221ae2aa171c6e28906a6d3826a8ba90fca651ff0990a97ac0ab8cdf2c00f22"
+    },
+    {
+      "path": "native/scripted_input.c",
+      "exists": true,
+      "bytes": 19820,
+      "sha256": "b60e8a04cc21b33d841bb73803042c44e9a79a8d2135023aba87556f5ccc43d8"
+    },
+    {
+      "path": "scripts/emulator_fixture.py",
+      "exists": true,
+      "bytes": 9876,
+      "sha256": "7ca6b06f77c18aee97f5c5802043f5eb2fc9bf8072dcbbc8d617eda9899f66a0"
     }
   ],
   "collaboration_resources": {
@@ -1900,8 +2063,8 @@
     "current": "docs/continuation/CURRENT_FA.md",
     "snapshot": "docs/continuation/snapshot.json",
     "guide": "docs/continuation/README_FA.md",
-    "active_task": "E13",
-    "updated_at_utc": "2026-11-01T12:28:46.265451+00:00"
+    "active_task": "E14",
+    "updated_at_utc": "2026-11-01T17:41:22.155958+00:00"
   },
   "pause": {
     "requested_by_user": true,
@@ -2721,50 +2884,59 @@
     "suggestions_applied": false
   },
   "current_sample": {
-    "version": "v0.6",
-    "rom": "private/ootfa-v4-sample-20261101.z64",
-    "sha256": "b744f29da3a34a3532fb2787e9a95a31ea0fc42432731c34e6d404d7f6d2051b",
-    "bytes": 41943040,
-    "messages": 1862,
-    "pages": 2958,
-    "remaining_messages": 252,
+    "version": "v0.7",
+    "rom": "private/ootfa-v5-sample-20261101.z64",
+    "sha256": "f4190961022cbd1e07f30b54d23a7bdbaa1b0ff857225d9052aefb8a714a7713",
+    "bytes": 33882112,
+    "messages": 2057,
+    "pages": 3319,
+    "remaining_messages": 57,
     "ui_labels": 34,
+    "choice_pages": 138,
     "font_actual_pixel_size": 12,
-    "patch": "patches/ootfa-test-sample-v0.6.bps",
-    "patch_sha256": "e74ca0d3eba3eca527d3d6f1dfd91b3c779e370ca53c9ae5419844449aa75fde",
-    "packet": "patches/ootfa-test-sample-v0.6.zip",
-    "zip_sha256": "501fc5057b3e6f8d2e41722926b1107dda5f8b810aac28db753fa3f9695e3772",
+    "patch": "patches/ootfa-test-sample-v0.7.bps",
+    "patch_sha256": "af02c818ef4b95668868a57e6c795b235c241c5f77731ae46b90a3289a8bb66d",
+    "packet": "patches/ootfa-test-sample-v0.7.zip",
+    "zip_sha256": "d02002792cd392e3a290a252ebf9af770a5ff6f56900b4fddad0bad6eddc6e20",
     "build_readback_passed": true,
     "crc6105_passed": true,
     "independent_bps_roundtrip_passed": true,
-    "scoped_linux_4mb_observation": "all10pages109A,1099,1095K/colors/bothpages,1000,Linkhousegameplay",
+    "scoped_linux_4mb_observation": "Linux/Mupen64Plus2.6/Rice/Mesa4MB: normal newKopening/NAME/colors/fourline/Linkhouse; copiedSRAM+explicitsceneentry/controller house1035both and1038allthree branches (initialplayerplacement), actualKokiriShop shieldpurchase009F/0089/004C/006B andallshopchoicebranches, Deku1015/1016Yes1017/No1018. No wholejourney/save/audio/device claim. Sign0338 four Persian lines, B/Z icons and close observed after scene/player fixture.",
     "actual_android_tested": false,
     "actual_windows_tested": false,
     "all_messages_observed": false,
     "full_game_tested": false,
     "audio_tested": false,
     "gameplay_save_reload_tested": false,
-    "observation": "private/emulator/v4-sample-20261101-validation.json",
-    "handoff": "docs/HANDOFF_V06_20261101_FA.md"
+    "observation": "private/emulator/v5-sample-20261101-validation.json",
+    "guide": "docs/USER_TEST_V07_FA.md",
+    "handoff": "docs/HANDOFF_V07_20261101_FA.md",
+    "sword_acquisition_observed": false,
+    "sword_status": "Installed/readback; actual acquisition not observed because placement fixture failed to reach chest"
   },
   "latest_private_backup": {
-    "path": "private/checkpoints/v4-sample-20261101/artifacts.tar.gz",
-    "sha256": "87e74725f389b175a0e70a8bb6ad3bc3861e1570b15b98b56f6cbe9261f68e10",
-    "bytes": 702162864,
-    "regular_files": 81655,
+    "path": "private/checkpoints/v07-sample-20261101/artifacts.tar.gz",
+    "sha256": "99cf756819c62055b4e15e6cd401a2bfee20b1bb0c3837eeb4d29245fa1ceec7",
+    "bytes": 808422327,
+    "regular_files": 89867,
     "all_archive_files_hash_verified": true,
     "local_only_not_uploaded": true,
-    "coverage": "Full v4 regular-file buildtree/generated/fit/ROM/log/emulator/packet/human-review files; external baseline/toolchains and symlinks excluded"
+    "coverage": "Full regular-file v5 build tree, all v5 generated/fit/probe/ROM/logs; all completed v07 and v5 opening emulator runs (including failed fixtures and readonly diagnosis), scene configs/seeds, reports, draft-review metadata and patch packet. Symlinks/external original trees and toolchains excluded; older backups retained separately.",
+    "manifest": "private/checkpoints/v07-sample-20261101/manifest.json"
   },
   "validation_latest": {
-    "main_tests_passed": 137,
-    "native_v4_tests_passed": 12,
-    "native_v4_skipped": 0,
-    "readback_messages": 1862,
-    "unchanged_original_messages": 252,
+    "main_tests_passed": 167,
+    "native_v5_tests_passed": 16,
+    "native_v5_skipped": 0,
+    "readback_messages": 2057,
+    "unchanged_original_messages": 57,
+    "native_choice_rows_readback": 138,
     "unrelated_dma_identical": 1076,
     "relocated_segments_proven": 430,
-    "build_record": "private/ootfa-v4-sample-20261101-build.json"
+    "build_record": "private/ootfa-v5-sample-20261101-build.json",
+    "independent_bps_roundtrip": true,
+    "fixture_observation_scope": "Linux/Mupen64Plus2.6/Rice/Mesa4MB: normal newKopening/NAME/colors/fourline/Linkhouse; copiedSRAM+explicitsceneentry/controller house1035both and1038allthree branches (initialplayerplacement), actualKokiriShop shieldpurchase009F/0089/004C/006B andallshopchoicebranches, Deku1015/1016Yes1017/No1018. No wholejourney/save/audio/device claim. Sign0338 four Persian lines, B/Z icons and close observed after scene/player fixture.",
+    "all_gameplay_tested": false
   },
   "patch_download_access": {
     "checked_at_utc": "2026-11-01T07:01:33.824939+00:00",
@@ -2777,10 +2949,12 @@
     "anonymous_browser_access_verified": false,
     "instructions": "docs/DOWNLOAD_V06_FA.md",
     "artifacts_changed": false,
-    "visibility_changed": false
+    "visibility_changed": false,
+    "v07_guide": "docs/DOWNLOAD_V07_FA.md",
+    "v07_zip_url": "https://github.com/Haj-amirreza/zelda/blob/codex/ootfa-progress/patches/ootfa-test-sample-v0.7.zip"
   },
   "next_patch_v07": {
-    "status": "built_readback_trim_passed_actual_choice_shop_deku_tests_in_progress",
+    "status": "packaged_crc_readback_bps_and_scoped_fixture_gameplay_verified",
     "rom_built": true,
     "feedback": "docs/FEEDBACK_V06_SCREENSHOTS_FA.md",
     "reported_ids": [
@@ -2807,7 +2981,7 @@
     "dense_messages": 13,
     "atlas_bytes": 31872,
     "native_tests_passed": 16,
-    "main_tests_passed": 163,
+    "main_tests_passed": 167,
     "changed_draft_messages": 44,
     "source_blank_line_reflow": {
       "id": "0x507B",
@@ -2825,16 +2999,124 @@
     "actual_android_tested": false,
     "actual_windows_tested": false,
     "scoped_current_observations": [
-      "4MBnewgameopening/NAMEK/fourrows/Linkhouse",
-      "scene-fixture1035bothbranches1036/1037",
-      "scene-fixtureKokiriShop0083/0089/006Bbothbranches,009F,004Cactualpurchase99to59",
-      "scene-fixtureDeku1015/1016Yes1017/mouthopening"
+      "4MB new-game opening, NAME K, four rows and Link house",
+      "1035 both branches 1036/1037",
+      "1038 all three branches 1039/103A/103B after initial placement",
+      "Shop 0083/0089/006B both branches, 009F and actual 004C purchase 99→59",
+      "Deku 1015/1016 Yes1017/open and No1018/closed",
+      "0338 sign four rows and B/Z icons after initial placement"
     ],
     "pending_current_tests": [
-      "three-choiceallbranches",
-      "DekuNobranch",
-      "sword/signnaturalobservations",
-      "fullsave/audio/devices"
-    ]
+      "Sword00A4 actual acquisition: six test fixtures failed to reach chest; no renderer failure established",
+      "full playthrough/save/audio/device testing"
+    ],
+    "three_choice_all_branches_observed": true,
+    "deku_yes_no_both_observed": true,
+    "shop_purchase_and_all_reported_choice_branches_observed": true,
+    "reported_sign_0338_observed": true,
+    "packet_created": true,
+    "independent_bps_roundtrip_passed": true,
+    "packet_manifest": "patches/ootfa-test-sample-v0.7.json",
+    "guide": "docs/USER_TEST_V07_FA.md",
+    "next_design": "docs/NEXT_V08_FA.md",
+    "sword_fixture_failure_report": "private/emulator/v07-sword-attempts.json",
+    "sword_readonly_diagnostic": {
+      "path": "private/emulator/v07-sword-readonly-diagnostic.json",
+      "sha256": "5cc4bc3925fc6f1312129ee613a133018b456f4728a69f2133dd6ad9bbc7eab8",
+      "actual_acquisition_observed": false,
+      "finding": "Actual chest exists at expected Room2 pose; no crawl; player pose corrected before wall contact. Exact idle/root-motion cause unproven; ordinary-stick cancellation proposal unrun."
+    }
+  },
+  "E14_tokens_audit": {
+    "status": "source_audited_contract_and_implementation_pending",
+    "document": "docs/DYNAMIC_TOKENS_AUDIT_V08_FA.md",
+    "first_ids": [
+      "0x0024",
+      "0x0028",
+      "0x0029"
+    ],
+    "new_runtime_built": false
+  },
+  "sample_v07": {
+    "pipeline_status": "built-all-selected-streams-verified-awaiting-gameplay",
+    "build_record": {
+      "path": "private/ootfa-v5-sample-20261101-build.json",
+      "exists": true,
+      "bytes": 382730,
+      "sha256": "e51075a4b89aca80b24a0b2ec008bc267b9f031e392e92f2bd337928c160db5e"
+    },
+    "rom": {
+      "path": "private/ootfa-v5-sample-20261101.z64",
+      "exists": true,
+      "bytes": 33882112,
+      "sha256": "f4190961022cbd1e07f30b54d23a7bdbaa1b0ff857225d9052aefb8a714a7713"
+    },
+    "rom_hash_and_crc_verified": true,
+    "emulator_validation": {
+      "format": "ootfa-v07-scoped-observations-v1",
+      "recorded_at_utc": "2026-11-01T17:31:56.013411+00:00",
+      "rom_sha256": "f4190961022cbd1e07f30b54d23a7bdbaa1b0ff857225d9052aefb8a714a7713",
+      "scope": "Linux/Mupen64Plus2.6/Rice/Mesa4MB: normal newKopening/NAME/colors/fourline/Linkhouse; copiedSRAM+explicitsceneentry/controller house1035both and1038allthree branches (initialplayerplacement), actualKokiriShop shieldpurchase009F/0089/004C/006B andallshopchoicebranches, Deku1015/1016Yes1017/No1018. No wholejourney/save/audio/device claim. Sign0338 four Persian lines, B/Z icons and close observed after scene/player fixture.",
+      "scoped_persian_observed": true,
+      "observed_in_game_ids": [
+        "0x004C",
+        "0x006B",
+        "0x0083",
+        "0x0089",
+        "0x009E",
+        "0x009F",
+        "0x0338",
+        "0x1015",
+        "0x1016",
+        "0x1017",
+        "0x1018",
+        "0x1035",
+        "0x1036",
+        "0x1037",
+        "0x1038",
+        "0x1039",
+        "0x103A",
+        "0x103B",
+        "0x1095",
+        "0x109A",
+        "0x10BA"
+      ],
+      "reports": [
+        {
+          "report": "private/emulator/v07-house-deku-validation.json",
+          "sha256": "7d8ad1e2b5be012f00a7cbe4c687118dde64d270aa9881bf4184582285068428"
+        },
+        {
+          "report": "private/emulator/v07-shop-validation.json",
+          "sha256": "561fe81c9db9279997b86b00f226e3a30ddc9d2fe6b55f81b7d9d12a8db744a7"
+        },
+        {
+          "report": "private/emulator/v07-three-choice-validation.json",
+          "sha256": "6a604bf1ced2d53bddff42e925ad751b46aa78a4305e7e4e2e226f8fc501b82e"
+        },
+        {
+          "report": "private/emulator/v07-sign-validation.json",
+          "sha256": "16eb58f4f04cc83d68c6175e43a022b2c8089fcf4efc58a6e3781c6393c0c81b"
+        }
+      ],
+      "all_messages_game_tested": false,
+      "actual_android_tested": false,
+      "actual_windows_tested": false,
+      "audio_tested": false,
+      "full_game_tested": false,
+      "gameplay_save_reload_tested": false,
+      "pending": [
+        "Sword00A4 installed/readback; actual acquisition unobserved because test placement did not reach chest",
+        "57 special runtime messages",
+        "most UI/image actions/Persian keyboard",
+        "full linguistic review and playthrough/device/audio/save testing"
+      ],
+      "sword_fixture_attempts": {
+        "report": "private/emulator/v07-sword-attempts.json",
+        "sha256": "6b9f3e0be7af4d85b5877a333efe445ae96348b80d2b103fa7b5104d5a35b117",
+        "actual_acquisition_observed": false
+      }
+    },
+    "scoped_in_game_verified": true
   }
 }

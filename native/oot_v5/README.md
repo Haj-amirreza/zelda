@@ -1,10 +1,12 @@
 # V5 opt-in choices, compact icon baseline and bounded ROM size
 
 Built integration for the reported v0.6 screenshots. **v0.7 has passed actual
-ROM/readback/CRC/trim and scoped4MB observations; final packet/testing pending.**
+ROM/readback/CRC/trim and scoped4MB observations; v0.7 BPS/ZIP are packaged.**
+Actual Android/Windows, sword acquisition and full-game/save/audio remain open.
+**Preserve the completed build**
 SHA256f4190961022cbd1e07f30b54d23a7bdbaa1b0ff857225d9052aefb8a714a7713,
 33,882,112bytes. Preserve v0.5/v0.6 and their generated trees. See
-`docs/FEEDBACK_V06_SCREENSHOTS_FA.md` and the active E13 task.
+`docs/HANDOFF_V07_20261101_FA.md`; E13 representative branch tests passed. E14 is next.
 
 The six-byte wire, original control sequence, page boundaries,
 Font/MessageContext/PlayState ABI and8192-byte separate raw buffer are retained.
@@ -23,9 +25,9 @@ index; original normal indices remain stable. A probe found249cells/31872bytes
 instead of497/63616, with no bitmap change.
 
 Host source checks passed16native tests (7stage-integrity,7adapter/metadata and
-2strict/ASan/UBSan real-stock-pixel tests) and163main tests. Final pinned fit
+2strict/ASan/UBSan real-stock-pixel tests) and167main tests. Final pinned fit
 selects2057messages/3319pages,138choice pages,195added/0lost versusv0.6;57special
-runtime cases remain refused. This is not yet an installed-ROM result.
+runtime cases remain refused. All selected streams and native tables have also been read back from the actual ROM; scoped actor/choice gameplay is recorded in the handoff.
 
 An opt-in dense style uses the same12px glyphs with63px coloredheight and1px
 top inset, still inside the original64px box;13messages need it. Default
