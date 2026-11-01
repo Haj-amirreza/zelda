@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Package an actually verified v3 sample as a patch-only private test packet.
+"""Package an actually verified pinned sample as a patch-only private packet.
 
 The ROM and base stay outside the packet and ZIP. This command never uploads,
 publishes, edits a build record or claims Android/Windows compatibility.
@@ -24,6 +24,13 @@ BASE_SHA = 'c916ab315fbe82a22169bff13d6b866e9fddc907461eb6b0a227b82acdf5b506'
 BASE_MD5 = '5bd1fe107bf8106b2ab6650abecd54d6'
 REVISION = '14759abf9abb4295de142cdc1452998630ea70fb'
 IDS_SHA = '53a6d0566d1375c1afd02118ddc36325c876e7b4b3faf65f4946273274c5e91b'
+SAMPLES = {
+    IDS_SHA: {'messages': 1319, 'pages': 1706, 'remaining': 795, 'native': 'oot_v3',
+              'target_bytes': 33554432},
+    '152912a1b935c113ade6f6fdea3b6fe7d6b36543d714093736dffdd37711a094':
+        {'messages': 1862, 'pages': 2958, 'remaining': 252, 'native': 'oot_v4',
+         'target_bytes': 41943040},
+}
 FLIPS_COMMIT = 'ff216a75df0987047a67d7923567dc4482ce07ac'
 ROM_BYTES = 33554432
 READY = 'built-all-selected-streams-verified-awaiting-gameplay'
@@ -49,19 +56,23 @@ def require_ready(record: dict) -> None:
     """Refuse fit/generate/build-in-progress evidence before touching the ROM/tool."""
     if record.get('status') != READY:
         raise ValueError('Sample has not passed build/readback: ' + str(record.get('status')))
+    profile = SAMPLES.get(record.get('selected_id_sha256'))
+    if profile is None:
+        raise ValueError('Build identity is not one of the pinned sample selections')
+    count = profile['messages']
     if (record.get('source_revision') != REVISION or record.get('complete_translation') is not False or
-            record.get('selected_ids') != 1319 or record.get('selected_id_sha256') != IDS_SHA or
-            record.get('target_bytes') != ROM_BYTES or record.get('recomputed_crc6105_matches_header') is not True):
+            record.get('selected_ids') != count or
+            record.get('target_bytes') != profile['target_bytes'] or record.get('recomputed_crc6105_matches_header') is not True):
         raise ValueError('Build identity or CRC evidence differs from this limited sample')
     generated = record.get('generated', {})
     messages, ui = record.get('message_bank_validation', {}), record.get('ui_readback', {})
-    if (generated.get('messages') != 1319 or generated.get('pages') != 1706 or
-            messages.get('selected_messages_matched') != 1319 or
-            messages.get('selected_messages_differing_from_original') != 1319 or
+    if (generated.get('messages') != count or generated.get('pages') != profile['pages'] or
+            messages.get('selected_messages_matched') != count or
+            messages.get('selected_messages_differing_from_original') != count or
             ui.get('labels') != 34 or ui.get('all_exported_ia_bytes_match') is not True or
             ui.get('unselected_title_static_bytes_identical') is not True or
             ui.get('stock_converter_outputs_match') is not True):
-        raise ValueError('Expected actual 1319-message and 34-label ROM readback, not a fit report')
+        raise ValueError(f'Expected actual {count}-message and 34-label ROM readback, not a fit report')
     if record.get('protected_hashes_unchanged') is not True:
         raise ValueError('Protected original/output hashes were not verified')
 
@@ -73,8 +84,8 @@ def private_file(relative: str) -> Path:
     return path
 
 
-def checked_rom(path: Path, expected: str) -> bytes:
-    if path.is_symlink() or path.stat().st_size != ROM_BYTES or sha(path) != expected:
+def checked_rom(path: Path, expected: str, expected_bytes: int = ROM_BYTES) -> bytes:
+    if path.is_symlink() or path.stat().st_size != expected_bytes or sha(path) != expected:
         raise ValueError('ROM size/hash differs from the verified build: ' + str(path))
     data = path.read_bytes()
     if data[:4] != b'\x80\x37\x12\x40' or not verify_crc6105(data):
@@ -83,14 +94,15 @@ def checked_rom(path: Path, expected: str) -> bytes:
 
 
 def readback_evidence(record: dict, ui_path: Path) -> dict:
+    profile = SAMPLES[record['selected_id_sha256']]
     messages = record['message_bank_validation']
     path = private_file(messages['detailed_readback'])
     if sha(path) != messages['detailed_readback_sha256']:
         raise ValueError('Detailed message readback differs from the build record')
     data = read_json(path)
     rows = data.get('messages', [])
-    tracked = read_json(ROOT / 'native/oot_v3/supported-ids.json')
-    if (data.get('selected_id_sha256') != IDS_SHA or len(rows) != 1319 or
+    tracked = read_json(ROOT / 'native' / profile['native'] / 'supported-ids.json')
+    if (data.get('selected_id_sha256') != record['selected_id_sha256'] or len(rows) != profile['messages'] or
             [r.get('id') for r in rows] != tracked.get('ids') or
             not all(r.get('matches_generated') is True for r in rows)):
         raise ValueError('Detailed message readback does not cover every selected ID')
@@ -171,8 +183,10 @@ def package(record_path: Path, build_id: str, output: Path, *, base: Path,
         raise ValueError('Test packets must be created below private/user-test-packets')
     record = read_json(record_path)
     require_ready(record)
+    profile = SAMPLES[record['selected_id_sha256']]
     target = private_file(record['target_path'])
-    source, target_data = checked_rom(base, BASE_SHA), checked_rom(target, record['target_sha256'])
+    source = checked_rom(base, BASE_SHA)
+    target_data = checked_rom(target, record['target_sha256'], profile['target_bytes'])
     readbacks = readback_evidence(record, ui_readback)
     tool = check_flips(flips)
     observation_data = observation_summary(observation, record['target_sha256'])
@@ -201,11 +215,11 @@ def package(record_path: Path, build_id: str, output: Path, *, base: Path,
             'status': 'experimental-sample-for-user-testing', 'complete_translation': False,
             'source_revision': REVISION, 'base_version': 'Original USA NTSC1.0 big-endian z64',
             'base_sha256': BASE_SHA, 'base_md5': BASE_MD5, 'base_bytes': ROM_BYTES,
-            'target_file': target.name, 'target_sha256': record['target_sha256'], 'target_bytes': ROM_BYTES,
+            'target_file': target.name, 'target_sha256': record['target_sha256'], 'target_bytes': profile['target_bytes'],
             'patch_file': patch.name, 'patch_sha256': sha(patch), 'patch_bytes': patch.stat().st_size,
-            'messages_installed_and_readback': 1319, 'pages_installed': 1706,
-            'remaining_original_messages': 795, 'ui_labels_installed_and_readback': 34,
-            'selected_id_sha256': IDS_SHA, 'readback': readbacks,
+            'messages_installed_and_readback': profile['messages'], 'pages_installed': profile['pages'],
+            'remaining_original_messages': profile['remaining'], 'ui_labels_installed_and_readback': 34,
+            'selected_id_sha256': record['selected_id_sha256'], 'readback': readbacks,
             'font': 'Vazirmatn I4 atlas; original stock Latin saved NAME',
             'atlas_glyphs': record['generated']['glyph_count'], 'atlas_bytes': record['generated']['atlas_bytes'],
             'crc6105_verified': True, 'independent_bps_roundtrip_verified': True,
@@ -213,7 +227,7 @@ def package(record_path: Path, build_id: str, output: Path, *, base: Path,
             'build_record_sha256': before['build_record'], 'guide_sha256': hashlib.sha256(guide_data).hexdigest(),
             'observation': observation_data,
             'limitations': ['Apply only to the original USA1.0 base; never stack earlier patches',
-                            '795 other messages, most UI and Persian name keyboard remain unfinished',
+                            f"{profile['remaining']} other messages, most UI and Persian name keyboard remain unfinished",
                             'Draft translation; not every installed message/UI state was played',
                             'Actual Android/Windows and full save/playthrough validation remain'],
             'rom_or_base_in_packet': False,
@@ -225,8 +239,8 @@ def package(record_path: Path, build_id: str, output: Path, *, base: Path,
             f'شناسه: `{build_id}`\n\n'
             f'هش ROM خروجی: `{record["target_sha256"]}`\n\n'
             f'پچ: `sample.bps`؛ SHA256: `{card["patch_sha256"]}`\n\n'
-            '۱۳۱۹ پیام / ۱۷۰۶ صفحه و ۳۴ برچسب منو نصب و از ROM بازخوانی شدند. '
-            '۷۹۵ پیام دیگر و بیشتر رابط هنوز کامل نیستند. صفحه‌کلید نام هنوز لاتین است.\n\n'
+            f"{profile['messages']} پیام / {profile['pages']} صفحه و ۳۴ برچسب منو نصب و از ROM بازخوانی شدند. "
+            f"{profile['remaining']} پیام دیگر و بیشتر رابط هنوز کامل نیستند. صفحه‌کلید نام هنوز لاتین است.\n\n"
             'پایه فقط USA NTSC1.0 اصلی با فرمت z64 است. پچ‌های قبلی را روی هم اعمال نکنید.\n\n'
             f'SHA256 پایه: `{BASE_SHA}`\n\n'
             'BPS با پیاده‌سازی مستقل اعمال و با ROM ساخت برابر شد؛ CRC6105 نیز صحیح است. '

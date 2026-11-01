@@ -2,19 +2,19 @@
 
 این فایل توسط scripts/checkpoint.py تولید می‌شود؛ دستی ویرایش نشود.
 
-زمان checkpoint: `2026-11-01T06:36:32.009434+00:00`
+زمان checkpoint: `2026-11-01T06:48:29.035142+00:00`
 
-تسک بعدی: **B11 — صفحه‌های چهارخطی**؛ وضعیت: `in_progress`
+تسک بعدی: **Q10 — رگرسیون Linux با ۴MB**؛ وضعیت: `in_progress`
 
-دستورکار: [03_LAYOUT_MEMORY_FA.md](03_LAYOUT_MEMORY_FA.md)
+دستورکار: [05_VALIDATION_FA.md](05_VALIDATION_FA.md)
 
 ## آخرین جزئیات
 
-adapterسورس و fit کامل انجام شد؛1862پیام/2958صفحه،543جدید/0حذف،252رد؛1319wire وatlasقبلی بایت‌یکسان.12تست nativev4 پاس شد؛ ROM تازه هنوز ساخته نشده است.
+v0.6 باSHA b744f29d ساخته شد؛تمام10صفحه109Aشاملچهارخط و1099/1095نامKورنگ/1000ورفتنبهخانه درLinux/Rice4MB دیده شدند؛ میدو/آیتم وتمامUIوsave/audio هنوز مشاهده نشده‌اند.
 
 ## اقدام بعدی
 
-.venv/bin/python native/oot_v4/build.py --stage generate سپس --stage build؛ بعد readback/CRC/relocation و اجرای مقدمهٔ10صفحه‌ای و میدو رویRice4MB. نام فارسی/UIجدید هنوز انجام نشده‌اند.
+docs/HANDOFF_V06_20261101_FA.md و05_VALIDATION_FA را بخوان؛ مسیر controller ازخانهبه‌میدو و0x102F→10D0→10D1→1030 و0037/0034/00DC را درrunتازه بساز و واقعاً ببین. ورودی فعلی فقط تاخانه است؛ routeمیدو هنوز موجود نیست. v0.6تکمیل‌شده دوباره build نشود.
 
 ## وضعیت متن
 
@@ -25,7 +25,7 @@ draft: 2114؛ completed: 0؛ missing: 0
 ```bash
 cd /workspace/zelda
 python3 scripts/resume.py --check
-python3 scripts/resume.py --task B11
+python3 scripts/resume.py --task Q10
 ```
 
 ## مراجع

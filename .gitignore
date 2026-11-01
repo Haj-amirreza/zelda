@@ -15,5 +15,6 @@ private/
 !patches/ootfa-supported-bank-v0.3.bps
 !patches/ootfa-ui-sample-v0.4.bps
 !patches/ootfa-test-sample-v0.5.bps
+!patches/ootfa-test-sample-v0.6.bps
 *.sav
 *.sra

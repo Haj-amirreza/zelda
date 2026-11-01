@@ -1,5 +1,18 @@
 # Continuing this project
 
+Latest sample is **v0.6**:1862messages/2958pages+34labels,40MiB, SHA256
+`b744f29da3a34a3532fb2787e9a95a31ea0fc42432731c34e6d404d7f6d2051b`.
+Read `docs/HANDOFF_V06_20261101_FA.md` first. All selected streams/UI and
+unrelated relocations were read back; CRC and independentBPS apply passed.
+137main+12nativev4 tests passed. All10pages of109A (including4rows), old
+1099/1095K/colors/1000 and Linkhousegameplay were observed onLinux/Rice4MB.
+v0.6Android/Windows, naturalMido/item cases, audio/fullgame/save remain unrun.
+ActiveQ10 continues those natural scenarios; **do not regenerate this completed
+sample**. Publicpatch/ZIP/guide v0.6 are saved. Prior v0.5 below is historical.
+Actual approved atlas was12px, not14:14was the generator upperbound. Preserve
+byte-exact old atlas/1319wires.252messages and mostUI/Persian keyboard remain.
+
+
 Current built sample:1319messages/1706pages+34RAQMlabels, SHA256
 `26090e79e419e5782604755fe652abc09895b35f5a3b2f922e3a2a2d0a6787f6`.
 Read `docs/SAMPLE_20261030_BUILD_FA.md` and the task registry for current status;

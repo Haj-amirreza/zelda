@@ -1,6 +1,6 @@
 # V4 bounded raw/layout profile
 
-Source-integrated adapter, **not yet a built ROM**. It retains v3's
+Source-integrated adapter with a **built, scoped-tested v0.6 ROM**. It retains v3's
 six-byte positioned records and stock page/control skeleton. A separate aligned
 8192-byte raw buffer handles long selected English-bank messages without
 changing `Font`, `MessageContext` or `PlayState`.
@@ -33,15 +33,17 @@ The real-I4 strict/sanitizer tests passed2/0skip, including the external buffer,
 exact8192 boundary, oversize/truncated/unknown loads, compact NAME and geometry.
 The old normal-mode matrix remains covered. Pixel fixtures/ROM data stay private.
 Five Python profile tests also compile0x109A/0x10D1/0x1034 with10/6/2unchanged
-pages. These results are host evidence; IDO/readback/emulator/Android remain
-pending for v4. Preserve the accepted v0.5 sample and its source revision.
+pages. IDO build, all1862message/UI readback, CRC and independent BPS apply now
+passed. All10pages of109A, its4row page, old NAME/colors and Linkhousegameplay
+were visually inspected onLinux/Rice4MB. Android/Windows, naturalMido/item
+cases, fullgame/audio/gameplay-save remain pending. Preserve v0.5 and v0.6.
 
 Full-corpus fit:1862 messages/2958 pages,543 added,0 lost,252 refused. Both atlas
 banks total497 cells/63616 bytes. All1319 older wires were independently compared
 unchanged. `supported-ids.json` pins this exact selection;34 UI labels remain
 the same as v0.5. Name keyboard and unsupported dynamic inserts remain pending.
 
-Durable build pipeline (source helper exists; these stages are not results):
+Durable build pipeline (already executed successfully for current defaults):
 
 ```bash
 .venv/bin/python native/oot_v4/build.py --stage generate
@@ -52,3 +54,7 @@ It independently clones the pristine tree under private/builds, freezes all
 generated/installed inputs, verifies the entire real message bank, original
 unselected/Japanese/font assets, UI bytes and all unrelated DMA relocations.
 Default outputs are fresh v4-sample-20261101 paths; v0.5 is protected by hash.
+**Do not regenerate the completed sample.** Use a new version and paths for a
+concrete source/translation change. Read docs/HANDOFF_V06_20261101_FA.md for the
+current operational next step. Main tests137/nativev4 tests12 passed. ROM40MiB
+does not imply8MB console RAM: the opening was observed with expansion disabled.

@@ -1,7 +1,7 @@
 {
   "format": "ootfa-continuation-v1",
   "updated_at_utc": "2026-11-01T06:25:31.057024+00:00",
-  "active_task": "B11",
+  "active_task": "Q10",
   "last_completed_task": "E09",
   "purpose": "Durable per-stage general and detailed instructions; update after every meaningful substep",
   "gates": {
@@ -314,7 +314,7 @@
     {
       "id": "E11",
       "title": "آیکون دکمه",
-      "status": "blocked",
+      "status": "partial",
       "runbook": "docs/continuation/02_ENGINE_FA.md",
       "depends_on": [
         "E10"
@@ -332,14 +332,14 @@
         "cache parity، جوهر، reveal و راهنمای واقعی کنترلر"
       ],
       "evidence": [],
-      "last_detail": "در v2 پشتیبانی نمی‌شود.",
-      "next_action": "بعد از SHIFT، مسیر آیکون اصلی را با موقعیت بصری و حساب cache دقیق متصل و در پیام واقعی بررسی کنید.",
-      "reviewed_at_utc": "2026-10-27T20:19:38.320325+00:00"
+      "last_detail": "مسیرpositioned stock-icon وITEM_ICON/reserved-left درcompiler/runtime وROMنصب است؛ آزمون طبیعی دریافت آیتم/راهنمایدکمه هنوز لازم است.",
+      "next_action": "درQ10پیام‌های0037/0034/00DC یا0310را باcontroller به‌صورت طبیعی ببین؛ اتصال متن،حریم تصویر وcache وپیشروی را ثبت کن. صرف نصب/hosttest کافی نیست.",
+      "reviewed_at_utc": "2026-11-01T06:47:31.912772+00:00"
     },
     {
       "id": "E12",
       "title": "ITEM_ICON",
-      "status": "blocked",
+      "status": "partial",
       "runbook": "docs/continuation/02_ENGINE_FA.md",
       "depends_on": [
         "E11"
@@ -357,9 +357,9 @@
         "عدم هم‌پوشانی، palette و رویداد دریافت آیتم سالم"
       ],
       "evidence": [],
-      "last_detail": "گزارش v3 آزمایشی است؛ ROM آیتم فارسی تأییدشده نداریم.",
-      "next_action": "فضای تصویر و حریم جوهر را در layout رزرو و دریافت آیتم واقعی را با رفتار اصل مقایسه کنید.",
-      "reviewed_at_utc": "2026-10-27T20:19:38.320325+00:00"
+      "last_detail": "مسیرpositioned stock-icon وITEM_ICON/reserved-left درcompiler/runtime وROMنصب است؛ آزمون طبیعی دریافت آیتم/راهنمایدکمه هنوز لازم است.",
+      "next_action": "درQ10پیام‌های0037/0034/00DC یا0310را باcontroller به‌صورت طبیعی ببین؛ اتصال متن،حریم تصویر وcache وپیشروی را ثبت کن. صرف نصب/hosttest کافی نیست.",
+      "reviewed_at_utc": "2026-11-01T06:47:31.912772+00:00"
     },
     {
       "id": "E13",
@@ -470,7 +470,7 @@
     {
       "id": "B11",
       "title": "صفحه‌های چهارخطی",
-      "status": "in_progress",
+      "status": "partial",
       "runbook": "docs/continuation/03_LAYOUT_MEMORY_FA.md",
       "depends_on": [
         "G0",
@@ -489,14 +489,14 @@
         "حفظ عرض/ارتفاع واقعی و زمان‌بندی؛ برچسب تخمینی split_safe اثبات نیست"
       ],
       "evidence": [],
-      "last_detail": "adapterسورس و fit کامل انجام شد؛1862پیام/2958صفحه،543جدید/0حذف،252رد؛1319wire وatlasقبلی بایت‌یکسان.12تست nativev4 پاس شد؛ ROM تازه هنوز ساخته نشده است.",
-      "next_action": ".venv/bin/python native/oot_v4/build.py --stage generate سپس --stage build؛ بعد readback/CRC/relocation و اجرای مقدمهٔ10صفحه‌ای و میدو رویRice4MB. نام فارسی/UIجدید هنوز انجام نشده‌اند.",
-      "reviewed_at_utc": "2026-11-01T06:25:31.057024+00:00"
+      "last_detail": "v0.6 ساخته و1862پیام/2958صفحه بازخوانی شد؛4خط در109A وتمام10صفحه درRice4MB دیده شدند.543جدید/0حذف؛ فونت قبلی و1319wire بایت‌یکسان. خوانایی گوشی/باقی ارتفاع‌ها هنوز باز است.",
+      "next_action": "ساخت v0.6 را تکرار نکن؛ Q10 برای میدو/آیتم و بازخورد خوانایی compact رویA02s؛27مورد ارتفاع و29عرض و1پنج‌خطیِ باقیمانده درmanifest بررسی شوند.",
+      "reviewed_at_utc": "2026-11-01T06:47:31.912772+00:00"
     },
     {
       "id": "B12",
       "title": "پیام بلند و بودجهٔ RAM",
-      "status": "in_progress",
+      "status": "partial",
       "runbook": "docs/continuation/03_LAYOUT_MEMORY_FA.md",
       "depends_on": [
         "B11"
@@ -514,14 +514,14 @@
         "دادهٔ خراب، DMA/padding و همهٔ مصرف‌کننده‌ها؛ بافر کورکورانه افزایش نیابد"
       ],
       "evidence": [],
-      "last_detail": "adapterسورس و fit کامل انجام شد؛1862پیام/2958صفحه،543جدید/0حذف،252رد؛1319wire وatlasقبلی بایت‌یکسان.12تست nativev4 پاس شد؛ ROM تازه هنوز ساخته نشده است.",
-      "next_action": ".venv/bin/python native/oot_v4/build.py --stage generate سپس --stage build؛ بعد readback/CRC/relocation و اجرای مقدمهٔ10صفحه‌ای و میدو رویRice4MB. نام فارسی/UIجدید هنوز انجام نشده‌اند.",
-      "reviewed_at_utc": "2026-11-01T06:25:31.057024+00:00"
+      "last_detail": "بافر مستقل8KiB/guardDMA با12تستnative strict/sanitizer وbuild/readback کامل پذیرفته شد؛109A3802بایتی/10صفحه در4MB دیده شد؛maxDMAبانک4788 است. آزمون طبیعی پیام بلند میدو وcompactNAME هنوز باز است.",
+      "next_action": "Q10:0x10D1شش‌صفحه‌ای و NAME/icon در صحنهٔ طبیعی و4MB؛ مرزهای8192 و خرابی تست میزبان گذشتند، بدون تغییر مرتبط تکرار نشوند.",
+      "reviewed_at_utc": "2026-11-01T06:47:31.912772+00:00"
     },
     {
       "id": "B13",
       "title": "نصب کل بانک",
-      "status": "blocked",
+      "status": "partial",
       "runbook": "docs/continuation/03_LAYOUT_MEMORY_FA.md",
       "depends_on": [
         "G1",
@@ -541,9 +541,9 @@
         "readback همهٔ streamها و حفاظت بانک/فونت اصلی؛ CRC و bounds"
       ],
       "evidence": [],
-      "last_detail": "بانک موجود فقط ۱۰۸۹ پیام است؛ اصلاح‌های L10 هنوز نصب نشده‌اند.",
-      "next_action": "پس از تکمیل ویژگی/بودجه، بانک جدید را در مقصد تازه بسازید و همهٔ streamها را از ROM واقعی بازخوانی کنید.",
-      "reviewed_at_utc": "2026-10-27T20:19:38.320325+00:00"
+      "last_detail": "1862از2114پیام/2958صفحه درv0.6 نصب وکل منتخب بازخوانی شد؛252 پیام باقی است؛G2کامل نیست.",
+      "next_action": "ازmanifest v4،195کنترل/درج بی‌پشتیبان را برایE13/E14/E15 و57چیدمان را برایB11 تفکیک کن؛ بعدتغییرمرتبط،fit/buildنسخه‌دارتازه وreadbackکامل؛v0.6تکرار نشود.",
+      "reviewed_at_utc": "2026-11-01T06:47:31.912772+00:00"
     },
     {
       "id": "U10",
@@ -649,7 +649,7 @@
     {
       "id": "Q10",
       "title": "رگرسیون Linux با ۴MB",
-      "status": "partial",
+      "status": "in_progress",
       "runbook": "docs/continuation/05_VALIDATION_FA.md",
       "depends_on": [],
       "read_first": [
@@ -664,15 +664,18 @@
       "validation": [
         "بوت عنوان کافی نیست؛ پیام، branch، آیتم و save بررسی و با پایه مقایسه شوند"
       ],
-      "evidence": [],
-      "last_detail": "شواهد محدود قدیمی موجود است؛ ROM تازه در L10 ساخته نشد.",
-      "next_action": "برای هر ROM تازه، سناریوی مرتبط را در مسیر خروجی جدید اجرا کنید؛ تصاویر را واقعاً ببینید و دامنهٔ تأیید را بنویسید.",
-      "reviewed_at_utc": "2026-10-27T20:19:38.320325+00:00"
+      "evidence": [
+        "private/emulator/v4-sample-20261101-validation.json",
+        "private/emulator/runs/v4-sample-20261101-opening-01/evidence.json"
+      ],
+      "last_detail": "v0.6 باSHA b744f29d ساخته شد؛تمام10صفحه109Aشاملچهارخط و1099/1095نامKورنگ/1000ورفتنبهخانه درLinux/Rice4MB دیده شدند؛ میدو/آیتم وتمامUIوsave/audio هنوز مشاهده نشده‌اند.",
+      "next_action": "docs/HANDOFF_V06_20261101_FA.md و05_VALIDATION_FA را بخوان؛ مسیر controller ازخانهبه‌میدو و0x102F→10D0→10D1→1030 و0037/0034/00DC را درrunتازه بساز و واقعاً ببین. ورودی فعلی فقط تاخانه است؛ routeمیدو هنوز موجود نیست. v0.6تکمیل‌شده دوباره build نشود.",
+      "reviewed_at_utc": "2026-11-01T06:47:31.912772+00:00"
     },
     {
       "id": "Q11",
       "title": "Android واقعی",
-      "status": "planned",
+      "status": "partial",
       "runbook": "docs/continuation/05_VALIDATION_FA.md",
       "depends_on": [],
       "read_first": [
@@ -688,9 +691,9 @@
         "صدا، ورودی، خوانایی، کارایی و SRAM save/load"
       ],
       "evidence": [],
-      "last_detail": "کاربر ابزار تست دارد؛ اجرای واقعی هنوز ثبت نشده.",
-      "next_action": "هنگام آماده‌شدن نمونهٔ معتبر، هش و چک‌لیست محدود را برای کاربر آماده کنید؛ نتیجهٔ هر گوشی را مستقل ثبت کنید.",
-      "reviewed_at_utc": "2026-10-27T20:19:38.320325+00:00"
+      "last_detail": "کاربر موفقیت محدود نمونهٔ قبلی رویA02s/M64PlusFZآخرین نسخهٔموجود را گزارش کرد؛ متن‌های انگلیسی ونام/منوناقص. v0.6هنوز روی گوشی تست نشده است.",
+      "next_action": "پچ مستقلv0.6 وUSER_TEST_V06_FA آماده‌اند؛ نتیجهٔ خوانایی/میدو/آیتم وذخیره‌بارگذاری باهش b744f29d ثبت شود. نسخه دقیق نامعلوم بماند مگرکاربربدهد؛NothingPhone3a تست نشده.",
+      "reviewed_at_utc": "2026-11-01T06:47:31.912772+00:00"
     },
     {
       "id": "Q12",

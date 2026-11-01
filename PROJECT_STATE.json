@@ -1,6 +1,6 @@
 {
   "format": "ootfa-checkpoint-v1",
-  "updated_at_utc": "2026-11-01T06:36:32.009434+00:00",
+  "updated_at_utc": "2026-11-01T06:48:29.035142+00:00",
   "goal": "Complete original N64 OoT Persian translation with Vazirmatn and native RTL",
   "complete_translation": false,
   "source_revision": "14759abf9abb4295de142cdc1452998630ea70fb",
@@ -11,7 +11,7 @@
     "in_game_persian_verified": true,
     "all_proof_pages_verified": false
   },
-  "next_step": ".venv/bin/python native/oot_v4/build.py --stage generate سپس --stage build؛ بعد readback/CRC/relocation و اجرای مقدمهٔ10صفحه‌ای و میدو رویRice4MB. نام فارسی/UIجدید هنوز انجام نشده‌اند.",
+  "next_step": "docs/HANDOFF_V06_20261101_FA.md و05_VALIDATION_FA را بخوان؛ مسیر controller ازخانهبه‌میدو و0x102F→10D0→10D1→1030 و0037/0034/00DC را درrunتازه بساز و واقعاً ببین. ورودی فعلی فقط تاخانه است؛ routeمیدو هنوز موجود نیست. v0.6تکمیل‌شده دوباره build نشود.",
   "artifacts": [
     {
       "path": "private/base-us-10.z64",
@@ -348,6 +348,72 @@
       "exists": true,
       "bytes": 11885,
       "sha256": "edf20f643ebd0475627847ddc2308dd38c229826d8ad01e3ff70998cc7116178"
+    },
+    {
+      "path": "private/ootfa-v4-sample-20261101.z64",
+      "exists": true,
+      "bytes": 41943040,
+      "sha256": "b744f29da3a34a3532fb2787e9a95a31ea0fc42432731c34e6d404d7f6d2051b"
+    },
+    {
+      "path": "private/ootfa-v4-sample-20261101-build.json",
+      "exists": true,
+      "bytes": 349738,
+      "sha256": "ff63770882d3b8ee4e3ef7fe09254538e88e78774ee445a44d70a3e2380ed0c7"
+    },
+    {
+      "path": "private/ootfa-v4-sample-20261101-readback.json",
+      "exists": true,
+      "bytes": 465681,
+      "sha256": "0c4c63d34704cb4f63b5b60ec876816878892df6d0305baa750ef3c43594d273"
+    },
+    {
+      "path": "private/ootfa-v4-sample-20261101-ui-readback.json",
+      "exists": true,
+      "bytes": 2481659,
+      "sha256": "36c9219f88591356c423254f202e8c888ec3110f7806645c3db2fff8755b3cbb"
+    },
+    {
+      "path": "private/ootfa-v4-sample-20261101-generated/manifest.json",
+      "exists": true,
+      "bytes": 5891232,
+      "sha256": "e60f05da081284ea5c60d1cf1e9f25da1f2906eee2ced764fa5b62113e9b2893"
+    },
+    {
+      "path": "private/emulator/v4-sample-20261101-validation.json",
+      "exists": true,
+      "bytes": 2249,
+      "sha256": "1d6d429b1b7dee4367ab185395b0f37b94a7358bdb8cef9a2549a88fea62c4ae"
+    },
+    {
+      "path": "private/user-test-packets/ootfa-v4-sample-20261101/manifest.json",
+      "exists": true,
+      "bytes": 33615,
+      "sha256": "3297475b43d3d26debac0b5d8ea56ca4bca11229ca5ad36ed5349a95cd5f557f"
+    },
+    {
+      "path": "private/user-test-packets/ootfa-v4-sample-20261101/packet-validation.json",
+      "exists": true,
+      "bytes": 491,
+      "sha256": "d95fdfaaee9a4ebdb19a02067db8cab8af4903dcfc69adb98f38f9b5004804fc"
+    },
+    {
+      "path": "patches/ootfa-test-sample-v0.6.bps",
+      "exists": true,
+      "bytes": 1865656,
+      "sha256": "e74ca0d3eba3eca527d3d6f1dfd91b3c779e370ca53c9ae5419844449aa75fde"
+    },
+    {
+      "path": "patches/ootfa-test-sample-v0.6.json",
+      "exists": true,
+      "bytes": 33615,
+      "sha256": "3297475b43d3d26debac0b5d8ea56ca4bca11229ca5ad36ed5349a95cd5f557f"
+    },
+    {
+      "path": "patches/ootfa-test-sample-v0.6.zip",
+      "exists": true,
+      "bytes": 1342381,
+      "sha256": "501fc5057b3e6f8d2e41722926b1107dda5f8b810aac28db753fa3f9695e3772"
     }
   ],
   "proof_crc6105_matches": true,
@@ -1615,7 +1681,7 @@
     "date_utc": "2026-10-27",
     "authorization": "User requests planning first, then feature-by-feature continuation and durable backups",
     "milestone": "User-requested stop; R02 source restored, v3 sample pipeline saved as untested WIP; fixture fix first",
-    "next_task": "B11",
+    "next_task": "Q10",
     "main_repository_baseline": "11200b05c45d79be45fc649cc4467deb10ed5931",
     "helper_repository": "Haj-amirreza/ootfa-helper",
     "helper_revision": "d03f657a524edcfa711e114a829c90aa1c49872a",
@@ -1703,6 +1769,24 @@
       "exists": true,
       "bytes": 13320,
       "sha256": "7d7f6f8ed68a63e9f056dcafd03c16e08fe906ceb00e7625f4d169d440177cef"
+    },
+    {
+      "path": "native/oot_v4/prepare.py",
+      "exists": true,
+      "bytes": 16631,
+      "sha256": "306b10c7bcc6eea0443b2bbcfc5283b4c659166dc54f414c19b2076eadbd7d73"
+    },
+    {
+      "path": "native/oot_v4/build.py",
+      "exists": true,
+      "bytes": 34379,
+      "sha256": "98eb371bc8fdb1db687830f16eb1b9fff65d5542ead2bafb0c5b18db5483c95c"
+    },
+    {
+      "path": "native/oot_v4/ootfa_v4_runtime.inc",
+      "exists": true,
+      "bytes": 17923,
+      "sha256": "77564b33f4ae4b3f374e25499ebf46435aa31bdafa6a9ab99e570daf80728f00"
     }
   ],
   "collaboration_resources": {
@@ -1816,8 +1900,8 @@
     "current": "docs/continuation/CURRENT_FA.md",
     "snapshot": "docs/continuation/snapshot.json",
     "guide": "docs/continuation/README_FA.md",
-    "active_task": "B11",
-    "updated_at_utc": "2026-11-01T06:36:32.009434+00:00"
+    "active_task": "Q10",
+    "updated_at_utc": "2026-11-01T06:48:29.035142+00:00"
   },
   "pause": {
     "requested_by_user": true,
@@ -2568,7 +2652,7 @@
   },
   "next_patch": {
     "version": "v0.6",
-    "status": "v4_source_adapter_and_full_fit_passed_before_build",
+    "status": "v06_built_readback_crc_bps_passed_scoped_opening_observed",
     "priorities": [
       "Full openingNavi/Deku0x109A",
       "Mido0x10D1/0x1034 andchains",
@@ -2598,7 +2682,7 @@
         "max_ink_y": 55
       }
     },
-    "rom_built": false,
+    "rom_built": true,
     "native_runtime": "native/oot_v4/ootfa_v4_runtime.inc",
     "native_host_validation": {
       "portable_strict_c99": "passed",
@@ -2621,7 +2705,11 @@
     "normal_pixel_size_actual": 12,
     "previous_14px_description_was_upper_bound": true,
     "native_v4_tests_passed": 12,
-    "fit_manifest": "private/ootfa-v4-fit-20261101-a2-generated/manifest.json"
+    "fit_manifest": "private/ootfa-v4-fit-20261101-a2-generated/manifest.json",
+    "android_tested": false,
+    "windows_tested": false,
+    "natural_mido_item_observation_pending": true,
+    "guide": "docs/USER_TEST_V06_FA.md"
   },
   "human_translation_review": {
     "status": "first_packet_exported_waiting_for_user",
@@ -2631,5 +2719,51 @@
     "public_persian": "review/fa-opening-batch01.txt",
     "instructions": "docs/TRANSLATION_REVIEW_USER_FA.md",
     "suggestions_applied": false
+  },
+  "current_sample": {
+    "version": "v0.6",
+    "rom": "private/ootfa-v4-sample-20261101.z64",
+    "sha256": "b744f29da3a34a3532fb2787e9a95a31ea0fc42432731c34e6d404d7f6d2051b",
+    "bytes": 41943040,
+    "messages": 1862,
+    "pages": 2958,
+    "remaining_messages": 252,
+    "ui_labels": 34,
+    "font_actual_pixel_size": 12,
+    "patch": "patches/ootfa-test-sample-v0.6.bps",
+    "patch_sha256": "e74ca0d3eba3eca527d3d6f1dfd91b3c779e370ca53c9ae5419844449aa75fde",
+    "packet": "patches/ootfa-test-sample-v0.6.zip",
+    "zip_sha256": "501fc5057b3e6f8d2e41722926b1107dda5f8b810aac28db753fa3f9695e3772",
+    "build_readback_passed": true,
+    "crc6105_passed": true,
+    "independent_bps_roundtrip_passed": true,
+    "scoped_linux_4mb_observation": "all10pages109A,1099,1095K/colors/bothpages,1000,Linkhousegameplay",
+    "actual_android_tested": false,
+    "actual_windows_tested": false,
+    "all_messages_observed": false,
+    "full_game_tested": false,
+    "audio_tested": false,
+    "gameplay_save_reload_tested": false,
+    "observation": "private/emulator/v4-sample-20261101-validation.json",
+    "handoff": "docs/HANDOFF_V06_20261101_FA.md"
+  },
+  "latest_private_backup": {
+    "path": "private/checkpoints/v4-sample-20261101/artifacts.tar.gz",
+    "sha256": "87e74725f389b175a0e70a8bb6ad3bc3861e1570b15b98b56f6cbe9261f68e10",
+    "bytes": 702162864,
+    "regular_files": 81655,
+    "all_archive_files_hash_verified": true,
+    "local_only_not_uploaded": true,
+    "coverage": "Full v4 regular-file buildtree/generated/fit/ROM/log/emulator/packet/human-review files; external baseline/toolchains and symlinks excluded"
+  },
+  "validation_latest": {
+    "main_tests_passed": 137,
+    "native_v4_tests_passed": 12,
+    "native_v4_skipped": 0,
+    "readback_messages": 1862,
+    "unchanged_original_messages": 252,
+    "unrelated_dma_identical": 1076,
+    "relocated_segments_proven": 430,
+    "build_record": "private/ootfa-v4-sample-20261101-build.json"
   }
 }

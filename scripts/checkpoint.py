@@ -81,13 +81,24 @@ def main() -> None:
              "patches/ootfa-test-sample-v0.5.zip",
              "private/user-test-packets/ootfa-v3-sample-20261030/manifest.json",
              "private/user-test-packets/ootfa-v3-sample-20261030/packet-validation.json",
-             "private/emulator/v3-sample-20261030-validation.json"]
+             "private/emulator/v3-sample-20261030-validation.json",
+             "private/ootfa-v4-sample-20261101.z64",
+             "private/ootfa-v4-sample-20261101-build.json",
+             "private/ootfa-v4-sample-20261101-readback.json",
+             "private/ootfa-v4-sample-20261101-ui-readback.json",
+             "private/ootfa-v4-sample-20261101-generated/manifest.json",
+             "private/emulator/v4-sample-20261101-validation.json",
+             "private/user-test-packets/ootfa-v4-sample-20261101/manifest.json",
+             "private/user-test-packets/ootfa-v4-sample-20261101/packet-validation.json",
+             "patches/ootfa-test-sample-v0.6.bps", "patches/ootfa-test-sample-v0.6.json",
+             "patches/ootfa-test-sample-v0.6.zip"]
     state["artifacts"] = [describe(path) for path in paths]
     # Reports and bytecode can survive when uncommitted implementation source
     # does not. Keep actual source availability distinct from build claims.
     state["continuation_sources"] = [describe(path) for path in (
         "src/ootfa/stream_v3.py", "native/oot_v3/prepare.py",
-        "src/ootfa/ui_font_raqm.py", "native/ui_adapter_raqm/build_raqm.py")]
+        "src/ootfa/ui_font_raqm.py", "native/ui_adapter_raqm/build_raqm.py",
+        "native/oot_v4/prepare.py", "native/oot_v4/build.py", "native/oot_v4/ootfa_v4_runtime.inc")]
     proof = ROOT / "private/ootfa-proof.z64"
     state["proof_crc6105_matches"] = verify_crc6105(proof.read_bytes()) if proof.exists() else None
     catalog = ROOT / "private/messages-catalog.json"

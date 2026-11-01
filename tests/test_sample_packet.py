@@ -15,6 +15,18 @@ SPEC.loader.exec_module(packet)
 
 
 class SamplePacketTests(unittest.TestCase):
+    def test_v4_selection_cannot_reuse_old_count_or_missing_readback(self):
+        digest = next(k for k, v in packet.SAMPLES.items() if v['native'] == 'oot_v4')
+        record = {'status': packet.READY, 'source_revision': packet.REVISION,
+                  'complete_translation': False, 'selected_ids': 1319,
+                  'selected_id_sha256': digest, 'target_bytes': packet.ROM_BYTES,
+                  'recomputed_crc6105_matches_header': True}
+        with self.assertRaisesRegex(ValueError, 'Build identity'):
+            packet.require_ready(record)
+        record.update(selected_ids=1862, target_bytes=41943040, generated={'messages': 1862, 'pages': 2958})
+        with self.assertRaisesRegex(ValueError, 'actual 1862-message'):
+            packet.require_ready(record)
+
     def test_unverified_build_cannot_touch_rom_tool_or_create_output(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
