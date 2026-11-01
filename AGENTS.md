@@ -1,5 +1,16 @@
 # Continuing this project
 
+Latest build is **v0.7 / nativev5**,2057messages/3319pages+34UIlabels,138choice
+pages,33,882,112bytes, SHA256
+`f4190961022cbd1e07f30b54d23a7bdbaa1b0ff857225d9052aefb8a714a7713`.
+All selected streams/native tables/UI/relocations and compact-prefix CRC passed.
+Read `docs/FEEDBACK_V06_SCREENSHOTS_FA.md` and activeE13 task. Actual tests are
+in progress:4MB opening plus scene-fixture/controller house1035bothbranches,
+shop/shield004C and0083/0089/006Bbothbranches, Deku1016Yes→1017 observed.
+Three-choice/DekuNo, sword/sign, finalBPS/guide/checkpoint remain at this substep.
+Do not regenerate this completed build; use its saved record/trace results.
+v0.6 below is historical. All originals/old samples stay immutable/private.
+
 Latest sample is **v0.6**:1862messages/2958pages+34labels,40MiB, SHA256
 `b744f29da3a34a3532fb2787e9a95a31ea0fc42432731c34e6d404d7f6d2051b`.
 Read `docs/HANDOFF_V06_20261101_FA.md` first. All selected streams/UI and

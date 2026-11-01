@@ -1,6 +1,6 @@
 {
   "format": "ootfa-checkpoint-v1",
-  "updated_at_utc": "2026-11-01T12:08:18.071512+00:00",
+  "updated_at_utc": "2026-11-01T12:28:46.265451+00:00",
   "goal": "Complete original N64 OoT Persian translation with Vazirmatn and native RTL",
   "complete_translation": false,
   "source_revision": "14759abf9abb4295de142cdc1452998630ea70fb",
@@ -11,7 +11,7 @@
     "in_game_persian_verified": true,
     "all_proof_pages_verified": false
   },
-  "next_step": ".venv/bin/python native/oot_v5/build.py --stage generate سپس --stage build؛ readbacknativechoices/atlas/bank،trimو4MB،branchهای1035/1038/1016/006B و004C/00A4/0338 را باfixtureخصوصی/ورودیواقعی ببین. v06دوبارهساخته نشود.",
+  "next_step": "ساخت v07تکرار نشود. trace/imageهایv07-deku-no-a1 وکارسه‌گزینهagent را جمع/ببین؛ sword/signدرونبازیهنوزباز. سپسراهنمایUSER_TEST_V07،پچBPSجدید وroundtrip،backup/checkpoint/push؛scopefixture وAndroid/Windowsunrunروشن بماند.",
   "artifacts": [
     {
       "path": "private/base-us-10.z64",
@@ -1901,7 +1901,7 @@
     "snapshot": "docs/continuation/snapshot.json",
     "guide": "docs/continuation/README_FA.md",
     "active_task": "E13",
-    "updated_at_utc": "2026-11-01T12:08:18.071512+00:00"
+    "updated_at_utc": "2026-11-01T12:28:46.265451+00:00"
   },
   "pause": {
     "requested_by_user": true,
@@ -2780,8 +2780,8 @@
     "visibility_changed": false
   },
   "next_patch_v07": {
-    "status": "host_ready_final_2057_fit_pinned_before_build",
-    "rom_built": false,
+    "status": "built_readback_trim_passed_actual_choice_shop_deku_tests_in_progress",
+    "rom_built": true,
     "feedback": "docs/FEEDBACK_V06_SCREENSHOTS_FA.md",
     "reported_ids": [
       "0x004C",
@@ -2815,6 +2815,26 @@
       "page_boundaries_unchanged": true
     },
     "fit_manifest": "private/ootfa-v5-fit-20261101-a2-generated/manifest.json",
-    "fit_sha256": "95172253b257d97c96b5b0f81769d56de7b320956604c7d3d341515e6009266c"
+    "fit_sha256": "95172253b257d97c96b5b0f81769d56de7b320956604c7d3d341515e6009266c",
+    "target_sha256": "f4190961022cbd1e07f30b54d23a7bdbaa1b0ff857225d9052aefb8a714a7713",
+    "target_bytes": 33882112,
+    "padding_removed_bytes": 8060928,
+    "native_tables_readback": true,
+    "crc6105_verified": true,
+    "all_selected_streams_readback": 2057,
+    "actual_android_tested": false,
+    "actual_windows_tested": false,
+    "scoped_current_observations": [
+      "4MBnewgameopening/NAMEK/fourrows/Linkhouse",
+      "scene-fixture1035bothbranches1036/1037",
+      "scene-fixtureKokiriShop0083/0089/006Bbothbranches,009F,004Cactualpurchase99to59",
+      "scene-fixtureDeku1015/1016Yes1017/mouthopening"
+    ],
+    "pending_current_tests": [
+      "three-choiceallbranches",
+      "DekuNobranch",
+      "sword/signnaturalobservations",
+      "fullsave/audio/devices"
+    ]
   }
 }

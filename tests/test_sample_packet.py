@@ -15,6 +15,31 @@ SPEC.loader.exec_module(packet)
 
 
 class SamplePacketTests(unittest.TestCase):
+    def test_v5_requires_actual_native_metadata_and_target_bound_trim_proof(self):
+        digest = next(k for k, v in packet.SAMPLES.items() if v['native'] == 'oot_v5')
+        record = {'status': packet.READY, 'source_revision': packet.REVISION,
+                  'complete_translation': False, 'selected_ids': 2057,
+                  'selected_id_sha256': digest, 'target_bytes': 33882112,
+                  'target_sha256': 'a' * 64, 'recomputed_crc6105_matches_header': True,
+                  'generated': {'messages': 2057, 'pages': 3319},
+                  'message_bank_validation': {'selected_messages_matched': 2057,
+                                             'selected_messages_differing_from_original': 2057},
+                  'ui_readback': {'labels': 34, 'all_exported_ia_bytes_match': True,
+                                 'unselected_title_static_bytes_identical': True,
+                                 'stock_converter_outputs_match': True},
+                  'protected_hashes_unchanged': True}
+        with self.assertRaisesRegex(ValueError, 'native choice'):
+            packet.require_ready(record)
+        record['native_data_readback'] = {'all_generated_native_tables_match': True, 'choice_pages': 138}
+        with self.assertRaisesRegex(ValueError, 'compact ROM prefix'):
+            packet.require_ready(record)
+        record['padding_trim'] = {'referenced_prefix_byte_identical': True, 'crc6105_verified': True,
+                                 'target_bytes': 33882112, 'target_sha256': 'b' * 64}
+        with self.assertRaisesRegex(ValueError, 'compact ROM prefix'):
+            packet.require_ready(record)
+        record['padding_trim']['target_sha256'] = 'a' * 64
+        packet.require_ready(record)
+
     def test_v4_selection_cannot_reuse_old_count_or_missing_readback(self):
         digest = next(k for k, v in packet.SAMPLES.items() if v['native'] == 'oot_v4')
         record = {'status': packet.READY, 'source_revision': packet.REVISION,

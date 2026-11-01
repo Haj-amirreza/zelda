@@ -1,7 +1,9 @@
 # V5 opt-in choices, compact icon baseline and bounded ROM size
 
-Host-stage integration for the reported v0.6 screenshots. **No v0.7 ROM is built
-yet.** Preserve v0.5/v0.6 and their generated trees. See
+Built integration for the reported v0.6 screenshots. **v0.7 has passed actual
+ROM/readback/CRC/trim and scoped4MB observations; final packet/testing pending.**
+SHA256f4190961022cbd1e07f30b54d23a7bdbaa1b0ff857225d9052aefb8a714a7713,
+33,882,112bytes. Preserve v0.5/v0.6 and their generated trees. See
 `docs/FEEDBACK_V06_SCREENSHOTS_FA.md` and the active E13 task.
 
 The six-byte wire, original control sequence, page boundaries,
@@ -48,8 +50,8 @@ be tested and receive its own BPS. Never trim a delivered artifact in place.
 .venv/bin/python -m unittest discover -s tests -v
 ```
 
-Next: checkpoint source, then run build.py --stage generate and --stage build
-in its fresh default v5 paths, then inspect both/two/three branches, reported item popups
+The current defaults have completed generate/build/readback; do not repeat them.
+Next: finish scoped three-choice and DekuNo observations, reported item popups
 and signs with4MB. `scripts/emulator_check.py --seed-sram` copies a root-created
 fixture to a fresh save directory. `scripts/emulator_fixture.py` can trace live
 message/choice fields or request an explicitly labeled external scene-entry

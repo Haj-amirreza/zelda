@@ -38,9 +38,10 @@ static int fixture_enabled, scene_fixture_enabled, scene_fixture_done;
 static FILE *trace_file;
 typedef struct {
     uint32_t play, frames;
+    uint32_t player, player_x, player_y, player_z, held_actor, player_state;
     uint16_t scene, text_id, raw_pos, entrance;
-    uint16_t text_x, text_y;
-    uint8_t mode, choice, choices, end_type, transition;
+    uint16_t text_x, text_y, player_yaw;
+    uint8_t mode, choice, choices, end_type, transition, held_action;
 } Observation;
 static Observation last_observation;
 static int have_observation;
@@ -126,6 +127,23 @@ static void observe_fixture(unsigned frame) {
     memset(&current, 0, sizeof(current));
     message = observed_play + 0x20D8U;
     current.play = observed_play;
+    /* Source offsets were independently emitted by the same IDO compiler
+     * with DEBUG_FEATURES=0; retail Player fields after Actor are16bytes
+     * earlier than the debug-layout comments in player.h.
+     */
+    current.player = debug_read32(observed_play + 0x1C44U);
+    if (current.player >= 0x80000400U && current.player <= 0x80400000U - 0xA84U &&
+        !(current.player & 3U) && debug_read16(current.player) == 0) {
+        current.player_x = debug_read32(current.player + 0x24U);
+        current.player_y = debug_read32(current.player + 0x28U);
+        current.player_z = debug_read32(current.player + 0x2CU);
+        current.player_yaw = debug_read16(current.player + 0xB6U);
+        current.held_actor = debug_read32(current.player + 0x39CU);
+        current.player_state = debug_read32(current.player + 0x66CU);
+        current.held_action = debug_read8(current.player + 0x141U);
+    } else {
+        current.player = 0;
+    }
     current.frames = debug_read32(observed_play + 0x11DE4U);
     current.scene = debug_read16(observed_play + 0xA4U);
     current.text_id = debug_read16(message + 0xE2F8U);
@@ -145,10 +163,13 @@ static void observe_fixture(unsigned frame) {
     if (!have_observation || memcmp(&current, &last_observation, sizeof(current)) || !(frame % 600U)) {
         fprintf(trace_file, "{\"kind\":\"observation\",\"frame\":%u,\"play\":%u,\"gameplay_frames\":%u,"
             "\"scene\":%u,\"text_id\":%u,\"raw_pos\":%u,\"mode\":%u,\"choice_index\":%u,"
-            "\"choice_count\":%u,\"end_type\":%u,\"cursor_x\":%u,\"cursor_y\":%u,\"entrance\":%u,\"transition\":%u}\n",
+            "\"choice_count\":%u,\"end_type\":%u,\"cursor_x\":%u,\"cursor_y\":%u,\"entrance\":%u,\"transition\":%u,"
+            "\"player\":%u,\"player_xyz_bits\":[%u,%u,%u],\"player_yaw\":%u,\"held_actor\":%u,\"player_state\":%u,\"held_action\":%u}\n",
             frame, current.play, current.frames, current.scene, current.text_id, current.raw_pos,
             current.mode, current.choice, current.choices, current.end_type, current.text_x,
-            current.text_y, current.entrance, current.transition);
+            current.text_y, current.entrance, current.transition, current.player,
+            current.player_x, current.player_y, current.player_z, current.player_yaw,
+            current.held_actor, current.player_state, current.held_action);
         last_observation = current;
         have_observation = 1;
         fflush(trace_file);

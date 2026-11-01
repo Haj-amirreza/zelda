@@ -30,6 +30,9 @@ SAMPLES = {
     '152912a1b935c113ade6f6fdea3b6fe7d6b36543d714093736dffdd37711a094':
         {'messages': 1862, 'pages': 2958, 'remaining': 252, 'native': 'oot_v4',
          'target_bytes': 41943040},
+    'e71034ef26fcf91dca1468c04fdbe941308f8f9920e5440d561290cf323ee55b':
+        {'messages': 2057, 'pages': 3319, 'remaining': 57, 'native': 'oot_v5',
+         'target_bytes': 33882112},
 }
 FLIPS_COMMIT = 'ff216a75df0987047a67d7923567dc4482ce07ac'
 ROM_BYTES = 33554432
@@ -75,6 +78,16 @@ def require_ready(record: dict) -> None:
         raise ValueError(f'Expected actual {count}-message and 34-label ROM readback, not a fit report')
     if record.get('protected_hashes_unchanged') is not True:
         raise ValueError('Protected original/output hashes were not verified')
+    if profile['native'] == 'oot_v5':
+        native = record.get('native_data_readback', {})
+        trim = record.get('padding_trim', {})
+        if native.get('all_generated_native_tables_match') is not True or native.get('choice_pages') != 138:
+            raise ValueError('Expected actual native choice/atlas metadata ROM readback')
+        if (trim.get('referenced_prefix_byte_identical') is not True or
+                trim.get('crc6105_verified') is not True or
+                trim.get('target_bytes') != profile['target_bytes'] or
+                trim.get('target_sha256') != record.get('target_sha256')):
+            raise ValueError('Expected a verified compact ROM prefix matching this target')
 
 
 def private_file(relative: str) -> Path:
@@ -222,6 +235,8 @@ def package(record_path: Path, build_id: str, output: Path, *, base: Path,
             'selected_id_sha256': record['selected_id_sha256'], 'readback': readbacks,
             'font': 'Vazirmatn I4 atlas; original stock Latin saved NAME',
             'atlas_glyphs': record['generated']['glyph_count'], 'atlas_bytes': record['generated']['atlas_bytes'],
+            'native_choice_pages_verified': record.get('native_data_readback', {}).get('choice_pages', 0),
+            'verified_padding_removed_bytes': record.get('padding_trim', {}).get('removed_bytes', 0),
             'crc6105_verified': True, 'independent_bps_roundtrip_verified': True,
             'base_and_target_unchanged': True, 'flips': tool,
             'build_record_sha256': before['build_record'], 'guide_sha256': hashlib.sha256(guide_data).hexdigest(),

@@ -2,7 +2,7 @@
 
 این فایل توسط scripts/checkpoint.py تولید می‌شود؛ دستی ویرایش نشود.
 
-زمان checkpoint: `2026-11-01T12:08:18.071512+00:00`
+زمان checkpoint: `2026-11-01T12:28:46.265451+00:00`
 
 تسک بعدی: **E13 — انتخاب دو و سه گزینه**؛ وضعیت: `in_progress`
 
@@ -10,11 +10,11 @@
 
 ## آخرین جزئیات
 
-nativev5/compile16تست و163main پاس؛ fitنهایی2057پیام/3319صفحه،138choice،195افزوده/0حذف،57خاص‌باقی.44draft+یکblanknewlineپین‌شده اصلاحشد؛ ROMجدیدهنوزنیست.
+v0.7 ساخته و2057stream/nativeجداول/CRC/trim/relocation پاس؛ROMf4190961حجم33882112. 1035دوشاخه،خریدواقعی004Cوفروشگاه0083/0089/006Bدوشاخه،دکو1016بله درRice4MBدیده‌شدند؛ سه‌گزینه/دکونه درآزمون‌اند.
 
 ## اقدام بعدی
 
-.venv/bin/python native/oot_v5/build.py --stage generate سپس --stage build؛ readbacknativechoices/atlas/bank،trimو4MB،branchهای1035/1038/1016/006B و004C/00A4/0338 را باfixtureخصوصی/ورودیواقعی ببین. v06دوبارهساخته نشود.
+ساخت v07تکرار نشود. trace/imageهایv07-deku-no-a1 وکارسه‌گزینهagent را جمع/ببین؛ sword/signدرونبازیهنوزباز. سپسراهنمایUSER_TEST_V07،پچBPSجدید وroundtrip،backup/checkpoint/push؛scopefixture وAndroid/Windowsunrunروشن بماند.
 
 ## وضعیت متن
 
