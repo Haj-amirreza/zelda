@@ -1,6 +1,6 @@
 # V4 bounded raw/layout profile
 
-Host-stage source, **not yet an integrated or built ROM**. It retains v3's
+Source-integrated adapter, **not yet a built ROM**. It retains v3's
 six-byte positioned records and stock page/control skeleton. A separate aligned
 8192-byte raw buffer handles long selected English-bank messages without
 changing `Font`, `MessageContext` or `PlayState`.
@@ -8,11 +8,13 @@ changing `Font`, `MessageContext` or `PlayState`.
 `OotfaV4_LoadRaw` checks selection, actual DMA length and capacity before copying.
 Unselected and short messages keep the stock buffer. Invalid loads produce END
 without DMA. The stock font-order, Japanese and credits paths must stay stock.
-The source adapter that installs these hooks is the next step and is not yet
-present: merely compiling this include does not route the game's real loader.
+`prepare.py` pins the original source and installs the raw macro, guarded NTSC
+English DMA wrappers and selected-message callback bypass. Japanese/credits/PAL
+load calls and wide draw remain unchanged. Three adapter tests cover these edits.
 
-Normal messages retain the approved14px atlas/100% draw. Compact messages use a
-second12px Vazirmatn atlas, measured row packing,4px top inset and60px colored
+Normal messages retain the byte-exact approved atlas/100% draw. Its actual size
+is12px (the generator's14px upper bound auto-selected12px to fit16x16 cells).
+Compact messages use a second12px Vazirmatn atlas, measured row packing,4px top inset and60px colored
 height. Stock NAME/icon textures draw at the original English75% scale; NAME
 measurement includes conservative scaled real-I4 ink and unchanged space/cache
 semantics. No source page is added or removed.
@@ -33,3 +35,20 @@ The old normal-mode matrix remains covered. Pixel fixtures/ROM data stay private
 Five Python profile tests also compile0x109A/0x10D1/0x1034 with10/6/2unchanged
 pages. These results are host evidence; IDO/readback/emulator/Android remain
 pending for v4. Preserve the accepted v0.5 sample and its source revision.
+
+Full-corpus fit:1862 messages/2958 pages,543 added,0 lost,252 refused. Both atlas
+banks total497 cells/63616 bytes. All1319 older wires were independently compared
+unchanged. `supported-ids.json` pins this exact selection;34 UI labels remain
+the same as v0.5. Name keyboard and unsupported dynamic inserts remain pending.
+
+Durable build pipeline (source helper exists; these stages are not results):
+
+```bash
+.venv/bin/python native/oot_v4/build.py --stage generate
+.venv/bin/python native/oot_v4/build.py --stage build
+```
+
+It independently clones the pristine tree under private/builds, freezes all
+generated/installed inputs, verifies the entire real message bank, original
+unselected/Japanese/font assets, UI bytes and all unrelated DMA relocations.
+Default outputs are fresh v4-sample-20261101 paths; v0.5 is protected by hash.

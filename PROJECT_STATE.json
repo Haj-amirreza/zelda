@@ -1,6 +1,6 @@
 {
   "format": "ootfa-checkpoint-v1",
-  "updated_at_utc": "2026-11-01T06:30:45.937805+00:00",
+  "updated_at_utc": "2026-11-01T06:36:32.009434+00:00",
   "goal": "Complete original N64 OoT Persian translation with Vazirmatn and native RTL",
   "complete_translation": false,
   "source_revision": "14759abf9abb4295de142cdc1452998630ea70fb",
@@ -11,7 +11,7 @@
     "in_game_persian_verified": true,
     "all_proof_pages_verified": false
   },
-  "next_step": "native/oot_v4/README.md و NEXT_PATCH_V06_FA را بخوان؛ prepare.py نسخه‌پین‌شده برای selector/DMA/rawmacro بساز، دوatlas و metadatacompact را تولید و sourcehookها را آزمون کن. بعد fit کامل و build مستقل؛ فعلاً پچ جدید آماده نیست.",
+  "next_step": ".venv/bin/python native/oot_v4/build.py --stage generate سپس --stage build؛ بعد readback/CRC/relocation و اجرای مقدمهٔ10صفحه‌ای و میدو رویRice4MB. نام فارسی/UIجدید هنوز انجام نشده‌اند.",
   "artifacts": [
     {
       "path": "private/base-us-10.z64",
@@ -1817,7 +1817,7 @@
     "snapshot": "docs/continuation/snapshot.json",
     "guide": "docs/continuation/README_FA.md",
     "active_task": "B11",
-    "updated_at_utc": "2026-11-01T06:30:45.937805+00:00"
+    "updated_at_utc": "2026-11-01T06:36:32.009434+00:00"
   },
   "pause": {
     "requested_by_user": true,
@@ -2568,7 +2568,7 @@
   },
   "next_patch": {
     "version": "v0.6",
-    "status": "host_v4_runtime_passed_source_adapter_pending",
+    "status": "v4_source_adapter_and_full_fit_passed_before_build",
     "priorities": [
       "Full openingNavi/Deku0x109A",
       "Mido0x10D1/0x1034 andchains",
@@ -2608,7 +2608,20 @@
       "source_hook_installed": false,
       "rom_built": false
     },
-    "runtime_source_sha256": "77564b33f4ae4b3f374e25499ebf46435aa31bdafa6a9ab99e570daf80728f00"
+    "runtime_source_sha256": "77564b33f4ae4b3f374e25499ebf46435aa31bdafa6a9ab99e570daf80728f00",
+    "selected_messages": 1862,
+    "pages": 2958,
+    "added_messages": 543,
+    "lost_messages": 0,
+    "refused_messages": 252,
+    "normal_messages": 1348,
+    "compact_messages": 514,
+    "atlas_bytes": 63616,
+    "glyph_count": 497,
+    "normal_pixel_size_actual": 12,
+    "previous_14px_description_was_upper_bound": true,
+    "native_v4_tests_passed": 12,
+    "fit_manifest": "private/ootfa-v4-fit-20261101-a2-generated/manifest.json"
   },
   "human_translation_review": {
     "status": "first_packet_exported_waiting_for_user",

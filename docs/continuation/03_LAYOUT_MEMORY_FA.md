@@ -13,10 +13,11 @@
 کد میزبان v4 در `native/oot_v4` شامل بافر مستقل تراز‌شدهٔ8192، کنترل DMA پیش از
 کپی و سبک12px فشرده با بسته‌بندی جوهر واقعی است. پنج تست profile،32 تست stream،
 مجموعهٔ اصلی136 تست و دو تست C/pixel با strict/sanitizer گذشته‌اند. تست continuation
-پس از اضافه‌شدن پوشهٔ review به source hash نیز7/7 گذشت. هنوز adapter سورس و ROM تازه
-وجود ندارد؛ این شاهد میزبان است. مشخصات و قدم دقیق بعدی در `NEXT_PATCH_V06_FA.md`
-و `native/oot_v4/README.md` ثبت است: prepare.py پین‌شده، اتصال macro/DMA، دو atlas،
-fit کل پیکره، سپس build مستقل و readback و اجرای4MB. v0.5 بازنویسی نشود.
+پس از اضافه‌شدن پوشهٔ review به source hash نیز7/7 گذشت. adapter سورس اکنون موجود است و12تست nativev4 گذشت؛ ROM تازه
+هنوز ساخته نشده است. fit=1862پیام/2958صفحه،543جدید/0حذف/252رد ثبت شد. اندازهٔ
+واقعی اطلس عادی12px است (14 سقف انتخاب بود)؛ همهٔ1319wire قبلی یکسانند. مشخصات و قدم دقیق بعدی در `NEXT_PATCH_V06_FA.md`
+و `native/oot_v4/README.md` ثبت است. prepare.py و دوatlas آماده‌اند؛ native/oot_v4/build.py --stage generate و سپس
+--stage build، readback و اجرای4MB قدم بعدند. v0.5 بازنویسی نشود.
 پیش از کار: `AGENTS.md`، [PROGRESS_FA](../PROGRESS_FA.md)، `PROJECT_STATE.json` و [برنامهٔ اجرا](../EXECUTION_PLAN_FA.md) خوانده شوند.
 برای قرارداد موتور و E09 به [دستورکار موتور](02_ENGINE_FA.md) رجوع کنید؛ تغییر آن‌ها باید این سند را نیز تازه کند.
 

@@ -2,7 +2,7 @@
 
 این فایل توسط scripts/checkpoint.py تولید می‌شود؛ دستی ویرایش نشود.
 
-زمان checkpoint: `2026-11-01T06:30:45.937805+00:00`
+زمان checkpoint: `2026-11-01T06:36:32.009434+00:00`
 
 تسک بعدی: **B11 — صفحه‌های چهارخطی**؛ وضعیت: `in_progress`
 
@@ -10,11 +10,11 @@
 
 ## آخرین جزئیات
 
-5تست profile و32تست stream پاس شد؛ nativev4 مستقل8KiB و سبکفشرده نوشته شد. C99/ASan/UBSan و2تست پیکسل واقعی گذشتند. adapterسورس/ساختROM هنوز غایب است؛ نتیجهٔ میزبان است.
+adapterسورس و fit کامل انجام شد؛1862پیام/2958صفحه،543جدید/0حذف،252رد؛1319wire وatlasقبلی بایت‌یکسان.12تست nativev4 پاس شد؛ ROM تازه هنوز ساخته نشده است.
 
 ## اقدام بعدی
 
-native/oot_v4/README.md و NEXT_PATCH_V06_FA را بخوان؛ prepare.py نسخه‌پین‌شده برای selector/DMA/rawmacro بساز، دوatlas و metadatacompact را تولید و sourcehookها را آزمون کن. بعد fit کامل و build مستقل؛ فعلاً پچ جدید آماده نیست.
+.venv/bin/python native/oot_v4/build.py --stage generate سپس --stage build؛ بعد readback/CRC/relocation و اجرای مقدمهٔ10صفحه‌ای و میدو رویRice4MB. نام فارسی/UIجدید هنوز انجام نشده‌اند.
 
 ## وضعیت متن
 
