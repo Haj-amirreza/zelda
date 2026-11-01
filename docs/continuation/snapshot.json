@@ -1,6 +1,6 @@
 {
   "format": "ootfa-continuation-v1",
-  "updated_at_utc": "2026-11-01T06:48:29.035142+00:00",
+  "updated_at_utc": "2026-11-01T07:01:33.854657+00:00",
   "active_task": "Q10",
   "inputs_sha256": {
     ".gitignore": "ef050560f11ccdc6d7c66772cad859c82b5a4de926ef850add7f0676de2343b6",
@@ -13,10 +13,11 @@
     "docs/ANDROID_FEEDBACK_V05_FA.md": "83482530801644ee9387581ed295916dc4927b8c50d0f2f465626757ab664045",
     "docs/COLLABORATION_FA.md": "94cd5260b7b2db1bcc0a5ae7acba6eeb9a3955c5cc234c4ddf6730290e6eeef2",
     "docs/COMPATIBILITY_FA.md": "2053a8baf74352547905f5330cd1c707598aa09b9450cb3345089d92812d6af2",
+    "docs/DOWNLOAD_V06_FA.md": "d89d8d56249098ede5a0cceb361e9f63be4ba4882c0e5378997ee1b516310c1f",
     "docs/DRIVE_ROM_AUDIT_FA.md": "e3f2298cee5d68fa78f6b750247414fd462ba2dae02e5bde7cc4bcb09cef9f19",
     "docs/EXECUTION_PLAN_FA.md": "7937f5d2452562b0fbd566ca4cfe718871c6be205351240f48c122c1d0180284",
     "docs/HANDOFF_MAIN_CHAT_2026-10-30_FA.md": "619e05919aeaee7c9e63befff0e0b2f3b4ff85571d70bef933e3fc71891186a1",
-    "docs/HANDOFF_V06_20261101_FA.md": "4cba5e069b3ce302d8ba496063ee6189810377666c0d04556cdeb82ab6cbda48",
+    "docs/HANDOFF_V06_20261101_FA.md": "d71ca589eea70c7bde37dba4a597d62a5b1f13dec756866a442f65b28812895e",
     "docs/L10_REVIEW_FA.md": "2af61219f11cdf04ee3b83e78eabe4335f533e8cef9fc166f5058b5f3ec31e48",
     "docs/MASTER_PLAN_FA.md": "9205b995458543c673f99db429b0e44fe33a08f80d4abc121d5d27a7ed4c531a",
     "docs/MENU_INVENTORY_FA.md": "ff49754295da48a2280ed1faa808b49cd223e7b87a4798457a4fbe6c9c4e652b",
@@ -29,7 +30,7 @@
     "docs/NATIVE_V3_INK_ACCEPTANCE.md": "024015a1dccc949bbecd3901f83dd0b1454bd34c7396a3b726522aa8175bbe8a",
     "docs/NEXT_PATCH_V06_FA.md": "dce35097d76f0fa7501d122c5f3f97539195aa1f77e05cfe8d77322373066b10",
     "docs/PAUSE_2026-10-28_FA.md": "4d51265f0ef2da707094f19e9068fbb3e3a8061b22924e4d1bc89c1c0dca37bc",
-    "docs/PROGRESS_FA.md": "202a41cf99213a9c693501888526186d484c164eb6564831756d92d6079fdcc1",
+    "docs/PROGRESS_FA.md": "6900bdb1ac488acd416b67921de06b28e25c693e30367b0192d1e4c4eda4ab10",
     "docs/ROADMAP_REVIEW_FA.md": "16e4fdb7e3247428ed7f146054493935d7f174621f4a307b0ab855e401b73308",
     "docs/SAMPLE_20261030_BUILD_FA.md": "9ad1b32984ad53c10a22c54f8e6b16474d0a1bbf970f78c52029754629adb9cd",
     "docs/TRANSLATION_QA_FA.md": "49e4e8ff1664d32c98cdc3b96eb86c044bcc86e0bd560c7532968f94d2c92ab9",
@@ -46,7 +47,7 @@
     "docs/continuation/05_VALIDATION_FA.md": "1e3a61da209fe56bf758eee1587b1060e8e7ad0cf33f3e60514d00478e0046bc",
     "docs/continuation/06_RELEASE_FA.md": "485bcf18f349c5a6cbb58c1d7b3232115524a856eb02bcdde4b6971f4e9cfe8d",
     "docs/continuation/README_FA.md": "7bbd2ab1a837b9e9c72cd2649a04e8acf04457c4ab952187d8ab349fb0312447",
-    "docs/continuation/tasks.json": "28415c99f8cdcce708f9f5db5b62e773787e6639d5ab321dc2a53d7c12fc2813",
+    "docs/continuation/tasks.json": "8297fd4eeeb22f8f881fb60995608c4e4016356940b9c5e7c5774dd856f68c26",
     "docs/emulator-validation.md": "3e92372e248919276bda20ce62e1baf2f1762aa8fc35f04b02e4b0a43e19cc5a",
     "docs/research-fa.md": "88ef7839acde26481e6b780b694c51537464d87801368f59d97fc94a39a936af",
     "docs/technical-plan.md": "e1ba51aa532d64fbb531d6dfd2f9127007e2510ddc0c1737e6c965ad83af7726",
@@ -94,7 +95,7 @@
     "native/ui_adapter/test_build.py": "3684cae409283ea22ece158c00e2599a317531e1d5c2b5f4f7d433f403b3eb54",
     "native/ui_adapter_raqm/build_raqm.py": "7d7f6f8ed68a63e9f056dcafd03c16e08fe906ceb00e7625f4d169d440177cef",
     "native/ui_adapter_raqm/test_build_raqm.py": "9824048e26a6fad01e74e208cc34c40aa1169514c0df77475d2d394644f4c12e",
-    "patches/README.md": "8286ff87064faaed50d473965e3a6d552829aef508af48955eeafb72637f52b1",
+    "patches/README.md": "70401681b9a06b745254c35f500cfbe24c156879e180a1063639711936f5f5b5",
     "patches/ootfa-native-name-v0.2.bps": "42181d1bb5871c772bf44fea46c559460f8d8cce524589f126b56bb03edcec93",
     "patches/ootfa-native-name-v0.2.json": "c7b018d3fd19055a9a9eb4660d2bef51310015f2464e25aaae2c412ff2ef03ee",
     "patches/ootfa-opening-proof-v0.1.bps": "ee6ad1d85e6ec1faad0d1a9bc3de32f99609630e231aa9c6fa36d97224f038e9",
@@ -165,6 +166,6 @@
     "translations/fa/ui-labels.json": "dceac76c0f3f57c3279b0a53795d1020c4a7ffd50b16876ab661aa0e66c10e81",
     "uv.lock": "e3805a8a9938152472f2a2853849555b4225d2f4e51aabecacd408d7bfb2428e"
   },
-  "state_sha256": "bd973f70d4310ce9b2da62caa3fef38f272be797e223f9681b1c3c0dcf2254b7",
-  "current_sha256": "0e7c180592f2a1aaa39945726777ad94dacab71f87bfe92247ca6e3091bb0b05"
+  "state_sha256": "53ce6b75633b9f48d251de57c78e5789f7e4b77bb34bc15967e6311b9d263142",
+  "current_sha256": "ef4281d4adfd76d28ab141c5515c3670f4cd69a03538480b4c8cf79e89d246aa"
 }

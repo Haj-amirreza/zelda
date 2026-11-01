@@ -1,6 +1,6 @@
 {
   "format": "ootfa-checkpoint-v1",
-  "updated_at_utc": "2026-11-01T06:48:29.035142+00:00",
+  "updated_at_utc": "2026-11-01T07:01:33.854657+00:00",
   "goal": "Complete original N64 OoT Persian translation with Vazirmatn and native RTL",
   "complete_translation": false,
   "source_revision": "14759abf9abb4295de142cdc1452998630ea70fb",
@@ -1901,7 +1901,7 @@
     "snapshot": "docs/continuation/snapshot.json",
     "guide": "docs/continuation/README_FA.md",
     "active_task": "Q10",
-    "updated_at_utc": "2026-11-01T06:48:29.035142+00:00"
+    "updated_at_utc": "2026-11-01T07:01:33.854657+00:00"
   },
   "pause": {
     "requested_by_user": true,
@@ -2765,5 +2765,18 @@
     "unrelated_dma_identical": 1076,
     "relocated_segments_proven": 430,
     "build_record": "private/ootfa-v4-sample-20261101-build.json"
+  },
+  "patch_download_access": {
+    "checked_at_utc": "2026-11-01T07:01:33.824939+00:00",
+    "repository_private": true,
+    "reported_issue": "GitHub404NotFound",
+    "patch_exists_at_remote_commit": "7ed830dadacb31ae0f69080d9a2d3875ca5ce14c",
+    "runtime_raw_download_status": 200,
+    "runtime_zip_bytes": 1342381,
+    "runtime_zip_sha256": "501fc5057b3e6f8d2e41722926b1107dda5f8b810aac28db753fa3f9695e3772",
+    "anonymous_browser_access_verified": false,
+    "instructions": "docs/DOWNLOAD_V06_FA.md",
+    "artifacts_changed": false,
+    "visibility_changed": false
   }
 }
