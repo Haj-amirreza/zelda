@@ -1,6 +1,6 @@
 {
   "format": "ootfa-checkpoint-v1",
-  "updated_at_utc": "2026-11-01T17:41:22.155958+00:00",
+  "updated_at_utc": "2026-11-01T22:07:59.020017+00:00",
   "goal": "Complete original N64 OoT Persian translation with Vazirmatn and native RTL",
   "complete_translation": false,
   "source_revision": "14759abf9abb4295de142cdc1452998630ea70fb",
@@ -11,7 +11,7 @@
     "in_game_persian_verified": true,
     "all_proof_pages_verified": false
   },
-  "next_step": "HANDOFF_V07 و ممیزی DYNAMIC_TOKENS_AUDIT_V08 را بخوان؛ نخست reserve رقم را با پیکسل stock/advance/scale/shadow و قرارداد anchor نسخه‌دار/حد decoded/cache تثبیت کن. سپس runtime/adapter مستقل نسخهٔ تازه برای TOKENS0024/0028/0029 و تست‌های مرزی Python/C؛ v0.7 و اصلاح44draft دوباره ساخته/اعمال نشوند.",
+  "next_step": "UPGRADE_V08 را بخوان؛ message.inc/message_adapter.py عامل نام را دریافت و پس از runtimev6 به source انتخابی و اصلی انگلیسی/ژاپنی متصل کن. taggedNAME پیش از Font_LoadChar باید bypass شود؛ stockcache صفر، decoded حداکثر8، sidecar و bbox/scale صریح. سپس host/ASan و build مستقل با UI/title/فونت/عدد و readback؛ ROMv0.7 دوباره ساخته نشود.",
   "artifacts": [
     {
       "path": "private/base-us-10.z64",
@@ -510,6 +510,42 @@
       "exists": true,
       "bytes": 1548273,
       "sha256": "d02002792cd392e3a290a252ebf9af770a5ff6f56900b4fddad0bad6eddc6e20"
+    },
+    {
+      "path": "private/ootfa-v6-fit-20261101-a1-generated/manifest.json",
+      "exists": true,
+      "bytes": 7396293,
+      "sha256": "fa0df7340741aa99af8286881d90b1feb15cbb9f3527bb468cf3584008f064c6"
+    },
+    {
+      "path": "private/ui-v08-expanded-a2/manifest.json",
+      "exists": true,
+      "bytes": 822153,
+      "sha256": "a458da4897babf55a83a50fdefdd48dcbf6f07d1ed99df188731749f0746253f"
+    },
+    {
+      "path": "private/title-v08-ready-r2/manifest.json",
+      "exists": true,
+      "bytes": 12812,
+      "sha256": "6ed1039545aa12ccc7b7369bf6d657661f5c2a89e003e161954a5a12e559df12"
+    },
+    {
+      "path": "private/name-v1-validation-20261101.json",
+      "exists": true,
+      "bytes": 5396,
+      "sha256": "51fe1c288586ef04fd8f0a73f5cad4acd54a4784c28d5781edb90a098ed7c231"
+    },
+    {
+      "path": "private/reviews/v08-shaping-font-audit-20261101/report.json",
+      "exists": true,
+      "bytes": 4535,
+      "sha256": "6105fcdb8e02431dde478d3e7717e7739ee7bd1a74e7df981cc23042844cf12d"
+    },
+    {
+      "path": "private/ocarina-v08-source-audit-20261101.json",
+      "exists": true,
+      "bytes": 37744,
+      "sha256": "ad5b41c3a0e516beca7377c58b1825e761fd14cce495b89e25c35974137ecd71"
     }
   ],
   "proof_crc6105_matches": true,
@@ -705,7 +741,9 @@
       "goal": "Improve readability and fit in original boxes",
       "v07_decision": "Retain original 12px regular: reported cases fit; size growth was padding, remaining 57 need runtime features"
     },
-    "actual_android_test_scope": "User limited previous-sample A02s/M64Plus FZ report; exact ROM hash, Android and emulator versions unspecified; v0.7 unrun"
+    "actual_android_test_scope": "User limited previous-sample A02s/M64Plus FZ report; exact ROM hash, Android and emulator versions unspecified; v0.7 unrun",
+    "v08_size_increase_allowed_if_needed": true,
+    "v08_priorities": "Persian keyboard with real saved names; RTL/joining and font; title/HUD/pause image labels; live time/music screenshots"
   },
   "translation_assignments": [
     {
@@ -1796,7 +1834,7 @@
     "date_utc": "2026-10-27",
     "authorization": "User requests planning first, then feature-by-feature continuation and durable backups",
     "milestone": "User-requested stop; R02 source restored, v3 sample pipeline saved as untested WIP; fixture fix first",
-    "next_task": "E14",
+    "next_task": "U13",
     "main_repository_baseline": "11200b05c45d79be45fc649cc4467deb10ed5931",
     "helper_repository": "Haj-amirreza/ootfa-helper",
     "helper_revision": "d03f657a524edcfa711e114a829c90aa1c49872a",
@@ -1950,6 +1988,90 @@
       "exists": true,
       "bytes": 9876,
       "sha256": "7ca6b06f77c18aee97f5c5802043f5eb2fc9bf8072dcbbc8d617eda9899f66a0"
+    },
+    {
+      "path": "src/ootfa/stream_v4.py",
+      "exists": true,
+      "bytes": 32700,
+      "sha256": "d287d25b74e4dbdafda183253bd2071329ae98ace79ff35b577af0fd0c2154fd"
+    },
+    {
+      "path": "src/ootfa/numeric_runs.py",
+      "exists": true,
+      "bytes": 2679,
+      "sha256": "7eb1d2d40d59befcc2cfc63e9dd3cb341a73d995578cbc1f92731da6b5f1d949"
+    },
+    {
+      "path": "src/ootfa/shaping_v2.py",
+      "exists": true,
+      "bytes": 5849,
+      "sha256": "a873ef68a7767b52b30a77894dd68db1e286951b32722824d6a8bfe12d393187"
+    },
+    {
+      "path": "src/ootfa/font_profile_v2.py",
+      "exists": true,
+      "bytes": 7499,
+      "sha256": "2c7a44a6e7e5584b6c91a62e612400434dfd1e0c5142b505b3ccaaf229b4f2a4"
+    },
+    {
+      "path": "src/ootfa/player_name.py",
+      "exists": true,
+      "bytes": 7571,
+      "sha256": "c1905d1d08a8b196e657202d8f8d38a4964cad097ac5bb5faef486498bd6a7a7"
+    },
+    {
+      "path": "src/ootfa/ui_textures_v2.py",
+      "exists": true,
+      "bytes": 17260,
+      "sha256": "001ec3109ca028c86af76960e40a7f620c56b53428a213e9aa32de2b0a54dfa6"
+    },
+    {
+      "path": "native/oot_v6/prepare.py",
+      "exists": true,
+      "bytes": 24535,
+      "sha256": "c50e813d0abeb39bad10df460648fadd651aade47c66b0c6ae42597312c198e4"
+    },
+    {
+      "path": "native/oot_v6/build.py",
+      "exists": true,
+      "bytes": 38561,
+      "sha256": "1bf150855032781d46b7de793e97d1c5a71029cd8ad427869e13b6a4f307ea6f"
+    },
+    {
+      "path": "native/oot_v6/ootfa_v6_runtime.inc",
+      "exists": true,
+      "bytes": 25472,
+      "sha256": "d465eed21a9ee00a2295811ac96c5d85ebd33028674c2feaa2d60f6c8ee61741"
+    },
+    {
+      "path": "native/persian_name_v1/core.inc",
+      "exists": true,
+      "bytes": 7057,
+      "sha256": "b249c60169998b9af86e65d76276941223daff82dbcf35f219aeef9b3667bf0f"
+    },
+    {
+      "path": "native/persian_name_v1/file_select.inc",
+      "exists": true,
+      "bytes": 8347,
+      "sha256": "7d27953af867dfdab27fbb54cc3d79201fd15121ccbf7064bfc08aa89efb1705"
+    },
+    {
+      "path": "native/persian_name_v1/prepare.py",
+      "exists": true,
+      "bytes": 7167,
+      "sha256": "2471f9e60679facb491c0a99bc689eb54276860d467dbbceb186709371d733de"
+    },
+    {
+      "path": "native/title_fa_v1/build.py",
+      "exists": true,
+      "bytes": 22542,
+      "sha256": "c5f7fe99d378b53bbf5f2bda1a7261571ec08ae84f87559536886b56c34f8a7f"
+    },
+    {
+      "path": "native/ui_textures_v2/install.py",
+      "exists": true,
+      "bytes": 10098,
+      "sha256": "1594303e4ecaa33e4d2fcc1cb90e62b334ed6aadb17d281c97f615be187bbb9e"
     }
   ],
   "collaboration_resources": {
@@ -2063,8 +2185,8 @@
     "current": "docs/continuation/CURRENT_FA.md",
     "snapshot": "docs/continuation/snapshot.json",
     "guide": "docs/continuation/README_FA.md",
-    "active_task": "E14",
-    "updated_at_utc": "2026-11-01T17:41:22.155958+00:00"
+    "active_task": "U13",
+    "updated_at_utc": "2026-11-01T22:07:59.020017+00:00"
   },
   "pause": {
     "requested_by_user": true,
@@ -3118,5 +3240,53 @@
       }
     },
     "scoped_in_game_verified": true
+  },
+  "v08_work": {
+    "status": "host_source_wip_no_v08_rom_or_patch",
+    "guide": "docs/UPGRADE_V08_FA.md",
+    "feedback": "docs/FEEDBACK_V07_TIME_OCARINA_FA.md",
+    "user_screenshot_version_confirmed": "v0.7",
+    "scope": [
+      "Native RTL and live numeric insertions",
+      "16 OCARINA headers with original staff/state behavior",
+      "Persian 8byte filename keyboard and all name consumers",
+      "More visible12ppem font with unchanged geometry",
+      "286 additional UI textures and Persian title"
+    ],
+    "ui_candidate": "private/ui-v08-expanded-a2/manifest.json",
+    "ui_manifest_sha256": "a458da4897babf55a83a50fdefdd48dcbf6f07d1ed99df188731749f0746253f",
+    "title_candidate": "private/title-v08-ready-r2/manifest.json",
+    "title_manifest_sha256": "6ed1039545aa12ccc7b7369bf6d657661f5c2a89e003e161954a5a12e559df12",
+    "name_codec": "F0 marker +8 logical7bit IDs in original8bytes; legacyNTSC names unchanged",
+    "full_fit_probe": "private/ootfa-v6-fit-20261101-a1-generated",
+    "name_dialogue_adapter": "not yet written; design saved in agent and guide; root must integrate before build",
+    "host_validation": {
+      "main_tests_last_root_passed": 196,
+      "v6_prepare_tests_passed": 7,
+      "v6_synthetic_strict_c99": "passed",
+      "v6_real_pixel_unittest": "C strict/sanitized executions passed; stale v5 success-marker assertion fixed; rerun pending",
+      "ui_tests_passed": 11,
+      "title_tests_agent_passed": 9,
+      "name_native_tests_agent_passed": 4,
+      "name_current_python_tests_agent_passed": 7
+    },
+    "rom_built": false,
+    "actual_android_tested": false,
+    "actual_windows_tested": false,
+    "fit_probe_result": {
+      "messages": 2112,
+      "pages": 3414,
+      "remaining": [
+        "0x0300",
+        "0x088B"
+      ],
+      "added_vs_v07": 55,
+      "lost_vs_v07": [],
+      "glyph_count": 245,
+      "atlas_bytes": 31360,
+      "fit_sha256": "fa0df7340741aa99af8286881d90b1feb15cbb9f3527bb468cf3584008f064c6",
+      "selected_id_sha256": "b54f4efb7f2c6a87ce8841fbf82f54ef1689823869b6cf8c3b59f7c2fe6a179c",
+      "gameplay_verified": false
+    }
   }
 }

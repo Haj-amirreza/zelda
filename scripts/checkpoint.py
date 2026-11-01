@@ -106,7 +106,13 @@ def main() -> None:
              "private/user-test-packets/ootfa-v5-sample-20261101/manifest.json",
              "private/user-test-packets/ootfa-v5-sample-20261101/packet-validation.json",
              "patches/ootfa-test-sample-v0.7.bps", "patches/ootfa-test-sample-v0.7.json",
-             "patches/ootfa-test-sample-v0.7.zip"]
+             "patches/ootfa-test-sample-v0.7.zip",
+             "private/ootfa-v6-fit-20261101-a1-generated/manifest.json",
+             "private/ui-v08-expanded-a2/manifest.json",
+             "private/title-v08-ready-r2/manifest.json",
+             "private/name-v1-validation-20261101.json",
+             "private/reviews/v08-shaping-font-audit-20261101/report.json",
+             "private/ocarina-v08-source-audit-20261101.json"]
     state["artifacts"] = [describe(path) for path in paths]
     # Reports and bytecode can survive when uncommitted implementation source
     # does not. Keep actual source availability distinct from build claims.
@@ -116,7 +122,13 @@ def main() -> None:
         "native/oot_v4/prepare.py", "native/oot_v4/build.py", "native/oot_v4/ootfa_v4_runtime.inc",
         "native/oot_v5/prepare.py", "native/oot_v5/build.py", "native/oot_v5/ootfa_v5_runtime.inc",
         "native/oot_v5/name_metrics.py", "native/oot_v5/supported-ids.json",
-        "src/ootfa/rom_padding.py", "native/scripted_input.c", "scripts/emulator_fixture.py")]
+        "src/ootfa/rom_padding.py", "native/scripted_input.c", "scripts/emulator_fixture.py",
+        "src/ootfa/stream_v4.py", "src/ootfa/numeric_runs.py", "src/ootfa/shaping_v2.py",
+        "src/ootfa/font_profile_v2.py", "src/ootfa/player_name.py", "src/ootfa/ui_textures_v2.py",
+        "native/oot_v6/prepare.py", "native/oot_v6/build.py", "native/oot_v6/ootfa_v6_runtime.inc",
+        "native/persian_name_v1/core.inc", "native/persian_name_v1/file_select.inc",
+        "native/persian_name_v1/prepare.py", "native/title_fa_v1/build.py",
+        "native/ui_textures_v2/install.py")]
     proof = ROOT / "private/ootfa-proof.z64"
     state["proof_crc6105_matches"] = verify_crc6105(proof.read_bytes()) if proof.exists() else None
     catalog = ROOT / "private/messages-catalog.json"

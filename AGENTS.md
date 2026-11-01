@@ -1,5 +1,15 @@
 # Continuing this project
 
+New user request is being implemented in **v0.8 WIP / nativev6**. Read
+`docs/UPGRADE_V08_FA.md` and `docs/FEEDBACK_V07_TIME_OCARINA_FA.md` first.
+The latest delivered sample remains immutable v0.7 below; no v0.8 ROM/BPS exists.
+Current task U13 is integrating the saved Persian keyboard/name codec into both
+dialogue decoders/drawers. UI/title/font sources and private candidates are saved;
+numeric/OCARINA runtime and full-corpus fit are host WIP. Build pins deliberately
+remain pending. Finish host checks/integration before generating a final build.
+The user confirmed the new TIME/OCARINA screenshots came from v0.7. Preserve the
+per-message fallback pattern and evidence, not just individual quoted phrases.
+
 Latest build is **v0.7 / nativev5**,2057messages/3319pages+34UIlabels,138choice
 pages,33,882,112bytes, SHA256
 `f4190961022cbd1e07f30b54d23a7bdbaa1b0ff857225d9052aefb8a714a7713`.

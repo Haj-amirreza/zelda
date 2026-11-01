@@ -2,19 +2,19 @@
 
 این فایل توسط scripts/checkpoint.py تولید می‌شود؛ دستی ویرایش نشود.
 
-زمان checkpoint: `2026-11-01T17:41:22.155958+00:00`
+زمان checkpoint: `2026-11-01T22:07:59.020017+00:00`
 
-تسک بعدی: **E14 — نام و عدد/زمان پویا**؛ وضعیت: `in_progress`
+تسک بعدی: **U13 — نام فارسی و SRAM**؛ وضعیت: `in_progress`
 
-دستورکار: [02_ENGINE_FA.md](02_ENGINE_FA.md)
+دستورکار: [04_UI_NAME_FA.md](04_UI_NAME_FA.md)
 
 ## آخرین جزئیات
 
-v0.7 بسته‌بندی شد. ممیزی TOKENS در DYNAMIC_TOKENS_AUDIT_V08: handler واقعی، نوع s16، رفتار 1..3 رقم، خطر زیر0/بیش999، سه ID نخست و تفکیک57مانع ثبت شد. قرارداد/سنجه و runtime خانوادهٔ عدد هنوز پیاده نشده است.
+codec هشت‌بایتی و کیبورد/preview/file-select با NAME markerF0، legacy حفظ‌شده و تست C/Python/IDO ذخیره شدند. اتصال دو decoder/draw گفت‌وگو در حال پیاده‌سازی است؛ آزمون واقعی ذخیره/بارگذاری انجام نشده.
 
 ## اقدام بعدی
 
-HANDOFF_V07 و ممیزی DYNAMIC_TOKENS_AUDIT_V08 را بخوان؛ نخست reserve رقم را با پیکسل stock/advance/scale/shadow و قرارداد anchor نسخه‌دار/حد decoded/cache تثبیت کن. سپس runtime/adapter مستقل نسخهٔ تازه برای TOKENS0024/0028/0029 و تست‌های مرزی Python/C؛ v0.7 و اصلاح44draft دوباره ساخته/اعمال نشوند.
+UPGRADE_V08 را بخوان؛ message.inc/message_adapter.py عامل نام را دریافت و پس از runtimev6 به source انتخابی و اصلی انگلیسی/ژاپنی متصل کن. taggedNAME پیش از Font_LoadChar باید bypass شود؛ stockcache صفر، decoded حداکثر8، sidecar و bbox/scale صریح. سپس host/ASan و build مستقل با UI/title/فونت/عدد و readback؛ ROMv0.7 دوباره ساخته نشود.
 
 ## وضعیت متن
 
@@ -25,7 +25,7 @@ draft: 2114؛ completed: 0؛ missing: 0
 ```bash
 cd /workspace/zelda
 python3 scripts/resume.py --check
-python3 scripts/resume.py --task E14
+python3 scripts/resume.py --task U13
 ```
 
 ## مراجع
