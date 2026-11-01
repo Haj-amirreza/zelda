@@ -6,6 +6,7 @@
 #include <dlfcn.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
 typedef struct { int present, raw_data, plugin, type; } Controller;
 typedef struct { Controller *controllers; } ControllerInfo;
@@ -16,9 +17,162 @@ static unsigned current_frame, use_frames, shot_count, next_shot, shots[256];
 typedef int (*CoreCommand)(int, int, void *);
 static CoreCommand core_command;
 
+/* Optional external test observer/scene fixture. Nothing here is linked into
+ * the ROM. It is inactive unless a version-bound configuration is supplied.
+ * Read/write APIs use N64 addresses and perform their own byte-order handling.
+ */
+typedef uint8_t (*DebugRead8)(uint32_t);
+typedef uint16_t (*DebugRead16)(uint32_t);
+typedef uint32_t (*DebugRead32)(uint32_t);
+typedef void (*DebugWrite8)(uint32_t, uint8_t);
+typedef void (*DebugWrite16)(uint32_t, uint16_t);
+static DebugRead8 debug_read8;
+static DebugRead16 debug_read16;
+static DebugRead32 debug_read32;
+static DebugWrite8 debug_write8;
+static DebugWrite16 debug_write16;
+static uint32_t fixture_play_main, fixture_play_destroy, fixture_save_context;
+static uint32_t observed_play;
+static unsigned fixture_first, fixture_last, fixture_scene, fixture_entrance;
+static int fixture_enabled, scene_fixture_enabled, scene_fixture_done;
+static FILE *trace_file;
+typedef struct {
+    uint32_t play, frames;
+    uint16_t scene, text_id, raw_pos, entrance;
+    uint16_t text_x, text_y;
+    uint8_t mode, choice, choices, end_type, transition;
+} Observation;
+static Observation last_observation;
+static int have_observation;
+
+static int fixture_address(uint32_t address) {
+    return address >= 0x80000400U && address < 0x80400000U;
+}
+
+static int valid_play(uint32_t address) {
+    return address >= 0x80000400U && address <= 0x80400000U - 0x12518U &&
+           !(address & 15U) && debug_read32(address + 4) == fixture_play_main &&
+           debug_read32(address + 8) == fixture_play_destroy &&
+           debug_read32(address + 0x98) == 1;
+}
+
+static void close_fixture(void) {
+    if (trace_file) fclose(trace_file);
+    trace_file = NULL;
+    fixture_enabled = scene_fixture_enabled = scene_fixture_done = 0;
+    observed_play = 0;
+    have_observation = 0;
+}
+
+static int open_fixture(void) {
+    const char *configuration = getenv("OOTFA_MEMORY_CONFIG");
+    const char *trace_path = getenv("OOTFA_MEMORY_TRACE");
+    FILE *input;
+    char line[256], key[32], extra;
+    unsigned fields = 0;
+    close_fixture();
+    if (!configuration && !trace_path) return 1;
+    if (!configuration || !trace_path || !debug_read8 || !debug_read16 || !debug_read32 ||
+        !(input = fopen(configuration, "r"))) return 0;
+    while (fgets(line, sizeof(line), input)) {
+        uint32_t value;
+        if (line[0] == '#' || line[0] == '\n') continue;
+        if (sscanf(line, "%31s", key) != 1) { fclose(input); return 0; }
+        if (!strcmp(key, "scene")) {
+            if ((fields & 8U) || sscanf(line, "%31s %u %u %x %x %c", key,
+                &fixture_first, &fixture_last, &fixture_scene, &fixture_entrance, &extra) != 5 ||
+                fixture_first == 0 || fixture_first > fixture_last || fixture_last > 1000000 ||
+                fixture_scene > 0x6D || fixture_entrance > 0x613 ||
+                !debug_write8 || !debug_write16) { fclose(input); return 0; }
+            fields |= 8U;
+            scene_fixture_enabled = 1;
+            continue;
+        }
+        if (sscanf(line, "%31s %x %c", key, &value, &extra) != 2 ||
+            !fixture_address(value) || (value & 3U)) { fclose(input); return 0; }
+        if (!strcmp(key, "play_main") && !(fields & 1U)) {
+            fixture_play_main = value; fields |= 1U;
+        } else if (!strcmp(key, "play_destroy") && !(fields & 2U)) {
+            fixture_play_destroy = value; fields |= 2U;
+        } else if (!strcmp(key, "save_context") && !(fields & 4U)) {
+            fixture_save_context = value; fields |= 4U;
+        } else { fclose(input); return 0; }
+    }
+    fclose(input);
+    if ((fields & 7U) != 7U || !(trace_file = fopen(trace_path, "wx"))) return 0;
+    fixture_enabled = 1;
+    fprintf(trace_file, "{\"kind\":\"external_fixture_config\",\"scene_injection_requested\":%s}\n",
+            scene_fixture_enabled ? "true" : "false");
+    fflush(trace_file);
+    return 1;
+}
+
+static void observe_fixture(unsigned frame) {
+    Observation current;
+    uint32_t address, message;
+    if (!fixture_enabled) return;
+    if (!observed_play || !valid_play(observed_play)) {
+        observed_play = 0;
+        /* The live GameState is a local Graph_Thread pointer. Locate its
+         * aligned allocation by two exact function pointers, never a guessed
+         * historical PlayState constant. Retry at a bounded frame interval.
+         */
+        if (frame % 60U) return;
+        for (address = 0x80000400U; address <= 0x80400000U - 0x12518U; address += 16U) {
+            if (valid_play(address)) { observed_play = address; break; }
+        }
+        if (!observed_play) return;
+    }
+    memset(&current, 0, sizeof(current));
+    message = observed_play + 0x20D8U;
+    current.play = observed_play;
+    current.frames = debug_read32(observed_play + 0x11DE4U);
+    current.scene = debug_read16(observed_play + 0xA4U);
+    current.text_id = debug_read16(message + 0xE2F8U);
+    current.raw_pos = debug_read16(message + 0xE3CEU);
+    current.mode = debug_read8(message + 0xE304U);
+    current.choice = debug_read8(message + 0xE3E5U);
+    current.choices = debug_read8(message + 0xE3E6U);
+    current.end_type = debug_read8(message + 0xE3E4U);
+    current.text_x = debug_read16(message + 0xE3D8U);
+    current.text_y = debug_read16(message + 0xE3DAU);
+    current.transition = debug_read8(observed_play + 0x11E15U);
+    current.entrance = (uint16_t)debug_read32(fixture_save_context);
+    /* gameplayFrames changes constantly; report semantic state changes, with
+     * periodic heartbeat for proving that no message/scene transition froze.
+     */
+    last_observation.frames = current.frames;
+    if (!have_observation || memcmp(&current, &last_observation, sizeof(current)) || !(frame % 600U)) {
+        fprintf(trace_file, "{\"kind\":\"observation\",\"frame\":%u,\"play\":%u,\"gameplay_frames\":%u,"
+            "\"scene\":%u,\"text_id\":%u,\"raw_pos\":%u,\"mode\":%u,\"choice_index\":%u,"
+            "\"choice_count\":%u,\"end_type\":%u,\"cursor_x\":%u,\"cursor_y\":%u,\"entrance\":%u,\"transition\":%u}\n",
+            frame, current.play, current.frames, current.scene, current.text_id, current.raw_pos,
+            current.mode, current.choice, current.choices, current.end_type, current.text_x,
+            current.text_y, current.entrance, current.transition);
+        last_observation = current;
+        have_observation = 1;
+        fflush(trace_file);
+    }
+    if (scene_fixture_enabled && !scene_fixture_done && frame >= fixture_first && frame <= fixture_last &&
+        current.scene == fixture_scene && current.mode == 0 && current.transition == 0) {
+        /* Normal game transition fields, in an external test fixture only.
+         * Actors and room assets are subsequently loaded by unmodified game
+         * scene initialization. This is NOT a controller-only journey.
+         */
+        debug_write16(observed_play + 0x11E1AU, (uint16_t)fixture_entrance);
+        debug_write8(observed_play + 0x11E5EU, 2); /* TRANS_TYPE_FADE_BLACK */
+        debug_write8(observed_play + 0x11E15U, 20); /* TRANS_TRIGGER_START */
+        scene_fixture_done = 1;
+        fprintf(trace_file, "{\"kind\":\"injected_scene_transition\",\"frame\":%u,\"from_scene\":%u,\"entrance\":%u}\n",
+                frame, current.scene, fixture_entrance);
+        fflush(trace_file);
+    }
+}
+
 void OotfaSetTestFrame(unsigned frame) { current_frame = frame; use_frames = 1; }
 static void frame_callback(unsigned frame) {
     OotfaSetTestFrame(frame);
+    observe_fixture(frame);
     if (next_shot < shot_count && frame == shots[next_shot]) {
         core_command(16, 0, NULL); /* M64CMD_TAKE_NEXT_SCREENSHOT */
         ++next_shot;
@@ -30,9 +184,14 @@ static void frame_callback(unsigned frame) {
 int PluginStartup(void *core, void *context, void (*debug)(void *, int, const char *)) {
     (void)context; (void)debug;
     core_command = core ? (CoreCommand)dlsym(core, "CoreDoCommand") : NULL;
+    debug_read8 = core ? (DebugRead8)dlsym(core, "DebugMemRead8") : NULL;
+    debug_read16 = core ? (DebugRead16)dlsym(core, "DebugMemRead16") : NULL;
+    debug_read32 = core ? (DebugRead32)dlsym(core, "DebugMemRead32") : NULL;
+    debug_write8 = core ? (DebugWrite8)dlsym(core, "DebugMemWrite8") : NULL;
+    debug_write16 = core ? (DebugWrite16)dlsym(core, "DebugMemWrite16") : NULL;
     return 0;
 }
-int PluginShutdown(void) { return 0; }
+int PluginShutdown(void) { close_fixture(); return 0; }
 int PluginGetVersion(int *type, int *version, int *api, const char **name, int *caps) {
     if (type) *type = 4;
     if (version) *version = 0x000100;
@@ -73,6 +232,11 @@ int RomOpen(void) {
         events[event_count++] = event;
     }
     fclose(input);
+    if (!open_fixture()) {
+        fprintf(stderr, "OoTFA invalid or unavailable memory fixture\n");
+        close_fixture();
+        return 0;
+    }
     if (capture) {
         const char *scan = capture;
         if (!core_command) return 0;
@@ -91,7 +255,13 @@ int RomOpen(void) {
     fprintf(stderr, "OoTFA loaded %u input events\n", event_count);
     return 1;
 }
-void RomClosed(void) { fprintf(stderr, "OoTFA total input polls: %u\n", poll_count); }
+void RomClosed(void) {
+    fprintf(stderr, "OoTFA total input polls: %u\n", poll_count);
+    if (scene_fixture_enabled && !scene_fixture_done && trace_file) {
+        fprintf(trace_file, "{\"kind\":\"scene_fixture_not_applied\"}\n");
+    }
+    close_fixture();
+}
 void GetKeys(int controller, uint32_t *keys) {
     unsigned i;
     *keys = 0;

@@ -17,6 +17,45 @@ import time
 from PIL import Image, ImageStat
 
 
+def seed_sram_copy(seed: Path, saves: Path, rom: Path) -> dict:
+    """Copy an explicit32KiB fixture to this run's MD5-keyed Mupen save name.
+
+    The source is never passed to the emulator and must remain byte-identical.
+    Mupen64Plus2.6 names SRAM as header-title + first8uppercaseROM-MD5 + .sra;
+    copying a previous version's filename unchanged would silently miss it.
+    This seeds a fixture, not evidence that ordinary progress-saving works.
+    """
+    seed = seed.absolute()
+    if seed.is_symlink() or not seed.is_file():
+        raise ValueError('SRAM seed must be a regular file, not a symlink')
+    raw = seed.read_bytes()
+    if len(raw) != 32768:
+        raise ValueError('Expected an exact32768-byte N64 SRAM fixture')
+    rom_bytes = rom.read_bytes()
+    if rom_bytes[:4] != b'\x80\x37\x12\x40':
+        raise ValueError('SRAM filename derivation requires a normalized z64 ROM')
+    title = rom_bytes[0x20:0x34].decode('ascii', errors='strict').rstrip(' \0')
+    if not title or any(c not in 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 _-().!' for c in title):
+        raise ValueError('Unsupported ROM title for safe Mupen SRAM filename')
+    filename = title + '-' + hashlib.md5(rom_bytes).hexdigest()[:8].upper() + '.sra'
+    target = saves / filename
+    before = hashlib.sha256(raw).hexdigest()
+    with target.open('xb') as stream:
+        stream.write(raw)
+    copied = hashlib.sha256(target.read_bytes()).hexdigest()
+    if copied != before or hashlib.sha256(seed.read_bytes()).hexdigest() != before:
+        raise RuntimeError('SRAM fixture copy or source changed during preparation')
+    return {'source': str(seed), 'source_bytes': len(raw), 'source_sha256': before,
+            'copied_as': filename, 'initial_copy_sha256': copied,
+            'source_preserved_at_copy': True,
+            'scope': 'Copied test fixture; not a natural gameplay-save/reload test'}
+
+
+def verify_seed_preserved(seed: dict | None) -> None:
+    if seed is not None and hashlib.sha256(Path(seed['source']).read_bytes()).hexdigest() != seed['source_sha256']:
+        raise RuntimeError('Original SRAM fixture changed during emulator execution')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("rom", type=Path)
@@ -27,6 +66,7 @@ def main():
     parser.add_argument("--input-sdl", action="store_true")
     parser.add_argument("--input-script", type=Path, help="Deterministic poll events: first last buttons_hex x y")
     parser.add_argument("--input-clock", choices=["polls", "frames"], default="polls")
+    parser.add_argument("--seed-sram", type=Path, help="Copy an existing32KiB SRAM fixture into this new run only")
     parser.add_argument("--set", action="append", default=[], dest="settings")
     args = parser.parse_args()
     frames = [int(value) for value in args.frames.split(",")]
@@ -41,6 +81,9 @@ def main():
     for name in ("screenshots", "config", "cache", "data", "saves", "runtime"):
         (output / name).mkdir()
     (output / "runtime").chmod(0o700)
+    seed = seed_sram_copy(args.seed_sram, output / 'saves', rom) if args.seed_sram else None
+    if seed is not None:
+        (output / 'sram-seed.json').write_text(json.dumps(seed, indent=2) + '\n')
     env = os.environ.copy()
     env.update({
         "LIBGL_ALWAYS_SOFTWARE": "1", "SDL_AUDIODRIVER": "dummy",
@@ -115,6 +158,7 @@ def main():
             except subprocess.TimeoutExpired:
                 xvfb.kill()
                 xvfb.wait()
+        verify_seed_preserved(seed)
     captures = sorted((output / "screenshots").glob("*.png"))
     if len(captures) != len(frames):
         raise RuntimeError(f"Expected {len(frames)} screenshots, found {len(captures)}")
@@ -140,6 +184,8 @@ def main():
         "frames": evidence, "elapsed_seconds": round(time.monotonic() - started, 2),
         "command": command,
     }
+    if seed is not None:
+        summary['sram_seed'] = {**seed, 'source_preserved_after_run': True}
     (output / "evidence.json").write_text(json.dumps(summary, indent=2) + "\n")
     print(json.dumps(summary, indent=2))
 

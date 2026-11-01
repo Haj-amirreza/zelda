@@ -8,8 +8,9 @@ the absent native v3 runtime or establish ROM/gameplay compatibility.
 Glyph/NAME records retain v2's six-byte format. A positioned stock icon is
 03 03 stock_code x y 00. SHIFT bytes are retained but legacy English indentation
 does not move positioned Persian text. A single leading ITEM_ICON retains its
-stock art rectangle with a left exclusion region. Other inserts, choices,
-BACKGROUND and OCARINA remain explicitly refused. No extra page is invented.
+stock art rectangle with a left exclusion region. Choices remain refused by
+default; an explicit compact choice profile supplies measured cursor rows.
+Other inserts, BACKGROUND and OCARINA remain refused. No extra page is invented.
 
 Unlike the historical compiler, atomic NAME reserves also receive clearance
 for adjacent custom-glyph ink. Actual stock NAME ink and the native draw-time
@@ -40,6 +41,9 @@ FORMAT = "ootfa-message-stream-v3"
 PROVENANCE = "reconstructed-2026-10-28-from-v2-and-read-only-artifacts"
 _JOINERS = {"\u200c", "\u200d"}
 _UNSUPPORTED_CONTROLS = {"BACKGROUND", "OCARINA", "TWO_CHOICE", "THREE_CHOICE"}
+_CHOICE_COUNTS = {"TWO_CHOICE": 2, "THREE_CHOICE": 3}
+_CHOICE_CURSOR_SIZE = 12  # Original16px I4 arrow at English75%scale.
+_CHOICE_RIGHT_RESERVE = 20  #12px cursor plus8px clear space.
 _CONTROL_CODES = {name: (code, width) for code, (name, width) in CONTROLS.items()}
 _ICON_CODES = {name: code for code, name in ICONS.items()}
 
@@ -246,7 +250,7 @@ def _validate_ink(records, font, width, left_limit=0, *, stock_height=16):
                 raise StreamError("Actual glyph ink overlaps a NAME reserve or stock icon")
 
 
-def _pack_compact_lines(records, font, line_metrics):
+def _pack_compact_lines(records, font, line_metrics, *, icon_offset=0, max_height=60):
     """Pack measured colored-ink rows with one pixel for stock drop shadow.
 
     Coordinates remain explicit; NEWLINE/page/event tokens are never changed.
@@ -266,28 +270,44 @@ def _pack_compact_lines(records, font, line_metrics):
                 box = indexed[record['glyph_index']]['ink_bbox']
                 if box is not None:
                     boxes.append((box[1], box[3]))
-            elif record['type'] in {'anchor', 'stock_icon'}:
+            elif record['type'] == 'stock_icon':
+                boxes.append((icon_offset, icon_offset + 12))
+            elif record['type'] == 'anchor':
                 boxes.append((0, 12))
+        if line.get('choice_option'):
+            # The independently measured stock arrow fills its16x16 cell.
+            # Its75% rectangle must fit even when option glyphs are tiny.
+            boxes.append((0, _CHOICE_CURSOR_SIZE))
         top, bottom = (min(b[0] for b in boxes), max(b[1] for b in boxes)) if boxes else (0, 12)
         origin = 0 if previous_bottom is None else max(0, previous_bottom + 1 - top)
-        if origin + bottom > 60:
-            raise StreamError('Compact colored ink exceeds60px inside the64px textbox')
+        if origin + bottom > max_height:
+            raise StreamError(f'Compact colored ink exceeds{max_height}px inside the64px textbox')
         offsets[original_y] = origin
         line.update(y=origin, ink_top=origin + top, ink_bottom=origin + bottom,
                     vertical_policy='actual-ink-plus-one-pixel-shadow-gap')
         previous_bottom = origin + bottom
     for record in records:
         if record.get('type') in {'glyph', 'anchor', 'stock_icon'}:
-            record['y'] = offsets[record['y']]
+            record['y'] = offsets[record['y']] + (icon_offset if record['type'] == 'stock_icon' else 0)
 
 
 def compile_stream(source_tokens: list[dict], translation_tokens: list,
                    font_metadata: dict, *, width=240, line_height=16,
                    max_lines=3, auto_wrap=False, message_id=None,
-                   raw_limit=RAW_LIMIT, compact_layout=False) -> CompiledStream:
+                   raw_limit=RAW_LIMIT, compact_layout=False,
+                   allow_choices=False, compact_icon_offset=0,
+                   compact_height=60) -> CompiledStream:
     _bounded(width, 16, 240, "width")
     if not isinstance(compact_layout, bool):
         raise StreamError('compact_layout must be boolean')
+    if not isinstance(allow_choices, bool):
+        raise StreamError('allow_choices must be boolean')
+    _bounded(compact_icon_offset, 0, 2, 'compact_icon_offset')
+    if compact_icon_offset and not compact_layout:
+        raise StreamError('compact_icon_offset requires the compact profile')
+    _bounded(compact_height, 60, 63, 'compact_height')
+    if compact_height != 60 and not compact_layout:
+        raise StreamError('compact_height requires the compact profile')
     _bounded(raw_limit, RAW_LIMIT, 8192, 'raw_limit')
     _bounded(line_height, 14 if compact_layout else 16, 40, "line_height")
     _bounded(max_lines, 1, 6, "max_lines")
@@ -304,12 +324,15 @@ def compile_stream(source_tokens: list[dict], translation_tokens: list,
               "limits": {"raw_bytes": raw_limit, "decoded_bytes_per_page": DECODED_LIMIT,
                          "stock_textures_per_page": FONT_CACHE_LIMIT, "anchors_per_page": MAX_ANCHORS},
               "pages": [], "unsupported": [], "compact_layout": compact_layout,
+              "compact_icon_offset": compact_icon_offset,
+              "compact_height": compact_height,
               "shift_policy": "preserve-source-bytes-ignore-legacy-indent-for-positioned-rtl",
               "source_shifts": [t["args_hex"] for t in tokens if t.get("name") == "SHIFT"],
               "item_icon_policy": "preserve-stock-leading-art-reserve-original-left-region",
               "ink_policy": "actual-custom-ink-with-atomic-clearance-stock-NAME-runtime-pending-E09"}
+    refused_controls = _UNSUPPORTED_CONTROLS - (set(_CHOICE_COUNTS) if allow_choices else set())
     unsupported = sorted({t.get("name", t["type"]) for t in tokens if t["type"] == "raw" or
-                          (t["type"] == "control" and t["name"] in _UNSUPPORTED_CONTROLS) or
+                          (t["type"] == "control" and t["name"] in refused_controls) or
                           (t["type"] == "insert" and t["name"] != "NAME")})
     if unsupported:
         report.update(status="unsupported", unsupported=unsupported,
@@ -317,7 +340,8 @@ def compile_stream(source_tokens: list[dict], translation_tokens: list,
         raise StreamError(report["reason"], report)
 
     def new_page():
-        return {"lines": [[]], "events": [], "item_icons": [], "source_cursor_changed": False}
+        return {"lines": [[]], "events": [], "item_icons": [], "source_cursor_changed": False,
+                "choice": None}
 
     pages, sequence, padding = [new_page()], 0, None
     for token_index, token in enumerate(tokens):
@@ -340,6 +364,15 @@ def compile_stream(source_tokens: list[dict], translation_tokens: list,
         elif kind == "padding":
             padding = token
         else:
+            if token['name'] in _CHOICE_COUNTS:
+                if not compact_layout:
+                    raise StreamError('Choice pages require the measured compact profile')
+                if page['choice'] is not None:
+                    raise StreamError('A source page may contain only one choice marker')
+                if page['lines'][-1]:
+                    raise StreamError('Choice marker must precede the first option on its source row')
+                page['choice'] = {'count': _CHOICE_COUNTS[token['name']],
+                                  'source_row_first': len(page['lines']) - 1}
             if token["name"] == "ITEM_ICON":
                 if page["source_cursor_changed"] or page["item_icons"]:
                     report.update(status="unsupported", unsupported=["ITEM_ICON_LAYOUT"],
@@ -365,16 +398,35 @@ def compile_stream(source_tokens: list[dict], translation_tokens: list,
     try:
         for page_index, page in enumerate(pages):
             lines, extra_newlines = [], []
+            line_right_limits, source_rows = [], []
+            choice = page['choice']
+            if choice is not None:
+                first = choice['source_row_first']
+                if len(page['lines']) - first != choice['count']:
+                    raise StreamError('Choice marker must have exactly its terminal option row count')
+                for option in page['lines'][first:]:
+                    if not any(item['kind'] != 'glyph' or
+                               (item['char'] not in _JOINERS and not item['char'].isspace()) for item in option):
+                        raise StreamError('Choice option source rows must be nonempty after translation')
             reserved_left = max((i["reserved_left"] for i in page["item_icons"]), default=0)
             available_width = width - reserved_left
             if available_width < 16:
                 raise StreamError(f"Page {page_index + 1} leaves less than 16px beside original ITEM_ICON art")
-            for hard_line in page["lines"]:
-                wrapped = _wrap(hard_line, font, available_width, auto_wrap)
+            for source_row, hard_line in enumerate(page["lines"]):
+                is_option = choice is not None and source_row >= choice['source_row_first']
+                right_limit = width - (_CHOICE_RIGHT_RESERVE if is_option else 0)
+                row_width = right_limit - reserved_left
+                if row_width < 16:
+                    raise StreamError('Choice cursor and ITEM_ICON leave less than16px for an option')
+                wrapped = _wrap(hard_line, font, row_width, False if is_option else auto_wrap)
+                if choice is not None and len(wrapped) != 1:
+                    raise StreamError('Choice pages must preserve their source line breaks; rephrase the header')
                 for continuation in wrapped[1:]:
                     extra_newlines.append((continuation[0]["sequence"] - 0.5,
                                            {"type": "control", "name": "NEWLINE", "generated_wrap": True}))
                 lines.extend(wrapped)
+                line_right_limits.extend([right_limit] * len(wrapped))
+                source_rows.extend([source_row] * len(wrapped))
             if len(lines) > max_lines:
                 raise StreamError(f"Page {page_index + 1} needs {len(lines)} lines, permits {max_lines}; rephrase without moving its page/event controls")
             events = list(page["events"]) + extra_newlines
@@ -383,10 +435,13 @@ def compile_stream(source_tokens: list[dict], translation_tokens: list,
             anchor_count, stock_slots, line_metrics = 0, 0, []
             for row, line in enumerate(lines):
                 positioned, occupied, ink_right = _layout(line, font)
+                right_limit = line_right_limits[row]
                 line_metrics.append({"line": row, "y": row * line_height, "occupied_width": occupied,
-                                     "logical_atoms": len(positioned), "left_limit": reserved_left, "right_limit": width})
+                                     "logical_atoms": len(positioned), "left_limit": reserved_left, "right_limit": right_limit})
+                if choice is not None and source_rows[row] >= choice['source_row_first']:
+                    line_metrics[-1]['choice_option'] = True
                 for item, char, placed in positioned:
-                    common = {"x": placed + width - ink_right, "y": row * line_height, "page": page_index,
+                    common = {"x": placed + right_limit - ink_right, "y": row * line_height, "page": page_index,
                               "logical_index": logical_indices[item["sequence"]], "source_token": item["source_token"]}
                     if item["kind"] == "insert":
                         if anchor_count >= MAX_ANCHORS:
@@ -406,7 +461,8 @@ def compile_stream(source_tokens: list[dict], translation_tokens: list,
                     _descriptor(record)
             ordered = [event for _, event in sorted(events, key=lambda event: event[0])]
             if compact_layout:
-                _pack_compact_lines(ordered, font, line_metrics)
+                _pack_compact_lines(ordered, font, line_metrics, icon_offset=compact_icon_offset,
+                                    max_height=compact_height)
             _validate_ink(ordered, font, width, reserved_left, stock_height=12 if compact_layout else 16)
             decoded_bytes = sum(1 if e["type"] in {"glyph", "stock_icon"} else
                                 0 if e["type"] == "anchor" else 8 if e["type"] == "insert" else
@@ -421,6 +477,16 @@ def compile_stream(source_tokens: list[dict], translation_tokens: list,
                                      "item_icons": deepcopy(page["item_icons"]), "reserved_left": reserved_left,
                                      "anchors": anchor_count, "decoded_bytes_upper_bound": decoded_bytes,
                                      "stock_texture_slots_upper_bound": stock_slots, "generated_newlines": len(extra_newlines)})
+            if choice is not None:
+                option_rows = [line for line in line_metrics if line.get('choice_option')]
+                cursor_y = [line['y'] for line in option_rows]
+                if (len(cursor_y) != choice['count'] or
+                        any(y < 0 or y + _CHOICE_CURSOR_SIZE > compact_height for y in cursor_y) or
+                        any(b <= a for a, b in zip(cursor_y, cursor_y[1:]))):
+                    raise StreamError('Choice cursor rectangles exceed the measured compact page')
+                report['pages'][-1]['choice'] = {
+                    'count': choice['count'], 'cursor_x': width - _CHOICE_CURSOR_SIZE,
+                    'cursor_y': cursor_y, 'source_row_first': choice['source_row_first']}
             records.extend(ordered)
         if padding is not None:
             records.append(deepcopy(padding))

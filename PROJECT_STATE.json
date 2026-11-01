@@ -1,6 +1,6 @@
 {
   "format": "ootfa-checkpoint-v1",
-  "updated_at_utc": "2026-11-01T07:01:33.854657+00:00",
+  "updated_at_utc": "2026-11-01T12:08:18.071512+00:00",
   "goal": "Complete original N64 OoT Persian translation with Vazirmatn and native RTL",
   "complete_translation": false,
   "source_revision": "14759abf9abb4295de142cdc1452998630ea70fb",
@@ -11,7 +11,7 @@
     "in_game_persian_verified": true,
     "all_proof_pages_verified": false
   },
-  "next_step": "docs/HANDOFF_V06_20261101_FA.md و05_VALIDATION_FA را بخوان؛ مسیر controller ازخانهبه‌میدو و0x102F→10D0→10D1→1030 و0037/0034/00DC را درrunتازه بساز و واقعاً ببین. ورودی فعلی فقط تاخانه است؛ routeمیدو هنوز موجود نیست. v0.6تکمیل‌شده دوباره build نشود.",
+  "next_step": ".venv/bin/python native/oot_v5/build.py --stage generate سپس --stage build؛ readbacknativechoices/atlas/bank،trimو4MB،branchهای1035/1038/1016/006B و004C/00A4/0338 را باfixtureخصوصی/ورودیواقعی ببین. v06دوبارهساخته نشود.",
   "artifacts": [
     {
       "path": "private/base-us-10.z64",
@@ -421,14 +421,14 @@
     {
       "path": "translations/fa/items-0001-0064.json",
       "exists": true,
-      "bytes": 45355,
-      "sha256": "c6e93c1de0c74e6a1491bc173dcd7a0e7f9bd6b3d44da73d0c5261e1b2f3912d"
+      "bytes": 44945,
+      "sha256": "14c396b055a1a6855095f2cb5c47ee3763fd936136be9c0cb8b31c57a6632f90"
     },
     {
       "path": "translations/fa/kokiri-1000-106f.json",
       "exists": true,
-      "bytes": 50680,
-      "sha256": "00ce17655d55f9ea716fe6f28a00eabe929e8c543eda26054ea6de9268874020"
+      "bytes": 50589,
+      "sha256": "6c565d422f903bbb0b1c5282022de01b926078d89bfb161c2abbfd026a3acd60"
     },
     {
       "path": "translations/fa/kokiri-1070-10df.json",
@@ -439,26 +439,26 @@
     {
       "path": "translations/fa/rest-01.json",
       "exists": true,
-      "bytes": 100574,
-      "sha256": "bf9e11bd2c739961e44d68e85357031a440064091ecf7c7186da84e4ae4f0f9a"
+      "bytes": 99952,
+      "sha256": "d8013fd5eba5c53603b81435be030e116a3a9257ee1ba368553b29eebc0d9edb"
     },
     {
       "path": "translations/fa/rest-02.json",
       "exists": true,
-      "bytes": 96771,
-      "sha256": "a124f4ef84e5ee06ebda44ac1fdd419bae2d3d94b7fe03cf24e1e7f3e30894f8"
+      "bytes": 96695,
+      "sha256": "098c4241390cabd0ca1b87d5de400cd5b1f4f8428fbdef7e18edaa90514671b7"
     },
     {
       "path": "translations/fa/rest-03.json",
       "exists": true,
-      "bytes": 135718,
-      "sha256": "bc942af5d8e504b7cf48c2eac8435c6823042d471ade14094b814c4073f75755"
+      "bytes": 135532,
+      "sha256": "514cb0658a01bc19befdb571e87fb0fb6c47239600ed6b55bbae959de59fd451"
     },
     {
       "path": "translations/fa/rest-04.json",
       "exists": true,
-      "bytes": 132797,
-      "sha256": "8708e7771b567127f2ef545336cd8fea8c2b69d854126ff6b3b57142fcf17641"
+      "bytes": 132702,
+      "sha256": "300b5bdbac8d0d8b18d620d5bfd164ac4d142cc59b6fcde3c887d2169d5aff88"
     },
     {
       "path": "translations/fa/rest-05.json",
@@ -469,8 +469,8 @@
     {
       "path": "translations/fa/rest-06.json",
       "exists": true,
-      "bytes": 97545,
-      "sha256": "9e6ea8efb72b9618c992a6ea4f8420f6d8c16a0762974f4d13f3b05774ae9ca1"
+      "bytes": 97501,
+      "sha256": "86d4dc6b26ca8194d0b44bf973767cf2c10729120d36fce2d3af0cef346eeee1"
     }
   ],
   "translation_coverage": {
@@ -1681,7 +1681,7 @@
     "date_utc": "2026-10-27",
     "authorization": "User requests planning first, then feature-by-feature continuation and durable backups",
     "milestone": "User-requested stop; R02 source restored, v3 sample pipeline saved as untested WIP; fixture fix first",
-    "next_task": "Q10",
+    "next_task": "E13",
     "main_repository_baseline": "11200b05c45d79be45fc649cc4467deb10ed5931",
     "helper_repository": "Haj-amirreza/ootfa-helper",
     "helper_revision": "d03f657a524edcfa711e114a829c90aa1c49872a",
@@ -1749,8 +1749,8 @@
     {
       "path": "src/ootfa/stream_v3.py",
       "exists": true,
-      "bytes": 26357,
-      "sha256": "7a1309f617e5628edd1dfaf166b00073fde44c22a4b423cb999308c0303a55d1"
+      "bytes": 30933,
+      "sha256": "a32d211684d1e817b0c7507ad4acaeda3b02b5a898bcca899bd6f97a8b190eab"
     },
     {
       "path": "native/oot_v3/prepare.py",
@@ -1900,8 +1900,8 @@
     "current": "docs/continuation/CURRENT_FA.md",
     "snapshot": "docs/continuation/snapshot.json",
     "guide": "docs/continuation/README_FA.md",
-    "active_task": "Q10",
-    "updated_at_utc": "2026-11-01T07:01:33.854657+00:00"
+    "active_task": "E13",
+    "updated_at_utc": "2026-11-01T12:08:18.071512+00:00"
   },
   "pause": {
     "requested_by_user": true,
@@ -2778,5 +2778,43 @@
     "instructions": "docs/DOWNLOAD_V06_FA.md",
     "artifacts_changed": false,
     "visibility_changed": false
+  },
+  "next_patch_v07": {
+    "status": "host_ready_final_2057_fit_pinned_before_build",
+    "rom_built": false,
+    "feedback": "docs/FEEDBACK_V06_SCREENSHOTS_FA.md",
+    "reported_ids": [
+      "0x004C",
+      "0x00A4",
+      "0x0338",
+      "0x1035",
+      "0x006B",
+      "0x1016",
+      "0x009F",
+      "0x0089"
+    ],
+    "native_runtime_pixel_tests_passed": 2,
+    "font_pixel_size_retained": 12,
+    "deduplicated_atlas_probe_cells": 249,
+    "rom_padding_cause": "8MiB compressor rounding, notfont size",
+    "original_v06_untouched": true,
+    "selected_messages": 2057,
+    "pages": 3319,
+    "remaining": 57,
+    "added_vs_v06": 195,
+    "lost_vs_v06": 0,
+    "choice_pages": 138,
+    "dense_messages": 13,
+    "atlas_bytes": 31872,
+    "native_tests_passed": 16,
+    "main_tests_passed": 163,
+    "changed_draft_messages": 44,
+    "source_blank_line_reflow": {
+      "id": "0x507B",
+      "source_token_index": 4,
+      "page_boundaries_unchanged": true
+    },
+    "fit_manifest": "private/ootfa-v5-fit-20261101-a2-generated/manifest.json",
+    "fit_sha256": "95172253b257d97c96b5b0f81769d56de7b320956604c7d3d341515e6009266c"
   }
 }

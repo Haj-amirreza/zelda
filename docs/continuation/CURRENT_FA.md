@@ -2,19 +2,19 @@
 
 این فایل توسط scripts/checkpoint.py تولید می‌شود؛ دستی ویرایش نشود.
 
-زمان checkpoint: `2026-11-01T07:01:33.854657+00:00`
+زمان checkpoint: `2026-11-01T12:08:18.071512+00:00`
 
-تسک بعدی: **Q10 — رگرسیون Linux با ۴MB**؛ وضعیت: `in_progress`
+تسک بعدی: **E13 — انتخاب دو و سه گزینه**؛ وضعیت: `in_progress`
 
-دستورکار: [05_VALIDATION_FA.md](05_VALIDATION_FA.md)
+دستورکار: [02_ENGINE_FA.md](02_ENGINE_FA.md)
 
 ## آخرین جزئیات
 
-v0.6 باSHA b744f29d ساخته شد؛تمام10صفحه109Aشاملچهارخط و1099/1095نامKورنگ/1000ورفتنبهخانه درLinux/Rice4MB دیده شدند؛ میدو/آیتم وتمامUIوsave/audio هنوز مشاهده نشده‌اند.
+nativev5/compile16تست و163main پاس؛ fitنهایی2057پیام/3319صفحه،138choice،195افزوده/0حذف،57خاص‌باقی.44draft+یکblanknewlineپین‌شده اصلاحشد؛ ROMجدیدهنوزنیست.
 
 ## اقدام بعدی
 
-docs/HANDOFF_V06_20261101_FA.md و05_VALIDATION_FA را بخوان؛ مسیر controller ازخانهبه‌میدو و0x102F→10D0→10D1→1030 و0037/0034/00DC را درrunتازه بساز و واقعاً ببین. ورودی فعلی فقط تاخانه است؛ routeمیدو هنوز موجود نیست. v0.6تکمیل‌شده دوباره build نشود.
+.venv/bin/python native/oot_v5/build.py --stage generate سپس --stage build؛ readbacknativechoices/atlas/bank،trimو4MB،branchهای1035/1038/1016/006B و004C/00A4/0338 را باfixtureخصوصی/ورودیواقعی ببین. v06دوبارهساخته نشود.
 
 ## وضعیت متن
 
@@ -25,7 +25,7 @@ draft: 2114؛ completed: 0؛ missing: 0
 ```bash
 cd /workspace/zelda
 python3 scripts/resume.py --check
-python3 scripts/resume.py --task Q10
+python3 scripts/resume.py --task E13
 ```
 
 ## مراجع
