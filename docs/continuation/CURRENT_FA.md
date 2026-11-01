@@ -2,19 +2,19 @@
 
 این فایل توسط scripts/checkpoint.py تولید می‌شود؛ دستی ویرایش نشود.
 
-زمان checkpoint: `2026-10-31T18:03:24.895163+00:00`
+زمان checkpoint: `2026-11-01T06:30:45.937805+00:00`
 
-تسک بعدی: **E10 — SHIFT بومی**؛ وضعیت: `partial`
+تسک بعدی: **B11 — صفحه‌های چهارخطی**؛ وضعیت: `in_progress`
 
-دستورکار: [02_ENGINE_FA.md](02_ENGINE_FA.md)
+دستورکار: [03_LAYOUT_MEMORY_FA.md](03_LAYOUT_MEMORY_FA.md)
 
 ## آخرین جزئیات
 
-SHIFT در compiler/runtime پیاده و در ۱۹۶ پیام نمونهٔ v0.5 نصب شده است. کنترل‌های همهٔ ۱۳۱۹ پیام از ROM تطبیق یافته‌اند و 0x1099 در Linux/Rice/۴MB فارسی دیده شد. نمونه آماده و بسته‌بندی شده است؛ L10 یا ساخت آن دوباره اعمال نشود.
+5تست profile و32تست stream پاس شد؛ nativev4 مستقل8KiB و سبکفشرده نوشته شد. C99/ASan/UBSan و2تست پیکسل واقعی گذشتند. adapterسورس/ساختROM هنوز غایب است؛ نتیجهٔ میزبان است.
 
 ## اقدام بعدی
 
-نمونهٔ تأییدشده را حفظ کن. بخش E10 از 02_ENGINE_FA و مسیر طبیعی 0x000F یا یک SHIFT ترکیبی را بررسی و شواهد تعامل را تکمیل کن؛ سپس E11 آیکون کنترلر و E12 دریافت ITEM_ICON را روی همین ROM مشاهده کن. نامزد کنترلر: 0x1004/0x1017/0x1037؛ نامزد آیتم: 0x0004/0x0017/0x0034. پیش از تغییر موتور، نیاز واقعی و کارت تسک ثبت شود.
+native/oot_v4/README.md و NEXT_PATCH_V06_FA را بخوان؛ prepare.py نسخه‌پین‌شده برای selector/DMA/rawmacro بساز، دوatlas و metadatacompact را تولید و sourcehookها را آزمون کن. بعد fit کامل و build مستقل؛ فعلاً پچ جدید آماده نیست.
 
 ## وضعیت متن
 
@@ -25,7 +25,7 @@ draft: 2114؛ completed: 0؛ missing: 0
 ```bash
 cd /workspace/zelda
 python3 scripts/resume.py --check
-python3 scripts/resume.py --task E10
+python3 scripts/resume.py --task B11
 ```
 
 ## مراجع

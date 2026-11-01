@@ -215,7 +215,7 @@ def _wrap(items, font, width, auto_wrap):
     return lines + ([current] if current else []) or [[]]
 
 
-def _validate_ink(records, font, width, left_limit=0):
+def _validate_ink(records, font, width, left_limit=0, *, stock_height=16):
     """Check actual static ink and atomic intervals; glyph joining may overlap."""
     indexed = {glyph["index"]: glyph for glyph in font.values()}
     spans = []
@@ -233,25 +233,66 @@ def _validate_ink(records, font, width, left_limit=0):
             left, right, top, bottom = x + box[0], x + box[2], y + box[1], y + box[3]
         else:
             extent = STOCK_ICON_WIDTH if kind == "stock_icon" else record.get("actual_width", record["reserved_width"])
-            left, right, top, bottom = x, x + extent, y, y + 16
+            left, right, top, bottom = x, x + extent, y, y + stock_height
         if left < left_limit or right > width or top < 0 or bottom > MAX_Y + 16:
             raise StreamError("Actual ink or atomic rectangle exceeds layout bounds")
         if left < right:
-            spans.append((left, right, top, bottom, kind))
+            spans.append((left, right, top, bottom, kind, y))
     for index, a in enumerate(spans):
         for b in spans[index + 1:]:
-            if a[4] == b[4] == "glyph":
+            if a[4] == b[4] == "glyph" and a[5] == b[5]:
                 continue  # Connected letterforms intentionally share pixels.
             if max(a[0], b[0]) < min(a[1], b[1]) and max(a[2], b[2]) < min(a[3], b[3]):
                 raise StreamError("Actual glyph ink overlaps a NAME reserve or stock icon")
 
 
+def _pack_compact_lines(records, font, line_metrics):
+    """Pack measured colored-ink rows with one pixel for stock drop shadow.
+
+    Coordinates remain explicit; NEWLINE/page/event tokens are never changed.
+    Names and icons reserve the complete12px texture height of the compact
+    renderer. Empty source rows retain a12px gap instead of disappearing.
+    """
+    indexed = {glyph['index']: glyph for glyph in font.values()}
+    previous_bottom = None
+    offsets = {}
+    for line in line_metrics:
+        original_y = line['y']
+        boxes = []
+        for record in records:
+            if record.get('y') != original_y:
+                continue
+            if record['type'] == 'glyph':
+                box = indexed[record['glyph_index']]['ink_bbox']
+                if box is not None:
+                    boxes.append((box[1], box[3]))
+            elif record['type'] in {'anchor', 'stock_icon'}:
+                boxes.append((0, 12))
+        top, bottom = (min(b[0] for b in boxes), max(b[1] for b in boxes)) if boxes else (0, 12)
+        origin = 0 if previous_bottom is None else max(0, previous_bottom + 1 - top)
+        if origin + bottom > 60:
+            raise StreamError('Compact colored ink exceeds60px inside the64px textbox')
+        offsets[original_y] = origin
+        line.update(y=origin, ink_top=origin + top, ink_bottom=origin + bottom,
+                    vertical_policy='actual-ink-plus-one-pixel-shadow-gap')
+        previous_bottom = origin + bottom
+    for record in records:
+        if record.get('type') in {'glyph', 'anchor', 'stock_icon'}:
+            record['y'] = offsets[record['y']]
+
+
 def compile_stream(source_tokens: list[dict], translation_tokens: list,
                    font_metadata: dict, *, width=240, line_height=16,
-                   max_lines=3, auto_wrap=False, message_id=None) -> CompiledStream:
+                   max_lines=3, auto_wrap=False, message_id=None,
+                   raw_limit=RAW_LIMIT, compact_layout=False) -> CompiledStream:
     _bounded(width, 16, 240, "width")
-    _bounded(line_height, 16, 40, "line_height")
+    if not isinstance(compact_layout, bool):
+        raise StreamError('compact_layout must be boolean')
+    _bounded(raw_limit, RAW_LIMIT, 8192, 'raw_limit')
+    _bounded(line_height, 14 if compact_layout else 16, 40, "line_height")
     _bounded(max_lines, 1, 6, "max_lines")
+    if compact_layout and (font_metadata.get('pixel_size') != 12 or line_height != 14 or max_lines > 4):
+        raise StreamError('Compact profile requires12px Vazirmatn,14px spacing and at most4lines')
     if (max_lines - 1) * line_height > MAX_Y:
         raise StreamError("Last line exceeds the descriptor's bounded Y range")
     if not isinstance(auto_wrap, bool):
@@ -260,9 +301,9 @@ def compile_stream(source_tokens: list[dict], translation_tokens: list,
     report = {"format": FORMAT, "provenance": PROVENANCE, "message_id": message_id,
               "status": "compiling", "game_validated": False, "native_runtime_validated": False,
               "width": width, "line_height": line_height,
-              "limits": {"raw_bytes": RAW_LIMIT, "decoded_bytes_per_page": DECODED_LIMIT,
+              "limits": {"raw_bytes": raw_limit, "decoded_bytes_per_page": DECODED_LIMIT,
                          "stock_textures_per_page": FONT_CACHE_LIMIT, "anchors_per_page": MAX_ANCHORS},
-              "pages": [], "unsupported": [],
+              "pages": [], "unsupported": [], "compact_layout": compact_layout,
               "shift_policy": "preserve-source-bytes-ignore-legacy-indent-for-positioned-rtl",
               "source_shifts": [t["args_hex"] for t in tokens if t.get("name") == "SHIFT"],
               "item_icon_policy": "preserve-stock-leading-art-reserve-original-left-region",
@@ -364,7 +405,9 @@ def compile_stream(source_tokens: list[dict], translation_tokens: list,
                         events.append((item["sequence"], record))
                     _descriptor(record)
             ordered = [event for _, event in sorted(events, key=lambda event: event[0])]
-            _validate_ink(ordered, font, width, reserved_left)
+            if compact_layout:
+                _pack_compact_lines(ordered, font, line_metrics)
+            _validate_ink(ordered, font, width, reserved_left, stock_height=12 if compact_layout else 16)
             decoded_bytes = sum(1 if e["type"] in {"glyph", "stock_icon"} else
                                 0 if e["type"] == "anchor" else 8 if e["type"] == "insert" else
                                 1 + _CONTROL_CODES[e["name"]][1] for e in ordered)
@@ -383,8 +426,8 @@ def compile_stream(source_tokens: list[dict], translation_tokens: list,
             records.append(deepcopy(padding))
         data = encode_stream(records)
         report["raw_bytes"] = len(data)
-        if len(data) > RAW_LIMIT:
-            raise StreamError(f"Message requires {len(data)} raw bytes, exceeds stock {RAW_LIMIT}; split/rephrase or implement page-wise ROM loads")
+        if len(data) > raw_limit:
+            raise StreamError(f"Message requires {len(data)} raw bytes, exceeds profile {raw_limit}; split/rephrase or implement page-wise ROM loads")
         report["status"] = "compiled-not-game-validated"
         return CompiledStream(data, records, report)
     except (StreamError, ValueError) as error:

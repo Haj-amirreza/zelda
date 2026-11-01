@@ -1,6 +1,6 @@
 {
   "format": "ootfa-checkpoint-v1",
-  "updated_at_utc": "2026-10-31T18:03:24.895163+00:00",
+  "updated_at_utc": "2026-11-01T06:30:45.937805+00:00",
   "goal": "Complete original N64 OoT Persian translation with Vazirmatn and native RTL",
   "complete_translation": false,
   "source_revision": "14759abf9abb4295de142cdc1452998630ea70fb",
@@ -11,7 +11,7 @@
     "in_game_persian_verified": true,
     "all_proof_pages_verified": false
   },
-  "next_step": "نمونهٔ تأییدشده را حفظ کن. بخش E10 از 02_ENGINE_FA و مسیر طبیعی 0x000F یا یک SHIFT ترکیبی را بررسی و شواهد تعامل را تکمیل کن؛ سپس E11 آیکون کنترلر و E12 دریافت ITEM_ICON را روی همین ROM مشاهده کن. نامزد کنترلر: 0x1004/0x1017/0x1037؛ نامزد آیتم: 0x0004/0x0017/0x0034. پیش از تغییر موتور، نیاز واقعی و کارت تسک ثبت شود.",
+  "next_step": "native/oot_v4/README.md و NEXT_PATCH_V06_FA را بخوان؛ prepare.py نسخه‌پین‌شده برای selector/DMA/rawmacro بساز، دوatlas و metadatacompact را تولید و sourcehookها را آزمون کن. بعد fit کامل و build مستقل؛ فعلاً پچ جدید آماده نیست.",
   "artifacts": [
     {
       "path": "private/base-us-10.z64",
@@ -490,7 +490,7 @@
   "user_requirements": {
     "defer_rom_download_link": true,
     "durable_checkpoints_after_each_milestone": true,
-    "translation_style": "Fluent Persian with familiar character names",
+    "translation_style": "Plain fluent Persian with familiar names; user requests further readability/naturalness review",
     "font_preference": "Vazir / Vazirmatn",
     "target_platforms": [
       "Android",
@@ -506,7 +506,7 @@
       ]
     },
     "output_format": "Standard original N64 z64 ROM plus version-bound BPS",
-    "actual_android_tested": false,
+    "actual_android_tested": true,
     "actual_windows_tested": false,
     "android_devices": [
       {
@@ -527,7 +527,10 @@
     "device_test_help_confirmed": true,
     "additional_subscription_purchase_needed_now": false,
     "quality_goal": "Full fluent Persian game, smooth gameplay and no known blocking bugs; exhaustive testing required, no zero-bug guarantee",
-    "save_every_meaningful_substep_and_update_general_and_section_instructions": true
+    "save_every_meaningful_substep_and_update_general_and_section_instructions": true,
+    "android_test_provenance": "User-reported limited GalaxyA02s/M64PlusFZ success on assumedv0.5; exact build/versions not verified",
+    "sample_font_and_tone_approved": false,
+    "font_approved_for_sample": true
   },
   "translation_assignments": [
     {
@@ -1282,7 +1285,8 @@
       "Linguistic QA and full playthrough",
       "Actual Android/Windows device testing"
     ],
-    "continuous_unattended_background_execution_promised": false
+    "continuous_unattended_background_execution_promised": false,
+    "last_reaffirmed_at_utc": "2026-11-01T05:56:57.593897+00:00"
   },
   "latest_development_rom": {
     "path": "private/ootfa-v3-sample-20261030.z64",
@@ -1611,7 +1615,7 @@
     "date_utc": "2026-10-27",
     "authorization": "User requests planning first, then feature-by-feature continuation and durable backups",
     "milestone": "User-requested stop; R02 source restored, v3 sample pipeline saved as untested WIP; fixture fix first",
-    "next_task": "E10",
+    "next_task": "B11",
     "main_repository_baseline": "11200b05c45d79be45fc649cc4467deb10ed5931",
     "helper_repository": "Haj-amirreza/ootfa-helper",
     "helper_revision": "d03f657a524edcfa711e114a829c90aa1c49872a",
@@ -1679,8 +1683,8 @@
     {
       "path": "src/ootfa/stream_v3.py",
       "exists": true,
-      "bytes": 24049,
-      "sha256": "f53461b203abafefe82e65d560c1f0ed0385fe18f0897568f9c6816c54c46a1f"
+      "bytes": 26357,
+      "sha256": "7a1309f617e5628edd1dfaf166b00073fde44c22a4b423cb999308c0303a55d1"
     },
     {
       "path": "native/oot_v3/prepare.py",
@@ -1812,8 +1816,8 @@
     "current": "docs/continuation/CURRENT_FA.md",
     "snapshot": "docs/continuation/snapshot.json",
     "guide": "docs/continuation/README_FA.md",
-    "active_task": "E10",
-    "updated_at_utc": "2026-10-31T18:03:24.895163+00:00"
+    "active_task": "B11",
+    "updated_at_utc": "2026-11-01T06:30:45.937805+00:00"
   },
   "pause": {
     "requested_by_user": true,
@@ -2534,11 +2538,85 @@
         "options.switch",
         "options.hold"
       ]
+    },
+    "android_user_feedback": {
+      "sample": "v0.5",
+      "sample_identity": "assumed from latest supplied patch; user did not supply ROM hash",
+      "reported_by": "user",
+      "platform": "Android",
+      "device": "Samsung Galaxy A02s",
+      "emulator": "M64Plus FZ",
+      "version_description": "latest update available for this phone per user; exact version numbers unspecified",
+      "successful_execution_reported": true,
+      "full_playthrough_reported": false,
+      "font_and_tone_approved": true,
+      "issues": [
+        "Later Navi/Deku opening pages remain English",
+        "Mido dialogue partly English",
+        "Latin keyboard/name input",
+        "Menus/buttons partly English",
+        "Text stored as images needs Persian replacement"
+      ],
+      "independently_observed_android_by_agent": false,
+      "recorded_at_utc": "2026-11-01T05:56:57.593897+00:00"
     }
   },
   "resume_20261030": {
     "base_head": "2512376",
     "untracked_preservation": "private/checkpoints/pre-handoff-20261030T210206Z",
     "snapshot_drift_reviewed": "Only ignored generated src/ootfa.egg-info/SOURCES.txt differed initially; no tracked local edits. Other-chat private paths absent; verified archive restore and freshRAQM generation performed."
+  },
+  "next_patch": {
+    "version": "v0.6",
+    "status": "host_v4_runtime_passed_source_adapter_pending",
+    "priorities": [
+      "Full openingNavi/Deku0x109A",
+      "Mido0x10D1/0x1034 andchains",
+      "Additional textimage UI",
+      "Persian filename codec and keyboard staged separately"
+    ],
+    "planned_strategy": "Separate bounded8KiB raw buffer without ABI change; same wire records/pagecontrols. Preserve14px for existing messages; use same Vazirmatn compact12px/4lines only when required. Not built/verified yet.",
+    "host_tests": {
+      "profile_tests_passed": 5,
+      "stream_tests_passed": 32,
+      "v05_name_wire_unchanged": true
+    },
+    "opening_probe": {
+      "0x109A": {
+        "raw_bytes": 3802,
+        "pages": 10,
+        "max_ink_y": 58
+      },
+      "0x10D1": {
+        "raw_bytes": 1494,
+        "pages": 6,
+        "max_ink_y": 45
+      },
+      "0x1034": {
+        "raw_bytes": 725,
+        "pages": 2,
+        "max_ink_y": 55
+      }
+    },
+    "rom_built": false,
+    "native_runtime": "native/oot_v4/ootfa_v4_runtime.inc",
+    "native_host_validation": {
+      "portable_strict_c99": "passed",
+      "portable_asan_ubsan": "passed",
+      "real_i4_tests_passed": 2,
+      "real_i4_skipped": 0,
+      "source_hook_installed": false,
+      "rom_built": false
+    },
+    "runtime_source_sha256": "77564b33f4ae4b3f374e25499ebf46435aa31bdafa6a9ab99e570daf80728f00"
+  },
+  "human_translation_review": {
+    "status": "first_packet_exported_waiting_for_user",
+    "messages": 14,
+    "pages": 39,
+    "private_bilingual": "private/user-review/fa-opening-batch01/translation-review-01.txt",
+    "public_persian": "review/fa-opening-batch01.txt",
+    "instructions": "docs/TRANSLATION_REVIEW_USER_FA.md",
+    "suggestions_applied": false
   }
 }

@@ -26,7 +26,9 @@ def unpack_i4(data: bytes, size: tuple[int, int] = (16, 16)) -> Image.Image:
     return Image.frombytes("L", size, bytes(v for b in data for v in ((b >> 4) * 17, (b & 15) * 17)))
 
 
-def compile_font(font_path: Path, output: Path, lines: list[str]) -> dict:
+def compile_font(font_path: Path, output: Path, lines: list[str], *, max_pixel_size: int = 14) -> dict:
+    if type(max_pixel_size) is not int or not 6 <= max_pixel_size <= 14:
+        raise ValueError('Font maximum pixel size must be an integer in 6..14')
     if hashlib.sha256(font_path.read_bytes()).hexdigest() != FONT_SHA256:
         raise ValueError("Expected the bundled, checksum-verified Vazirmatn Regular font")
     shaped_lines = [visual_line(line) for line in lines]
@@ -35,7 +37,7 @@ def compile_font(font_path: Path, output: Path, lines: list[str]) -> dict:
     import unicodedata
     if any(unicodedata.combining(c) for c in glyphs):
         raise ValueError("Combining marks need cluster rendering; remove diacritics from this experimental atlas")
-    for font_size in range(14, 5, -1):
+    for font_size in range(max_pixel_size, 5, -1):
         font = ImageFont.truetype(str(font_path), font_size, layout_engine=ImageFont.Layout.BASIC)
         bounds = [font.getbbox(c, anchor="ls") for c in glyphs]
         top = min(b[1] for b in bounds)

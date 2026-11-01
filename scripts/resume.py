@@ -98,7 +98,7 @@ def validate_registry(root: Path, registry: dict, state: dict | None = None) -> 
 def source_hashes(root: Path) -> dict[str, str]:
     paths = set()
     suffixes = {".py", ".c", ".h", ".inc", ".json", ".md", ".toml", ".lock", ".ttf", ".bps", ".txt"}
-    for directory in ("src", "native", "scripts", "tests", "translations", "docs", "assets", "patches"):
+    for directory in ("src", "native", "scripts", "tests", "translations", "review", "docs", "assets", "patches"):
         base = root / directory
         if base.is_dir():
             paths.update(path for path in base.rglob("*")

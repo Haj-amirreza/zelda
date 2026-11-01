@@ -1,7 +1,7 @@
 {
   "format": "ootfa-continuation-v1",
-  "updated_at_utc": "2026-10-31T18:00:29.268039+00:00",
-  "active_task": "E10",
+  "updated_at_utc": "2026-11-01T06:25:31.057024+00:00",
+  "active_task": "B11",
   "last_completed_task": "E09",
   "purpose": "Durable per-stage general and detailed instructions; update after every meaningful substep",
   "gates": {
@@ -173,7 +173,7 @@
     {
       "id": "L11",
       "title": "واژه‌نامه و شیوه‌نامه",
-      "status": "ready",
+      "status": "in_progress",
       "runbook": "docs/continuation/01_TRANSLATION_FA.md",
       "depends_on": [
         "L10"
@@ -192,9 +192,9 @@
         "حفظ معنا، لحن، نام‌ها و مرز قطعه؛ fit تازه برای تغییرهای پذیرفته‌شده"
       ],
       "evidence": [],
-      "last_detail": "۲۹ اصطلاح افزوده شده؛ تصمیم یکپارچهٔ Jabu و سبک خنده/جغد هنوز باز است.",
-      "next_action": "صورت‌های نام در کل گفتگو/UI و صدای شخصیت‌ها را جمع‌آوری کنید؛ تصمیم کوچک و قابل‌بررسی ثبت و فقط تغییر پذیرفته‌شده را اعمال کنید.",
-      "reviewed_at_utc": "2026-10-27T20:19:38.320325+00:00"
+      "last_detail": "کاربر بازبینی دستی را پیشنهاد کرد؛14پیام/39صفحه برای ناوی/دکو، میدو، چوب/فندق/دانه و راهنما صادر شد. فایل خصوصی دو‌زبانه و فایل عمومی فقط فارسی آماده‌اند؛ هیچ پیشنهاد برگشتی هنوز اعمال نشده.",
+      "next_action": "پس از دریافت فایل کاربر، فقط پیشنهادهای تغییرکرده با sourcehash/صفحه/نام/دکمه و قطعه‌بندی تطبیق داده شوند؛ سپس درtranslations/fa اعمال، کنترل/fit بررسی و ذخیره شود. اصل انگلیسی واردGit نشود.",
+      "reviewed_at_utc": "2026-11-01T06:11:55.648238+00:00"
     },
     {
       "id": "L12",
@@ -470,7 +470,7 @@
     {
       "id": "B11",
       "title": "صفحه‌های چهارخطی",
-      "status": "blocked",
+      "status": "in_progress",
       "runbook": "docs/continuation/03_LAYOUT_MEMORY_FA.md",
       "depends_on": [
         "G0",
@@ -489,14 +489,14 @@
         "حفظ عرض/ارتفاع واقعی و زمان‌بندی؛ برچسب تخمینی split_safe اثبات نیست"
       ],
       "evidence": [],
-      "last_detail": "کوتاه‌کردن draft به‌تنهایی NEWLINEهای منبع را حذف نمی‌کند.",
-      "next_action": "دو نمونهٔ محدود صفحه‌بندی و فونت را ارزیابی کنید؛ اضافه‌کردن صفحه فقط با سیاست تبدیل و آزمون actor/cutscene.",
-      "reviewed_at_utc": "2026-10-27T20:19:38.320325+00:00"
+      "last_detail": "5تست profile و32تست stream پاس شد؛ nativev4 مستقل8KiB و سبکفشرده نوشته شد. C99/ASan/UBSan و2تست پیکسل واقعی گذشتند. adapterسورس/ساختROM هنوز غایب است؛ نتیجهٔ میزبان است.",
+      "next_action": "native/oot_v4/README.md و NEXT_PATCH_V06_FA را بخوان؛ prepare.py نسخه‌پین‌شده برای selector/DMA/rawmacro بساز، دوatlas و metadatacompact را تولید و sourcehookها را آزمون کن. بعد fit کامل و build مستقل؛ فعلاً پچ جدید آماده نیست.",
+      "reviewed_at_utc": "2026-11-01T06:25:31.057024+00:00"
     },
     {
       "id": "B12",
       "title": "پیام بلند و بودجهٔ RAM",
-      "status": "blocked",
+      "status": "in_progress",
       "runbook": "docs/continuation/03_LAYOUT_MEMORY_FA.md",
       "depends_on": [
         "B11"
@@ -514,9 +514,9 @@
         "دادهٔ خراب، DMA/padding و همهٔ مصرف‌کننده‌ها؛ بافر کورکورانه افزایش نیابد"
       ],
       "evidence": [],
-      "last_detail": "۲۷ مورد به علت اندازهٔ raw رد شده‌اند؛ بزرگ‌ترین DMA فعلی ۱۲۷۶ از ۱۲۸۰ بایت است.",
-      "next_action": "بعد از fit تازه راهکار بودجه را مستند کنید؛ protocol و ABI و مصرف حافظه را همراه تست مرزی تغییر دهید.",
-      "reviewed_at_utc": "2026-10-27T20:19:38.320325+00:00"
+      "last_detail": "raw buffer مستقل8KiB بدون تغییرABI با guardقبلDMA نوشته و باsentinel/ASan تست شد؛ حد8192، oversize8193، truncation و fallbackstock بررسی شدند. هنوز به loaderواقعیROM وصل نشده.",
+      "next_action": "hookهای Message_OpenText و macroخواندن raw فقط روی مسیرNESپین‌شده اعمال و callbacks/JPN/credits/font-order حفظ شوند؛ sourceguard و تست integration قبلbuild.",
+      "reviewed_at_utc": "2026-11-01T06:25:31.057024+00:00"
     },
     {
       "id": "B13",

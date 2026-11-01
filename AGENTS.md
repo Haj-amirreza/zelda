@@ -5,8 +5,9 @@ Current built sample:1319messages/1706pages+34RAQMlabels, SHA256
 Read `docs/SAMPLE_20261030_BUILD_FA.md` and the task registry for current status;
 the v1/v2 paragraphs below describe preserved historical checkpoints. Natural
 Linux/Rice4MB opening/options plus copied-SRAM f/T/8W NAME cases were observed.
-ActualAndroid/Windows, audio, full save/playthrough, and all message/UI states
-remain unrun. Public v0.5 BPS and patch-only ZIP reconstruct this sample from
+User now reports limited Android success on Samsung GalaxyA02s/M64PlusFZ
+(latest available version, exact numbers/build hash unspecified). ActualWindows,
+audio, full save/playthrough and all message/UI states remain unrun. Public v0.5 BPS and patch-only ZIP reconstruct this sample from
 originalUSA1.0; no full ROM is in Git. Do not regenerate this completed sample
 unless a concrete change requires it; continue the active task instead.
 

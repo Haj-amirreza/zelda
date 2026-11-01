@@ -1,0 +1,532 @@
+{
+  "format": "ootfa-human-review-packet-v1",
+  "project_head": "4ccf30945e024b1ed743cb40dab24558a1ca8ca1",
+  "includes_retail_source": false,
+  "suggestions_applied": false,
+  "messages": [
+    {
+      "id": "0x1099",
+      "context": "درخت دکو ناوی را صدا می‌زند",
+      "source_sha256": "904c2ccfa9932b64d38d79114cf48a3e7c8e24312f78595ef00c41dbc79d3b86",
+      "draft_file": "translations/fa/kokiri-1070-10df.json",
+      "draft_sha256": "9be008782a7ba92e9294d49ad5bac4ed0028798411b62cf2a2b671e9360c19ae",
+      "pages": [
+        {
+          "number": 1,
+          "text_indices": [
+            0,
+            1,
+            2
+          ],
+          "current_page_sha256": "ce7bba3a285896e3a36ab50b6dae2e3ffa3f8ab8c0e06ae6839cd26fd5b2b7ba"
+        }
+      ]
+    },
+    {
+      "id": "0x109A",
+      "context": "معرفی جنگل و درخواست کمک درخت دکو",
+      "source_sha256": "5e6d34245f0c348e6227e2d46a1d0aced06c83a751a59cb5785016ce7e2a8b53",
+      "draft_file": "translations/fa/kokiri-1070-10df.json",
+      "draft_sha256": "71d345de121fd44f069918b8b7a68216885e573b38c50cbdff80db7c67c84b9b",
+      "pages": [
+        {
+          "number": 1,
+          "text_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "current_page_sha256": "58207e6be18aabbd07a73362be3c5f2200b1c8a316a67041b16810b082d2dc87"
+        },
+        {
+          "number": 2,
+          "text_indices": [
+            7,
+            8,
+            9
+          ],
+          "current_page_sha256": "8469c4a97313045613421429cd07485798433654f541b00250fc7e64a8e4dae0"
+        },
+        {
+          "number": 3,
+          "text_indices": [
+            10,
+            11,
+            12
+          ],
+          "current_page_sha256": "501105bd171a16682bbe595771015b8fb9cfd24e91687ce0fb8054465d099dd8"
+        },
+        {
+          "number": 4,
+          "text_indices": [
+            13,
+            14,
+            15,
+            16,
+            17,
+            18
+          ],
+          "current_page_sha256": "144cf9b991a18400fbad51f3c8cca26a63884307bf69be92ec4182556e99f42d"
+        },
+        {
+          "number": 5,
+          "text_indices": [
+            19,
+            20,
+            21
+          ],
+          "current_page_sha256": "f2e7ec87a86ffc0d3cd8e9f6c2653fecdbc74278f18d753742c08f337a7b967e"
+        },
+        {
+          "number": 6,
+          "text_indices": [
+            22,
+            23,
+            24,
+            25,
+            26
+          ],
+          "current_page_sha256": "1ca3ba9276f0f0e9d448e646dd6c02be3f2c2a441850def0cba6e9a4c0dcdff5"
+        },
+        {
+          "number": 7,
+          "text_indices": [
+            27,
+            28,
+            29
+          ],
+          "current_page_sha256": "1d2ff4174bcd79c592427d17925c3757b6e6d37a96be9779fe62cc5c1904cc20"
+        },
+        {
+          "number": 8,
+          "text_indices": [
+            30,
+            31,
+            32
+          ],
+          "current_page_sha256": "d90443c2de1e193ed3adb370dbd5b95270409d6085683ad4aa16729f27c41542"
+        },
+        {
+          "number": 9,
+          "text_indices": [
+            33
+          ],
+          "current_page_sha256": "92827c0c8db70eabef4784fa680f9b7fce67c610ef69032c0e9d7fa02958c260"
+        },
+        {
+          "number": 10,
+          "text_indices": [
+            34,
+            35,
+            36
+          ],
+          "current_page_sha256": "84fc81b4abf669dfd581589910257276a0dd2f90b484496107bada42ef24344a"
+        }
+      ]
+    },
+    {
+      "id": "0x102F",
+      "context": "شروع حرف‌های میدو در مسیر درخت دکو",
+      "source_sha256": "f0b4c3adcaaf0caef72a0d95b2ec2eea07747c9f4645bdecf760fe7e2cf8c8d3",
+      "draft_file": "translations/fa/kokiri-1000-106f.json",
+      "draft_sha256": "61330acbcb723b643e1f4a0c6420f8151153de27185581118c50614403eb1530",
+      "pages": [
+        {
+          "number": 1,
+          "text_indices": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "current_page_sha256": "a8de818be8a9f5f2a0169eee854083436910559191ec329f7171a08f3f49b0df"
+        },
+        {
+          "number": 2,
+          "text_indices": [
+            5,
+            6
+          ],
+          "current_page_sha256": "1a34ab219f3fdf496b2ac0f9cb7adaa90cc775e82e4239d906b5c738a100e20a"
+        }
+      ]
+    },
+    {
+      "id": "0x10D0",
+      "context": "ادامهٔ گفت‌وگوی میدو، بخش اول",
+      "source_sha256": "b03cd5e9134fa504f65baffdb2d1bdb168331b62e7f98d898b4a7f787a505143",
+      "draft_file": "translations/fa/kokiri-1070-10df.json",
+      "draft_sha256": "8576479e90eb16d98de9f1413716a3c4eee0c5368f87a9342d20975f875f3b8c",
+      "pages": [
+        {
+          "number": 1,
+          "text_indices": [
+            0,
+            1,
+            2
+          ],
+          "current_page_sha256": "d8437220f089e5816710a7d978e0681f28ea1225914eb55d523d6a0292139e91"
+        }
+      ]
+    },
+    {
+      "id": "0x10D1",
+      "context": "ادامهٔ گفت‌وگوی میدو، بخش دوم",
+      "source_sha256": "e66490ed8fba6d35105353c11a40fd45e5cda2d6ceb5a5d43fdc31b2fca1ff50",
+      "draft_file": "translations/fa/kokiri-1070-10df.json",
+      "draft_sha256": "4fa2c253e8cace0cf577181818099d8dfbe58708ca7317cb6da3e5771297c457",
+      "pages": [
+        {
+          "number": 1,
+          "text_indices": [
+            0
+          ],
+          "current_page_sha256": "771f21e2158d785262990fc3b31d327cf531fca83414924874bcec9fc1f0d054"
+        },
+        {
+          "number": 2,
+          "text_indices": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "current_page_sha256": "0e11963cf49e2484080426b478b0f5547b51c58af89ddd032cc97616948b7140"
+        },
+        {
+          "number": 3,
+          "text_indices": [
+            5
+          ],
+          "current_page_sha256": "021b1a817ac2b2f007a570606741339ce0b3149374fd2d0872cc7f6811c29849"
+        },
+        {
+          "number": 4,
+          "text_indices": [
+            6,
+            7,
+            8
+          ],
+          "current_page_sha256": "ff831cb1abd72f98ab4076c9755c6f377540bfa439e16cb324d0b222d07ec571"
+        },
+        {
+          "number": 5,
+          "text_indices": [
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "current_page_sha256": "f15f338a81a5eb0615e8ab6382dbf3ff4f7f2583ca668f9d2272facd07dca9d4"
+        },
+        {
+          "number": 6,
+          "text_indices": [
+            18,
+            19
+          ],
+          "current_page_sha256": "4a31e26826cd8697c0dcf4773da7f688965994e9dd7ccd71d9d2c196b00d870b"
+        }
+      ]
+    },
+    {
+      "id": "0x1030",
+      "context": "پایان گفت‌وگوی نخست میدو",
+      "source_sha256": "f8d2a8c56e7976449605175498644511f2b477b9caf4b65f993028a8569a8c33",
+      "draft_file": "translations/fa/kokiri-1000-106f.json",
+      "draft_sha256": "277f53c3bfe2c9122df85331349d3987f70751e6912f07e329a22584a7862aeb",
+      "pages": [
+        {
+          "number": 1,
+          "text_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "current_page_sha256": "8e3543643ccfbf2c3be76e12d71dacbf169aca72af1b0199a548a666d6521b08"
+        },
+        {
+          "number": 2,
+          "text_indices": [
+            8
+          ],
+          "current_page_sha256": "e496411b0fa8a03b2c4d4a09bf4cb5aadbf87c34af250953ddb4a3a2c4fdf31e"
+        }
+      ]
+    },
+    {
+      "id": "0x1034",
+      "context": "میدو و تجهیزات لینک",
+      "source_sha256": "8957372e1fcfe1ed97ad2d624261106c706bf53665e9dd3ab207254223b88a36",
+      "draft_file": "translations/fa/kokiri-1000-106f.json",
+      "draft_sha256": "96dfef806972b4e59cac16d45d1b01baa8548370256020a00d367f2365363e6e",
+      "pages": [
+        {
+          "number": 1,
+          "text_indices": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "current_page_sha256": "94599af13a97e6d9b4332b92dbf5e561d0450581356b8a8203d4de88e77d4bd6"
+        },
+        {
+          "number": 2,
+          "text_indices": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "current_page_sha256": "611ada07902be5c40dfdec7dc5bbec4593f0aeb80647a8bbddbdf83ec45d39a2"
+        }
+      ]
+    },
+    {
+      "id": "0x0037",
+      "context": "معرفی چوب دکو",
+      "source_sha256": "4031fde4cda3880d211cca7457841bb14410ac565dc8d738abb7b33e323477de",
+      "draft_file": "translations/fa/items-0001-0064.json",
+      "draft_sha256": "e469127bc3ee6b6658f385aa90c4db7d20aab11077027360ceb923431519740d",
+      "pages": [
+        {
+          "number": 1,
+          "text_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "current_page_sha256": "117b8f33e7db8eaaad2f574c3737ea37a7cbdb5ec8e747e9b1cfd5b0a677b8ed"
+        },
+        {
+          "number": 2,
+          "text_indices": [
+            11,
+            12,
+            13,
+            14
+          ],
+          "current_page_sha256": "276538c017440140854096709a95947be4604d9db7b526b5d925902b34bf70ef"
+        },
+        {
+          "number": 3,
+          "text_indices": [
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "current_page_sha256": "77b2e9ea3114d062ed3098f7f3aa69824ca5ed2f3d9a411efd40857217a9e3c5"
+        }
+      ]
+    },
+    {
+      "id": "0x0034",
+      "context": "معرفی فندق دکو",
+      "source_sha256": "fb66f665520406c58ed26eafcacea17a80cc2debc924a14c8351afcc1eb0d963",
+      "draft_file": "translations/fa/items-0001-0064.json",
+      "draft_sha256": "c8d3cc362282fc2466f01ee9b1a1f22ea468d029b057e0d181146bfd15a03911",
+      "pages": [
+        {
+          "number": 1,
+          "text_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "current_page_sha256": "274fa68150c51a9482321e932b71939b18c086d801a8e1d66317680c1d084272"
+        },
+        {
+          "number": 2,
+          "text_indices": [
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "current_page_sha256": "74d74c6189ececbf2a6e72a5ae857095966253f658ce49b610033036c633ab1f"
+        }
+      ]
+    },
+    {
+      "id": "0x00DC",
+      "context": "معرفی دانه‌های دکو برای تیرکمان",
+      "source_sha256": "2c2e2379a27505ef1ef09a3f631f7ecf79fd86d40e92c2edfa76213455caa8f3",
+      "draft_file": "translations/fa/rest-01.json",
+      "draft_sha256": "84ff7a7683a2e27e97ef69f6fb049868c3b1dcea8721e68c8c877adbc03cb9ee",
+      "pages": [
+        {
+          "number": 1,
+          "text_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "current_page_sha256": "bafb79de98e576bf9082ae0d30b79f8744a4d09be1cd50806c3ccbc2eb9ef68a"
+        }
+      ]
+    },
+    {
+      "id": "0x0310",
+      "context": "تابلوی محوطهٔ تمرین جنگل",
+      "source_sha256": "286028e8a321b70e5a438d9be317ac17edbf9783f8518b323de906189d1108c1",
+      "draft_file": "translations/fa/rest-02.json",
+      "draft_sha256": "e7621a08b9a751b2ac791718575b9e7fd8f059cec67cfd369dc8c41993f76de3",
+      "pages": [
+        {
+          "number": 1,
+          "text_indices": [
+            0,
+            1,
+            2
+          ],
+          "current_page_sha256": "ed32bb37b36f486167c482e3cda48d0c6aed70c7943123cc69f6f3e97bca8ac3"
+        }
+      ]
+    },
+    {
+      "id": "0x1004",
+      "context": "گفت‌وگو یا راهنمای آغاز بازی",
+      "source_sha256": "be1efa782132e6582f92ef9c4dcb7d56170f7bbe0eedf3eadc269b69d4f119b6",
+      "draft_file": "translations/fa/kokiri-1000-106f.json",
+      "draft_sha256": "d5efd9d1a56f00b6ef488be62b2729a8989c348402c7d5ddad2332955d8a73f1",
+      "pages": [
+        {
+          "number": 1,
+          "text_indices": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "current_page_sha256": "32918e8e3255148a688152bc4bc6b6d20f08b3c56ff62ad4a5bef66195d3c7a0"
+        },
+        {
+          "number": 2,
+          "text_indices": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "current_page_sha256": "4c3985dad3770e9461a2deb0ddca787eba7433c2ef28e7481b8e3279c9ba49e6"
+        }
+      ]
+    },
+    {
+      "id": "0x1017",
+      "context": "گفت‌وگو یا راهنمای آغاز بازی",
+      "source_sha256": "b93422fa00221289d4acb75fd64dc0fb9b14e6828eb9b48df1c03f84ff98ccd8",
+      "draft_file": "translations/fa/kokiri-1000-106f.json",
+      "draft_sha256": "2bf57bcb5a4722ff08759e9e3f1d77e1c4260e7202bdd74c7a9cf21b6819d399",
+      "pages": [
+        {
+          "number": 1,
+          "text_indices": [
+            0,
+            1,
+            2
+          ],
+          "current_page_sha256": "6d0590850e8eaea48d73172cdb5ad5ce68f6839902501e2d04e89ef3987c070d"
+        },
+        {
+          "number": 2,
+          "text_indices": [
+            3,
+            4,
+            5
+          ],
+          "current_page_sha256": "d3a79bfd90b5cb2c433ca6365431e088df8ece940d430dc5aedcbc5a4030cc4f"
+        },
+        {
+          "number": 3,
+          "text_indices": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "current_page_sha256": "5b09fbc168460905ae34cdf4abcfae266d47f80415e5766fcb4fe164d5a527ee"
+        }
+      ]
+    },
+    {
+      "id": "0x1037",
+      "context": "گفت‌وگو یا راهنمای آغاز بازی",
+      "source_sha256": "59d2b9fdf445bc8f600ff74de197529718a345098e9349f6b4b77946ef5c72ba",
+      "draft_file": "translations/fa/kokiri-1000-106f.json",
+      "draft_sha256": "6e9b9773568262f83d0cdf630b9e9982c3b077d2905fced43575b09c825683a6",
+      "pages": [
+        {
+          "number": 1,
+          "text_indices": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "current_page_sha256": "397cb544a95074a666e1a99d2c3cdae36a703d0c8baa424a8ab2afdd9b982f9e"
+        },
+        {
+          "number": 2,
+          "text_indices": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "current_page_sha256": "79082c39999bbf24e31c3605c120c5418b81473e815bdb309899bc21a4885bfd"
+        },
+        {
+          "number": 3,
+          "text_indices": [
+            8,
+            9
+          ],
+          "current_page_sha256": "453652bdf28f01a49391f5592cea8f279d8fde80d2f11620d8bf0dbcab4cb2f2"
+        }
+      ]
+    }
+  ],
+  "packet_sha256": "102aa7017088651e6853d414b43da89bebe41e806ba927f08d479abebb5d046a"
+}

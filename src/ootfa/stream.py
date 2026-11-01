@@ -226,7 +226,7 @@ def _translated(source: list[dict], translation: list) -> list[dict]:
     return tokens
 
 
-def compile_font_for_stream(font_path: Path, output: Path, logical_lines: list[str]) -> dict:
+def compile_font_for_stream(font_path: Path, output: Path, logical_lines: list[str], *, max_pixel_size: int = 14) -> dict:
     """Export existing atlas format, adding every printable ASCII saved-name glyph.
 
     Callers supply joined logical lines, including adjacent color fragments, so
@@ -244,7 +244,7 @@ def compile_font_for_stream(font_path: Path, output: Path, logical_lines: list[s
         if glyphs - known:
             representatives.append(line)
             known.update(glyphs)
-    return compile_font(font_path, output, [*representatives, ascii_line])
+    return compile_font(font_path, output, [*representatives, ascii_line], max_pixel_size=max_pixel_size)
 
 
 def _font_index(metadata: dict) -> dict[str, dict]:
