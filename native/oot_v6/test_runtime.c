@@ -65,7 +65,7 @@ typedef struct {
 typedef struct { MessageContext msgCtx; } PlayState;
 static struct {
     int language;
-    struct { struct { struct { s16 gsTokens; } inventory; } info; u16 dayTime; } save;
+    struct { struct { struct { s16 gsTokens; } inventory; struct { u8 playerName[8]; } playerData; } info; u16 dayTime; } save;
     s32 minigameScore;
     s16 timerSeconds, subTimerSeconds;
     u32 highScores[7];
@@ -91,6 +91,7 @@ static u8 sOotfaV6NameAllowed[95];
 static u8 sOotfaV6StockPixels[144 * 128];
 #endif
 static const struct { u16 textId; u16 rawLength; u8 compact; u8 iconOffset; } sOotfaV6Messages[] = {
+    {0x086D, 512, 1, 2},
     {0x1095, 412, 0, 0}, {0x1097, 0, 0, 0}, {0x1098, 1281, 0, 0},
     {0x109A, 3802, 1, 0}, {0xFF01, 8192, 0, 0}, {0xFF02, 8193, 0, 0},
     {0xFF03, 512, 1, 2}, {0xFF04, 512, 1, 2}, {0xFF05, 512, 1, 2}, {0xFF06, 512, 1, 2},
@@ -933,6 +934,38 @@ static void compact_icon_baseline_name_matrix(void) {
     puts("V6 compact icon baseline retains NAME row shrink and real cache/pixel bounds");
 }
 
+static void ocarina_header_checks(void) {
+    PlayState play;
+    MessageContext* msg = &play.msgCtx;
+    u8* raw;
+    const u8 fits[4] = {0, 0, 8, 16};
+    memset(&play, 0, sizeof(play));
+    gSaveContext.language = LANGUAGE_ENG;
+    sTextIsCredits = 0;
+    sOotfaV6LoadError = 0;
+    sOotfaV6UsingExpandedRaw = 0;
+    msg->textId = 0x086D;
+    msg->textBoxType = 3;
+    OotfaV6_BeginDecode(&play);
+    assert(sOotfaV6OcarinaHeader && OotfaV6_Height() == 16);
+    raw = OotfaV6_Raw(&msg->font);
+    raw[0] = MESSAGE_OCARINA; raw[1] = MESSAGE_END;
+    assert(OotfaV6_CheckDecode(msg, 0, 120 * 128));
+    assert(OotfaV6_DrawBounds(msg, 0, 0, fits));
+    assert(!OotfaV6_DrawBounds(msg, 0, 1, fits));
+    raw[1] = MESSAGE_NEWLINE;
+    assert(!OotfaV6_CheckDecode(msg, 0, 0));
+    raw[1] = MESSAGE_END;
+    sOotfaV6PendingRun = 0;
+    sOotfaV6PendingKind = MESSAGE_OCARINA;
+    assert(!OotfaV6_CheckDecode(msg, 0, 0));
+    msg->textId = 0x1095;
+    OotfaV6_BeginDecode(&play);
+    raw = OotfaV6_Raw(&msg->font);
+    raw[0] = MESSAGE_OCARINA; raw[1] = MESSAGE_END;
+    assert(!sOotfaV6OcarinaHeader && !OotfaV6_CheckDecode(msg, 0, 0));
+}
+
 static void numeric_checks(void) {
     PlayState play;
     MessageContext* msg = &play.msgCtx;
@@ -1004,6 +1037,7 @@ int main(void) {
     initialize_fixture();
     legacy_checks();
     numeric_checks();
+    ocarina_header_checks();
     name_ink_matrix();
     multiple_names_and_icons();
     shadow_and_edge_matrix();

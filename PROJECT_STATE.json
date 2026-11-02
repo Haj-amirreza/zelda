@@ -1,6 +1,6 @@
 {
   "format": "ootfa-checkpoint-v1",
-  "updated_at_utc": "2026-11-01T22:07:59.020017+00:00",
+  "updated_at_utc": "2026-11-02T20:43:18.977363+00:00",
   "goal": "Complete original N64 OoT Persian translation with Vazirmatn and native RTL",
   "complete_translation": false,
   "source_revision": "14759abf9abb4295de142cdc1452998630ea70fb",
@@ -11,7 +11,7 @@
     "in_game_persian_verified": true,
     "all_proof_pages_verified": false
   },
-  "next_step": "UPGRADE_V08 را بخوان؛ message.inc/message_adapter.py عامل نام را دریافت و پس از runtimev6 به source انتخابی و اصلی انگلیسی/ژاپنی متصل کن. taggedNAME پیش از Font_LoadChar باید bypass شود؛ stockcache صفر، decoded حداکثر8، sidecar و bbox/scale صریح. سپس host/ASan و build مستقل با UI/title/فونت/عدد و readback؛ ROMv0.7 دوباره ساخته نشود.",
+  "next_step": "source یکپارچهٔ nativev6 را checkpoint/commit کن؛ سپس build.py --stage generate با مقصد جدید20261102، build و verify مستقل را انجام بده. تمام extras286/عنوان/نام،streamها وnative tables و بقیهٔDMA/relocation بازخوانی شوند؛ بعد title/کیبوردعلی/NAME/ذخیره/کپی/reload/وقت زنده/ساز در4MB مشاهده شوند. باگ صورت جدا A/B و profile بررسی شود؛ اختیاری‌هایthird-party بدون تأیید کاربر ادغام نشوند.",
   "artifacts": [
     {
       "path": "private/base-us-10.z64",
@@ -2028,20 +2028,20 @@
     {
       "path": "native/oot_v6/prepare.py",
       "exists": true,
-      "bytes": 24535,
-      "sha256": "c50e813d0abeb39bad10df460648fadd651aade47c66b0c6ae42597312c198e4"
+      "bytes": 24819,
+      "sha256": "2325a2fc1a1d818f38aad12a0e64908b4fc7a6eb21a71504b9ceea88d9647cca"
     },
     {
       "path": "native/oot_v6/build.py",
       "exists": true,
-      "bytes": 38561,
-      "sha256": "1bf150855032781d46b7de793e97d1c5a71029cd8ad427869e13b6a4f307ea6f"
+      "bytes": 40266,
+      "sha256": "eafa4eae145d28d78c33181de96c7d90f3dc33ab3b6cce88f7f4e6631a6c9587"
     },
     {
       "path": "native/oot_v6/ootfa_v6_runtime.inc",
       "exists": true,
-      "bytes": 25472,
-      "sha256": "d465eed21a9ee00a2295811ac96c5d85ebd33028674c2feaa2d60f6c8ee61741"
+      "bytes": 25558,
+      "sha256": "987f3c36e7f9733653193ab3a2c2c89e5a11ca6733395f28156bdd47042f65ce"
     },
     {
       "path": "native/persian_name_v1/core.inc",
@@ -2186,7 +2186,7 @@
     "snapshot": "docs/continuation/snapshot.json",
     "guide": "docs/continuation/README_FA.md",
     "active_task": "U13",
-    "updated_at_utc": "2026-11-01T22:07:59.020017+00:00"
+    "updated_at_utc": "2026-11-02T20:43:18.977363+00:00"
   },
   "pause": {
     "requested_by_user": true,
@@ -3242,7 +3242,7 @@
     "scoped_in_game_verified": true
   },
   "v08_work": {
-    "status": "host_source_wip_no_v08_rom_or_patch",
+    "status": "host_checks_passed_ready_for_independent_generate",
     "guide": "docs/UPGRADE_V08_FA.md",
     "feedback": "docs/FEEDBACK_V07_TIME_OCARINA_FA.md",
     "user_screenshot_version_confirmed": "v0.7",
@@ -3259,16 +3259,15 @@
     "title_manifest_sha256": "6ed1039545aa12ccc7b7369bf6d657661f5c2a89e003e161954a5a12e559df12",
     "name_codec": "F0 marker +8 logical7bit IDs in original8bytes; legacyNTSC names unchanged",
     "full_fit_probe": "private/ootfa-v6-fit-20261101-a1-generated",
-    "name_dialogue_adapter": "not yet written; design saved in agent and guide; root must integrate before build",
+    "name_dialogue_adapter": "Both English/Japanese decoders and draw paths integrated; tagged names use zero stock cache, bounded sidecars; actual game/save acceptance pending",
     "host_validation": {
-      "main_tests_last_root_passed": 196,
-      "v6_prepare_tests_passed": 7,
-      "v6_synthetic_strict_c99": "passed",
-      "v6_real_pixel_unittest": "C strict/sanitized executions passed; stale v5 success-marker assertion fixed; rerun pending",
-      "ui_tests_passed": 11,
-      "title_tests_agent_passed": 9,
-      "name_native_tests_agent_passed": 4,
-      "name_current_python_tests_agent_passed": 7
+      "main_tests_passed": 197,
+      "native_v6_tests_passed": 26,
+      "name_native_tests_passed": 6,
+      "title_native_tests_passed": 9,
+      "skipped": 0,
+      "actual_retail_numeric_handlers": "Strict C99 and ASan/UBSan passed;109valid cases ×4bounds placements+36malformed",
+      "native_real_pixel_matrix": "Strict C99 and ASan/UBSan passed"
     },
     "rom_built": false,
     "actual_android_tested": false,
@@ -3287,6 +3286,33 @@
       "fit_sha256": "fa0df7340741aa99af8286881d90b1feb15cbb9f3527bb468cf3584008f064c6",
       "selected_id_sha256": "b54f4efb7f2c6a87ce8841fbf82f54ef1689823869b6cf8c3b59f7c2fe6a179c",
       "gameplay_verified": false
+    },
+    "build_recipe": "native/oot_v6/build.py",
+    "next_build": "private/ootfa-v6-sample-20261102.z64",
+    "build_pins_closed": false,
+    "message_with_unimplemented_graphic_only_controls": {
+      "0x0300": {
+        "text_segments": 0,
+        "text_characters": 0,
+        "control": "BACKGROUND"
+      },
+      "0x088B": {
+        "text_segments": 0,
+        "text_characters": 0,
+        "control": "BACKGROUND+PERSISTENT"
+      }
     }
+  },
+  "zelda_face_bug": {
+    "status": "read_only_audit_upstream_match_ab_test_pending",
+    "user_reported_version": "v0.7",
+    "screenshots": "private/user-feedback/zelda-face-20261102",
+    "audit": "private/reviews/zelda-face-20261102/rom-data-audit.json",
+    "object_zl1_base_v07_identical": true,
+    "en_zl1_exact_relocations_proven": 321,
+    "upstream_issue": "https://github.com/mupen64plus-ae/mupen64plus-ae/issues/907",
+    "hypothesis": "Glide64mk2/FZ CI8/TLUT texture-cache issue; actual profile and base-ROM comparison pending",
+    "graphics_rom_fix_applied": false,
+    "optional_third_party_feature_merges_require_user_approval": true
   }
 }

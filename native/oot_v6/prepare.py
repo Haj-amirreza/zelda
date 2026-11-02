@@ -126,7 +126,10 @@ def edit_source(original: str) -> str:
          '                break;\n'
          '            }\n'
          '            decodedBufPos++;\n            msgCtx->msgBufPos++;\n        }\n    }\n}\n\nvoid Message_OpenText')
-    return source
+    name_spec = importlib.util.spec_from_file_location('ootfa_v6_packed_name_adapter', HERE.parent / 'persian_name_v1/message_adapter.py')
+    name_adapter = importlib.util.module_from_spec(name_spec)
+    name_spec.loader.exec_module(name_adapter)
+    return name_adapter.edit_source(source, original)
 
 
 def lines_for(entries, drafts):

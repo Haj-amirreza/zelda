@@ -279,7 +279,9 @@ static s32 OotfaV6_CheckDecode(MessageContext* msgCtx, s16 decodedPos, s32 charT
     }
     if (ch == MESSAGE_NAME) {
         extra = 7;
-        if (sOotfaV6PendingRun < 0 || charTexIdx + 8 * FONT_CHAR_TEX_SIZE > (s32)sizeof(msgCtx->font.charTexBuf)) {
+        if (sOotfaV6PendingRun < 0 ||
+            (gSaveContext.save.info.playerData.playerName[0] != 0xF0 &&
+             charTexIdx + 8 * FONT_CHAR_TEX_SIZE > (s32)sizeof(msgCtx->font.charTexBuf))) {
             return false;
         }
     } else if (OotfaV6_IsNumber(ch)) {

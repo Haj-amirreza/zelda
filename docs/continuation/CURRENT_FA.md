@@ -2,7 +2,7 @@
 
 این فایل توسط scripts/checkpoint.py تولید می‌شود؛ دستی ویرایش نشود.
 
-زمان checkpoint: `2026-11-01T22:07:59.020017+00:00`
+زمان checkpoint: `2026-11-02T20:43:18.977363+00:00`
 
 تسک بعدی: **U13 — نام فارسی و SRAM**؛ وضعیت: `in_progress`
 
@@ -10,11 +10,11 @@
 
 ## آخرین جزئیات
 
-codec هشت‌بایتی و کیبورد/preview/file-select با NAME markerF0، legacy حفظ‌شده و تست C/Python/IDO ذخیره شدند. اتصال دو decoder/draw گفت‌وگو در حال پیاده‌سازی است؛ آزمون واقعی ذخیره/بارگذاری انجام نشده.
+codec/کیبورد/preview و هر دوNAMEdecoder/draw یکپارچه و host/IDO/ASan آزموده شدند.197main/26v6/6name/9title passed؛ fit2112/3414 بدونحذف، فقط2BACKGROUND بدونمتن اصلی‌اند. هنوزROM جدید/آزمون SRAM واقعی نداریم.
 
 ## اقدام بعدی
 
-UPGRADE_V08 را بخوان؛ message.inc/message_adapter.py عامل نام را دریافت و پس از runtimev6 به source انتخابی و اصلی انگلیسی/ژاپنی متصل کن. taggedNAME پیش از Font_LoadChar باید bypass شود؛ stockcache صفر، decoded حداکثر8، sidecar و bbox/scale صریح. سپس host/ASan و build مستقل با UI/title/فونت/عدد و readback؛ ROMv0.7 دوباره ساخته نشود.
+source یکپارچهٔ nativev6 را checkpoint/commit کن؛ سپس build.py --stage generate با مقصد جدید20261102، build و verify مستقل را انجام بده. تمام extras286/عنوان/نام،streamها وnative tables و بقیهٔDMA/relocation بازخوانی شوند؛ بعد title/کیبوردعلی/NAME/ذخیره/کپی/reload/وقت زنده/ساز در4MB مشاهده شوند. باگ صورت جدا A/B و profile بررسی شود؛ اختیاری‌هایthird-party بدون تأیید کاربر ادغام نشوند.
 
 ## وضعیت متن
 

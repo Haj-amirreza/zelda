@@ -98,7 +98,11 @@ class PrepareTests(unittest.TestCase):
         end = original.index('    msgCtx->textBoxProperties =', start)
         self.assertIn(original[start:end], patched)
         start, end = original.index('void Message_DrawTextWide('), original.index('void Message_DrawText(')
-        self.assertIn(original[start:end], patched)
+        # v6 deliberately adds tagged-name dispatch to the wide draw routine;
+        # its original stock switch remains, and every wide/raw DMA is retained.
+        self.assertIn('if (OotfaName_DrawMessage(play, i, &gfx)) continue;', patched[start:])
+        self.assertEqual(patched.count('OotfaName_DecodeMessage(play, decodedBufPos,'), 2)
+        self.assertIn('#include "ootfa_name/message.inc"', patched)
         self.assertEqual(original.count('_jpn_message_data_staticSegmentRomStart + font->msgOffset'),
                          patched.count('_jpn_message_data_staticSegmentRomStart + font->msgOffset'))
         with self.assertRaises(ValueError):

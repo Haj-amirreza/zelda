@@ -33,17 +33,17 @@ sys.path.append(str(ROOT / 'native/oot_v3'))
 from boot_relocations import RelocationVerifier
 
 SOURCE = ROOT / 'private/builds/restored-20261030/zelda-oot-reference'
-TARGET = ROOT / 'private/builds/oot-v6-sample-20261101'
-OUTPUT = ROOT / 'private/ootfa-v6-sample-20261101-generated'
-ROM = ROOT / 'private/ootfa-v6-sample-20261101.z64'
-RECORD = ROOT / 'private/ootfa-v6-sample-20261101-build.json'
-SELECTION = ROOT / 'private/ootfa-v6-sample-20261101-selection.json'
-FIT_REPORT = ROOT / 'private/ootfa-v6-fit-20261101-a2-generated/manifest.json'
+TARGET = ROOT / 'private/builds/oot-v6-sample-20261102'
+OUTPUT = ROOT / 'private/ootfa-v6-sample-20261102-generated'
+ROM = ROOT / 'private/ootfa-v6-sample-20261102.z64'
+RECORD = ROOT / 'private/ootfa-v6-sample-20261102-build.json'
+SELECTION = ROOT / 'private/ootfa-v6-sample-20261102-selection.json'
+FIT_REPORT = ROOT / 'private/ootfa-v6-fit-20261101-a1-generated/manifest.json'
 TRACKED_IDS = ROOT / 'native/oot_v6/supported-ids.json'
 CATALOG = ROOT / 'private/messages-catalog.json'
-FIT_SHA = 'pending-final-v6-fit'
-IDS_SHA = 'pending-final-v6-ids'
-EXPECTED_IDS = 0
+FIT_SHA = 'fa0df7340741aa99af8286881d90b1feb15cbb9f3527bb468cf3584008f064c6'
+IDS_SHA = 'b54f4efb7f2c6a87ce8841fbf82f54ef1689823869b6cf8c3b59f7c2fe6a179c'
+EXPECTED_IDS = 2112
 SOURCE_REVISION = '14759abf9abb4295de142cdc1452998630ea70fb'
 MAKEFILE_SHA = '41497f8d5c3c0b11d944582e4f3e3fc7e7cd11988b28b788aeeafddfa9f21b6f'
 TEXTURES = ROOT / 'private/ui-font/sample-20261030-raqm'
@@ -52,6 +52,7 @@ EXPECTED_ROMS = {
     'private/ootfa-v2-ui-raqm.z64': 'eea271f074a79b2ab5901d4ce6790fd0d542224f827538b58795ae3bd10df126',
     'private/ootfa-v3-sample-20261030.z64': '26090e79e419e5782604755fe652abc09895b35f5a3b2f922e3a2a2d0a6787f6',
     'private/ootfa-v4-sample-20261101.z64': 'b744f29da3a34a3532fb2787e9a95a31ea0fc42432731c34e6d404d7f6d2051b',
+    'private/ootfa-v5-sample-20261101.z64': 'f4190961022cbd1e07f30b54d23a7bdbaa1b0ff857225d9052aefb8a714a7713',
     'private/base-us-10.z64': 'c916ab315fbe82a22169bff13d6b866e9fddc907461eb6b0a227b82acdf5b506',
     'private/base-pal-11.z64': '74f9266fd7fa23cc700b5b46a21fbe99cdc6ea10438bc4b48eeb625763b8611c',
     'private/ootfa-proof.z64': 'eb9bc7accd49c7214907b5774093d776b754fa58253fbcccc03627103406a23f',
@@ -119,7 +120,7 @@ def install_ui() -> list[dict]:
     return plan
 
 
-def verify_ui(plan: list[dict]) -> dict:
+def verify_ui(plan: list[dict], extras_plan: dict | None = None) -> dict:
     adapter = ui_adapter()
     rom = compact_rom_path().read_bytes()
     dma = read_dma_table(rom)
@@ -141,7 +142,12 @@ def verify_ui(plan: list[dict]) -> dict:
         raise ValueError('Sample changed the number of DMA files')
     unrelated = []
     relocated = []
+    extras_report = None
     exceptions = {2, CODE_DMA_INDEX, ENGLISH_DMA_INDEX, index}
+    if extras_plan is not None:
+        from extras import verify_all
+        extras_report = verify_all(rom, base, ROOT / 'private/ootfa-v5-sample-20261101.z64', TARGET, extras_plan)
+        exceptions.update(extras_report['justified_changed_dma_indices'])
     segments = {}
     for start, name in re.findall(r'0x([0-9a-fA-F]+)\s+_([A-Za-z0-9_]+)SegmentRomStart(?:\s|$)', linker):
         segments.setdefault(int(start, 16), []).append(name)
@@ -171,12 +177,13 @@ def verify_ui(plan: list[dict]) -> dict:
     finally:
         verifier.close()
     result={'format':'ootfa-v6-ui-rom-readback-v1','labels':len(textures),
+            'expanded_ui_title_name_readback': extras_report,
             'all_exported_ia_bytes_match':True,'unselected_title_static_bytes_identical':True,
             'title_static_dma_index':index,'stock_converter_outputs_match':True,'textures':textures,
             'unrelated_dma_byte_identical': unrelated,
             'linked_relocation_proofs': relocated,
             'explicit_changed_dma_indices': sorted(exceptions), 'header_crc_words_excluded': True}
-    save(ROOT/'private/ootfa-v6-sample-20261101-ui-readback.json',result)
+    save(ROOT/'private/ootfa-v6-sample-20261102-ui-readback.json',result)
     return {**{k:v for k,v in result.items() if k not in {'textures','unrelated_dma_byte_identical','linked_relocation_proofs'}},
             'unrelated_dma_byte_identical_count': len(unrelated),
             'linked_segments_verified': len(relocated), 'all_linked_changes_proven': True}
@@ -202,7 +209,7 @@ def save(path: Path, value: dict) -> None:
 
 def selected_ids() -> list[str]:
     if EXPECTED_IDS <= 0 or IDS_SHA.startswith('pending') or FIT_SHA.startswith('pending'):
-        raise ValueError('Pin the final full-corpus fit before generating or building v5')
+        raise ValueError('Pin the final full-corpus fit before generating or building v6')
     tracked = json.loads(TRACKED_IDS.read_text(encoding='utf-8'))
     if (tracked.get('format') != 'ootfa-supported-message-id-selection-v1' or
             tracked.get('count') != EXPECTED_IDS or tracked.get('id_sha256') != IDS_SHA):
@@ -264,7 +271,11 @@ def snapshot(files: list[Path]) -> dict:
             raise ValueError(f'Protected original/observed ROM hash mismatch: {name}')
     _checked(SOURCE / 'src/code/z_message.c', MESSAGE_SHA)
     _checked(SOURCE / EXTRACTED_PATH, EXTRACTED_SHA)
-    inputs = [*files, TRACKED_IDS, CATALOG, ROOT / 'native/oot_v6/prepare.py',
+    inputs = [*files, *[p for folder in ('native/persian_name_v1', 'native/title_fa_v1', 'native/ui_textures_v2')
+                       for p in (ROOT / folder).iterdir() if p.suffix in {'.py', '.inc', '.h'} and not p.name.startswith('test_')],
+              ROOT / 'src/ootfa/shaping_v2.py', ROOT / 'src/ootfa/font_profile_v2.py',
+              ROOT / 'src/ootfa/numeric_runs.py', ROOT / 'src/ootfa/player_name.py',
+              ROOT / 'src/ootfa/ui_textures_v2.py', ROOT / 'native/oot_v6/extras.py', TRACKED_IDS, CATALOG, ROOT / 'native/oot_v6/prepare.py',
               ROOT / 'native/oot_v6/ootfa_v6_runtime.inc', ROOT / 'src/ootfa/stream_v4.py', ROOT / 'src/ootfa/stream.py',
               ROOT / 'native/oot_v6/name_metrics.py', ROOT / 'native/oot_v6/build.py',
               ROOT / 'native/oot_v3/boot_relocations.py',
@@ -333,7 +344,7 @@ def clone_independently() -> dict:
             'regular_files_have_distinct_inodes': True, 'copy_method': 'shutil.copytree/copy2'}
 
 
-def generated_snapshot(plan: list[dict]) -> dict:
+def generated_snapshot(plan: list[dict], extras_plan: dict | None = None) -> dict:
     """Freeze the actual generated and installed build inputs, not only their recipe."""
     paths = list(OUTPUT.rglob('*'))
     if not paths:
@@ -366,6 +377,13 @@ def generated_snapshot(plan: list[dict]) -> dict:
         if path.is_symlink() or not path.is_file():
             raise ValueError('Generated/installed input must be a regular non-symlink file: ' + str(path))
         result[str(path)] = sha(path)
+    if extras_plan is not None:
+        from extras import check_frozen_inputs
+        check_frozen_inputs(extras_plan)
+        for name, digest in extras_plan['frozen_inputs'].items():
+            if name in result and result[name] != digest:
+                raise ValueError('Conflicting frozen extras input: ' + name)
+            result[name] = digest
     return {'format': 'ootfa-v6-generated-installed-snapshot-v1', 'files': result}
 
 
@@ -494,7 +512,7 @@ def verify_readback(ids: list[str]) -> dict:
             raise ValueError(f'Unselected message changed: {text_id}')
     if len(readbacks) != EXPECTED_IDS:
         raise ValueError('Not every selected message was found and verified in the ROM')
-    readback_path = ROOT / 'private/ootfa-v6-sample-20261101-readback.json'
+    readback_path = ROOT / 'private/ootfa-v6-sample-20261102-readback.json'
     save(readback_path, {'format': 'ootfa-all-selected-streams-rom-readback-v1',
                          'selected_id_sha256': IDS_SHA, 'messages': readbacks})
     return {'target_path': str(ROM.relative_to(ROOT)), 'target_bytes': len(rom),
@@ -550,6 +568,7 @@ def run(stage: str, tree: Path = TARGET) -> dict:
     TARGET = tree.resolve()
     for protected in (SOURCE.resolve(), (ROOT / 'private/builds/oot-v3-sample-20261030').resolve(),
                       (ROOT / 'private/builds/oot-v4-sample-20261101').resolve(),
+                      (ROOT / 'private/builds/oot-v5-sample-20261101').resolve(),
                       Path('/tmp/zelda-oot-persian'), Path('/tmp/zelda-oot-v2')):
         if TARGET == protected or protected in TARGET.parents or TARGET in protected.parents:
             raise ValueError('Build tree overlaps a protected original or observed tree')
@@ -619,8 +638,10 @@ def run(stage: str, tree: Path = TARGET) -> dict:
                 checkpoint('cloned-not-generated')
             prepare(SOURCE, CATALOG, files, OUTPUT, apply_to=TARGET)
             record['installation_plan'] = install_ui()
+            from extras import install_all
+            record['extras_plan'] = install_all(SOURCE, TARGET, OUTPUT / 'extras')
             record['generated'] = generated_summary(ids)
-            record['generated_snapshot'] = generated_snapshot(record['installation_plan'])
+            record['generated_snapshot'] = generated_snapshot(record['installation_plan'], record['extras_plan'])
             check_snapshot(record['immutable_snapshot'], files)
             checkpoint('generated-not-built')
         if stage in {'all', 'build'}:
@@ -628,16 +649,16 @@ def run(stage: str, tree: Path = TARGET) -> dict:
             record['generated'] = generated_summary(ids)
             check_snapshot(record['immutable_snapshot'], files)
             checkpoint('building-with-original-ido-flags')
-            make(False, ROOT / 'private/ootfa-v6-sample-20261101-build.log')
+            make(False, ROOT / 'private/ootfa-v6-sample-20261102-build.log')
             checkpoint('compiled-awaiting-compression')
-            make(True, ROOT / 'private/ootfa-v6-sample-20261101-compress.log')
+            make(True, ROOT / 'private/ootfa-v6-sample-20261102-compress.log')
             check_generated_snapshot(record['generated_snapshot'])
             checkpoint('compressed-awaiting-full-bank-readback')
         if stage in {'all', 'build', 'verify'}:
             check_generated_snapshot(record.get('generated_snapshot', {}))
             record['padding_trim'] = prepare_compact_rom(record.get('padding_trim'))
             record.update(verify_readback(ids))
-            record['ui_readback'] = verify_ui(record['installation_plan'])
+            record['ui_readback'] = verify_ui(record['installation_plan'], record['extras_plan'])
             check_snapshot(record['immutable_snapshot'], files)
             check_generated_snapshot(record['generated_snapshot'])
             # Publish only after both message and UI checks pass. An interrupted

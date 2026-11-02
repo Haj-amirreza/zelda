@@ -5,8 +5,12 @@ New user request is being implemented in **v0.8 WIP / nativev6**. Read
 The latest delivered sample remains immutable v0.7 below; no v0.8 ROM/BPS exists.
 Current task U13 is integrating the saved Persian keyboard/name codec into both
 dialogue decoders/drawers. UI/title/font sources and private candidates are saved;
-numeric/OCARINA runtime and full-corpus fit are host WIP. Build pins deliberately
-remain pending. Finish host checks/integration before generating a final build.
+numeric/OCARINA runtime and full-corpus fit passed host checks:2112messages,
+3414pages,55added/0lost. Only two zero-text BACKGROUND messages stay stock.
+197main/26v6/6name/9title tests passed without skip; build pins are now fixed.
+Next is independent v6 generation/build/readback and real gameplay/save tests.
+A newly reported Zelda black-face issue is under separate data/upstream/A-B audit;
+no unverified graphics changes or optional third-party features are merged.
 The user confirmed the new TIME/OCARINA screenshots came from v0.7. Preserve the
 per-message fallback pattern and evidence, not just individual quoted phrases.
 

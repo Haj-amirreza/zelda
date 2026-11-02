@@ -72,6 +72,59 @@ class NameSourceTests(unittest.TestCase):
             result = subprocess.run([str(binary)], check=True, capture_output=True, text=True)
             self.assertIn('10000 roundtrips', result.stdout)
 
+    def test_message_hooks_pin_both_stock_branches(self):
+        adapter = module('message_adapter')
+        pristine = (SOURCE/'src/code/z_message.c').read_text()
+        v6 = (ROOT/'private/ootfa-v6-fit-20261101-a1-generated/z_message.c').read_text()
+        patched = adapter.edit_source(v6,pristine)
+        self.assertEqual(patched.count('OotfaName_DecodeMessage(play, decodedBufPos,'),2)
+        self.assertEqual(patched.count('OotfaName_DrawMessage(play, i, &gfx)'),2)
+        self.assertEqual(patched.count('OotfaName_BeginMessageDraw();'),2)
+        self.assertEqual(patched.count('OotfaName_BeginMessageDecode();'),1)
+        self.assertEqual(patched.count('OotfaV6_EndName(msgCtx, decodedBufPos)'),1)
+        self.assertIn('decodedBufPos += ootfaNameCount - 1;',patched)
+        self.assertIn('#include "ootfa_name/message.inc"',patched)
+        with self.assertRaisesRegex(ValueError,'pristine'):
+            adapter.edit_source(v6,pristine+'\n')
+        with self.assertRaises(ValueError):
+            adapter.edit_source(patched,pristine)
+
+    def test_message_runtime_sanitizers_and_extent_proof(self):
+        generate = module('generate')
+        with tempfile.TemporaryDirectory(prefix='name-message-test-',dir=ROOT/'private') as directory:
+            generated = Path(directory)/'atlas'
+            manifest = generate.generate(generated)
+            binary = Path(directory)/'test-message'
+            subprocess.run(['cc','-std=c99','-Wall','-Wextra','-Werror','-Wno-unused-function','-pedantic',
+                            '-fsanitize=address,undefined','-fno-omit-frame-pointer','-g',
+                            '-I'+str(generated),str(HERE/'test_message.c'),'-o',str(binary)],
+                           check=True,capture_output=True)
+            result = subprocess.run([str(binary)],check=True,capture_output=True,text=True)
+            self.assertIn('zero cache',result.stdout)
+            # Exact dynamic program over all103 IDs and8positions. A letter's
+            # contextual advance depends only on prior joining capability and
+            # the next ID. This proves every name, not just sampled strings.
+            advances = manifest['advances']
+            states = {(0,id_):0 for id_ in range(1,103)}
+            for _ in range(7):
+                following = {}
+                for (prior_after,id_),cost in states.items():
+                    for next_id in range(1,103):
+                        before = bool(prior_after and name.joining(id_)&1)
+                        after = bool(name.joining(id_)&2 and name.joining(next_id)&1)
+                        form = int(before)+2*int(after)
+                        key = (bool(name.joining(id_)&2),next_id)
+                        following[key] = max(following.get(key,0),cost+advances[id_][form])
+                states = following
+            maximum = max(cost+advances[id_][int(bool(prior and name.joining(id_)&1))]
+                          for (prior,id_),cost in states.items())
+            self.assertEqual(maximum,108)
+            self.assertLessEqual(max(g['ink'][2]-g['origin_x']-g['advance'] for g in manifest['glyphs']),1)
+            self.assertLessEqual(max(g['origin_x'] for g in manifest['glyphs']),2)
+            self.assertEqual(max(g['ink'][3] for g in manifest['glyphs']),16)
+            self.assertEqual((maximum+4)*75//100,84)
+            self.assertLessEqual(maximum+4,120)
+
     def test_c_python_contract_parity(self):
         class Glyph(ctypes.Structure):
             _fields_ = [('code',ctypes.c_ushort),('logicalIndex',ctypes.c_ubyte),
