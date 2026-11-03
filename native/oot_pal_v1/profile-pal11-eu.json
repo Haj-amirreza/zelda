@@ -1,0 +1,132 @@
+{
+  "format": "ootfa-regional-profile-v1",
+  "id": "pal-1.1-eu-eng-v1",
+  "source_revision": "14759abf9abb4295de142cdc1452998630ea70fb",
+  "VERSION": "pal-1.1",
+  "REGION": "EU",
+  "platform": "N64",
+  "tv_hz": 50,
+  "language": {
+    "ENG": 0,
+    "GER": 1,
+    "FRA": 2
+  },
+  "target_language_slot": "ENG",
+  "rom_sha256": "74f9266fd7fa23cc700b5b46a21fbe99cdc6ea10438bc4b48eeb625763b8611c",
+  "dma_table_offset": 31056,
+  "dma_entries": 1511,
+  "code_vram": 2147555040,
+  "english_table_vram": 2148567292,
+  "english_table_code_offset": 1012252,
+  "english_table": {
+    "entry_bytes": 8,
+    "entries": 2116,
+    "internal_ids_preserved": [
+      "0xFFFC",
+      "0xFFFD"
+    ],
+    "bytes_including_sentinel": 16936,
+    "sha256": "e457dcee49e3e7cbf379fabae928beb19811a7c4999fd8f4ea8d3fa5ce08a023"
+  },
+  "other_language_pointer_tables": {
+    "GER": {
+      "entry_bytes": 4,
+      "bytes": 8464,
+      "sha256": "afa4870b3492db67b2f26e523d8f11d0ed7c83a00e2e497b39a586c03cb4906a",
+      "policy": "preserve-original"
+    },
+    "FRA": {
+      "entry_bytes": 4,
+      "bytes": 8464,
+      "sha256": "774170d9c0237df2d221a00d8ba6d0cf1e67ae555fe825c372a40c48c6fc6e5a",
+      "policy": "preserve-original"
+    }
+  },
+  "segments": {
+    "code": {
+      "name": "code",
+      "dma_index": 28,
+      "vrom_start": 11046912,
+      "vrom_end": 12100912,
+      "rom_start": 10848768,
+      "rom_end": 11480000,
+      "bytes": 1054000,
+      "sha256": "7f4ed12fdda8600874bbcc4c3f9458a34709e8afb9c7048e593aef3ed4925c8b"
+    },
+    "nes_message_data_static": {
+      "name": "nes_message_data_static",
+      "dma_index": 21,
+      "vrom_start": 9154560,
+      "vrom_end": 9384224,
+      "rom_start": 8972960,
+      "rom_end": 0,
+      "bytes": 229664,
+      "sha256": "9e900758143b3526e5b47401d64e941acc6b0158640a516c50d8b0810d11cfa5"
+    },
+    "ger_message_data_static": {
+      "name": "ger_message_data_static",
+      "dma_index": 22,
+      "vrom_start": 9388032,
+      "vrom_end": 9632160,
+      "rom_start": 9202624,
+      "rom_end": 0,
+      "bytes": 244128,
+      "sha256": "496a675f0e7962ece98954da74eafde91c8667d4a70749da4953a4dacfacc841"
+    },
+    "fra_message_data_static": {
+      "name": "fra_message_data_static",
+      "dma_index": 23,
+      "vrom_start": 9633792,
+      "vrom_end": 9859856,
+      "rom_start": 9446752,
+      "rom_end": 0,
+      "bytes": 226064,
+      "sha256": "d69de092eb6146617bad0f64a78b40fbb4dd5403ad2fad9dcf13739a344cd2e4"
+    },
+    "nes_font_static": {
+      "name": "nes_font_static",
+      "dma_index": 20,
+      "vrom_start": 9134080,
+      "vrom_end": 9151872,
+      "rom_start": 8955168,
+      "rom_end": 0,
+      "bytes": 17792,
+      "sha256": "48988cb638ab2bfaf6b1471b4c9b64bf6c2d3340ef28a7a2844fecd8b4ce0519"
+    }
+  },
+  "stock_font": {
+    "cell": [
+      16,
+      16
+    ],
+    "format": "I4",
+    "cell_bytes": 128,
+    "cells": 139,
+    "bytes": 17792,
+    "sha256": "48988cb638ab2bfaf6b1471b4c9b64bf6c2d3340ef28a7a2844fecd8b4ce0519",
+    "widths_vram": 2148601820
+  },
+  "source_hashes": {
+    "Makefile": "41497f8d5c3c0b11d944582e4f3e3fc7e7cd11988b28b788aeeafddfa9f21b6f",
+    "baseroms/pal-1.1/config.yml": "d9644f632d550401e56c6a9c7a15fab3b264f9fec6175b2c13298334e92283c4",
+    "src/code/z_message.c": "3fa1499928a708a90981aeeffc923eaf339bb36fd022ebb4e5ea8a286fecc161",
+    "src/code/z_kanfont.c": "3f9a42099d555795d229b5bf78db0fc77b62a9c13bfb0ac3427746bef8fea7b5",
+    "include/font.h": "7e68ea1066fa899c80bfeed313f2574ac0af881b281e6ab8eb1c30185b0a8f8a",
+    "include/message.h": "80d47fadae5cf590bbdda80993a04be472563bf8e1fa4dc601de446e8b1a2a90",
+    "include/save.h": "cf2a41dcf97efabf22be49d1eda96b9122f271a55859129ecb2c3303e90f557a",
+    "assets/xml/textures/title_static_pal_n64.xml": "94e3fcc5dad3c648896b102a0e8fd0c3413eb8b29261a01ac5df0a2424d8ef19",
+    "assets/xml/textures/do_action_static_pal.xml": "30fed09a96c2054c36a4da23f28abfb6c879905a5694e9b6328f5874b501e27d",
+    "assets/xml/overlays/ovl_file_choose_pal_n64.xml": "4e223fdcf9b10c824123e31db996263fe68cd7afd93095ab85b3e45abc9da796"
+  },
+  "original_stock_limits": {
+    "raw_message_bytes": 1280,
+    "decoded_message_bytes": 200,
+    "cached_character_cells": 120,
+    "Font_size": 57736,
+    "Font_msgBuf_offset": 56456
+  },
+  "linker_map_sha256": "e16b84a8216812f2dcc6dac7a23d45ea2481d91cefe42d54861de66580909d87",
+  "baseline_byte_identical_verified": true,
+  "modified_rom_built": false,
+  "adapter_implemented": false
+}

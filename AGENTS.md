@@ -1,5 +1,17 @@
 # Continuing this project
 
+**CRITICAL latest:** read `docs/HANDOFF_V08_BOOT_BLOCKER_20261103_FA.md` first.
+The first v0.8/nativev6 ROM bf425db2… passed build/readback but faults from measured
+heap exhaustion in Epona Skin_Init before the title. Do not package/deliver it.
+Nintendo60 is observed; early "zero VI ever" wording was corrected. Preserve
+native/oot_v6 and persian_name_v1 as failed-attempt evidence. New work is isolated
+native/oot_v6a2 + persian_name_v2: lazy font DMA from appended uncompressed bank,
+stock cache use, one FileChoose atlas. It is not yet built. Original font prefix
+is17792bytes/139cells, not18432/144; atlas follows at0x4580 with no padding.
+Active Q10 diagnoses/accepts this memory fix, then actual name/save/UI/time/music.
+User chose true USA60/PAL50 preservation; independent PAL baseline is underway.
+
+
 New user request is being implemented in **v0.8 WIP / nativev6**. Read
 `docs/UPGRADE_V08_FA.md` and `docs/FEEDBACK_V07_TIME_OCARINA_FA.md` first.
 The latest delivered sample remains immutable v0.7 below; no v0.8 ROM/BPS exists.

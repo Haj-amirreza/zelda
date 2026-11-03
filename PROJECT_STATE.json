@@ -1,6 +1,6 @@
 {
   "format": "ootfa-checkpoint-v1",
-  "updated_at_utc": "2026-11-02T20:43:18.977363+00:00",
+  "updated_at_utc": "2026-11-03T02:46:02.093644+00:00",
   "goal": "Complete original N64 OoT Persian translation with Vazirmatn and native RTL",
   "complete_translation": false,
   "source_revision": "14759abf9abb4295de142cdc1452998630ea70fb",
@@ -11,7 +11,7 @@
     "in_game_persian_verified": true,
     "all_proof_pages_verified": false
   },
-  "next_step": "source یکپارچهٔ nativev6 را checkpoint/commit کن؛ سپس build.py --stage generate با مقصد جدید20261102، build و verify مستقل را انجام بده. تمام extras286/عنوان/نام،streamها وnative tables و بقیهٔDMA/relocation بازخوانی شوند؛ بعد title/کیبوردعلی/NAME/ذخیره/کپی/reload/وقت زنده/ساز در4MB مشاهده شوند. باگ صورت جدا A/B و profile بررسی شود؛ اختیاری‌هایthird-party بدون تأیید کاربر ادغام نشوند.",
+  "next_step": "خروجی‌های namev2/extras/PAL را بخوان و a2را با cache1..8 و فونت اصلی17792+اطلس24064 ادغام/آزمون کن. source را ذخیره، سپس a2در درخت تازه ساخته/بازخوانی و بوت/heap4MB/نام/ذخیره/ساعت/ساز مشاهده شود. bf425 منتشر نشود. USA60/PAL50 ساخت جدا دارند.",
   "artifacts": [
     {
       "path": "private/base-us-10.z64",
@@ -743,7 +743,9 @@
     },
     "actual_android_test_scope": "User limited previous-sample A02s/M64Plus FZ report; exact ROM hash, Android and emulator versions unspecified; v0.7 unrun",
     "v08_size_increase_allowed_if_needed": true,
-    "v08_priorities": "Persian keyboard with real saved names; RTL/joining and font; title/HUD/pause image labels; live time/music screenshots"
+    "v08_priorities": "Persian keyboard with real saved names; RTL/joining and font; title/HUD/pause image labels; live time/music screenshots",
+    "multi_revision_policy": "Separate native USA60Hz and PAL50Hz builds/patches; user explicitly rejected canonical cross-region conversion",
+    "reported_FZ_profile": "default; exact plugin still unspecified"
   },
   "translation_assignments": [
     {
@@ -1834,7 +1836,7 @@
     "date_utc": "2026-10-27",
     "authorization": "User requests planning first, then feature-by-feature continuation and durable backups",
     "milestone": "User-requested stop; R02 source restored, v3 sample pipeline saved as untested WIP; fixture fix first",
-    "next_task": "U13",
+    "next_task": "Q10",
     "main_repository_baseline": "11200b05c45d79be45fc649cc4467deb10ed5931",
     "helper_repository": "Haj-amirreza/ootfa-helper",
     "helper_revision": "d03f657a524edcfa711e114a829c90aa1c49872a",
@@ -2185,8 +2187,8 @@
     "current": "docs/continuation/CURRENT_FA.md",
     "snapshot": "docs/continuation/snapshot.json",
     "guide": "docs/continuation/README_FA.md",
-    "active_task": "U13",
-    "updated_at_utc": "2026-11-02T20:43:18.977363+00:00"
+    "active_task": "Q10",
+    "updated_at_utc": "2026-11-03T02:46:02.093644+00:00"
   },
   "pause": {
     "requested_by_user": true,
@@ -3037,14 +3039,13 @@
     "sword_status": "Installed/readback; actual acquisition not observed because placement fixture failed to reach chest"
   },
   "latest_private_backup": {
-    "path": "private/checkpoints/v07-sample-20261101/artifacts.tar.gz",
-    "sha256": "99cf756819c62055b4e15e6cd401a2bfee20b1bb0c3837eeb4d29245fa1ceec7",
-    "bytes": 808422327,
-    "regular_files": 89867,
+    "path": "private/checkpoints/v08-boot-blocker-20261103/artifacts.tar.gz",
+    "sha256": "f51b212a398f354e1387553e2b77965e34464715aff496d2d603f0999bc0749f",
+    "bytes": 746509700,
+    "regular_files": 84871,
     "all_archive_files_hash_verified": true,
     "local_only_not_uploaded": true,
-    "coverage": "Full regular-file v5 build tree, all v5 generated/fit/probe/ROM/logs; all completed v07 and v5 opening emulator runs (including failed fixtures and readonly diagnosis), scene configs/seeds, reports, draft-review metadata and patch packet. Symlinks/external original trees and toolchains excluded; older backups retained separately.",
-    "manifest": "private/checkpoints/v07-sample-20261101/manifest.json"
+    "coverage": "Immutable failed first v08 full regular-file build tree/generated/fit/ROM/logs, v1-name and UI/title candidates, completed boot failures/read-only CPU and Zelda face A-B diagnostics, user face screenshots and base inventory. In-progress v2/a2/PAL work excluded, source handled by Git; symlinks/external original trees/toolchains and older backups retained separately."
   },
   "validation_latest": {
     "main_tests_passed": 167,
@@ -3242,7 +3243,7 @@
     "scoped_in_game_verified": true
   },
   "v08_work": {
-    "status": "host_checks_passed_ready_for_independent_generate",
+    "status": "a2_source_ready_lazy_name_and_fontless_title_host_checks_before_build",
     "guide": "docs/UPGRADE_V08_FA.md",
     "feedback": "docs/FEEDBACK_V07_TIME_OCARINA_FA.md",
     "user_screenshot_version_confirmed": "v0.7",
@@ -3269,7 +3270,7 @@
       "actual_retail_numeric_handlers": "Strict C99 and ASan/UBSan passed;109valid cases ×4bounds placements+36malformed",
       "native_real_pixel_matrix": "Strict C99 and ASan/UBSan passed"
     },
-    "rom_built": false,
+    "rom_built": true,
     "actual_android_tested": false,
     "actual_windows_tested": false,
     "fit_probe_result": {
@@ -3301,7 +3302,52 @@
         "text_characters": 0,
         "control": "BACKGROUND+PERSISTENT"
       }
-    }
+    },
+    "first_attempt_rom": "private/ootfa-v6-sample-20261102.z64",
+    "first_attempt_sha256": "bf425db2d30e7e3b727a7830924f6afb57a97cb85e8c73ae0ff1fbf837bd4feb",
+    "first_attempt_bytes": 33882112,
+    "first_attempt_crc": [
+      "138F941A",
+      "05F73C1F"
+    ],
+    "boot_passed": false,
+    "not_for_distribution": true,
+    "current_handoff": "docs/HANDOFF_V08_BOOT_BLOCKER_20261103_FA.md",
+    "memory_fix_sources": [
+      "native/oot_v6a2",
+      "native/persian_name_v2",
+      "native/title_fa_v2"
+    ],
+    "a2_built": false,
+    "oom_evidence": "private/reviews/v08-blackboot-debug-20261102/report.json",
+    "oom_evidence_sha256": "7ecf3ee7ead0e588e61aa1deb55b261e778af63fc8b1e013fb226f7d7ebf676d",
+    "measured_arena": {
+      "failed_v08_bytes": 173584,
+      "failed_free": 0,
+      "v07_bytes": 211472,
+      "v07_free": 29040,
+      "lost_bytes": 37888,
+      "failed_skin_allocation_bytes": 564
+    },
+    "font_bank_memory_fix": {
+      "original_bytes": 17792,
+      "atlas_offset": 17792,
+      "new_atlas_bytes": 24064,
+      "new_font_bytes": 41856,
+      "padding": 0,
+      "dialogue_cache_slots": "1..8 per taggedname",
+      "main_resident_atlas_copies": 0,
+      "file_choose_atlas_copies": 1
+    },
+    "memory_fix_object_proof": {
+      "main_object_reduction_bytes": 24400,
+      "file_choose_object_reduction_bytes": 24064,
+      "title_actor_old_retail_bytes": 58136,
+      "title_actor_new_retail_bytes": 400,
+      "title_actor_heap_reclaimed_bytes": 57736
+    },
+    "a2_recipe": "native/oot_v6a2/build.py",
+    "a2_target": "private/ootfa-v6-sample-20261102-a2.z64"
   },
   "zelda_face_bug": {
     "status": "read_only_audit_upstream_match_ab_test_pending",
@@ -3313,6 +3359,34 @@
     "upstream_issue": "https://github.com/mupen64plus-ae/mupen64plus-ae/issues/907",
     "hypothesis": "Glide64mk2/FZ CI8/TLUT texture-cache issue; actual profile and base-ROM comparison pending",
     "graphics_rom_fix_applied": false,
-    "optional_third_party_feature_merges_require_user_approval": true
+    "optional_third_party_feature_merges_require_user_approval": true,
+    "actual_normal_courtyard_actor": "En_Zl4/object_zl4",
+    "object_zl4_base_v07_identical_bytes": 118304,
+    "en_zl4_relocations_verified": 639,
+    "rice4mb_same_scene_base_v07_face_normal": true,
+    "ab_report": "private/emulator/zelda-face-ab-20261102/validation.json",
+    "actual_FZ_profile": "default; exact plugin unknown"
+  },
+  "multi_base": {
+    "policy": "preserve_each_region_and_timing",
+    "verified_available": [
+      "USA NTSC1.0",
+      "PAL1.1"
+    ],
+    "USA11_12_available": false,
+    "plan": "docs/MULTI_BASE_PLAN_FA.md",
+    "inventory": "private/multi-base-inventory-20261102/inventory.json",
+    "pal_baseline": "native/pal_baseline_v1/build.py",
+    "alternate_patches_created": false,
+    "pal_baseline_match_passed": true,
+    "pal_original_byte_compare_passed": true,
+    "pal_port_foundation": {
+      "document": "docs/PAL11_PORT_PLAN_FA.md",
+      "strict_draft_bindings": 2091,
+      "refused_control_differences": 23,
+      "bound_wording_reviews": 5,
+      "host_tests_passed": 9,
+      "modified_pal_rom_built": false
+    }
   }
 }

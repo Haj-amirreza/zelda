@@ -1,7 +1,7 @@
 {
   "format": "ootfa-continuation-v1",
-  "updated_at_utc": "2026-11-02T20:43:18.930869+00:00",
-  "active_task": "U13",
+  "updated_at_utc": "2026-11-03T02:12:26.282855+00:00",
+  "active_task": "Q10",
   "last_completed_task": "E13",
   "purpose": "Durable per-stage general and detailed instructions; update after every meaningful substep",
   "gates": {
@@ -662,17 +662,19 @@
       "evidence": [
         "private/name-v1-validation-20261101.json"
       ],
-      "last_detail": "codec/کیبورد/preview و هر دوNAMEdecoder/draw یکپارچه و host/IDO/ASan آزموده شدند.197main/26v6/6name/9title passed؛ fit2112/3414 بدونحذف، فقط2BACKGROUND بدونمتن اصلی‌اند. هنوزROM جدید/آزمون SRAM واقعی نداریم.",
-      "next_action": "source یکپارچهٔ nativev6 را checkpoint/commit کن؛ سپس build.py --stage generate با مقصد جدید20261102، build و verify مستقل را انجام بده. تمام extras286/عنوان/نام،streamها وnative tables و بقیهٔDMA/relocation بازخوانی شوند؛ بعد title/کیبوردعلی/NAME/ذخیره/کپی/reload/وقت زنده/ساز در4MB مشاهده شوند. باگ صورت جدا A/B و profile بررسی شود؛ اختیاری‌هایthird-party بدون تأیید کاربر ادغام نشوند.",
+      "last_detail": "سورس و آزمون میزبان/IDO نسخهٔ نامv1 گذشت، اما OOM صحنهٔ عنوان مانع آزمون واقعی کیبورد شد. v2با بارگیری اطلس از ROM، cache اصلی و یک اطلس مشترک FileChoose در حال تکمیل است.",
+      "next_action": "بعد از رفع بوت درQ10، ورود واقعی علی، SRAM/checksum، بستن/بازکردن، کپی و نام قدیمی را بررسی کن؛ موفقیت آزمون میزبان را موفقیت داخل بازی فرض نکن.",
       "reviewed_at_utc": "2026-11-02T20:43:18.930869+00:00"
     },
     {
       "id": "Q10",
       "title": "رگرسیون Linux با ۴MB",
-      "status": "partial",
+      "status": "in_progress",
       "runbook": "docs/continuation/05_VALIDATION_FA.md",
       "depends_on": [],
       "read_first": [
+        "docs/HANDOFF_V08_BOOT_BLOCKER_20261103_FA.md",
+        "docs/UPGRADE_V08_FA.md",
         "docs/COMPATIBILITY_FA.md"
       ],
       "inputs": [
@@ -689,8 +691,8 @@
         "private/emulator/v07-sign-validation.json",
         "private/emulator/v07-sword-attempts.json"
       ],
-      "last_detail": "v0.7 f4190961: مقدمه/NAME، همهٔ شاخه‌های سؤال نمایندهٔ دو/سه گزینه، فروشگاه/خرید واقعی سپر و دکو بله/خیر و تابلوی0338 در Rice4MB با fixture مشاهده شدند. شش تلاش شمشیر به صندوق نرسید؛ دریافت00A4 مشاهده نشده. packet/readback/CRC/BPS مستقل پاس؛ مسیر طبیعی/save/audio/devices باز است.",
-      "next_action": "آزمون‌های پذیرفته‌شده را تکرار نکن. گزارش v07-sword-attempts و تشخیص فقط‌خواندنی را بخوان؛ برای دریافت واقعی00A4 مسیر کنترلر معتبر بساز، flags/action/inventory را اجباراً تغییر نده. سپس میدو/ذخیره/صدا و دستگاه‌ها را با SHA معلوم تکمیل کن.",
+      "last_detail": "ساخت و بازخوانی bf425 موفق، اما Epona برای47limb به564بایت نیاز داشت و به‌علت heap صفر، Graph fault کرد. کاهش واقعی arena برابر37888بایت است؛ v0.7 هنوز29040بایت آزاد داشت. v6a2/namev2 با DMA اطلس از ROM و cache موجود در حال تکمیل است.",
+      "next_action": "خروجی‌های namev2/extras/PAL را بخوان و a2را با cache1..8 و فونت اصلی17792+اطلس24064 ادغام/آزمون کن. source را ذخیره، سپس a2در درخت تازه ساخته/بازخوانی و بوت/heap4MB/نام/ذخیره/ساعت/ساز مشاهده شود. bf425 منتشر نشود. USA60/PAL50 ساخت جدا دارند.",
       "reviewed_at_utc": "2026-11-01T17:36:39.616949+00:00"
     },
     {
