@@ -1,0 +1,272 @@
+{
+  "format": "ootfa-helper-retranslation-review-v1",
+  "batch": "items-feedback-0030-004f",
+  "created_utc": "2026-11-03T08:10:27.641774+00:00",
+  "helper_source_revision": "cb61ded3cafe9784c5122bc0a3f21c37a42ecf88",
+  "policy_snapshot": "translation-policy/helper-cb61ded3",
+  "policy_file_sha256": {
+    "translation-policy/helper-cb61ded3/README_FA.md": "a00902774a5bed10638f07096b7195cddf218b33d14fcdb3c392a6c16259730c",
+    "translation-policy/helper-cb61ded3/glossary.json": "8589346e118e7754034d1816c0394b73898bd83e810ce7e056d8ab08b3ae670c",
+    "translation-policy/helper-cb61ded3/common/voice-defaults-remaining.md": "c30fd7030e9c0cdb6f07fd986225972e7d5403db23f847481aa8272808c16846",
+    "translation-policy/helper-cb61ded3/voices/bombchu-bowling-operator.json": "df3707a5cec8e753b04cb0d1fa81c7f03dee198869a4e45b0bea51c44253dff5",
+    "translation-policy/helper-cb61ded3/voices/forest-shopkeeper.json": "5f6957f75d97030396572d1d97e858e1a568fcde97312a02e245bd929c678975",
+    "translation-policy/helper-cb61ded3/voices/navi.json": "0de32a3ef29a8acbeb5e644ce9f469dba5505257bb7cb21f00477f911c1e532f"
+  },
+  "private_source_catalog_sha256": "0e8b617788756a273b0132116950ab3bdbf5f6f0f91869941c332c91e558d9e7",
+  "status": "draft",
+  "linguistic_review": "draft_self_review",
+  "fit_review": "pending",
+  "in_game_review": "unrun",
+  "source_messages": 34,
+  "text_fragments": 406,
+  "control_skeleton_preserved": true,
+  "text_fragment_counts_preserved": true,
+  "original_english_included": false,
+  "rom_or_engine_modified": false,
+  "existing_translations_modified": false,
+  "method_fa": "بازترجمه از قطعه‌های انگلیسی source_tokens؛ مقایسهٔ پسینی با پیش‌نویس قبلی. جایگزینی رشته‌ای نام‌ها انجام نشد. اختصار مبتنی بر طول کادر انجام نشد؛ اندازه‌سنجی بعدی لازم است.",
+  "speaker_assignments": [
+    {
+      "ids": [
+        "0x0030",
+        "0x0031",
+        "0x0032",
+        "0x0033",
+        "0x0034",
+        "0x0035",
+        "0x0036",
+        "0x0037",
+        "0x0038",
+        "0x0039",
+        "0x003A",
+        "0x003B",
+        "0x003C",
+        "0x003D",
+        "0x003E",
+        "0x003F",
+        "0x0040",
+        "0x0041",
+        "0x0042",
+        "0x0043",
+        "0x0044",
+        "0x0045",
+        "0x0046",
+        "0x0047",
+        "0x0048",
+        "0x004A",
+        "0x004B",
+        "0x004C",
+        "0x004D",
+        "0x004E",
+        "0x004F",
+        "0x00A4",
+        "0x00DC"
+      ],
+      "speaker": "system_neutral",
+      "note_fa": "پیام دریافت/یافتن وسیله، راهنمای کنترل یا منوی افسون؛ نام شخصیت‌های اشاره‌شده به معنی گوینده‌بودن آن‌ها نیست. لحن اختصاصی ناوی یا فروشنده به روایت سیستم تحمیل نشده است."
+    },
+    {
+      "ids": [
+        "0x0049"
+      ],
+      "speaker": "bombchu-bowling-operator",
+      "profile_status": "auto_profile_global_user_direction",
+      "individually_approved": false,
+      "context_status": "inferred_from_content",
+      "note_fa": "دعوت سرزنده و کمی محاوره‌ای به بولینگ؛ مرجعِ عذرخواهی از این رکورد به‌تنهایی معلوم نیست و چیزی دربارهٔ علت آن افزوده نشد."
+    }
+  ],
+  "glossary_decisions_fa": [
+    "مقادیر primary ردیف‌های مصوب در entries مبنا بودند؛ pending_plan و explicitly_unresolved قدیمی جای آن‌ها را نگرفتند.",
+    "شمارهٔ ۵۴: کمانچهٔ پریان و هستهٔ دکو؛ دانهٔ دکو برای وسیلهٔ گیج‌کننده جدا مانده و مهمات با آن یکی نشده است.",
+    "شماره‌های ۵۵، ۵۶، ۴۶ و ۱۰۵: قلاب‌انداز، قلاب‌انداز دوربرد، چشم حقیقت، نسیم آرمیتا و لنگرگاه.",
+    "شماره‌های ۸۵ و ۱۵: شمشیر بیشه‌زادان و قوم بیشه‌زادان؛ اشارهٔ قرض‌گرفتن و تمرین پیش از نبرد در 0x00A4 حفظ شد.",
+    "شماره‌های ۴۳، ۴۴ و ۸: فرزانه، نشان و رائورا؛ آموختن/دریافت هدیه با دریافت عمومی یا یافتن یکی نشده است.",
+    "نام‌های کاملِ وسایل فاقد ردیف اختصاصی مصوب، همچنان انتخاب پیش‌نویس‌اند و تصویب تازه معرفی نمی‌شوند؛ از جمله کمان پری، اوکارینای پری، تیغهٔ غول و سپر هایلیان."
+  ],
+  "pending_contexts": [
+    {
+      "ids": [
+        "0x0048",
+        "0x004B",
+        "0x004C"
+      ],
+      "kind": "acquisition_verb_callsite_review",
+      "note_fa": "این سه متن انگلیسی فعل دریافت عمومی دارند؛ ممکن است در خرید نمایش داده شوند. تا بررسی تمام مصرف‌کننده‌ها، «به دست آوردی» نگه داشته شد و خریدِ تأییدنشده به متن تحمیل نشد. برای مسیر منحصراً خرید، پس از تأیید می‌توان فعل مصوب «خریدی» را به کار برد."
+    },
+    {
+      "ids": [
+        "0x004D"
+      ],
+      "kind": "unlisted_full_item_name",
+      "note_fa": "نام کامل این سپر در واژه‌نامهٔ کمکی ردیف مصوب ندارد؛ «هایلیان» از نام قومِ مصوب گرفته شد، اما ترکیب کامل هنوز نیازمند بازبینی است."
+    },
+    {
+      "ids": [
+        "0x003C",
+        "0x003D",
+        "0x003E",
+        "0x003F",
+        "0x0040",
+        "0x0041"
+      ],
+      "kind": "line_and_color_layout",
+      "note_fa": "برای ترتیب طبیعی فارسی، عنوان دوخطی به «نشان / عنصر» بازچیده شد؛ newline و محدودهٔ رنگ اصلی حذف یا جابه‌جا نشده‌اند. چیدمان واقعی هنوز بررسی نشده است."
+    },
+    {
+      "ids": [
+        "0x0030",
+        "0x0031",
+        "0x0036",
+        "0x0039",
+        "0x004C"
+      ],
+      "kind": "icon_and_grammar_layout",
+      "note_fa": "تمام آیکون‌ها و کدهای رنگ/صفحه در همان محل توکنی مانده‌اند؛ جملهٔ فارسی پیرامون آن‌ها بازنوشته شده است. تأیید هم‌نشینی آیکون و متن در موتور لازم است."
+    }
+  ],
+  "comparison_to_old_draft": {
+    "0x0030": {
+      "file": "translations/fa/items-0001-0064.json",
+      "changed": true
+    },
+    "0x0031": {
+      "file": "translations/fa/items-0001-0064.json",
+      "changed": true
+    },
+    "0x0032": {
+      "file": "translations/fa/items-0001-0064.json",
+      "changed": true
+    },
+    "0x0033": {
+      "file": "translations/fa/items-0001-0064.json",
+      "changed": true
+    },
+    "0x0034": {
+      "file": "translations/fa/items-0001-0064.json",
+      "changed": true
+    },
+    "0x0035": {
+      "file": "translations/fa/items-0001-0064.json",
+      "changed": true
+    },
+    "0x0036": {
+      "file": "translations/fa/items-0001-0064.json",
+      "changed": true
+    },
+    "0x0037": {
+      "file": "translations/fa/items-0001-0064.json",
+      "changed": true
+    },
+    "0x0038": {
+      "file": "translations/fa/items-0001-0064.json",
+      "changed": true
+    },
+    "0x0039": {
+      "file": "translations/fa/items-0001-0064.json",
+      "changed": true
+    },
+    "0x003A": {
+      "file": "translations/fa/items-0001-0064.json",
+      "changed": true
+    },
+    "0x003B": {
+      "file": "translations/fa/items-0001-0064.json",
+      "changed": true
+    },
+    "0x003C": {
+      "file": "translations/fa/items-0001-0064.json",
+      "changed": true
+    },
+    "0x003D": {
+      "file": "translations/fa/items-0001-0064.json",
+      "changed": true
+    },
+    "0x003E": {
+      "file": "translations/fa/items-0001-0064.json",
+      "changed": true
+    },
+    "0x003F": {
+      "file": "translations/fa/items-0001-0064.json",
+      "changed": true
+    },
+    "0x0040": {
+      "file": "translations/fa/items-0001-0064.json",
+      "changed": true
+    },
+    "0x0041": {
+      "file": "translations/fa/items-0001-0064.json",
+      "changed": true
+    },
+    "0x0042": {
+      "file": "translations/fa/items-0001-0064.json",
+      "changed": true
+    },
+    "0x0043": {
+      "file": "translations/fa/items-0001-0064.json",
+      "changed": true
+    },
+    "0x0044": {
+      "file": "translations/fa/items-0001-0064.json",
+      "changed": true
+    },
+    "0x0045": {
+      "file": "translations/fa/items-0001-0064.json",
+      "changed": true
+    },
+    "0x0046": {
+      "file": "translations/fa/items-0001-0064.json",
+      "changed": true
+    },
+    "0x0047": {
+      "file": "translations/fa/items-0001-0064.json",
+      "changed": true
+    },
+    "0x0048": {
+      "file": "translations/fa/items-0001-0064.json",
+      "changed": true
+    },
+    "0x0049": {
+      "file": "translations/fa/items-0001-0064.json",
+      "changed": true
+    },
+    "0x004A": {
+      "file": "translations/fa/items-0001-0064.json",
+      "changed": true
+    },
+    "0x004B": {
+      "file": "translations/fa/items-0001-0064.json",
+      "changed": true
+    },
+    "0x004C": {
+      "file": "translations/fa/items-0001-0064.json",
+      "changed": true
+    },
+    "0x004D": {
+      "file": "translations/fa/items-0001-0064.json",
+      "changed": true
+    },
+    "0x004E": {
+      "file": "translations/fa/items-0001-0064.json",
+      "changed": true
+    },
+    "0x004F": {
+      "file": "translations/fa/items-0001-0064.json",
+      "changed": true
+    },
+    "0x00A4": {
+      "file": "translations/fa/rest-01.json",
+      "changed": true
+    },
+    "0x00DC": {
+      "file": "translations/fa/rest-01.json",
+      "changed": true
+    }
+  },
+  "validation": {
+    "validator": "ootfa.translation.validate_translation_segments",
+    "passed": true,
+    "review_issues": 0,
+    "scope": "هش منبع، تعداد قطعه، شناسه‌های یکتا، متن منطقی و کنترل‌های بدون تغییر؛ نه آزمون طول یا بازی"
+  }
+}

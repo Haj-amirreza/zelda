@@ -1,0 +1,123 @@
+{
+  "format": "ootfa-independent-linguistic-qa-v1",
+  "status": "not_human_approved",
+  "translation_file": "translations/helper-retranslation-20261103/kokiri-1000-101f.json",
+  "translation_sha256": "afed390f73264ecb7aae270c286f951888a64b58c57c6aa596355e4b41055bcb",
+  "helper_commit": "cb61ded3cafe9784c5122bc0a3f21c37a42ecf88",
+  "verified_scope": {
+    "messages": 32,
+    "text_fragments": 251,
+    "source_hashes_and_counts": "passed",
+    "nontext_controls_pages_icons_and_name": "preserved",
+    "approved_terms": "no_incorrect_primary_terms_found",
+    "meaning_and_voice": "no_additional_material_issue_found",
+    "source_join_inspection": "all_32_messages",
+    "unknown_speaker_flags_in_review": 18,
+    "human_approval": false,
+    "in_game_fit_or_runtime_tested": false
+  },
+  "scope_fa": "بررسی مستقل متن مبدأ، معنای فارسی، واژه‌نامهٔ مصوب و لحن‌های انتخاب‌شده؛ ایرادها فقط اتصال واقعی قطعه‌ها و خوانایی فرمان‌اند، نه سلیقهٔ بازنویسی. هویت گویندگان از بازیگر بازی دوباره استخراج نشده است.",
+  "issues": [
+    {
+      "id": "0x1004",
+      "segment": 6,
+      "old": "بدجنس مجبورم کرده ",
+      "new": " بدجنس مجبورم کرده  ",
+      "reason_fa": "پس از قطعهٔ نام میدو فاصله نیست و ترکیب «میدوبدجنس» ساخته می‌شود.",
+      "severity": "medium",
+      "status": "proposed_not_applied"
+    },
+    {
+      "id": "0x1005",
+      "segment": 8,
+      "old": "خواسته؟ چه افتخاری!",
+      "new": " خواسته؟ چه افتخاری!",
+      "reason_fa": "نام مصوب درخت کهن دکو به فعل بعد می‌چسبد.",
+      "severity": "medium",
+      "status": "proposed_not_applied"
+    },
+    {
+      "id": "0x1007",
+      "segment": 31,
+      "old": "می‌تونی ",
+      "new": " می‌تونی ",
+      "reason_fa": "پس از «قفل هدف» فقط کنترل رنگ هست؛ بدون فاصله «هدفمی‌تونی» دیده می‌شود.",
+      "severity": "medium",
+      "status": "proposed_not_applied"
+    },
+    {
+      "id": "0x1007",
+      "segment": 35,
+      "old": "رو بزن! حمله پرشی ",
+      "new": " رو بزن! حمله پرشی  ",
+      "reason_fa": "پس از آیکون دکمه، «رو» باید جدا بماند تا فرمان روشن خوانده شود.",
+      "severity": "low",
+      "status": "proposed_not_applied"
+    },
+    {
+      "id": "0x100C",
+      "segment": 2,
+      "old": "کمک می‌گیرن!",
+      "new": " کمک می‌گیرن!",
+      "reason_fa": "پایان قطعهٔ «پری» به فعل می‌چسبد و «پریکمک» می‌سازد.",
+      "severity": "medium",
+      "status": "proposed_not_applied"
+    },
+    {
+      "id": "0x100D",
+      "segment": 8,
+      "old": "می‌تونی ",
+      "new": " می‌تونی  ",
+      "reason_fa": "پس از «قفل هدف» فاصله‌ای نیست و «هدفمی‌تونی» ساخته می‌شود.",
+      "severity": "medium",
+      "status": "proposed_not_applied"
+    },
+    {
+      "id": "0x1016",
+      "segment": 2,
+      "old": "افکنده‌اند...",
+      "new": " افکنده‌اند...",
+      "reason_fa": "قطعهٔ رنگی «نفرین» به فعل می‌چسبد و «نفرینافکنده‌اند» ساخته می‌شود.",
+      "severity": "medium",
+      "status": "proposed_not_applied"
+    },
+    {
+      "id": "0x1017",
+      "segment": 1,
+      "old": "دلیر؛ تو نیز بیا، ",
+      "new": " دلیر؛ تو نیز بیا،  ",
+      "reason_fa": "این قطعه بلافاصله پس از درج زندهٔ NAME است؛ بدون فاصله صفت به نام بازیکن می‌چسبد.",
+      "severity": "medium",
+      "status": "proposed_not_applied"
+    },
+    {
+      "id": "0x1017",
+      "segment": 5,
+      "old": "باشی...",
+      "new": " باشی...",
+      "reason_fa": "این قطعه بلافاصله پس از درج زندهٔ NAME است؛ بدون فاصله فعل به نام بازیکن می‌چسبد.",
+      "severity": "medium",
+      "status": "proposed_not_applied"
+    },
+    {
+      "id": "0x1018",
+      "segment": 6,
+      "old": "با من سخن بگو...",
+      "new": " با من سخن بگو...",
+      "reason_fa": "پس از آیکون دکمه و کنترل رنگ، آغاز عبارت «با من» باید جدا بماند.",
+      "severity": "low",
+      "status": "proposed_not_applied"
+    },
+    {
+      "id": "0x1019",
+      "segment": 4,
+      "old": "ست.",
+      "new": "‌ست.",
+      "reason_fa": "در وصل فعلی «بیشه‌ست» نیم‌فاصله لازم است؛ قطعهٔ کنونی «بیشهست» می‌سازد.",
+      "severity": "low",
+      "status": "proposed_not_applied"
+    }
+  ],
+  "changes_applied": false,
+  "proposed_changes_structurally_valid": true
+}

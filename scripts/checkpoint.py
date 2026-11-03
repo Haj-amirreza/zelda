@@ -112,7 +112,29 @@ def main() -> None:
              "private/title-v08-ready-r2/manifest.json",
              "private/name-v1-validation-20261101.json",
              "private/reviews/v08-shaping-font-audit-20261101/report.json",
-             "private/ocarina-v08-source-audit-20261101.json"]
+             "private/ocarina-v08-source-audit-20261101.json",
+             "private/ootfa-v6-sample-20261103-a2.z64",
+             "private/ootfa-v6-sample-20261103-a2-build.json",
+             "private/ootfa-v6-sample-20261103-a2-readback.json",
+             "private/ootfa-v6-sample-20261103-a2-ui-readback.json",
+             "private/ootfa-v6-sample-20261103-a2-generated/manifest.json",
+             "private/emulator/v08-a2-validation-20261103.json",
+             "private/emulator/v08-photo-id-correction-20261103.json",
+             "private/emulator/v08-name-scenario/bounded-a3-result-20261103.json",
+             "private/emulator/runs/v08-a2-boot-final-4mb/evidence.json",
+             "private/emulator/v08-name-scenario/final-checkpoint-20261103.json",
+             "private/checkpoints/v08-boot-blocker-20261103/manifest.json",
+             "private/checkpoints/v08-a2-host-20261103/manifest.json",
+             "private/checkpoints/v08-a2-built-20261103/manifest.json",
+             "private/checkpoints/v08-a2-runtime-20261103/manifest.json",
+             "translation-policy/helper-cb61ded3/manifest.json",
+             "translations/helper-retranslation-20261103/progress.json",
+             "private/title-v08-fontless-v2-a2/manifest.json",
+             "private/name-v2-atlas-20261103-a1/manifest.json",
+             "private/name-v2-hooks-20261103-a1/manifest.json",
+             "private/name-v2-validation-20261103/report.json",
+             "private/reviews/pal11-baseline-20261102/record.json",
+             "private/reviews/pal11-port-foundation-20261103-final/manifest.json"]
     state["artifacts"] = [describe(path) for path in paths]
     # Reports and bytecode can survive when uncommitted implementation source
     # does not. Keep actual source availability distinct from build claims.
@@ -128,7 +150,13 @@ def main() -> None:
         "native/oot_v6/prepare.py", "native/oot_v6/build.py", "native/oot_v6/ootfa_v6_runtime.inc",
         "native/persian_name_v1/core.inc", "native/persian_name_v1/file_select.inc",
         "native/persian_name_v1/prepare.py", "native/title_fa_v1/build.py",
-        "native/ui_textures_v2/install.py")]
+        "native/ui_textures_v2/install.py",
+        "native/oot_v6a2/prepare.py", "native/oot_v6a2/build.py",
+        "native/oot_v6a2/ootfa_v6_runtime.inc", "native/oot_v6a2/extras.py",
+        "native/persian_name_v2/core.inc", "native/persian_name_v2/file_select.inc",
+        "native/persian_name_v2/prepare.py", "native/persian_name_v2/font_bank.py",
+        "native/title_fa_v2/build.py", "native/oot_pal_v1/pal_catalog.py",
+        "native/oot_pal_v1/source_proposal.py", "native/oot_pal_v1/region_audit.py")]
     proof = ROOT / "private/ootfa-proof.z64"
     state["proof_crc6105_matches"] = verify_crc6105(proof.read_bytes()) if proof.exists() else None
     catalog = ROOT / "private/messages-catalog.json"
@@ -248,6 +276,32 @@ def main() -> None:
                 raise ValueError("v0.7 observation belongs to a different ROM")
             sample["emulator_validation"] = observation
             sample["scoped_in_game_verified"] = bool(observation.get("scoped_persian_observed"))
+    # A built development candidate is separate from the last packaged sample.
+    # Never let the historical refresh above silently select v0.7 over this ROM.
+    a2_build = ROOT / "private/ootfa-v6-sample-20261103-a2-build.json"
+    if a2_build.exists():
+        build_record = json.loads(a2_build.read_text())
+        sample = state.setdefault("v08_work", {})
+        sample["a2_build_record"] = describe(str(a2_build.relative_to(ROOT)))
+        sample["a2_rom"] = describe(build_record["target_path"])
+        sample_rom = ROOT / build_record["target_path"]
+        verified = (build_record["status"] == "built-all-selected-streams-verified-awaiting-gameplay"
+                    and sample["a2_rom"].get("sha256") == build_record.get("target_sha256")
+                    and sample_rom.is_file() and verify_crc6105(sample_rom.read_bytes()))
+        sample["a2_built"] = bool(verified)
+        sample["a2_rom_hash_and_crc_verified"] = bool(verified)
+        if verified:
+            state["latest_development_rom"] = {
+                "path": build_record["target_path"], "sha256": build_record["target_sha256"],
+                "complete_translation": False, "packaged": False}
+        observed_path = ROOT / "private/emulator/v08-a2-validation-20261103.json"
+        if observed_path.exists():
+            observation = json.loads(observed_path.read_text())
+            if observation.get("rom_sha256") != build_record.get("target_sha256"):
+                raise ValueError("v0.8 a2 observation belongs to a different ROM")
+            sample["a2_runtime_evidence"] = describe(str(observed_path.relative_to(ROOT)))
+            sample["a2_scoped_boot_observed"] = bool(observation.get("persian_title_observed_4mb"))
+            # Title observation is intentionally not a gameplay/save/device pass.
     fit_summary = ROOT / "private/native-stream-v2/corpus-fit/summary.json"
     if fit_summary.exists():
         state["native_v2_corpus_fit"] = json.loads(fit_summary.read_text())

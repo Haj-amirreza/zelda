@@ -1,7 +1,7 @@
 {
   "format": "ootfa-continuation-v1",
-  "updated_at_utc": "2026-11-03T02:12:26.282855+00:00",
-  "active_task": "Q10",
+  "updated_at_utc": "2026-11-03T08:14:09.616809+00:00",
+  "active_task": "L13",
   "last_completed_task": "E13",
   "purpose": "Durable per-stage general and detailed instructions; update after every meaningful substep",
   "gates": {
@@ -192,9 +192,9 @@
         "حفظ معنا، لحن، نام‌ها و مرز قطعه؛ fit تازه برای تغییرهای پذیرفته‌شده"
       ],
       "evidence": [],
-      "last_detail": "کاربر بازبینی دستی را پیشنهاد کرد؛14پیام/39صفحه برای ناوی/دکو، میدو، چوب/فندق/دانه و راهنما صادر شد. فایل خصوصی دو‌زبانه و فایل عمومی فقط فارسی آماده‌اند؛ هیچ پیشنهاد برگشتی هنوز اعمال نشده.",
-      "next_action": "پس از دریافت فایل کاربر، فقط پیشنهادهای تغییرکرده با sourcehash/صفحه/نام/دکمه و قطعه‌بندی تطبیق داده شوند؛ سپس درtranslations/fa اعمال، کنترل/fit بررسی و ذخیره شود. اصل انگلیسی واردGit نشود.",
-      "reviewed_at_utc": "2026-11-01T06:11:55.648238+00:00"
+      "last_detail": "مرجع واقعیhelper cb61ded3… فریز شد:156ردیف مصوب،20لحن مصوب/61پیش‌نویس،39اختلاف مستقیم؛ شش تعارض خلاصه‌های قدیمی بااولویت پرونده‌های مصوب ثبت شدند.",
+      "next_action": "مرجعtranslation-policy/helper-cb61ded3 را ثابت نگه دار؛ پنج موضوعpending را مصوب نساز؛ L13 بازترجمهٔ کاربردهای واقعی وUI را ادامه دهد.",
+      "reviewed_at_utc": "2026-11-03T08:14:09.616809+00:00"
     },
     {
       "id": "L12",
@@ -223,28 +223,33 @@
     },
     {
       "id": "L13",
-      "title": "بازبینی تمام محتوا",
-      "status": "planned",
+      "title": "بازترجمه و بازبینی کامل طبق مرجع helper",
+      "status": "in_progress",
       "runbook": "docs/continuation/01_TRANSLATION_FA.md",
       "depends_on": [
         "L12"
       ],
       "read_first": [
-        "docs/TRANSLATION_QA_FA.md"
+        "docs/HANDOFF_V08_A2_20261103_FA.md",
+        "translation-policy/helper-cb61ded3/README_FA.md",
+        "translations/helper-retranslation-20261103/progress.json"
       ],
       "inputs": [
         "بانک ۲۱۱۴پیامی، نگاشت صحنه/ID و شیوه‌نامه"
       ],
       "outputs": [
-        "دفتر بازبینی دسته‌های داستانی و اصلاح‌ها"
+        "بازترجمهٔ2114پیام و356برچسب طبقمرجع ثابت، باوضعیتگوینده/معنا/fit/بازی مستقل"
       ],
       "validation": [
         "پوشش همهٔ IDها؛ تأکید رنگ/طول/معنا و شواهد بازی در پذیرش نهایی"
       ],
-      "evidence": [],
-      "last_detail": "۲۱۱۴ پیش‌نویس و صفر completed؛ restها دستهٔ ذخیره‌اند، فصل داستان نیستند.",
-      "next_action": "نگاشت ID به صحنه/شرط بسازید و دسته‌های ۲۰–۴۰تایی را از کوکیری تا مسیر اصلی/فرعی بازبینی کنید.",
-      "reviewed_at_utc": "2026-10-27T20:19:38.320325+00:00"
+      "evidence": [
+        "translations/helper-retranslation-20261103/progress.json",
+        "translation-policy/helper-cb61ded3/manifest.json"
+      ],
+      "last_detail": "به درخواست تازهٔ کاربر بازترجمه ازمنبع اصلی طبقhelper شروع شد:125پیام/1096قطعه در4دسته؛120متن نسبت بهقدیم عوض شده،1989پیام باقی. QAمستقل64پیام،11اصلاح اتصال ویک اصلاح معناییِ تجهیز اعمال شد. draft/fit/runtimeهنوز بازند.",
+      "next_action": "HANDOFF_V08_A2_20261103_FA.md وpolicyREADME را بخوان؛ check_helper_retranslation.py سپس progress.json: از0x1040..105F در دسته20..40پیام ادامه بده وتمام1989IDباقی و356UI را کامل کن. sourcehash/fragment/controls/liveinsert حفظ وreviewگوینده ثبت شود؛ بعدبازبینی، fit/buildتازه وQ10، سپسپچ. a2 وtranslations/fa ثابت‌اند.",
+      "reviewed_at_utc": "2026-11-03T08:14:09.616809+00:00"
     },
     {
       "id": "E09",
@@ -606,9 +611,9 @@
         "cursor، نقشه و اعداد درست؛ SRAM save/load سالم؛ قالب texture صحیح"
       ],
       "evidence": [],
-      "last_detail": "284برچسب/286بافت UI و15بافت عنوان فارسی تولید و converter/IDO/host آزموده شدند؛6رد UI صریح‌اند. نصب/بازخوانی ROM و مشاهدهٔ واقعی هنوز انجام نشده.",
-      "next_action": "candidateهای immutable UIa2/title-r2 را در clone مستقلv6 نصب کن؛ تمامbyteهای هدف و بقیهٔDMA/relocation بازخوانی و حالت‌های داخل بازی مشاهده شوند.",
-      "reviewed_at_utc": "2026-11-01T22:07:23.267796+00:00"
+      "last_detail": "34UIقدیمی+286بافت تازه وtitle/name ازa2بازخوانی شدند؛ برخیfile-select/titleدیدهشدند. A-Decide/B-Cancel پایین هنوزانگلیسی؛6ردقبلی وگرافیکgray/blue بازند.",
+      "next_action": "با واژه‌نامهhelper تمامUI356 را جدا بازترجمه/بازبینی کن؛ A-Decide/B-Cancel و6استثنایقبلی بهدفتررابط اضافه وmodeهای داخل‌بازی مشاهده شوند؛ بازخوانی معادلپذیرشهمهحالتنیست.",
+      "reviewed_at_utc": "2026-11-03T08:14:09.616809+00:00"
     },
     {
       "id": "U12",
@@ -632,9 +637,9 @@
         "خوانایی و پالت/stride/صحنهٔ سالم؛ کشف تمام متن‌های خارج از شمار ۳۵۶"
       ],
       "evidence": [],
-      "last_detail": "284برچسب/286بافت UI و15بافت عنوان فارسی تولید و converter/IDO/host آزموده شدند؛6رد UI صریح‌اند. نصب/بازخوانی ROM و مشاهدهٔ واقعی هنوز انجام نشده.",
-      "next_action": "candidateهای immutable UIa2/title-r2 را در clone مستقلv6 نصب کن؛ تمامbyteهای هدف و بقیهٔDMA/relocation بازخوانی و حالت‌های داخل بازی مشاهده شوند.",
-      "reviewed_at_utc": "2026-11-01T22:07:23.267796+00:00"
+      "last_detail": "عنوان فارسی15بافت درa2بازخوانی وframe800 واقعاً دیده شد؛fontlessactor400بایت و6ردUI/عنوانپایان/بعضیپس‌زمینه‌ها باقی.",
+      "next_action": "نام‌ها/بافت‌ها باواژه‌نامهhelper منطبق شوند؛ همهجااز جملهtitleسبک جدید وناماوکارینا بازبینی؛ label→frame را ثبت وendtitle/ششاستثنا را رفع کن.",
+      "reviewed_at_utc": "2026-11-03T08:14:09.616809+00:00"
     },
     {
       "id": "U13",
@@ -662,9 +667,9 @@
       "evidence": [
         "private/name-v1-validation-20261101.json"
       ],
-      "last_detail": "سورس و آزمون میزبان/IDO نسخهٔ نامv1 گذشت، اما OOM صحنهٔ عنوان مانع آزمون واقعی کیبورد شد. v2با بارگیری اطلس از ROM، cache اصلی و یک اطلس مشترک FileChoose در حال تکمیل است.",
-      "next_action": "بعد از رفع بوت درQ10، ورود واقعی علی، SRAM/checksum، بستن/بازکردن، کپی و نام قدیمی را بررسی کن؛ موفقیت آزمون میزبان را موفقیت داخل بازی فرض نکن.",
-      "reviewed_at_utc": "2026-11-02T20:43:18.930869+00:00"
+      "last_detail": "کیبورد فارسی ونام متصلظک در4MBواقعاً دیده ودرSRAMخانه2+backup باf02a680000000000 وchecksumسالم ذخیره شد. علی بهدلیل زمان‌بندی واردنشد.",
+      "next_action": "coldreopen،کپی،نامعلی/1و8حرفی/مختلط،NAMEدرگفتگو وsaveپیشرفت/legacy را باهمینROMa2 وپوشهتازه ثبت کن؛ ذخیرهٔایجادفایل را saveپیشرفت فرض نکن.",
+      "reviewed_at_utc": "2026-11-03T08:14:09.616809+00:00"
     },
     {
       "id": "Q10",
@@ -689,11 +694,14 @@
       "evidence": [
         "private/emulator/v5-sample-20261101-validation.json",
         "private/emulator/v07-sign-validation.json",
-        "private/emulator/v07-sword-attempts.json"
+        "private/emulator/v07-sword-attempts.json",
+        "private/emulator/v08-a2-validation-20261103.json",
+        "private/emulator/v08-photo-id-correction-20261103.json",
+        "private/emulator/v08-name-scenario/bounded-a3-result-20261103.json"
       ],
-      "last_detail": "رفع حافظه با namev2 lazy و titlev2 بدون Font آماده؛30nativea2/10title/5name passed. نخستین generate به‌دلیل نام مقصد نامتناسب با guard رد شد؛ مقصد جدیدoot-v6a2-sample-20261103 تنظیم شد و شکست قبلی حفظ است.",
-      "next_action": "HANDOFF_V08_BOOT_BLOCKER را بخوان؛ recordجدیدprivate/ootfa-v6-sample-20261103-a2-build.json را بررسی کن. اگرgenerated-not-built تنها build.py --stage build؛ اگرغایب stageall. پس از readback،boot/heap4MB/علی/NAME/SRAMreload/copy/ساعت/ساز/UI را مشاهده و سپس packetبساز. bf425 وpartial20261102-a2 تحویل نشوند. PALfoundation2091bindings/23اختلاف+5review؛ PALفارسی هنوزساخته نشده.",
-      "reviewed_at_utc": "2026-11-01T17:36:39.616949+00:00"
+      "last_detail": "a2fec4c53… ساخته/readback/CRCتأیید وtitle4MB دیده شد؛ ناممتصلظک درخانه2+SRAMbackup با6checksumدرست ثبت شد، زمان‌بندی علی شکست خورد. ساعت/ساز/NAME/coldreload/copy/پیشرفت/گرافیک/دستگاه بازند.",
+      "next_action": "ساختa2 را تکرار نکن؛ باهش fec4… ادامهٔ آزمون موتور: coldreloadازSRAMواقعی، علی باانتظارkeyboard،NAME/کپی/legacy؛ ساعت71B1/5078/5067 و16سرصفحهساز وUIواقعی. بازترجمهhelper L13 جدااست؛ پیش ازپچ جدیدبایدfit/buildخوانده‌شدهٔجدید داشتهباشد.",
+      "reviewed_at_utc": "2026-11-03T08:14:09.616809+00:00"
     },
     {
       "id": "Q11",
@@ -714,9 +722,9 @@
         "صدا، ورودی، خوانایی، کارایی و SRAM save/load"
       ],
       "evidence": [],
-      "last_detail": "کاربر موفقیت محدود نمونهٔ قبلی رویA02s/M64PlusFZآخرین نسخهٔموجود را گزارش کرد؛ متن‌های انگلیسی ونام/منوناقص. v0.6هنوز روی گوشی تست نشده است.",
-      "next_action": "پچ مستقلv0.6 وUSER_TEST_V06_FA آماده‌اند؛ نتیجهٔ خوانایی/میدو/آیتم وذخیره‌بارگذاری باهش b744f29d ثبت شود. نسخه دقیق نامعلوم بماند مگرکاربربدهد؛NothingPhone3a تست نشده.",
-      "reviewed_at_utc": "2026-11-01T06:47:31.912772+00:00"
+      "last_detail": "کاربرv0.7را رویA02s/M64PlusFZگزارش کرده و تصاویرساعت/ساز/صورت ازآن‌اند؛ پروفایل فقطپیش‌فرض ونسخهدقیق نامعلوم. a2رویگوشی آزموده نشده.",
+      "next_action": "پس ازنسخهٔتازه باfit/buildوپذیرش، هش/نسخهFZ/پروفایل واقعی وA/Bصورتاصل/فارسیباپروفایل یکسان ثبت شود؛ AndroidموفقیتLinuxفرضنشود.",
+      "reviewed_at_utc": "2026-11-03T08:14:09.616809+00:00"
     },
     {
       "id": "Q12",

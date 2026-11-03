@@ -1,0 +1,432 @@
+{
+  "format": "ootfa-helper-retranslation-review-v1",
+  "helper_commit": "cb61ded3cafe9784c5122bc0a3f21c37a42ecf88",
+  "policy_files": [
+    {
+      "path": "translation-policy/helper-cb61ded3/terminology/glossary.json",
+      "sha256": "8589346e118e7754034d1816c0394b73898bd83e810ce7e056d8ab08b3ae670c"
+    },
+    {
+      "path": "translation-policy/helper-cb61ded3/character-voices/navi.json",
+      "sha256": "0de32a3ef29a8acbeb5e644ce9f469dba5505257bb7cb21f00477f911c1e532f"
+    },
+    {
+      "path": "translation-policy/helper-cb61ded3/character-voices/saria.json",
+      "sha256": "c09d3bdbaf5fb0471d22df19d7dfddf80d94321caaa31cf32cea96391b86b0a7"
+    },
+    {
+      "path": "translation-policy/helper-cb61ded3/character-voices/mido.json",
+      "sha256": "5bbde7d1900f1aa2627872ec125aa118cc3fa3cc5a9a31a4b7963d64848896c0"
+    },
+    {
+      "path": "translation-policy/helper-cb61ded3/character-voices/kokiri-villagers.json",
+      "sha256": "8fc0f562a707f67991101335feba958a8bedba925ce93820300e82e7153d7295"
+    },
+    {
+      "path": "translation-policy/helper-cb61ded3/character-voices/kokiri-twins.json",
+      "sha256": "c44805c51a8ffd1d68d8d61a5f083387a2ddd17f39748fc271cbada6e32c3d81"
+    },
+    {
+      "path": "translation-policy/helper-cb61ded3/character-voices/forest-shopkeeper.json",
+      "sha256": "5f6957f75d97030396572d1d97e858e1a568fcde97312a02e245bd929c678975"
+    },
+    {
+      "path": "translation-policy/helper-cb61ded3/character-voices/great-deku-tree.json",
+      "sha256": "897d3f6207135cf4b8c0d88c7e828fb74ca94970a3b9c0f7e025c3bd8c00062f"
+    },
+    {
+      "path": "translation-policy/helper-cb61ded3/character-voices/skull-kid.json",
+      "sha256": "648dfc2f6d1cfd850ae6f0c199d9cc8a0b83bda917d459278896176a7e294229"
+    },
+    {
+      "path": "translation-policy/helper-cb61ded3/character-voices/know-it-all-brothers.json",
+      "sha256": "3bf9b1706566b5ce9f764281c45ed27a9fdf63e0be4dd381462b3958c3c40277"
+    },
+    {
+      "path": "translation-policy/helper-cb61ded3/character-voices/voice-defaults-remaining.md",
+      "sha256": "c30fd7030e9c0cdb6f07fd986225972e7d5403db23f847481aa8272808c16846"
+    }
+  ],
+  "translation_file": "translations/helper-retranslation-20261103/kokiri-1020-103f.json",
+  "translation_sha256": "aa1b422ef87f31fe02caf707e21bbd8ab9c99035ccae02ed23744c5561950239",
+  "scope_fa": "بازترجمهٔ مستقل ۳۲ پیام از قطعه‌های مبدأ؛ پیش‌نویس پیشین فقط برای مقایسه خوانده شد. هیچ متن اصلی انگلیسی در خروجی عمومی کپی نشده است.",
+  "precedence_fa": "معادل اصلیِ سطرهای approved واژه‌نامه ملاک است؛ خلاصهٔ قدیمی pending و پیشنهادهای لحن، جای تصمیم مصوب را نمی‌گیرند. برای درخت کهن دکو گزینهٔ A اعمال شد. پروفایل‌های خودکار مطابق سیاست عمومی اعمال شدند و تأیید مستقل شخصیت ادعا نمی‌شود.",
+  "terms_applied_fa": [
+    "درخت کهن دکو",
+    "کمانچهٔ پریان",
+    "بیشهٔ سرگردانی",
+    "سه فروغ",
+    "قلمرو مقدس",
+    "کاخ هایرول",
+    "هایرول",
+    "روپی",
+    "ناوی"
+  ],
+  "speaker_mapping_limit_fa": "فهرست مبدأ گویندهٔ صریح ندارد. نگاشت‌های استنباطی از بافت متن ثبت شده‌اند؛ گوینده‌های نامشخص با وضعیت ambiguous مشخص‌اند. تطبیق بازیگر در بازی انجام نشده است.",
+  "validation": {
+    "messages": 32,
+    "text_fragments": 314,
+    "all_source_hashes_valid": true,
+    "all_text_fragment_counts_exact": true,
+    "all_nontext_tokens_preserved": true,
+    "all_entries_draft": true,
+    "all_32_rewritten_from_previous_draft": true,
+    "nfc_and_persian_kaf_yeh": true,
+    "review_issues": 0
+  },
+  "runtime_status_fa": "در ROM یا فایل‌های ترجمهٔ نصب‌شده ادغام نشده؛ هیچ آزمون اندازه، قلم، اجرا یا دستگاه انجام نشده است.",
+  "entries": [
+    {
+      "id": "0x1020",
+      "profile_id": "skull-kid",
+      "speaker_status": "ambiguous",
+      "speaker_evidence_fa": "استنباط از نقاب یا بازی موسیقی؛ هویت فرد در گروه قطعی نیست",
+      "applied_tone_fa": "بازیگوش و کوتاه؛ بدون وارد کردن ویژگی‌های بازی دیگر",
+      "source_sha256": "20e9e3d3efd094fa7d82458b8c2b54cb4a0dcf34590f8e4412f75581e3981d36",
+      "text_fragment_count": 2,
+      "changed_from_previous_draft": true,
+      "status": "draft"
+    },
+    {
+      "id": "0x1021",
+      "profile_id": "kokiri-villagers",
+      "speaker_status": "ambiguous",
+      "speaker_evidence_fa": "مبهم: فهرست منبع نام گوینده ندارد؛ هویت دقیق بازیگر بررسی نشده",
+      "applied_tone_fa": "ساده و کمی محاوره‌ای؛ متناسب با احوال‌پرسی یا آموزش",
+      "source_sha256": "33c1f7df9b3b17b382281d230c3283294a29823ee64861005cbb77e1ccb4192a",
+      "text_fragment_count": 2,
+      "changed_from_previous_draft": true,
+      "status": "draft"
+    },
+    {
+      "id": "0x1022",
+      "profile_id": "kokiri-villagers",
+      "speaker_status": "ambiguous",
+      "speaker_evidence_fa": "مبهم: فهرست منبع نام گوینده ندارد؛ هویت دقیق بازیگر بررسی نشده",
+      "applied_tone_fa": "ساده و کمی محاوره‌ای؛ متناسب با احوال‌پرسی یا آموزش",
+      "source_sha256": "0fabbec3ae3fdaceae1601bf1e899803e8f82e2ec3acb1496dbfec90a8b65737",
+      "text_fragment_count": 6,
+      "changed_from_previous_draft": true,
+      "status": "draft"
+    },
+    {
+      "id": "0x1023",
+      "profile_id": "kokiri-villagers",
+      "speaker_status": "ambiguous",
+      "speaker_evidence_fa": "مبهم: فهرست منبع نام گوینده ندارد؛ هویت دقیق بازیگر بررسی نشده",
+      "applied_tone_fa": "ساده و کمی محاوره‌ای؛ متناسب با احوال‌پرسی یا آموزش",
+      "source_sha256": "17b18ef147a2c42d8e168d2ccc48dbf4ab2815c0251fc5f5ee0e33c822948500",
+      "text_fragment_count": 2,
+      "changed_from_previous_draft": true,
+      "status": "draft"
+    },
+    {
+      "id": "0x1024",
+      "profile_id": "great-deku-tree",
+      "speaker_status": "inferred",
+      "speaker_evidence_fa": "استنباط قوی از بافت روایت",
+      "applied_tone_fa": "کهن و حماسی؛ گزینهٔ مصوب A؛ باوقار و در وداع آرام",
+      "source_sha256": "e032355eb389fb45deb4b117f95fc57e75a8d8d19a9213af85688fcaa1130435",
+      "text_fragment_count": 2,
+      "changed_from_previous_draft": true,
+      "status": "draft"
+    },
+    {
+      "id": "0x1025",
+      "profile_id": "kokiri-villagers",
+      "speaker_status": "ambiguous",
+      "speaker_evidence_fa": "مبهم: فهرست منبع نام گوینده ندارد؛ هویت دقیق بازیگر بررسی نشده",
+      "applied_tone_fa": "ساده و کمی محاوره‌ای؛ متناسب با احوال‌پرسی یا آموزش",
+      "source_sha256": "84915a48c822994191ded2eec5ce58170179d260aa798222f863f366a7d26c64",
+      "text_fragment_count": 12,
+      "changed_from_previous_draft": true,
+      "status": "draft"
+    },
+    {
+      "id": "0x1026",
+      "profile_id": "great-deku-tree",
+      "speaker_status": "inferred",
+      "speaker_evidence_fa": "استنباط قوی از بافت روایت",
+      "applied_tone_fa": "کهن و حماسی؛ گزینهٔ مصوب A؛ باوقار و در وداع آرام",
+      "source_sha256": "705c67a2fed7e7dab9ad3d32a7904408485721b60d9721bf15ec4036cfcf5adc",
+      "text_fragment_count": 3,
+      "changed_from_previous_draft": true,
+      "status": "draft"
+    },
+    {
+      "id": "0x1027",
+      "profile_id": "great-deku-tree",
+      "speaker_status": "inferred",
+      "speaker_evidence_fa": "استنباط قوی از بافت روایت",
+      "applied_tone_fa": "کهن و حماسی؛ گزینهٔ مصوب A؛ باوقار و در وداع آرام",
+      "source_sha256": "73420ed56cfb7973bbe1b0be7396af9f223b10d4158db2666aa034b0b55042aa",
+      "text_fragment_count": 5,
+      "changed_from_previous_draft": true,
+      "status": "draft"
+    },
+    {
+      "id": "0x1028",
+      "profile_id": "mido",
+      "speaker_status": "inferred",
+      "speaker_evidence_fa": "استنباط از بافت؛ در 0x1034 معرفی مستقیم",
+      "applied_tone_fa": "خودرأی، حسود و طلبکار در آغاز داستان؛ محاورهٔ کنترل‌شده",
+      "source_sha256": "3e98b71b4d5c3238cbd823268a5868f235008bf5f02391a8ba8a3839866c0f8a",
+      "text_fragment_count": 12,
+      "changed_from_previous_draft": true,
+      "status": "draft"
+    },
+    {
+      "id": "0x1029",
+      "profile_id": "great-deku-tree",
+      "speaker_status": "inferred",
+      "speaker_evidence_fa": "استنباط قوی از بافت روایت",
+      "applied_tone_fa": "کهن و حماسی؛ گزینهٔ مصوب A؛ باوقار و در وداع آرام",
+      "source_sha256": "d1209a57131c18a4fb01caa7202cfdd0bd570059b6e5b86ce2af4c1f66fbf0f3",
+      "text_fragment_count": 21,
+      "changed_from_previous_draft": true,
+      "status": "draft"
+    },
+    {
+      "id": "0x102A",
+      "profile_id": "great-deku-tree",
+      "speaker_status": "inferred",
+      "speaker_evidence_fa": "استنباط قوی از بافت روایت",
+      "applied_tone_fa": "کهن و حماسی؛ گزینهٔ مصوب A؛ باوقار و در وداع آرام",
+      "source_sha256": "75c63d84276760543c3f63654dd9d5d341d948d8d4fe5fb4ed2d943415c9bda5",
+      "text_fragment_count": 9,
+      "changed_from_previous_draft": true,
+      "status": "draft"
+    },
+    {
+      "id": "0x102B",
+      "profile_id": "navi",
+      "speaker_status": "inferred",
+      "speaker_evidence_fa": "استنباط قوی از بافت روایت",
+      "applied_tone_fa": "رفتن به کاخ: پرانرژی؛ وداع: آرام و اندوهگین",
+      "source_sha256": "0d176ff6d944d05e3a4dec20e2278fb7f8f5361a7db27a52e80a9a54f82a0e80",
+      "text_fragment_count": 2,
+      "changed_from_previous_draft": true,
+      "status": "draft"
+    },
+    {
+      "id": "0x102C",
+      "profile_id": "navi",
+      "speaker_status": "inferred",
+      "speaker_evidence_fa": "استنباط قوی از بافت روایت",
+      "applied_tone_fa": "رفتن به کاخ: پرانرژی؛ وداع: آرام و اندوهگین",
+      "source_sha256": "5ba7474128bd4272d3b0ca38c799172af25a4b4e5f58fc98badf526c16c3b20a",
+      "text_fragment_count": 2,
+      "changed_from_previous_draft": true,
+      "status": "draft"
+    },
+    {
+      "id": "0x102D",
+      "profile_id": "skull-kid",
+      "speaker_status": "ambiguous",
+      "speaker_evidence_fa": "استنباط از نقاب یا بازی موسیقی؛ هویت فرد در گروه قطعی نیست",
+      "applied_tone_fa": "بازیگوش و کوتاه؛ بدون وارد کردن ویژگی‌های بازی دیگر",
+      "source_sha256": "0fbc831ce9f107f77a48815f216e6768fea60c3b45d4a33a0f426b47d50c0a87",
+      "text_fragment_count": 1,
+      "changed_from_previous_draft": true,
+      "status": "draft"
+    },
+    {
+      "id": "0x102E",
+      "profile_id": "skull-kid",
+      "speaker_status": "ambiguous",
+      "speaker_evidence_fa": "استنباط از نقاب یا بازی موسیقی؛ هویت فرد در گروه قطعی نیست",
+      "applied_tone_fa": "بازیگوش و کوتاه؛ بدون وارد کردن ویژگی‌های بازی دیگر",
+      "source_sha256": "5cec8157ad13c67a014b8f355e6003ff093e17e2f9e606bad31236bf73cf6fef",
+      "text_fragment_count": 3,
+      "changed_from_previous_draft": true,
+      "status": "draft"
+    },
+    {
+      "id": "0x102F",
+      "profile_id": "mido",
+      "speaker_status": "inferred",
+      "speaker_evidence_fa": "استنباط از بافت؛ در 0x1034 معرفی مستقیم",
+      "applied_tone_fa": "خودرأی، حسود و طلبکار در آغاز داستان؛ محاورهٔ کنترل‌شده",
+      "source_sha256": "f0b4c3adcaaf0caef72a0d95b2ec2eea07747c9f4645bdecf760fe7e2cf8c8d3",
+      "text_fragment_count": 7,
+      "changed_from_previous_draft": true,
+      "status": "draft"
+    },
+    {
+      "id": "0x1030",
+      "profile_id": "mido",
+      "speaker_status": "inferred",
+      "speaker_evidence_fa": "استنباط از بافت؛ در 0x1034 معرفی مستقیم",
+      "applied_tone_fa": "خودرأی، حسود و طلبکار در آغاز داستان؛ محاورهٔ کنترل‌شده",
+      "source_sha256": "f8d2a8c56e7976449605175498644511f2b477b9caf4b65f993028a8569a8c33",
+      "text_fragment_count": 9,
+      "changed_from_previous_draft": true,
+      "status": "draft"
+    },
+    {
+      "id": "0x1031",
+      "profile_id": "saria",
+      "speaker_status": "ambiguous",
+      "speaker_evidence_fa": "استنباط از پیوستگی گفت‌وگو؛ نیازمند تطبیق بازیگر",
+      "applied_tone_fa": "صمیمی و نگران، راهنمایی روشن",
+      "source_sha256": "8a2edcb6cb42dd8f1674a1f4713983d0db704d25c79cef9f8c79e2efda5e8539",
+      "text_fragment_count": 4,
+      "changed_from_previous_draft": true,
+      "status": "draft"
+    },
+    {
+      "id": "0x1032",
+      "profile_id": "saria",
+      "speaker_status": "ambiguous",
+      "speaker_evidence_fa": "استنباط از پیوستگی گفت‌وگو؛ نیازمند تطبیق بازیگر",
+      "applied_tone_fa": "صمیمی و نگران، راهنمایی روشن",
+      "source_sha256": "07c3d0fc9f6c046f808318d1916c472554eda77c569eb52b97e9d9d50311da69",
+      "text_fragment_count": 6,
+      "changed_from_previous_draft": true,
+      "status": "draft"
+    },
+    {
+      "id": "0x1033",
+      "profile_id": "mido",
+      "speaker_status": "inferred",
+      "speaker_evidence_fa": "استنباط از بافت؛ در 0x1034 معرفی مستقیم",
+      "applied_tone_fa": "خودرأی، حسود و طلبکار در آغاز داستان؛ محاورهٔ کنترل‌شده",
+      "source_sha256": "90707d9a3a2f6433abaa98244641a0f174a4b053fbf49f973efdb57fd50f355d",
+      "text_fragment_count": 7,
+      "changed_from_previous_draft": true,
+      "status": "draft"
+    },
+    {
+      "id": "0x1034",
+      "profile_id": "mido",
+      "speaker_status": "inferred",
+      "speaker_evidence_fa": "استنباط از بافت؛ در 0x1034 معرفی مستقیم",
+      "applied_tone_fa": "خودرأی، حسود و طلبکار در آغاز داستان؛ محاورهٔ کنترل‌شده",
+      "source_sha256": "8957372e1fcfe1ed97ad2d624261106c706bf53665e9dd3ab207254223b88a36",
+      "text_fragment_count": 8,
+      "changed_from_previous_draft": true,
+      "status": "draft"
+    },
+    {
+      "id": "0x1035",
+      "profile_id": "know-it-all-brothers",
+      "speaker_status": "ambiguous",
+      "speaker_evidence_fa": "استنباط از زنجیرهٔ آموزش؛ نیازمند تطبیق بازیگر",
+      "applied_tone_fa": "آموزشی، روشن و دوستانه؛ منطق دکمه‌ها و گزینه‌ها ثابت",
+      "source_sha256": "f211d8cc5ff42ca29414c1465df9b53ffb1b6f397540edec700dc1438c770bee",
+      "text_fragment_count": 5,
+      "changed_from_previous_draft": true,
+      "status": "draft"
+    },
+    {
+      "id": "0x1036",
+      "profile_id": "know-it-all-brothers",
+      "speaker_status": "ambiguous",
+      "speaker_evidence_fa": "استنباط از زنجیرهٔ آموزش؛ نیازمند تطبیق بازیگر",
+      "applied_tone_fa": "آموزشی، روشن و دوستانه؛ منطق دکمه‌ها و گزینه‌ها ثابت",
+      "source_sha256": "6096eade50bcba0781a5dff8a5e093c12ed539b63a8a2dfff4b64f4766693408",
+      "text_fragment_count": 22,
+      "changed_from_previous_draft": true,
+      "status": "draft"
+    },
+    {
+      "id": "0x1037",
+      "profile_id": "know-it-all-brothers",
+      "speaker_status": "ambiguous",
+      "speaker_evidence_fa": "استنباط از زنجیرهٔ آموزش؛ نیازمند تطبیق بازیگر",
+      "applied_tone_fa": "آموزشی، روشن و دوستانه؛ منطق دکمه‌ها و گزینه‌ها ثابت",
+      "source_sha256": "59d2b9fdf445bc8f600ff74de197529718a345098e9349f6b4b77946ef5c72ba",
+      "text_fragment_count": 10,
+      "changed_from_previous_draft": true,
+      "status": "draft"
+    },
+    {
+      "id": "0x1038",
+      "profile_id": "know-it-all-brothers",
+      "speaker_status": "ambiguous",
+      "speaker_evidence_fa": "استنباط از زنجیرهٔ آموزش؛ نیازمند تطبیق بازیگر",
+      "applied_tone_fa": "آموزشی، روشن و دوستانه؛ منطق دکمه‌ها و گزینه‌ها ثابت",
+      "source_sha256": "1ad720a0b707a7aa89bf67323459fb786779e6cc4ff57923532a42b6550bd3ba",
+      "text_fragment_count": 11,
+      "changed_from_previous_draft": true,
+      "status": "draft"
+    },
+    {
+      "id": "0x1039",
+      "profile_id": "know-it-all-brothers",
+      "speaker_status": "ambiguous",
+      "speaker_evidence_fa": "استنباط از زنجیرهٔ آموزش؛ نیازمند تطبیق بازیگر",
+      "applied_tone_fa": "آموزشی، روشن و دوستانه؛ منطق دکمه‌ها و گزینه‌ها ثابت",
+      "source_sha256": "eb6f4b72e642ace6bb65fdfb3942f95ea539d0b94b1f3a29805cbaa43603c71b",
+      "text_fragment_count": 26,
+      "changed_from_previous_draft": true,
+      "status": "draft"
+    },
+    {
+      "id": "0x103A",
+      "profile_id": "know-it-all-brothers",
+      "speaker_status": "ambiguous",
+      "speaker_evidence_fa": "استنباط از زنجیرهٔ آموزش؛ نیازمند تطبیق بازیگر",
+      "applied_tone_fa": "آموزشی، روشن و دوستانه؛ منطق دکمه‌ها و گزینه‌ها ثابت",
+      "source_sha256": "6ef1cd66f119cf7c17e25425fcba5421cc992a92faff852497c8a93b22b50ca2",
+      "text_fragment_count": 46,
+      "changed_from_previous_draft": true,
+      "status": "draft"
+    },
+    {
+      "id": "0x103B",
+      "profile_id": "know-it-all-brothers",
+      "speaker_status": "ambiguous",
+      "speaker_evidence_fa": "استنباط از زنجیرهٔ آموزش؛ نیازمند تطبیق بازیگر",
+      "applied_tone_fa": "آموزشی، روشن و دوستانه؛ منطق دکمه‌ها و گزینه‌ها ثابت",
+      "source_sha256": "8b0a3d5ef2c4e7d800e6212b7af4ce0d622ebfd7d2c015e28f17a83729da49a5",
+      "text_fragment_count": 8,
+      "changed_from_previous_draft": true,
+      "status": "draft"
+    },
+    {
+      "id": "0x103C",
+      "profile_id": "kokiri-twins",
+      "speaker_status": "ambiguous",
+      "speaker_evidence_fa": "استنباط از اشاره به خواهر؛ نیازمند تطبیق بازیگر",
+      "applied_tone_fa": "ساده، دوستانه و کمی محاوره‌ای",
+      "source_sha256": "fdb44e969633b10e0347b3accef71982d23270c06884ab59ac540cffed8533ff",
+      "text_fragment_count": 16,
+      "changed_from_previous_draft": true,
+      "status": "draft"
+    },
+    {
+      "id": "0x103D",
+      "profile_id": "kokiri-twins",
+      "speaker_status": "ambiguous",
+      "speaker_evidence_fa": "مبهم: قرینهٔ آموزشی و مکانی؛ احتمال ساکن دیگر بیشه نیز هست",
+      "applied_tone_fa": "ساده و آموزشی؛ فروشنده فرض نشده است",
+      "source_sha256": "b5ef66ff3d61a89e848dfc4a4eb665a9541dbdf5a693bb364658094abf1a090e",
+      "text_fragment_count": 25,
+      "changed_from_previous_draft": true,
+      "status": "draft"
+    },
+    {
+      "id": "0x103E",
+      "profile_id": "know-it-all-brothers",
+      "speaker_status": "ambiguous",
+      "speaker_evidence_fa": "استنباط از زنجیرهٔ آموزش؛ نیازمند تطبیق بازیگر",
+      "applied_tone_fa": "راهنمایی دقیق و خودمانی",
+      "source_sha256": "d09ca8bf974e5eb5813d27d9c1a4039e37c9b83a472c0c840959a5c8a85b6844",
+      "text_fragment_count": 6,
+      "changed_from_previous_draft": true,
+      "status": "draft"
+    },
+    {
+      "id": "0x103F",
+      "profile_id": "know-it-all-brothers",
+      "speaker_status": "ambiguous",
+      "speaker_evidence_fa": "استنباط از زنجیرهٔ آموزش؛ نیازمند تطبیق بازیگر",
+      "applied_tone_fa": "راهنمایی دقیق و خودمانی",
+      "source_sha256": "d7dc10947784ef8b19b835fd41c7396b4f0fa6f3aa18e8460dfaee318777a33e",
+      "text_fragment_count": 14,
+      "changed_from_previous_draft": true,
+      "status": "draft"
+    }
+  ]
+}

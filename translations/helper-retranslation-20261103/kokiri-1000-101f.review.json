@@ -1,0 +1,540 @@
+{
+  "format": "ootfa-linguistic-review-v1",
+  "scope": "بازترجمه مستقل از متن انگلیسی فقط برای ۰x1000 تا ۰x101F؛ بدون نصب، ساخت یا تغییر ROM",
+  "helper_repository": "Haj-amirreza/ootfa-helper",
+  "helper_commit": "cb61ded3cafe9784c5122bc0a3f21c37a42ecf88",
+  "translation_file": "translations/helper-retranslation-20261103/kokiri-1000-101f.json",
+  "translation_sha256": "afed390f73264ecb7aae270c286f951888a64b58c57c6aa596355e4b41055bcb",
+  "policy_precedence": "entries دارای state=approved در glossary.json و selected_option/selected_voice پرونده‌ها مقدم بر پیشنهادها، بدیل‌ها و خلاصه‌های قدیمی‌اند.",
+  "references": [
+    {
+      "path": "guides/fa-localization/terminology/glossary.json",
+      "sha256": "8589346e118e7754034d1816c0394b73898bd83e810ce7e056d8ab08b3ae670c"
+    },
+    {
+      "path": "guides/fa-localization/character-voices/great-deku-tree.json",
+      "sha256": "897d3f6207135cf4b8c0d88c7e828fb74ca94970a3b9c0f7e025c3bd8c00062f"
+    },
+    {
+      "path": "guides/fa-localization/character-voices/navi.json",
+      "sha256": "0de32a3ef29a8acbeb5e644ce9f469dba5505257bb7cb21f00477f911c1e532f"
+    },
+    {
+      "path": "guides/fa-localization/character-voices/saria.json",
+      "sha256": "c09d3bdbaf5fb0471d22df19d7dfddf80d94321caaa31cf32cea96391b86b0a7"
+    },
+    {
+      "path": "guides/fa-localization/character-voices/mido.json",
+      "sha256": "5bbde7d1900f1aa2627872ec125aa118cc3fa3cc5a9a31a4b7963d64848896c0"
+    },
+    {
+      "path": "guides/fa-localization/character-voices/kokiri-villagers.json",
+      "sha256": "8fc0f562a707f67991101335feba958a8bedba925ce93820300e82e7153d7295"
+    },
+    {
+      "path": "guides/fa-localization/character-voices/voice-defaults-remaining.md",
+      "sha256": "c30fd7030e9c0cdb6f07fd986225972e7d5403db23f847481aa8272808c16846"
+    },
+    {
+      "path": "guides/fa-localization/character-voices/skull-kid.json",
+      "sha256": "648dfc2f6d1cfd850ae6f0c199d9cc8a0b83bda917d459278896176a7e294229"
+    },
+    {
+      "path": "guides/fa-localization/character-voices/deku-scrub-brothers.json",
+      "sha256": "d29c8f1dd0131cb48baf94701d3cc6fac64d52715655e077248732994150f8c0"
+    }
+  ],
+  "checks": {
+    "messages": 32,
+    "text_segments": 251,
+    "source_hashes_match": true,
+    "text_segment_counts_match": true,
+    "leading_and_trailing_whitespace_preserved": true,
+    "nontext_tokens_kept_external": true,
+    "status_all_draft": true,
+    "rom_unchanged_by_this_task": true,
+    "engine_or_game_fit_checked": false,
+    "individual_voice_approvals_inferred": false
+  },
+  "global_review_notes": [
+    "فقط پیش‌نویس زبانی است؛ هیچ پیام به completed ارتقا نیافته است.",
+    "نام پویا در توکن NAME بیرونی باقی می‌ماند و با لینک ثابت جایگزین نشده است.",
+    "واژه‌نامهٔ مصوب شامل نویسه‌های ترکیبی مانند بیشهٔ بی‌خزان است؛ توان نمایش این نویسه‌ها در این کار تأیید نشده است.",
+    "ترتیب گزینه‌های بله و خیر و مرز کنترل‌ها در داده مبدأ محفوظ است؛ در این فایل فقط رشته‌های متن وجود دارند.",
+    "در سطرهای آموزشی، محدودیت تکه‌های متن و جای ثابت آیکون‌ها می‌تواند به بازبینی زبانی دوباره پس از ادغام نیاز داشته باشد."
+  ],
+  "entries": [
+    {
+      "id": "0x1000",
+      "speaker": "ناوی",
+      "speaker_attribution_basis": "بافت متن اصلی؛ نگاشت شناسه به actor بازی در این زیرکار بررسی نشده است",
+      "speaker_attribution_needs_confirmation": false,
+      "voice_profile": "guides/fa-localization/character-voices/navi.json",
+      "profile_status": "approved",
+      "selected_option": "D",
+      "context": "خوشامدگویی و معرفی همراه؛ خودمانی و پرانرژی",
+      "linguistic_status": "draft",
+      "text_segments": 9,
+      "source_sha256": "012333defd65be0c0c8912e12eece8b96d9679c978092f3111e5a593c658237c",
+      "review_issues": []
+    },
+    {
+      "id": "0x1001",
+      "speaker": "ساریا",
+      "speaker_attribution_basis": "بافت متن اصلی؛ نگاشت شناسه به actor بازی در این زیرکار بررسی نشده است",
+      "speaker_attribution_needs_confirmation": false,
+      "voice_profile": "guides/fa-localization/character-voices/saria.json",
+      "profile_status": "approved",
+      "selected_option": "D",
+      "context": "دیدار دوستانه؛ گرم و سرزنده",
+      "linguistic_status": "draft",
+      "text_segments": 2,
+      "source_sha256": "243039166c47a8b651fc80faa6bf425fc95aa59fa2630bccf3008b1d54c67025",
+      "review_issues": []
+    },
+    {
+      "id": "0x1002",
+      "speaker": "ساریا",
+      "speaker_attribution_basis": "بافت متن اصلی؛ نگاشت شناسه به actor بازی در این زیرکار بررسی نشده است",
+      "speaker_attribution_needs_confirmation": false,
+      "voice_profile": "guides/fa-localization/character-voices/saria.json",
+      "profile_status": "approved",
+      "selected_option": "D",
+      "context": "دیدار دوستانه؛ گرم و سرزنده",
+      "linguistic_status": "draft",
+      "text_segments": 3,
+      "source_sha256": "707627432d9c813a8aed6f573990343c873c99c267241df20f29b8052c2764f6",
+      "review_issues": []
+    },
+    {
+      "id": "0x1003",
+      "speaker": "ساریا",
+      "speaker_attribution_basis": "بافت متن اصلی؛ نگاشت شناسه به actor بازی در این زیرکار بررسی نشده است",
+      "speaker_attribution_needs_confirmation": false,
+      "voice_profile": "guides/fa-localization/character-voices/saria.json",
+      "profile_status": "approved",
+      "selected_option": "D",
+      "context": "دیدار دوستانه؛ گرم و سرزنده",
+      "linguistic_status": "draft",
+      "text_segments": 3,
+      "source_sha256": "713058f396a89648c633e3e163e8d0bc15b61aabfaafe80f83ff6730b627c75d",
+      "review_issues": []
+    },
+    {
+      "id": "0x1004",
+      "speaker": "یکی از بیشه‌زادان؛ هویت فردی تأیید نشده",
+      "speaker_attribution_basis": "بافت متن اصلی؛ نگاشت شناسه به actor بازی در این زیرکار بررسی نشده است",
+      "speaker_attribution_needs_confirmation": true,
+      "voice_profile": "guides/fa-localization/character-voices/kokiri-villagers.json",
+      "profile_status": "auto_profile_global_user_direction",
+      "selected_option": null,
+      "context": "گفت‌وگوی روزانه؛ ساده و کمی محاوره‌ای",
+      "linguistic_status": "draft",
+      "text_segments": 8,
+      "source_sha256": "be1efa782132e6582f92ef9c4dcb7d56170f7bbe0eedf3eadc269b69d4f119b6",
+      "review_issues": [
+        "میدو در سخن ذکر می‌شود، اما گوینده نیست؛ لحن میدو روی این پیام اعمال نشده است."
+      ]
+    },
+    {
+      "id": "0x1005",
+      "speaker": "یکی از بیشه‌زادان؛ هویت فردی تأیید نشده",
+      "speaker_attribution_basis": "بافت متن اصلی؛ نگاشت شناسه به actor بازی در این زیرکار بررسی نشده است",
+      "speaker_attribution_needs_confirmation": true,
+      "voice_profile": "guides/fa-localization/character-voices/kokiri-villagers.json",
+      "profile_status": "auto_profile_global_user_direction",
+      "selected_option": null,
+      "context": "گفت‌وگوی روزانه؛ ساده و کمی محاوره‌ای",
+      "linguistic_status": "draft",
+      "text_segments": 15,
+      "source_sha256": "85abf662ccd42a5423f5e2f8e27cd76d696a927fa8b7e0422f81e463a8d22f39",
+      "review_issues": []
+    },
+    {
+      "id": "0x1006",
+      "speaker": "یکی از بیشه‌زادان؛ هویت فردی تأیید نشده",
+      "speaker_attribution_basis": "بافت متن اصلی؛ نگاشت شناسه به actor بازی در این زیرکار بررسی نشده است",
+      "speaker_attribution_needs_confirmation": true,
+      "voice_profile": "guides/fa-localization/character-voices/kokiri-villagers.json",
+      "profile_status": "auto_profile_global_user_direction",
+      "selected_option": null,
+      "context": "گفت‌وگوی روزانه؛ ساده و کمی محاوره‌ای",
+      "linguistic_status": "draft",
+      "text_segments": 5,
+      "source_sha256": "abb243ba4b5c22d321581d8dfa098a1b70588e9ffd431137d98cd4d3e1b6e380",
+      "review_issues": []
+    },
+    {
+      "id": "0x1007",
+      "speaker": "یکی از بیشه‌زادان؛ هویت فردی تأیید نشده",
+      "speaker_attribution_basis": "بافت متن اصلی؛ نگاشت شناسه به actor بازی در این زیرکار بررسی نشده است",
+      "speaker_attribution_needs_confirmation": true,
+      "voice_profile": "guides/fa-localization/character-voices/kokiri-villagers.json",
+      "profile_status": "auto_profile_global_user_direction",
+      "selected_option": null,
+      "context": "آموزشی و روشن",
+      "linguistic_status": "draft",
+      "text_segments": 43,
+      "source_sha256": "a0a7a5d8fe32f11c419ca9d67f98584c3f7fc708bffd9fcf54df1de3d3d2becc",
+      "review_issues": [
+        "قفل هدف، پشتک و نام حرکت‌ها در بخش مصوب واژه‌نامه معادل ندارند؛ معادل توصیفی پیش‌نویس‌اند، نه تصویب تازه."
+      ]
+    },
+    {
+      "id": "0x1008",
+      "speaker": "یکی از بیشه‌زادان؛ هویت فردی تأیید نشده",
+      "speaker_attribution_basis": "بافت متن اصلی؛ نگاشت شناسه به actor بازی در این زیرکار بررسی نشده است",
+      "speaker_attribution_needs_confirmation": true,
+      "voice_profile": "guides/fa-localization/character-voices/kokiri-villagers.json",
+      "profile_status": "auto_profile_global_user_direction",
+      "selected_option": null,
+      "context": "گفت‌وگوی روزانه؛ ساده و کمی محاوره‌ای",
+      "linguistic_status": "draft",
+      "text_segments": 2,
+      "source_sha256": "307fab385bbf80791ed8f2a6372e217a3efe367285e7a18bbae4ff3355102173",
+      "review_issues": []
+    },
+    {
+      "id": "0x1009",
+      "speaker": "یکی از بیشه‌زادان؛ هویت فردی تأیید نشده",
+      "speaker_attribution_basis": "بافت متن اصلی؛ نگاشت شناسه به actor بازی در این زیرکار بررسی نشده است",
+      "speaker_attribution_needs_confirmation": true,
+      "voice_profile": "guides/fa-localization/character-voices/kokiri-villagers.json",
+      "profile_status": "auto_profile_global_user_direction",
+      "selected_option": null,
+      "context": "گفت‌وگوی روزانه؛ ساده و کمی محاوره‌ای",
+      "linguistic_status": "draft",
+      "text_segments": 3,
+      "source_sha256": "97be6149086a16810cfe6175b8990e38d6d5abf35851746e62b9637d553c509e",
+      "review_issues": []
+    },
+    {
+      "id": "0x100A",
+      "speaker": "یکی از بیشه‌زادان؛ هویت فردی تأیید نشده",
+      "speaker_attribution_basis": "بافت متن اصلی؛ نگاشت شناسه به actor بازی در این زیرکار بررسی نشده است",
+      "speaker_attribution_needs_confirmation": true,
+      "voice_profile": "guides/fa-localization/character-voices/kokiri-villagers.json",
+      "profile_status": "auto_profile_global_user_direction",
+      "selected_option": null,
+      "context": "گفت‌وگوی روزانه؛ ساده و کمی محاوره‌ای",
+      "linguistic_status": "draft",
+      "text_segments": 7,
+      "source_sha256": "607b50f049a9694d93deb6b7d5aeb5e10aeaf6a881653109fb1766995397a2eb",
+      "review_issues": [
+        "میدو در سخن ذکر می‌شود، اما گوینده نیست؛ لحن میدو روی این پیام اعمال نشده است."
+      ]
+    },
+    {
+      "id": "0x100B",
+      "speaker": "یکی از بیشه‌زادان؛ هویت فردی تأیید نشده",
+      "speaker_attribution_basis": "بافت متن اصلی؛ نگاشت شناسه به actor بازی در این زیرکار بررسی نشده است",
+      "speaker_attribution_needs_confirmation": true,
+      "voice_profile": "guides/fa-localization/character-voices/kokiri-villagers.json",
+      "profile_status": "auto_profile_global_user_direction",
+      "selected_option": null,
+      "context": "گفت‌وگوی روزانه؛ ساده و کمی محاوره‌ای",
+      "linguistic_status": "draft",
+      "text_segments": 7,
+      "source_sha256": "761d80cc795bdf009885974bda9b32fe71850df6aa8285ca0dd9ebfd1ba78191",
+      "review_issues": []
+    },
+    {
+      "id": "0x100C",
+      "speaker": "یکی از بیشه‌زادان؛ هویت فردی تأیید نشده",
+      "speaker_attribution_basis": "بافت متن اصلی؛ نگاشت شناسه به actor بازی در این زیرکار بررسی نشده است",
+      "speaker_attribution_needs_confirmation": true,
+      "voice_profile": "guides/fa-localization/character-voices/kokiri-villagers.json",
+      "profile_status": "auto_profile_global_user_direction",
+      "selected_option": null,
+      "context": "آموزشی و روشن",
+      "linguistic_status": "draft",
+      "text_segments": 9,
+      "source_sha256": "7ddc540fee41b4a557642eb1ec94d0073440dd1b97f63ae28ce8e15385b9c6ae",
+      "review_issues": []
+    },
+    {
+      "id": "0x100D",
+      "speaker": "یکی از بیشه‌زادان؛ هویت فردی تأیید نشده",
+      "speaker_attribution_basis": "بافت متن اصلی؛ نگاشت شناسه به actor بازی در این زیرکار بررسی نشده است",
+      "speaker_attribution_needs_confirmation": true,
+      "voice_profile": "guides/fa-localization/character-voices/kokiri-villagers.json",
+      "profile_status": "auto_profile_global_user_direction",
+      "selected_option": null,
+      "context": "آموزشی و روشن",
+      "linguistic_status": "draft",
+      "text_segments": 18,
+      "source_sha256": "cefd39c42a8f1a67f16cc5f7f7fd9b1a9957edbb8e232cbbb530e1a787903294",
+      "review_issues": []
+    },
+    {
+      "id": "0x100E",
+      "speaker": "یکی از بیشه‌زادان؛ هویت فردی تأیید نشده",
+      "speaker_attribution_basis": "بافت متن اصلی؛ نگاشت شناسه به actor بازی در این زیرکار بررسی نشده است",
+      "speaker_attribution_needs_confirmation": true,
+      "voice_profile": "guides/fa-localization/character-voices/kokiri-villagers.json",
+      "profile_status": "auto_profile_global_user_direction",
+      "selected_option": null,
+      "context": "گفت‌وگوی روزانه؛ ساده و کمی محاوره‌ای",
+      "linguistic_status": "draft",
+      "text_segments": 4,
+      "source_sha256": "e8bc06de2f172152fd9a79266f6a9e90c7035b01bdfda0fae5caba84b6971fba",
+      "review_issues": []
+    },
+    {
+      "id": "0x100F",
+      "speaker": "ساریا",
+      "speaker_attribution_basis": "بافت متن اصلی؛ نگاشت شناسه به actor بازی در این زیرکار بررسی نشده است",
+      "speaker_attribution_needs_confirmation": false,
+      "voice_profile": "guides/fa-localization/character-voices/saria.json",
+      "profile_status": "approved",
+      "selected_option": "D",
+      "context": "دیدار دوستانه؛ گرم و سرزنده",
+      "linguistic_status": "draft",
+      "text_segments": 5,
+      "source_sha256": "2366abdf70a6fba1cd616fe2bdd8ee028698041a0c32dfb177338f8023f8a762",
+      "review_issues": []
+    },
+    {
+      "id": "0x1010",
+      "speaker": "ساریا",
+      "speaker_attribution_basis": "بافت متن اصلی؛ نگاشت شناسه به actor بازی در این زیرکار بررسی نشده است",
+      "speaker_attribution_needs_confirmation": false,
+      "voice_profile": "guides/fa-localization/character-voices/saria.json",
+      "profile_status": "approved",
+      "selected_option": "D",
+      "context": "دیدار دوستانه؛ گرم و سرزنده",
+      "linguistic_status": "draft",
+      "text_segments": 5,
+      "source_sha256": "df80b51ac5f4b791ee797b5120853852feb82fef26ee69b1f0fbace2e850612e",
+      "review_issues": []
+    },
+    {
+      "id": "0x1011",
+      "speaker": "ساریا",
+      "speaker_attribution_basis": "بافت متن اصلی؛ نگاشت شناسه به actor بازی در این زیرکار بررسی نشده است",
+      "speaker_attribution_needs_confirmation": false,
+      "voice_profile": "guides/fa-localization/character-voices/saria.json",
+      "profile_status": "approved",
+      "selected_option": "D",
+      "context": "جدایی آرام و صمیمی",
+      "linguistic_status": "draft",
+      "text_segments": 1,
+      "source_sha256": "6395269a1de2efacc02a273fec905e025eb6db6cc68983eeccdd15b5c64d519d",
+      "review_issues": []
+    },
+    {
+      "id": "0x1012",
+      "speaker": "ساریا",
+      "speaker_attribution_basis": "بافت متن اصلی؛ نگاشت شناسه به actor بازی در این زیرکار بررسی نشده است",
+      "speaker_attribution_needs_confirmation": false,
+      "voice_profile": "guides/fa-localization/character-voices/saria.json",
+      "profile_status": "approved",
+      "selected_option": "D",
+      "context": "جدایی آرام و صمیمی",
+      "linguistic_status": "draft",
+      "text_segments": 3,
+      "source_sha256": "91a07fc403405ae1abf1b5789b8f0db2121c9d443ea50ab3f29472e87d15031f",
+      "review_issues": []
+    },
+    {
+      "id": "0x1013",
+      "speaker": "ساریا",
+      "speaker_attribution_basis": "بافت متن اصلی؛ نگاشت شناسه به actor بازی در این زیرکار بررسی نشده است",
+      "speaker_attribution_needs_confirmation": false,
+      "voice_profile": "guides/fa-localization/character-voices/saria.json",
+      "profile_status": "approved",
+      "selected_option": "D",
+      "context": "جدایی آرام و صمیمی",
+      "linguistic_status": "draft",
+      "text_segments": 2,
+      "source_sha256": "cefca273726c17a13f3611effe177af290599e59ecf1781e1482aa959e484b2f",
+      "review_issues": [
+        "اوکارینا در مبدأ بدون صفت آمده؛ آن را به اوکارینای زمان تبدیل نکرده‌ایم. نام ابزار خاص نیازمند تطبیق مستقل است."
+      ]
+    },
+    {
+      "id": "0x1014",
+      "speaker": "ساریا",
+      "speaker_attribution_basis": "بافت متن اصلی؛ نگاشت شناسه به actor بازی در این زیرکار بررسی نشده است",
+      "speaker_attribution_needs_confirmation": false,
+      "voice_profile": "guides/fa-localization/character-voices/saria.json",
+      "profile_status": "approved",
+      "selected_option": "D",
+      "context": "جدایی آرام و صمیمی",
+      "linguistic_status": "draft",
+      "text_segments": 3,
+      "source_sha256": "a152228a34a11add04118d127129b2b5595222de2b85144f8b763d5fbdf1253b",
+      "review_issues": [
+        "اوکارینا در مبدأ بدون صفت آمده؛ آن را به اوکارینای زمان تبدیل نکرده‌ایم. نام ابزار خاص نیازمند تطبیق مستقل است."
+      ]
+    },
+    {
+      "id": "0x1015",
+      "speaker": "درخت کهن دکو",
+      "speaker_attribution_basis": "بافت متن اصلی؛ نگاشت شناسه به actor بازی در این زیرکار بررسی نشده است",
+      "speaker_attribution_needs_confirmation": false,
+      "voice_profile": "guides/fa-localization/character-voices/great-deku-tree.json",
+      "profile_status": "approved",
+      "selected_option": "A",
+      "context": "کهن و حماسی؛ هشدار و آزمون دلیری، با گرمای پدرانه",
+      "linguistic_status": "draft",
+      "text_segments": 18,
+      "source_sha256": "aac03d3ab38ca4816725668706c9c419c24645ae6c2685887910bd9dd617d59a",
+      "review_issues": []
+    },
+    {
+      "id": "0x1016",
+      "speaker": "درخت کهن دکو",
+      "speaker_attribution_basis": "بافت متن اصلی؛ نگاشت شناسه به actor بازی در این زیرکار بررسی نشده است",
+      "speaker_attribution_needs_confirmation": false,
+      "voice_profile": "guides/fa-localization/character-voices/great-deku-tree.json",
+      "profile_status": "approved",
+      "selected_option": "A",
+      "context": "کهن و حماسی؛ هشدار و آزمون دلیری، با گرمای پدرانه",
+      "linguistic_status": "draft",
+      "text_segments": 9,
+      "source_sha256": "3e3ff0cc5e041bcf1f079b0b84bcca02c35e02ddce82dc07a7ad5c740496ab29",
+      "review_issues": []
+    },
+    {
+      "id": "0x1017",
+      "speaker": "درخت کهن دکو",
+      "speaker_attribution_basis": "بافت متن اصلی؛ نگاشت شناسه به actor بازی در این زیرکار بررسی نشده است",
+      "speaker_attribution_needs_confirmation": false,
+      "voice_profile": "guides/fa-localization/character-voices/great-deku-tree.json",
+      "profile_status": "approved",
+      "selected_option": "A",
+      "context": "کهن و حماسی؛ هشدار و آزمون دلیری، با گرمای پدرانه",
+      "linguistic_status": "draft",
+      "text_segments": 13,
+      "source_sha256": "b93422fa00221289d4acb75fd64dc0fb9b14e6828eb9b48df1c03f84ff98ccd8",
+      "review_issues": []
+    },
+    {
+      "id": "0x1018",
+      "speaker": "درخت کهن دکو",
+      "speaker_attribution_basis": "بافت متن اصلی؛ نگاشت شناسه به actor بازی در این زیرکار بررسی نشده است",
+      "speaker_attribution_needs_confirmation": false,
+      "voice_profile": "guides/fa-localization/character-voices/great-deku-tree.json",
+      "profile_status": "approved",
+      "selected_option": "A",
+      "context": "کهن و حماسی؛ هشدار و آزمون دلیری، با گرمای پدرانه",
+      "linguistic_status": "draft",
+      "text_segments": 7,
+      "source_sha256": "5f75838cbd41a536bf7d898c877f7fd71fbf743c2f11e9a2f34796a31fb6ca76",
+      "review_issues": []
+    },
+    {
+      "id": "0x1019",
+      "speaker": "یکی از بیشه‌زادان؛ هویت فردی تأیید نشده",
+      "speaker_attribution_basis": "بافت متن اصلی؛ نگاشت شناسه به actor بازی در این زیرکار بررسی نشده است",
+      "speaker_attribution_needs_confirmation": true,
+      "voice_profile": "guides/fa-localization/character-voices/kokiri-villagers.json",
+      "profile_status": "auto_profile_global_user_direction",
+      "selected_option": null,
+      "context": "آموزشی و روشن",
+      "linguistic_status": "draft",
+      "text_segments": 8,
+      "source_sha256": "b77dd0c7ceb1028b974995f90159d81fadf00225fed399bab68c44716eba4ab7",
+      "review_issues": [
+        "تمرینگاه بیشه برای Forest Training Center یک معادل توصیفی و حل‌نشده است؛ نام رسمی تازه‌ای تصویب نشده است."
+      ]
+    },
+    {
+      "id": "0x101A",
+      "speaker": "برگ‌پوزه شکست‌خورده (انتساب بافتی)",
+      "speaker_attribution_basis": "بافت متن اصلی؛ نگاشت شناسه به actor بازی در این زیرکار بررسی نشده است",
+      "speaker_attribution_needs_confirmation": true,
+      "voice_profile": "guides/fa-localization/character-voices/deku-scrub-brothers.json",
+      "profile_status": "auto_profile_global_user_direction",
+      "selected_option": null,
+      "context": "درخواست بخشش و راهنمایی؛ دستپاچه و روشن",
+      "linguistic_status": "draft",
+      "text_segments": 16,
+      "source_sha256": "172fe5bec7fd427dc53bde3c90aad2638adc13495c2e54de2b74eea0936dbf3d",
+      "review_issues": [
+        "عضویت دقیق این برگ‌پوزه در گروه برادران با نگاشت بازی بررسی نشده؛ الگوی کلی و موقعیت شکست ملاک است، نه هویت قطعی."
+      ]
+    },
+    {
+      "id": "0x101B",
+      "speaker": "بیشه‌گرد (انتساب بافتی)",
+      "speaker_attribution_basis": "بافت متن اصلی؛ نگاشت شناسه به actor بازی در این زیرکار بررسی نشده است",
+      "speaker_attribution_needs_confirmation": true,
+      "voice_profile": "guides/fa-localization/character-voices/skull-kid.json",
+      "profile_status": "auto_profile_global_user_direction",
+      "selected_option": null,
+      "context": "نقاب؛ بازیگوش، کوتاه و کمی محاوره‌ای",
+      "linguistic_status": "draft",
+      "text_segments": 3,
+      "source_sha256": "d9106e9bd80b22bc36bc7f27a0e63d066b78aff09c7b503ae8089e8ab94a4fa8",
+      "review_issues": [
+        "نام بیشه‌گرد از glossary.json مصوب گرفته شده؛ یادداشت قدیمی نامزد در پرونده لحن مبنای واژه‌گزینی نیست."
+      ]
+    },
+    {
+      "id": "0x101C",
+      "speaker": "بیشه‌گرد (انتساب بافتی)",
+      "speaker_attribution_basis": "بافت متن اصلی؛ نگاشت شناسه به actor بازی در این زیرکار بررسی نشده است",
+      "speaker_attribution_needs_confirmation": true,
+      "voice_profile": "guides/fa-localization/character-voices/skull-kid.json",
+      "profile_status": "auto_profile_global_user_direction",
+      "selected_option": null,
+      "context": "نقاب؛ بازیگوش، کوتاه و کمی محاوره‌ای",
+      "linguistic_status": "draft",
+      "text_segments": 6,
+      "source_sha256": "5109a4c1a27010d156a160769e35ddb4c1454333fafe64fb29ec6e289ab2dfef",
+      "review_issues": [
+        "نام بیشه‌گرد از glossary.json مصوب گرفته شده؛ یادداشت قدیمی نامزد در پرونده لحن مبنای واژه‌گزینی نیست."
+      ]
+    },
+    {
+      "id": "0x101D",
+      "speaker": "بیشه‌گرد (انتساب بافتی)",
+      "speaker_attribution_basis": "بافت متن اصلی؛ نگاشت شناسه به actor بازی در این زیرکار بررسی نشده است",
+      "speaker_attribution_needs_confirmation": true,
+      "voice_profile": "guides/fa-localization/character-voices/skull-kid.json",
+      "profile_status": "auto_profile_global_user_direction",
+      "selected_option": null,
+      "context": "نقاب؛ بازیگوش، کوتاه و کمی محاوره‌ای",
+      "linguistic_status": "draft",
+      "text_segments": 1,
+      "source_sha256": "0e0008672a0ed1595d1b048dc7a3634496a9d2e34e1ec9213bc705aef5609abc",
+      "review_issues": [
+        "نام بیشه‌گرد از glossary.json مصوب گرفته شده؛ یادداشت قدیمی نامزد در پرونده لحن مبنای واژه‌گزینی نیست."
+      ]
+    },
+    {
+      "id": "0x101E",
+      "speaker": "بیشه‌گرد (انتساب بافتی)",
+      "speaker_attribution_basis": "بافت متن اصلی؛ نگاشت شناسه به actor بازی در این زیرکار بررسی نشده است",
+      "speaker_attribution_needs_confirmation": true,
+      "voice_profile": "guides/fa-localization/character-voices/skull-kid.json",
+      "profile_status": "auto_profile_global_user_direction",
+      "selected_option": null,
+      "context": "نقاب؛ بازیگوش، کوتاه و کمی محاوره‌ای",
+      "linguistic_status": "draft",
+      "text_segments": 2,
+      "source_sha256": "86701b9d98248f07d2c8d7e211c5706aba4ed39e3bf10bd8bc78973fe49ce3a1",
+      "review_issues": [
+        "نام بیشه‌گرد از glossary.json مصوب گرفته شده؛ یادداشت قدیمی نامزد در پرونده لحن مبنای واژه‌گزینی نیست."
+      ]
+    },
+    {
+      "id": "0x101F",
+      "speaker": "روایت سامانه معامله؛ گوینده نامشخص",
+      "speaker_attribution_basis": "بافت متن اصلی؛ نگاشت شناسه به actor بازی در این زیرکار بررسی نشده است",
+      "speaker_attribution_needs_confirmation": true,
+      "voice_profile": "guides/fa-localization/character-voices/voice-defaults-remaining.md",
+      "profile_status": "global_direction_only",
+      "selected_option": null,
+      "context": "اطلاع معامله؛ روشن و دقیق، بدون نسبت‌دادن خودکار به ناوی",
+      "linguistic_status": "draft",
+      "text_segments": 11,
+      "source_sha256": "70cc2ba435d6bb341fd93b6cf68e67847611f82e335aa29735a3199e130deffd",
+      "review_issues": [
+        "۱۰ و ۲۰ با ارقام فارسی بازنویسی شده‌اند؛ مقدارها و ترتیب معامله عوض نشده است."
+      ]
+    }
+  ]
+}

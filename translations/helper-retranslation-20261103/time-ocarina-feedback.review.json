@@ -1,0 +1,296 @@
+{
+  "format": "ootfa-helper-retranslation-review-v1",
+  "batch": "time-ocarina-feedback",
+  "translation_file": "translations/helper-retranslation-20261103/time-ocarina-feedback.json",
+  "helper_repository": "https://github.com/Haj-amirreza/ootfa-helper",
+  "helper_commit": "cb61ded3cafe9784c5122bc0a3f21c37a42ecf88",
+  "source_catalog_sha256": "0e8b617788756a273b0132116950ab3bdbf5f6f0f91869941c332c91e558d9e7",
+  "reference_files": [
+    {
+      "path": "guides/fa-localization/terminology/glossary.json",
+      "sha256": "8589346e118e7754034d1816c0394b73898bd83e810ce7e056d8ab08b3ae670c"
+    },
+    {
+      "path": "guides/fa-localization/character-voices/navi.md",
+      "sha256": "be977f820198cd8ddfe8f033852d0219d7741d7d665461ee933e30b9fb25393d"
+    },
+    {
+      "path": "guides/fa-localization/character-voices/man-carrying-sack.md",
+      "sha256": "a7d4dadaec83f7c27e84c40e6d2c88a9e0f1c1bae64f5686a5485464c70dac3d"
+    },
+    {
+      "path": "guides/fa-localization/character-voices/kakariko-residents.md",
+      "sha256": "13d19a033c006aeaefe96c545eb5b2b7845602096657141cd5b8eae5a7cfe35a"
+    },
+    {
+      "path": "guides/fa-localization/character-voices/death-mountain-gatekeeper.md",
+      "sha256": "f894c49c16490adbe4208d1cdabd567f3509d4d48c1bdff3808cc652c3476a58"
+    },
+    {
+      "path": "guides/fa-localization/character-voices/voice-defaults-remaining.md",
+      "sha256": "c30fd7030e9c0cdb6f07fd986225972e7d5403db23f847481aa8272808c16846"
+    },
+    {
+      "path": "guides/fa-localization/character-voices/dampe.md",
+      "sha256": "588f403cc8766bf9a5bf9e2b02cbbc2d398bb0180dd5572cce0c3390ff070ee8"
+    },
+    {
+      "path": "guides/fa-localization/character-voices/graveyard-boy.md",
+      "sha256": "94aa74cc466c44e443bccec55f95dad76d6e245bfd3ad4d75c39d38bfa19ceb4"
+    }
+  ],
+  "method_fa": "ترجمهٔ تازه از قطعه‌های اصلی انگلیسی؛ واژه‌نامهٔ primary مرجع است. ترجمهٔ قدیمی و فایل‌های translations/fa تغییر نکرده‌اند. نمونه‌های تألیفی لحن به متن اصلی افزوده نشده‌اند.",
+  "scope": {
+    "messages": 27,
+    "text_fragments": 125,
+    "all_status": "draft",
+    "source_hashes_match": true,
+    "text_fragment_counts_match": true,
+    "source_controls_inserts_icons_padding": "unchanged; only replacement texts authored",
+    "zero_text_ids": [
+      "0x086F"
+    ],
+    "numbers_buttons_choices_not_hardcoded": true,
+    "layout_fit_run": false,
+    "rom_installed": false,
+    "in_game_reviewed": false
+  },
+  "voice_mapping": [
+    {
+      "id": "0x0205",
+      "voice_reference": "guides/fa-localization/character-voices/dampe.md",
+      "voice_status": "approved",
+      "context_fa": "دامپهٔ زنده؛ اعتراض به مزاحمت هنگام استراحت و پایان گشت؛ بدون لحن شرورانه یا افزودن تهدید."
+    },
+    {
+      "id": "0x0206",
+      "voice_reference": "guides/fa-localization/character-voices/dampe.md",
+      "voice_status": "approved",
+      "context_fa": "دامپهٔ زنده؛ اعتراض به مزاحمت هنگام استراحت و پایان گشت؛ بدون لحن شرورانه یا افزودن تهدید."
+    },
+    {
+      "id": "0x0219",
+      "voice_reference": "guides/fa-localization/character-voices/voice-defaults-remaining.md",
+      "voice_status": "neutral_game_text",
+      "context_fa": "اعلام ساعت؛ برای متن سنگ، آوای جهشی منبع حفظ شده و عدد ساعت ساختگی افزوده نشده است."
+    },
+    {
+      "id": "0x086D",
+      "voice_reference": "guides/fa-localization/character-voices/voice-defaults-remaining.md",
+      "voice_status": "neutral_game_instruction",
+      "context_fa": "راهنمای اجرای ساز یا متن روی صفحه؛ گویندهٔ شخصیت از کاتالوگ معلوم نیست و لحن ناوی به آن تحمیل نشده است."
+    },
+    {
+      "id": "0x086E",
+      "voice_reference": "guides/fa-localization/character-voices/voice-defaults-remaining.md",
+      "voice_status": "neutral_game_instruction",
+      "context_fa": "راهنمای اجرای ساز یا متن روی صفحه؛ گویندهٔ شخصیت از کاتالوگ معلوم نیست و لحن ناوی به آن تحمیل نشده است."
+    },
+    {
+      "id": "0x086F",
+      "voice_reference": "guides/fa-localization/character-voices/voice-defaults-remaining.md",
+      "voice_status": "neutral_game_instruction",
+      "context_fa": "راهنمای اجرای ساز یا متن روی صفحه؛ گویندهٔ شخصیت از کاتالوگ معلوم نیست و لحن ناوی به آن تحمیل نشده است."
+    },
+    {
+      "id": "0x0870",
+      "voice_reference": "guides/fa-localization/character-voices/voice-defaults-remaining.md",
+      "voice_status": "neutral_game_instruction",
+      "context_fa": "راهنمای اجرای ساز یا متن روی صفحه؛ گویندهٔ شخصیت از کاتالوگ معلوم نیست و لحن ناوی به آن تحمیل نشده است."
+    },
+    {
+      "id": "0x0871",
+      "voice_reference": "guides/fa-localization/character-voices/voice-defaults-remaining.md",
+      "voice_status": "neutral_game_instruction",
+      "context_fa": "راهنمای اجرای ساز یا متن روی صفحه؛ گویندهٔ شخصیت از کاتالوگ معلوم نیست و لحن ناوی به آن تحمیل نشده است."
+    },
+    {
+      "id": "0x0872",
+      "voice_reference": "guides/fa-localization/character-voices/voice-defaults-remaining.md",
+      "voice_status": "neutral_game_instruction",
+      "context_fa": "راهنمای اجرای ساز یا متن روی صفحه؛ گویندهٔ شخصیت از کاتالوگ معلوم نیست و لحن ناوی به آن تحمیل نشده است."
+    },
+    {
+      "id": "0x0873",
+      "voice_reference": "guides/fa-localization/character-voices/voice-defaults-remaining.md",
+      "voice_status": "neutral_game_instruction",
+      "context_fa": "راهنمای اجرای ساز یا متن روی صفحه؛ گویندهٔ شخصیت از کاتالوگ معلوم نیست و لحن ناوی به آن تحمیل نشده است."
+    },
+    {
+      "id": "0x0874",
+      "voice_reference": "guides/fa-localization/character-voices/voice-defaults-remaining.md",
+      "voice_status": "neutral_game_instruction",
+      "context_fa": "راهنمای اجرای ساز یا متن روی صفحه؛ گویندهٔ شخصیت از کاتالوگ معلوم نیست و لحن ناوی به آن تحمیل نشده است."
+    },
+    {
+      "id": "0x0875",
+      "voice_reference": "guides/fa-localization/character-voices/voice-defaults-remaining.md",
+      "voice_status": "neutral_game_instruction",
+      "context_fa": "راهنمای اجرای ساز یا متن روی صفحه؛ گویندهٔ شخصیت از کاتالوگ معلوم نیست و لحن ناوی به آن تحمیل نشده است."
+    },
+    {
+      "id": "0x0876",
+      "voice_reference": "guides/fa-localization/character-voices/voice-defaults-remaining.md",
+      "voice_status": "neutral_game_instruction",
+      "context_fa": "راهنمای اجرای ساز یا متن روی صفحه؛ گویندهٔ شخصیت از کاتالوگ معلوم نیست و لحن ناوی به آن تحمیل نشده است."
+    },
+    {
+      "id": "0x0877",
+      "voice_reference": "guides/fa-localization/character-voices/voice-defaults-remaining.md",
+      "voice_status": "neutral_game_instruction",
+      "context_fa": "راهنمای اجرای ساز یا متن روی صفحه؛ گویندهٔ شخصیت از کاتالوگ معلوم نیست و لحن ناوی به آن تحمیل نشده است."
+    },
+    {
+      "id": "0x0878",
+      "voice_reference": "guides/fa-localization/character-voices/voice-defaults-remaining.md",
+      "voice_status": "neutral_game_instruction",
+      "context_fa": "راهنمای اجرای ساز یا متن روی صفحه؛ گویندهٔ شخصیت از کاتالوگ معلوم نیست و لحن ناوی به آن تحمیل نشده است."
+    },
+    {
+      "id": "0x0879",
+      "voice_reference": "guides/fa-localization/character-voices/voice-defaults-remaining.md",
+      "voice_status": "neutral_game_instruction",
+      "context_fa": "راهنمای اجرای ساز یا متن روی صفحه؛ گویندهٔ شخصیت از کاتالوگ معلوم نیست و لحن ناوی به آن تحمیل نشده است."
+    },
+    {
+      "id": "0x087A",
+      "voice_reference": "guides/fa-localization/character-voices/voice-defaults-remaining.md",
+      "voice_status": "neutral_game_instruction",
+      "context_fa": "راهنمای اجرای ساز یا متن روی صفحه؛ گویندهٔ شخصیت از کاتالوگ معلوم نیست و لحن ناوی به آن تحمیل نشده است."
+    },
+    {
+      "id": "0x087B",
+      "voice_reference": "guides/fa-localization/character-voices/voice-defaults-remaining.md",
+      "voice_status": "neutral_game_instruction",
+      "context_fa": "راهنمای اجرای ساز یا متن روی صفحه؛ گویندهٔ شخصیت از کاتالوگ معلوم نیست و لحن ناوی به آن تحمیل نشده است."
+    },
+    {
+      "id": "0x087C",
+      "voice_reference": "guides/fa-localization/character-voices/voice-defaults-remaining.md",
+      "voice_status": "neutral_game_instruction",
+      "context_fa": "راهنمای اجرای ساز یا متن روی صفحه؛ گویندهٔ شخصیت از کاتالوگ معلوم نیست و لحن ناوی به آن تحمیل نشده است."
+    },
+    {
+      "id": "0x5063",
+      "voice_reference": "guides/fa-localization/character-voices/kakariko-residents.md",
+      "voice_status": "contextual_default_speaker_not_actor_verified",
+      "context_fa": "سرباز ساعت‌گوی کاکاریکو بر مبنای خود دیالوگ؛ با نگهبان دروازهٔ کوهستان مرگ یکی فرض نشده است."
+    },
+    {
+      "id": "0x5064",
+      "voice_reference": "guides/fa-localization/character-voices/kakariko-residents.md",
+      "voice_status": "contextual_default_speaker_not_actor_verified",
+      "context_fa": "سرباز ساعت‌گوی کاکاریکو بر مبنای خود دیالوگ؛ با نگهبان دروازهٔ کوهستان مرگ یکی فرض نشده است."
+    },
+    {
+      "id": "0x5065",
+      "voice_reference": "guides/fa-localization/character-voices/kakariko-residents.md",
+      "voice_status": "contextual_default_speaker_not_actor_verified",
+      "context_fa": "سرباز ساعت‌گوی کاکاریکو بر مبنای خود دیالوگ؛ با نگهبان دروازهٔ کوهستان مرگ یکی فرض نشده است."
+    },
+    {
+      "id": "0x5067",
+      "voice_reference": "guides/fa-localization/character-voices/kakariko-residents.md",
+      "voice_status": "contextual_default_speaker_not_actor_verified",
+      "context_fa": "سرباز ساعت‌گوی کاکاریکو بر مبنای خود دیالوگ؛ با نگهبان دروازهٔ کوهستان مرگ یکی فرض نشده است."
+    },
+    {
+      "id": "0x506B",
+      "voice_reference": "guides/fa-localization/character-voices/voice-defaults-remaining.md",
+      "voice_status": "speaker_unverified",
+      "context_fa": "اعتراض روزمره به گرسنگی با محاورهٔ ملایم؛ هویت مرد کیسه‌به‌دوش یا NPC دیگر بدون actor evidence قطعی نشده است."
+    },
+    {
+      "id": "0x5077",
+      "voice_reference": "guides/fa-localization/character-voices/kakariko-residents.md",
+      "voice_status": "speaker_unverified",
+      "context_fa": "راهنمای دوستانه دربارهٔ دامپه و گذراندن وقت؛ به پسر آرامستان نسبت داده نشده است."
+    },
+    {
+      "id": "0x5078",
+      "voice_reference": "guides/fa-localization/character-voices/voice-defaults-remaining.md",
+      "voice_status": "speaker_unverified",
+      "context_fa": "اعتراض روزمره به گرسنگی با محاورهٔ ملایم؛ هویت مرد کیسه‌به‌دوش یا NPC دیگر بدون actor evidence قطعی نشده است."
+    },
+    {
+      "id": "0x71B1",
+      "voice_reference": "guides/fa-localization/character-voices/voice-defaults-remaining.md",
+      "voice_status": "neutral_game_text",
+      "context_fa": "اعلام ساعت؛ برای متن سنگ، آوای جهشی منبع حفظ شده و عدد ساعت ساختگی افزوده نشده است."
+    }
+  ],
+  "approved_terms_used": [
+    "دامپه",
+    "گوربان",
+    "آرامستان",
+    "ایمپا",
+    "پایتخت هایرول",
+    "کوهستان مرگ",
+    "نوا",
+    "خرام جنگل",
+    "خروش آتش",
+    "ترنم آب",
+    "مرثیهٔ روح",
+    "نجوای سایه",
+    "دیباچهٔ نور",
+    "نوای آفتاب",
+    "درگاهِ زمان"
+  ],
+  "ambiguities_and_review_fa": [
+    {
+      "ids": [
+        "0x0876"
+      ],
+      "note": "برای Saria's Song عنوان اصلی مستقل در glossary این snapshot یافت نشد؛ «نوای ساریا» ترکیب نام و معادل عمومی مصوب نواست و به‌عنوان مصوبهٔ مستقل گزارش نمی‌شود."
+    },
+    {
+      "ids": [
+        "0x0206"
+      ],
+      "note": "«گشت گورکنی» معادل توصیفی Gravedigging Tour است؛ نام مستقل مصوب در glossary یافت نشد."
+    },
+    {
+      "ids": [
+        "0x5063",
+        "0x5064",
+        "0x5065",
+        "0x5067",
+        "0x506B",
+        "0x5077",
+        "0x5078"
+      ],
+      "note": "کاتالوگ متن به‌تنهایی actor یا گویندهٔ قطعی همهٔ این شناسه‌ها را تعیین نمی‌کند؛ هویت‌های نامطمئن در voice_mapping صریح‌اند."
+    },
+    {
+      "ids": [
+        "0x0877"
+      ],
+      "note": "متن مبنا فقط اشارهٔ عمومی به نوا دارد؛ نام نوای معین یا شخصیت گوینده افزوده نشد."
+    },
+    {
+      "ids": [
+        "0x086D",
+        "0x086E",
+        "0x086F",
+        "0x087C"
+      ],
+      "note": "آیکون‌های A/C/B و کنترل OCARINA در اسکلت منبع باقی می‌مانند؛ این فایل متن ورودی یا منطق ساز را تغییر نمی‌دهد."
+    },
+    {
+      "ids": [
+        "0x0205",
+        "0x0206",
+        "0x0219",
+        "0x5063",
+        "0x5064",
+        "0x5065",
+        "0x5067",
+        "0x5077",
+        "0x5078",
+        "0x71B1"
+      ],
+      "note": "TIME زندهٔ منبع حفظ شده؛ هیچ ساعت ثابت یا عبارت جایگزین عمومی برای پوشاندن درج پویا افزوده نشده است."
+    }
+  ],
+  "translation_sha256": "5c28af42ef4388590a0ba4a2ee67006d15ccdc45f612bf61539834cfc09ed6b5"
+}

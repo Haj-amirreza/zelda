@@ -1,0 +1,55 @@
+{
+  "format": "ootfa-independent-linguistic-qa-v1",
+  "status": "independent_review_not_human_approved",
+  "scope": {
+    "translation_file": "translations/helper-retranslation-20261103/kokiri-1020-103f.json",
+    "translation_sha256": "aa1b422ef87f31fe02caf707e21bbd8ab9c99035ccae02ed23744c5561950239",
+    "messages": 32,
+    "text_fragments": 314,
+    "first_id": "0x1020",
+    "last_id": "0x103F",
+    "helper_commit": "cb61ded3cafe9784c5122bc0a3f21c37a42ecf88"
+  },
+  "method_fa": "مقابلهٔ مستقل با تکه‌های انگلیسیِ پیام واقعی و پیوند کامل آنها با مرز کنترل‌ها، آیکون‌ها، نام پویا و شکست صفحه. فقط خطای معنا یا اصطلاح و لحن مصوب ثبت می‌شود، نه سلیقهٔ نگارشی.",
+  "checks": {
+    "source_hashes_match": true,
+    "text_fragment_counts_match": true,
+    "all_messages_reviewed": true,
+    "all_entries_remain_draft": true,
+    "existing_translation_or_review_modified": false,
+    "rom_engine_or_display_checked": false
+  },
+  "issues": [
+    {
+      "issue_id": "K1033-EQUIP-01",
+      "id": "0x1033",
+      "segment": [
+        2,
+        4,
+        6
+      ],
+      "old": [
+        "هم ",
+        " داشته باشی، هم ",
+        "!"
+      ],
+      "new": [
+        "به ",
+        " و ",
+        " مجهز باشی!"
+      ],
+      "reason": "متن مبدأ تجهیز کردن شمشیر و سپر را شرط دیدار می‌داند. «داشته باشی» شرط را به داشتن در فهرست وسایل تقلیل می‌دهد و ممکن است راهنمایی بازیکن را گمراه کند. پیشنهاد، شرط تجهیز را با حفظ تکه‌ها و جای نام ابزارها برمی‌گرداند.",
+      "severity": "medium",
+      "kind": "lost_gameplay_instruction",
+      "disposition": "proposed_not_applied",
+      "controls_or_option_order_changed": false
+    }
+  ],
+  "approved_term_findings_fa": "خطای قطعی در معادل‌های مصوب مشاهده نشد؛ نام‌های درخت کهن دکو، سه فروغ، کاخ هایرول، بیشهٔ سرگردانی، کمانچهٔ پریان و روپی مطابق واژه‌نامه‌اند.",
+  "remaining_ambiguities_fa": [
+    "انتساب گوینده‌های نامشخص هنوز بر پایهٔ بافت است؛ این QA نگاشت actor بازی را تأیید نمی‌کند.",
+    "عبارت‌های توصیفی رابط، از جمله قفل هدف و نام صفحه‌های منو، نباید به‌عنوان مصوبهٔ مستقل واژه‌نامه معرفی شوند.",
+    "در 0x103C پسوندهای محاوره‌ای پس از تغییر رنگ قرار گرفته‌اند؛ از نظر معنا درست‌اند، اما اتصال و خوانایی پس از ادغام فقط با آزمون موتور قابل تأیید است.",
+    "طول کادر، اتصال حروف، پوشش قلم، ترتیب نمایشی و عملکرد شبیه‌ساز در این کار بررسی نشده‌اند."
+  ]
+}

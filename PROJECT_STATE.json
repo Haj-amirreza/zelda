@@ -1,6 +1,6 @@
 {
   "format": "ootfa-checkpoint-v1",
-  "updated_at_utc": "2026-11-03T02:49:36.040442+00:00",
+  "updated_at_utc": "2026-11-03T08:16:17.400247+00:00",
   "goal": "Complete original N64 OoT Persian translation with Vazirmatn and native RTL",
   "complete_translation": false,
   "source_revision": "14759abf9abb4295de142cdc1452998630ea70fb",
@@ -11,7 +11,7 @@
     "in_game_persian_verified": true,
     "all_proof_pages_verified": false
   },
-  "next_step": "HANDOFF_V08_BOOT_BLOCKER را بخوان؛ recordجدیدprivate/ootfa-v6-sample-20261103-a2-build.json را بررسی کن. اگرgenerated-not-built تنها build.py --stage build؛ اگرغایب stageall. پس از readback،boot/heap4MB/علی/NAME/SRAMreload/copy/ساعت/ساز/UI را مشاهده و سپس packetبساز. bf425 وpartial20261102-a2 تحویل نشوند. PALfoundation2091bindings/23اختلاف+5review؛ PALفارسی هنوزساخته نشده.",
+  "next_step": "HANDOFF_V08_A2_20261103_FA.md وpolicyREADME را بخوان؛ check_helper_retranslation.py سپس progress.json: از0x1040..105F در دسته20..40پیام ادامه بده وتمام1989IDباقی و356UI را کامل کن. sourcehash/fragment/controls/liveinsert حفظ وreviewگوینده ثبت شود؛ بعدبازبینی، fit/buildتازه وQ10، سپسپچ. a2 وtranslations/fa ثابت‌اند.",
   "artifacts": [
     {
       "path": "private/base-us-10.z64",
@@ -546,6 +546,138 @@
       "exists": true,
       "bytes": 37744,
       "sha256": "ad5b41c3a0e516beca7377c58b1825e761fd14cce495b89e25c35974137ecd71"
+    },
+    {
+      "path": "private/ootfa-v6-sample-20261103-a2.z64",
+      "exists": true,
+      "bytes": 33882112,
+      "sha256": "fec4c53b21698bf7fe2fc967defbbd0c1ee0b59383bfe667ac995bd430b3a9e2"
+    },
+    {
+      "path": "private/ootfa-v6-sample-20261103-a2-build.json",
+      "exists": true,
+      "bytes": 1505236,
+      "sha256": "60863f9e545c2beee1334180e2ee0d8c1e556e03e1d1863f0bf0e31b68cc4d22"
+    },
+    {
+      "path": "private/ootfa-v6-sample-20261103-a2-readback.json",
+      "exists": true,
+      "bytes": 528258,
+      "sha256": "52b43bc192ab5abb6c810abf7d1050e5bc716e29800fc90e4fb5a075d1aaf08a"
+    },
+    {
+      "path": "private/ootfa-v6-sample-20261103-a2-ui-readback.json",
+      "exists": true,
+      "bytes": 12228565,
+      "sha256": "092875141ebe54de242e17b90a894f8c712ac71332f77256b9b235e43aafab21"
+    },
+    {
+      "path": "private/ootfa-v6-sample-20261103-a2-generated/manifest.json",
+      "exists": true,
+      "bytes": 7396293,
+      "sha256": "fa0df7340741aa99af8286881d90b1feb15cbb9f3527bb468cf3584008f064c6"
+    },
+    {
+      "path": "private/emulator/v08-a2-validation-20261103.json",
+      "exists": true,
+      "bytes": 4830,
+      "sha256": "788c58244e2576443edc5ba17fc1b89eb31064dd8513e9067a49222b4839f7ed"
+    },
+    {
+      "path": "private/emulator/v08-photo-id-correction-20261103.json",
+      "exists": true,
+      "bytes": 829,
+      "sha256": "53324682e8aae52279f238cf22cbb2ae7d119383c8792b9df78ecd46442b2abc"
+    },
+    {
+      "path": "private/emulator/v08-name-scenario/bounded-a3-result-20261103.json",
+      "exists": true,
+      "bytes": 4754,
+      "sha256": "0984122ccd13352c7a0e82195e614c92f3ac999949bf504e01d7c7adda93b7e4"
+    },
+    {
+      "path": "private/emulator/runs/v08-a2-boot-final-4mb/evidence.json",
+      "exists": true,
+      "bytes": 2915,
+      "sha256": "d7cf28a4403f45deb65e2cf9f35772199621ec46b8c3473fd289566360923c9c"
+    },
+    {
+      "path": "private/emulator/v08-name-scenario/final-checkpoint-20261103.json",
+      "exists": true,
+      "bytes": 5495,
+      "sha256": "2f931f9f62ae223641bc076b89378a6a6b391b0d1fd604b0bb42efe40374e2af"
+    },
+    {
+      "path": "private/checkpoints/v08-boot-blocker-20261103/manifest.json",
+      "exists": true,
+      "bytes": 20028844,
+      "sha256": "3598bb2e6060f27c6d18b1292e9b0d8ac56a682ced6ab8b1967cf943e751b45b"
+    },
+    {
+      "path": "private/checkpoints/v08-a2-host-20261103/manifest.json",
+      "exists": true,
+      "bytes": 21805,
+      "sha256": "a72e848a3ea1d9deceef12b62f4786ce4975da4aec1bd2d8fa3974679ba92ec5"
+    },
+    {
+      "path": "private/checkpoints/v08-a2-built-20261103/manifest.json",
+      "exists": true,
+      "bytes": 19285278,
+      "sha256": "e88eb2c51b9db67c1fcb7a815af04aa41b2811707196b30e894569262ef14099"
+    },
+    {
+      "path": "private/checkpoints/v08-a2-runtime-20261103/manifest.json",
+      "exists": true,
+      "bytes": 30365,
+      "sha256": "2971b9127272efec6e1dd2f2cbdacd21bdc797d84c3feed2126b5892622ed91e"
+    },
+    {
+      "path": "translation-policy/helper-cb61ded3/manifest.json",
+      "exists": true,
+      "bytes": 27862,
+      "sha256": "5e28ca3ab25218058ce28c58d6e1ae817288f95553ced1b7a36eaaaaa714acc7"
+    },
+    {
+      "path": "translations/helper-retranslation-20261103/progress.json",
+      "exists": true,
+      "bytes": 35595,
+      "sha256": "00fe8e7395c7867eadf8a92a23089b571be2bc7a6c528d3ac65c0d6ff2ec7cf0"
+    },
+    {
+      "path": "private/title-v08-fontless-v2-a2/manifest.json",
+      "exists": true,
+      "bytes": 17054,
+      "sha256": "9f66f81d0e85726fe102935fd45c657f194946bad6c295614736d594eb62fd06"
+    },
+    {
+      "path": "private/name-v2-atlas-20261103-a1/manifest.json",
+      "exists": true,
+      "bytes": 943,
+      "sha256": "8961dca397083398eb15d002e60db26142340f8d40c34b50369b9f2112321578"
+    },
+    {
+      "path": "private/name-v2-hooks-20261103-a1/manifest.json",
+      "exists": true,
+      "bytes": 1450,
+      "sha256": "dea994356e9d4ab025c0f82b641b4f34e57d3ad55c3caa6f5c7041efd1414589"
+    },
+    {
+      "path": "private/name-v2-validation-20261103/report.json",
+      "exists": true,
+      "bytes": 11521,
+      "sha256": "6c0c88f2c19b048d8bf2cf2d7dc99969489cbe6902e9a621b3654e4d50bc487f"
+    },
+    {
+      "path": "private/reviews/pal11-baseline-20261102/record.json",
+      "exists": true,
+      "bytes": 8331,
+      "sha256": "44ea21ba109a4fc08ce54f4dbcd798096a3937c09789f0cbeeca5766d903ad46"
+    },
+    {
+      "path": "private/reviews/pal11-port-foundation-20261103-final/manifest.json",
+      "exists": true,
+      "bytes": 7675,
+      "sha256": "bb7580afc87410bd70d5e86f505eb3254a2ecd239f1a039825da19e913908fdb"
     }
   ],
   "proof_crc6105_matches": true,
@@ -881,6 +1013,18 @@
       "manifest": "private/checkpoints/v07-sample-20261101/manifest.json",
       "receipt": "private/checkpoints/v07-sample-20261101/push-receipt.json",
       "private_files_uploaded": false
+    },
+    "v08_a2_built": {
+      "manifest": "private/checkpoints/v08-a2-built-20261103/manifest.json",
+      "sha256": "f98475c3f351879398289effc12d8edb420ecb8eb235576c0e4dd5d148de1a73",
+      "all_files_readback_verified": true,
+      "local_only_not_uploaded": true
+    },
+    "v08_a2_host": {
+      "manifest": "private/checkpoints/v08-a2-host-20261103/manifest.json",
+      "sha256": "e8e287ba3a8e9492f66745785d1cd44759b01c6c2e8e24445c797f975511f954",
+      "all_files_readback_verified": true,
+      "local_only_not_uploaded": true
     }
   },
   "native_v2": {
@@ -1510,9 +1654,10 @@
     "last_reaffirmed_at_utc": "2026-11-01T05:56:57.593897+00:00"
   },
   "latest_development_rom": {
-    "path": "private/ootfa-v5-sample-20261101.z64",
-    "sha256": "f4190961022cbd1e07f30b54d23a7bdbaa1b0ff857225d9052aefb8a714a7713",
-    "complete_translation": false
+    "path": "private/ootfa-v6-sample-20261103-a2.z64",
+    "sha256": "fec4c53b21698bf7fe2fc967defbbd0c1ee0b59383bfe667ac995bd430b3a9e2",
+    "complete_translation": false,
+    "packaged": false
   },
   "native_ui": {
     "build": {
@@ -1836,7 +1981,7 @@
     "date_utc": "2026-10-27",
     "authorization": "User requests planning first, then feature-by-feature continuation and durable backups",
     "milestone": "User-requested stop; R02 source restored, v3 sample pipeline saved as untested WIP; fixture fix first",
-    "next_task": "Q10",
+    "next_task": "L13",
     "main_repository_baseline": "11200b05c45d79be45fc649cc4467deb10ed5931",
     "helper_repository": "Haj-amirreza/ootfa-helper",
     "helper_revision": "d03f657a524edcfa711e114a829c90aa1c49872a",
@@ -2074,6 +2219,78 @@
       "exists": true,
       "bytes": 10098,
       "sha256": "1594303e4ecaa33e4d2fcc1cb90e62b334ed6aadb17d281c97f615be187bbb9e"
+    },
+    {
+      "path": "native/oot_v6a2/prepare.py",
+      "exists": true,
+      "bytes": 24954,
+      "sha256": "ca90784f621d8fd07819753e12075a58d63cda79e600e39078011de09b6d5603"
+    },
+    {
+      "path": "native/oot_v6a2/build.py",
+      "exists": true,
+      "bytes": 41687,
+      "sha256": "c8174eae1aa2c83e04b14df071ff567fe87f288387faa5f4ff7d1cf17ceb2c78"
+    },
+    {
+      "path": "native/oot_v6a2/ootfa_v6_runtime.inc",
+      "exists": true,
+      "bytes": 25484,
+      "sha256": "81bb97630b327603f0aef71b5d24b502f44978547b56849ad067da52a8e54825"
+    },
+    {
+      "path": "native/oot_v6a2/extras.py",
+      "exists": true,
+      "bytes": 31342,
+      "sha256": "bf817c8c4388c91ed50429de74049ff76249769de3ba142e275e09f77fe6adc0"
+    },
+    {
+      "path": "native/persian_name_v2/core.inc",
+      "exists": true,
+      "bytes": 7057,
+      "sha256": "ce6123154559cd20eb378f02e9a70beb527dda81cc626b7272917ac792930896"
+    },
+    {
+      "path": "native/persian_name_v2/file_select.inc",
+      "exists": true,
+      "bytes": 8352,
+      "sha256": "6339fa4efecad0801827a822f7ebae27128f0714a37c58a0bc942e91c3bf785c"
+    },
+    {
+      "path": "native/persian_name_v2/prepare.py",
+      "exists": true,
+      "bytes": 7258,
+      "sha256": "497f579500098167b6cf3b647d1f1c2cb325315817c44c056b1fc25896514570"
+    },
+    {
+      "path": "native/persian_name_v2/font_bank.py",
+      "exists": true,
+      "bytes": 5870,
+      "sha256": "f442ea41d2695ffd5b3792b6eaca86f2fd477cfa108a9d43b66acc0eea632afe"
+    },
+    {
+      "path": "native/title_fa_v2/build.py",
+      "exists": true,
+      "bytes": 16498,
+      "sha256": "fea36104542677a8fd66d7759a31905a211d9177d3b67862dedcd0d2bc6d7674"
+    },
+    {
+      "path": "native/oot_pal_v1/pal_catalog.py",
+      "exists": true,
+      "bytes": 16860,
+      "sha256": "cd807a3562e79025065412d6444b28bcf553d79204ef0905c2cda866d060ce6f"
+    },
+    {
+      "path": "native/oot_pal_v1/source_proposal.py",
+      "exists": true,
+      "bytes": 3465,
+      "sha256": "f6ec137019f35ffea39dc1217217719e7fef21113eeec99e2ea5b3fd599e00c6"
+    },
+    {
+      "path": "native/oot_pal_v1/region_audit.py",
+      "exists": true,
+      "bytes": 4685,
+      "sha256": "a6639dfe53d365f0f7f9036ba3b3a42d01b4eb4d328996e3e942f01f26beacc9"
     }
   ],
   "collaboration_resources": {
@@ -2187,8 +2404,8 @@
     "current": "docs/continuation/CURRENT_FA.md",
     "snapshot": "docs/continuation/snapshot.json",
     "guide": "docs/continuation/README_FA.md",
-    "active_task": "Q10",
-    "updated_at_utc": "2026-11-03T02:49:36.040442+00:00"
+    "active_task": "L13",
+    "updated_at_utc": "2026-11-03T08:16:17.400247+00:00"
   },
   "pause": {
     "requested_by_user": true,
@@ -3039,13 +3256,13 @@
     "sword_status": "Installed/readback; actual acquisition not observed because placement fixture failed to reach chest"
   },
   "latest_private_backup": {
-    "path": "private/checkpoints/v08-boot-blocker-20261103/artifacts.tar.gz",
-    "sha256": "f51b212a398f354e1387553e2b77965e34464715aff496d2d603f0999bc0749f",
-    "bytes": 746509700,
-    "regular_files": 84871,
+    "path": "private/checkpoints/v08-a2-runtime-20261103/artifacts.tar.gz",
+    "sha256": "02d715a24f6b99e214066f5cc969dd0ebeeaaea185ee1b56d6df1f69e11bbf27",
+    "bytes": 4712243,
+    "regular_files": 136,
     "all_archive_files_hash_verified": true,
     "local_only_not_uploaded": true,
-    "coverage": "Immutable failed first v08 full regular-file build tree/generated/fit/ROM/logs, v1-name and UI/title candidates, completed boot failures/read-only CPU and Zelda face A-B diagnostics, user face screenshots and base inventory. In-progress v2/a2/PAL work excluded, source handled by Git; symlinks/external original trees/toolchains and older backups retained separately."
+    "coverage": "Completeda3name run/SRAM/evidence,roota2validation andhelperresearch; newstoneIDcorrection savedseparatelyafterarchive."
   },
   "validation_latest": {
     "main_tests_passed": 167,
@@ -3243,7 +3460,7 @@
     "scoped_in_game_verified": true
   },
   "v08_work": {
-    "status": "memory_fix_source_verified_fresh_candidate_generate_pending",
+    "status": "a2_built_readback_boot_scoped_name_passed_helper_retranslation_pending",
     "guide": "docs/UPGRADE_V08_FA.md",
     "feedback": "docs/FEEDBACK_V07_TIME_OCARINA_FA.md",
     "user_screenshot_version_confirmed": "v0.7",
@@ -3260,7 +3477,7 @@
     "title_manifest_sha256": "6ed1039545aa12ccc7b7369bf6d657661f5c2a89e003e161954a5a12e559df12",
     "name_codec": "F0 marker +8 logical7bit IDs in original8bytes; legacyNTSC names unchanged",
     "full_fit_probe": "private/ootfa-v6-fit-20261101-a1-generated",
-    "name_dialogue_adapter": "Both English/Japanese decoders and draw paths integrated; tagged names use zero stock cache, bounded sidecars; actual game/save acceptance pending",
+    "name_dialogue_adapter": "v2lazyDMA actual stockfont cache1..8cells pertaggedname; legacy ordinary8cells. Bothdecoders/drawhostpassed; actualdialogueNAMEunobserved.",
     "host_validation": {
       "main_tests_passed": 197,
       "native_v6_tests_passed": 26,
@@ -3288,9 +3505,9 @@
       "selected_id_sha256": "b54f4efb7f2c6a87ce8841fbf82f54ef1689823869b6cf8c3b59f7c2fe6a179c",
       "gameplay_verified": false
     },
-    "build_recipe": "native/oot_v6/build.py",
-    "next_build": "private/ootfa-v6-sample-20261102.z64",
-    "build_pins_closed": false,
+    "build_recipe": "native/oot_v6a2/build.py",
+    "next_build": null,
+    "build_pins_closed": true,
     "message_with_unimplemented_graphic_only_controls": {
       "0x0300": {
         "text_segments": 0,
@@ -3310,15 +3527,15 @@
       "138F941A",
       "05F73C1F"
     ],
-    "boot_passed": false,
+    "boot_passed": true,
     "not_for_distribution": true,
-    "current_handoff": "docs/HANDOFF_V08_BOOT_BLOCKER_20261103_FA.md",
+    "current_handoff": "docs/HANDOFF_V08_A2_20261103_FA.md",
     "memory_fix_sources": [
       "native/oot_v6a2",
       "native/persian_name_v2",
       "native/title_fa_v2"
     ],
-    "a2_built": false,
+    "a2_built": true,
     "oom_evidence": "private/reviews/v08-blackboot-debug-20261102/report.json",
     "oom_evidence_sha256": "7ecf3ee7ead0e588e61aa1deb55b261e778af63fc8b1e013fb226f7d7ebf676d",
     "measured_arena": {
@@ -3356,7 +3573,41 @@
       "main_last_passed": 197
     },
     "a2_previous_generate_failure": "20261102-a2 target name did not match required oot-v6a2 prefix; original partial record/tree/output preserved; new20261103 namespace fixed",
-    "next_command": ".venv/bin/python native/oot_v6a2/build.py --stage all"
+    "next_command": "python3 scripts/check_helper_retranslation.py",
+    "first_attempt_boot_passed": false,
+    "boot_validation_scope": "a2LinuxRice4MBtitleonly; not fullgame",
+    "a2_name_scenario": "private/emulator/v08-name-scenario/bounded-a3-result-20261103.json",
+    "a2_name_observed": "ظک",
+    "intended_ali_timing_passed": false,
+    "cold_reload_copy_tested": false,
+    "a2_readback": [
+      "private/ootfa-v6-sample-20261103-a2-readback.json",
+      "private/ootfa-v6-sample-20261103-a2-ui-readback.json"
+    ],
+    "stone_clock_photo_exact_message": "0x71B1",
+    "stone_photo_correction": "private/emulator/v08-photo-id-correction-20261103.json",
+    "new_patch_packaged": false,
+    "helper_new_drafts_in_rom": false,
+    "a2_build_record": {
+      "path": "private/ootfa-v6-sample-20261103-a2-build.json",
+      "exists": true,
+      "bytes": 1505236,
+      "sha256": "60863f9e545c2beee1334180e2ee0d8c1e556e03e1d1863f0bf0e31b68cc4d22"
+    },
+    "a2_rom": {
+      "path": "private/ootfa-v6-sample-20261103-a2.z64",
+      "exists": true,
+      "bytes": 33882112,
+      "sha256": "fec4c53b21698bf7fe2fc967defbbd0c1ee0b59383bfe667ac995bd430b3a9e2"
+    },
+    "a2_rom_hash_and_crc_verified": true,
+    "a2_runtime_evidence": {
+      "path": "private/emulator/v08-a2-validation-20261103.json",
+      "exists": true,
+      "bytes": 4830,
+      "sha256": "788c58244e2576443edc5ba17fc1b89eb31064dd8513e9067a49222b4839f7ed"
+    },
+    "a2_scoped_boot_observed": true
   },
   "zelda_face_bug": {
     "status": "read_only_audit_upstream_match_ab_test_pending",
@@ -3397,5 +3648,24 @@
       "host_tests_passed": 9,
       "modified_pal_rom_built": false
     }
+  },
+  "helper_retranslation": {
+    "status": "in_progress",
+    "user_requested_complete_retranslation": true,
+    "source_repository": "https://github.com/Haj-amirreza/ootfa-helper",
+    "source_head": "cb61ded3cafe9784c5122bc0a3f21c37a42ecf88",
+    "policy": "translation-policy/helper-cb61ded3/manifest.json",
+    "progress": "translations/helper-retranslation-20261103/progress.json",
+    "new_draft_messages": 125,
+    "remaining_messages": 1989,
+    "new_draft_fragments": 1096,
+    "target_ui_labels": 356,
+    "ui_retranslation_started": false,
+    "installed_in_rom": false,
+    "new_fit_tested": false,
+    "human_approved": false,
+    "unknown_speakers_require_context_review": true,
+    "known_font_prerequisite": "shaping_v2 rejects combining marks; approved heh+U0654 spellings need cluster/composite atlas support before new corpus fit",
+    "handoff": "docs/HANDOFF_V08_A2_20261103_FA.md"
   }
 }

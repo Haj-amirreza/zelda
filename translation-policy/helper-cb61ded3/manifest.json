@@ -1,0 +1,717 @@
+{
+  "format": "ootfa-helper-language-policy-snapshot-v1",
+  "captured_utc": "2026-11-03T08:00:42.922867+00:00",
+  "source_repository": "https://github.com/Haj-amirreza/ootfa-helper",
+  "source_branch": "main",
+  "source_head": "cb61ded3cafe9784c5122bc0a3f21c37a42ecf88",
+  "source_head_ref_verified_with_git_ls_remote": true,
+  "snapshot_directory": "translation-policy/helper-cb61ded3",
+  "all_copied_files_byte_exact_verified": true,
+  "glossary": {
+    "source_rows": 156,
+    "distinct_numbered_ids": 107,
+    "approved_rows": 156,
+    "character_specific_terms": [
+      {
+        "source": "Fairy Boy",
+        "primary": "پسر جنگلی",
+        "alternatives": [
+          {
+            "value": "پسر بیشه‌ای",
+            "priority": 2,
+            "status": "alternative_unapproved"
+          }
+        ],
+        "speaker": "Malon",
+        "addressee": "Link",
+        "scope": "لقب اختصاصی مالون برای لینک؛ نه معادل عمومی Fairy",
+        "state": "approved",
+        "numbered": false,
+        "notes": "انتخاب صریح کاربر؛ معادل اقتباسی با حذف دلالت لفظی به پری."
+      }
+    ],
+    "current_pending_topics": [
+      {
+        "id": 108,
+        "source": "Market",
+        "state": "open",
+        "options": [
+          "بازار هایرول",
+          "بازار پایتخت",
+          "بازارگاه هایرول",
+          "میدان بازار"
+        ],
+        "notes": "هنوز هیچ گزینه‌ای انتخاب نشده؛ مستقل از Bazaar و Hyrule Castle Town = پایتخت هایرول."
+      },
+      {
+        "source": "Bazaar",
+        "state": "open"
+      },
+      {
+        "source": "Darunia leadership title",
+        "state": "open"
+      },
+      {
+        "source": "King of Thieves / King of the Gerudo",
+        "state": "open"
+      },
+      {
+        "source": "Ice Arrows",
+        "state": "open"
+      }
+    ]
+  },
+  "voices": {
+    "profiles": 81,
+    "statuses": {
+      "approved": 20,
+      "auto_profile_global_user_direction": 61
+    },
+    "approved_ids": [
+      "biggoron",
+      "dampe",
+      "darunia",
+      "ganondorf",
+      "great-deku-tree",
+      "happy-mask-salesman",
+      "impa",
+      "ingo",
+      "kaepora-gaebora",
+      "king-zora",
+      "malon",
+      "mido",
+      "nabooru",
+      "navi",
+      "princess-zelda",
+      "rauru",
+      "ruto",
+      "saria",
+      "sheik",
+      "talon"
+    ]
+  },
+  "documented_conflicts": [
+    {
+      "source": "guides/fa-localization/character-voices.md",
+      "problem": "Top-level historical summary says Great Deku Tree is pending; per-character great-deku-tree.json and current per-character README mark approved A.",
+      "resolution": "Use approved per-character JSON; stale top-level summary intentionally not copied."
+    },
+    {
+      "source": "guides/fa-localization/terminology/glossary.json:explicitly_unresolved,pending_plan",
+      "problem": "Historical arrays still list approved numbered items including Biggoron, Sun's Song, Skulltula Token and entries83–99.",
+      "resolution": "Preserve source bytes; approved entries[] are operative for those terms. Current pending[] contains the five actually open topics."
+    },
+    {
+      "source": "guides/fa-localization/character-voices/voice-defaults-remaining.md:rule8 and skull-kid.json:name_fa",
+      "problem": "Skull Kid / بیشه‌گرد is described as a candidate, but glossary entry95 is explicitly approved.",
+      "resolution": "Approved glossary entry95 governs its name; profile still remains a draft voice."
+    },
+    {
+      "source": "guides/fa-localization/character-voices/princess-zelda.json:stages,notes",
+      "problem": "Sheik voice is described as awaiting review, but voices/sheik.json independently marks approved D.",
+      "resolution": "Use approved Sheik per-character policy for that identity."
+    },
+    {
+      "source": "guides/fa-localization/terminology/glossary.json:entries",
+      "problem": "156 approved rows share107 numbered IDs; Big Poe is repeated twice with the same primary. Numeric IDs are grouped and are not unique term keys.",
+      "resolution": "Match source phrase and contextual scope; do not collapse the list to a dictionary keyed only by id."
+    },
+    {
+      "source": "all copied source files:historical helper-only/no-ROM-edit scope clauses",
+      "problem": "These clauses describe the original documentation workflow; current user explicitly asks to apply the glossary and voices in the main project and retranslate.",
+      "resolution": "Current user authorization governs application. Retain historical clauses verbatim for provenance; they do not create an additional confirmation gate."
+    }
+  ],
+  "files": [
+    {
+      "source_path": "guides/fa-localization/character-voices/voice-defaults-remaining.md",
+      "path": "common/voice-defaults-remaining.md",
+      "bytes": 4708,
+      "sha256": "c30fd7030e9c0cdb6f07fd986225972e7d5403db23f847481aa8272808c16846",
+      "copied_byte_exact": true
+    },
+    {
+      "source_path": "guides/fa-localization/terminology/glossary.json",
+      "path": "glossary.json",
+      "bytes": 59663,
+      "sha256": "8589346e118e7754034d1816c0394b73898bd83e810ce7e056d8ab08b3ae670c",
+      "copied_byte_exact": true
+    },
+    {
+      "source_path": "LICENSE",
+      "path": "LICENSE.helper",
+      "bytes": 1069,
+      "sha256": "b484a5dc4bb801dac622bde8523891ff24275c82cec1914efe3ec52610f6cc6a",
+      "copied_byte_exact": true
+    },
+    {
+      "source_path": "guides/fa-localization/character-voices/bazaar-owner.json",
+      "path": "voices/bazaar-owner.json",
+      "bytes": 2196,
+      "sha256": "852ef05d7368deb6e5541d3016adc250508ba273bfcb7419a0e2ae5ac427a794",
+      "copied_byte_exact": true
+    },
+    {
+      "source_path": "guides/fa-localization/character-voices/bean-seller.json",
+      "path": "voices/bean-seller.json",
+      "bytes": 2316,
+      "sha256": "deb9e42d5edafafdef1d5d68c76acc6bea714daf86e71f8b26b22000ae2df0fd",
+      "copied_byte_exact": true
+    },
+    {
+      "source_path": "guides/fa-localization/character-voices/biggoron.json",
+      "path": "voices/biggoron.json",
+      "bytes": 5954,
+      "sha256": "37630113b0e82e5f889b7ec885a05f514d0a14b19a831aed69b0ee74bfe80808",
+      "copied_byte_exact": true
+    },
+    {
+      "source_path": "guides/fa-localization/character-voices/bombchu-bowling-operator.json",
+      "path": "voices/bombchu-bowling-operator.json",
+      "bytes": 2129,
+      "sha256": "df3707a5cec8e753b04cb0d1fa81c7f03dee198869a4e45b0bea51c44253dff5",
+      "copied_byte_exact": true
+    },
+    {
+      "source_path": "guides/fa-localization/character-voices/bombchu-shop-owner.json",
+      "path": "voices/bombchu-shop-owner.json",
+      "bytes": 2138,
+      "sha256": "225c852b2af45454f0aba69e834a821fd45ecadb4fd99ecd03e31589faf59b40",
+      "copied_byte_exact": true
+    },
+    {
+      "source_path": "guides/fa-localization/character-voices/bonooru.json",
+      "path": "voices/bonooru.json",
+      "bytes": 2124,
+      "sha256": "3c5cfe1e3e35b40486d746a6e23f92d992afaecc5db59fe0c93bb0bf1e918a00",
+      "copied_byte_exact": true
+    },
+    {
+      "source_path": "guides/fa-localization/character-voices/business-scrubs.json",
+      "path": "voices/business-scrubs.json",
+      "bytes": 2311,
+      "sha256": "9b86ad341d1139a4e789c38fe1851703d676ce5cff7fac3c4be4633fac00c03e",
+      "copied_byte_exact": true
+    },
+    {
+      "source_path": "guides/fa-localization/character-voices/buyer-market.json",
+      "path": "voices/buyer-market.json",
+      "bytes": 2275,
+      "sha256": "40e9edf9587c89eac5284e1836b699e920b471db46dea3c566c32ade612852bd",
+      "copied_byte_exact": true
+    },
+    {
+      "source_path": "guides/fa-localization/character-voices/carpenters-boss.json",
+      "path": "voices/carpenters-boss.json",
+      "bytes": 2465,
+      "sha256": "9cdff678e7b9e0346eb7bff480505a2408215fb499c07a3907f70650f09bb405",
+      "copied_byte_exact": true
+    },
+    {
+      "source_path": "guides/fa-localization/character-voices/carpenters.json",
+      "path": "voices/carpenters.json",
+      "bytes": 2198,
+      "sha256": "3159273c18a40211e464a3fad12aa38d6d04d692642ba7a6ffc342f5006e726d",
+      "copied_byte_exact": true
+    },
+    {
+      "source_path": "guides/fa-localization/character-voices/carpet-merchant.json",
+      "path": "voices/carpet-merchant.json",
+      "bytes": 2241,
+      "sha256": "50f8ea9f90b23e422dc07bb88bb3142f178ee232b1c10d98df86e551541c5cfe",
+      "copied_byte_exact": true
+    },
+    {
+      "source_path": "guides/fa-localization/character-voices/castle-town-residents.json",
+      "path": "voices/castle-town-residents.json",
+      "bytes": 2376,
+      "sha256": "d1181a124798536deaadf370e0b0dba7e72e390cff3a613a3529ccdb3aeeb192",
+      "copied_byte_exact": true
+    },
+    {
+      "source_path": "guides/fa-localization/character-voices/cucco-lady.json",
+      "path": "voices/cucco-lady.json",
+      "bytes": 2297,
+      "sha256": "3236769e847f11bb38bbe4bc1bda81500bca46f5ad475d2b942be799beac3ffe",
+      "copied_byte_exact": true
+    },
+    {
+      "source_path": "guides/fa-localization/character-voices/cursed-rich-man.json",
+      "path": "voices/cursed-rich-man.json",
+      "bytes": 2335,
+      "sha256": "88a25023b0f378f5fe0edf442c28241229d9d48e8d436b410c7e00d1c44b22e5",
+      "copied_byte_exact": true
+    },
+    {
+      "source_path": "guides/fa-localization/character-voices/dampe.json",
+      "path": "voices/dampe.json",
+      "bytes": 5675,
+      "sha256": "0f3f57ffa7b4d93b2fc4d87549de524667e5afc963e4caa74b2ed2b57324e331",
+      "copied_byte_exact": true
+    },
+    {
+      "source_path": "guides/fa-localization/character-voices/dancing-couple.json",
+      "path": "voices/dancing-couple.json",
+      "bytes": 2213,
+      "sha256": "c5e775711dc8992248a633775a9e6433c6da0c20c11240f3b19a9f70abe7bd31",
+      "copied_byte_exact": true
+    },
+    {
+      "source_path": "guides/fa-localization/character-voices/darunia.json",
+      "path": "voices/darunia.json",
+      "bytes": 2034,
+      "sha256": "be31095df49e878f0c66fd2ba8a9ab964c4f38e1386a65dfaebfbb71b2171639",
+      "copied_byte_exact": true
+    },
+    {
+      "source_path": "guides/fa-localization/character-voices/death-mountain-gatekeeper.json",
+      "path": "voices/death-mountain-gatekeeper.json",
+      "bytes": 2341,
+      "sha256": "0002036b779a41516ed2806507c9fda6d04feef3fe7e503f8f5dbb95ac9d7d72",
+      "copied_byte_exact": true
+    },
+    {
+      "source_path": "guides/fa-localization/character-voices/deku-scrub-brothers.json",
+      "path": "voices/deku-scrub-brothers.json",
+      "bytes": 2354,
+      "sha256": "d29c8f1dd0131cb48baf94701d3cc6fac64d52715655e077248732994150f8c0",
+      "copied_byte_exact": true
+    },
+    {
+      "source_path": "guides/fa-localization/character-voices/deku-tree-sprout.json",
+      "path": "voices/deku-tree-sprout.json",
+      "bytes": 2649,
+      "sha256": "a58824578e15fa9d1eef95a0545c79d59d11436131b7324f6989450af7dfa89d",
+      "copied_byte_exact": true
+    },
+    {
+      "source_path": "guides/fa-localization/character-voices/fado.json",
+      "path": "voices/fado.json",
+      "bytes": 2636,
+      "sha256": "7155cfdeb4635efe1adaeb96bd6c19857d62229128f9eadea0461c4a47229c0e",
+      "copied_byte_exact": true
+    },
+    {
+      "source_path": "guides/fa-localization/character-voices/fishing-hole-man.json",
+      "path": "voices/fishing-hole-man.json",
+      "bytes": 2293,
+      "sha256": "43700a3546d494a9ced93067e8427661ad1c8e38f9ccf13cb2516d92f47e92e1",
+      "copied_byte_exact": true
+    },
+    {
+      "source_path": "guides/fa-localization/character-voices/flat.json",
+      "path": "voices/flat.json",
+      "bytes": 2394,
+      "sha256": "255729598ffe7e57a34313c5b85c52a2b1442eee9737de1ad380545e8f2c86a3",
+      "copied_byte_exact": true
+    },
+    {
+      "source_path": "guides/fa-localization/character-voices/forest-shopkeeper.json",
+      "path": "voices/forest-shopkeeper.json",
+      "bytes": 2307,
+      "sha256": "5f6957f75d97030396572d1d97e858e1a568fcde97312a02e245bd929c678975",
+      "copied_byte_exact": true
+    },
+    {
+      "source_path": "guides/fa-localization/character-voices/ganondorf.json",
+      "path": "voices/ganondorf.json",
+      "bytes": 9401,
+      "sha256": "5542123c0a5e09509fae9ff6e8bc1e4c3328f8507ddf4fcdd8ecfe4f018ac0e9",
+      "copied_byte_exact": true
+    },
+    {
+      "source_path": "guides/fa-localization/character-voices/gerudo-archery.json",
+      "path": "voices/gerudo-archery.json",
+      "bytes": 2388,
+      "sha256": "6e36d1d0eb2349bb1efa4a86d04d93d0be94039f53b761c94d4a69c90a986072",
+      "copied_byte_exact": true
+    },
+    {
+      "source_path": "guides/fa-localization/character-voices/gerudo-civilians.json",
+      "path": "voices/gerudo-civilians.json",
+      "bytes": 2423,
+      "sha256": "04ea386a0b97ff2641048d105873bf88a6f6f6001468c157f5a436b58031c98e",
+      "copied_byte_exact": true
+    },
+    {
+      "source_path": "guides/fa-localization/character-voices/gerudo-guards.json",
+      "path": "voices/gerudo-guards.json",
+      "bytes": 2493,
+      "sha256": "57fc5e888652dd80358b4d555f6f29b83f95c32c94d89d31968518e4f429a187",
+      "copied_byte_exact": true
+    },
+    {
+      "source_path": "guides/fa-localization/character-voices/goron-child-link.json",
+      "path": "voices/goron-child-link.json",
+      "bytes": 2562,
+      "sha256": "a0100e2d3a45b33fb9e6cdbc21876233f026c9726aec1f8388f1eb1f4228f2c2",
+      "copied_byte_exact": true
+    },
+    {
+      "source_path": "guides/fa-localization/character-voices/goron-shopkeeper.json",
+      "path": "voices/goron-shopkeeper.json",
+      "bytes": 2207,
+      "sha256": "a4fa2ec91495e36434702f694d674587d6aadfc8b84f5d27ea76c74007dc2e5a",
+      "copied_byte_exact": true
+    },
+    {
+      "source_path": "guides/fa-localization/character-voices/goron-villagers.json",
+      "path": "voices/goron-villagers.json",
+      "bytes": 2422,
+      "sha256": "a30680a917eeeca5d5dc1aa470e462b6a8ea23ccf1e1e2b42091b2a213ebadc7",
+      "copied_byte_exact": true
+    },
+    {
+      "source_path": "guides/fa-localization/character-voices/granny-potion.json",
+      "path": "voices/granny-potion.json",
+      "bytes": 2353,
+      "sha256": "304a1aa203d449eda806ad25aaaf39603beddf0574d9ece640813d451cf68c84",
+      "copied_byte_exact": true
+    },
+    {
+      "source_path": "guides/fa-localization/character-voices/graveyard-boy.json",
+      "path": "voices/graveyard-boy.json",
+      "bytes": 2214,
+      "sha256": "ee9566feab6cd0450cd9e4d6672946e41622e437b88919f4ffa8914d1537d3ad",
+      "copied_byte_exact": true
+    },
+    {
+      "source_path": "guides/fa-localization/character-voices/great-deku-tree.json",
+      "path": "voices/great-deku-tree.json",
+      "bytes": 3385,
+      "sha256": "897d3f6207135cf4b8c0d88c7e828fb74ca94970a3b9c0f7e025c3bd8c00062f",
+      "copied_byte_exact": true
+    },
+    {
+      "source_path": "guides/fa-localization/character-voices/great-fairy.json",
+      "path": "voices/great-fairy.json",
+      "bytes": 2561,
+      "sha256": "beb54d21f39fbf3747faad6bd4d5c0dddf985f2ff64619603ee4db20e79f38dc",
+      "copied_byte_exact": true
+    },
+    {
+      "source_path": "guides/fa-localization/character-voices/grog.json",
+      "path": "voices/grog.json",
+      "bytes": 2349,
+      "sha256": "42bd9bc3105a56e58213abd7b23b1fd3c12cedde544b8d6d76c4275826a4f10a",
+      "copied_byte_exact": true
+    },
+    {
+      "source_path": "guides/fa-localization/character-voices/guru-guru.json",
+      "path": "voices/guru-guru.json",
+      "bytes": 2443,
+      "sha256": "65156f4380b44932f7c7f741dd2fd2898ddceff92f1e9f62c13f6c46a63e95bf",
+      "copied_byte_exact": true
+    },
+    {
+      "source_path": "guides/fa-localization/character-voices/happy-mask-salesman.json",
+      "path": "voices/happy-mask-salesman.json",
+      "bytes": 5898,
+      "sha256": "157bb6d5746b9fcf3ca3d16129a159ba2b9651e19f93444a64907229f044ee5d",
+      "copied_byte_exact": true
+    },
+    {
+      "source_path": "guides/fa-localization/character-voices/hot-rodder-goron.json",
+      "path": "voices/hot-rodder-goron.json",
+      "bytes": 2443,
+      "sha256": "b668364497632618106e9864549607dcdb3b48d9d44ca9cddcb8ff0343a176d7",
+      "copied_byte_exact": true
+    },
+    {
+      "source_path": "guides/fa-localization/character-voices/hylian-soldiers.json",
+      "path": "voices/hylian-soldiers.json",
+      "bytes": 2223,
+      "sha256": "98a09fa1b406e3bc1a5655da4ad12ecc450ed17b05e3d5906ffb1232718ccf03",
+      "copied_byte_exact": true
+    },
+    {
+      "source_path": "guides/fa-localization/character-voices/impa.json",
+      "path": "voices/impa.json",
+      "bytes": 3266,
+      "sha256": "fa56f85f8b4960b7c82481150e988e3fd095bab2929273b7de82764dc0e71271",
+      "copied_byte_exact": true
+    },
+    {
+      "source_path": "guides/fa-localization/character-voices/ingo.json",
+      "path": "voices/ingo.json",
+      "bytes": 4028,
+      "sha256": "6b7c30c49ea56c9f6d4aa00b778290942ca8280c8030c6d5e544dd6538430dae",
+      "copied_byte_exact": true
+    },
+    {
+      "source_path": "guides/fa-localization/character-voices/kaepora-gaebora.json",
+      "path": "voices/kaepora-gaebora.json",
+      "bytes": 4928,
+      "sha256": "95895ebfba375bec90935d3241de14dafe8b2e3574ad4cd9419a567256583a2a",
+      "copied_byte_exact": true
+    },
+    {
+      "source_path": "guides/fa-localization/character-voices/kakariko-residents.json",
+      "path": "voices/kakariko-residents.json",
+      "bytes": 2343,
+      "sha256": "91dfc6d09ca7208f1ee5bd357f3f8216764e6997f8b51fe34224ae654951a664",
+      "copied_byte_exact": true
+    },
+    {
+      "source_path": "guides/fa-localization/character-voices/king-zora.json",
+      "path": "voices/king-zora.json",
+      "bytes": 5095,
+      "sha256": "10d0a384e61c5b21c3cac9132f7fe74567b17039e5aeb687d3934e26b3302085",
+      "copied_byte_exact": true
+    },
+    {
+      "source_path": "guides/fa-localization/character-voices/know-it-all-brothers.json",
+      "path": "voices/know-it-all-brothers.json",
+      "bytes": 2602,
+      "sha256": "3bf9b1706566b5ce9f764281c45ed27a9fdf63e0be4dd381462b3958c3c40277",
+      "copied_byte_exact": true
+    },
+    {
+      "source_path": "guides/fa-localization/character-voices/kokiri-twins.json",
+      "path": "voices/kokiri-twins.json",
+      "bytes": 2351,
+      "sha256": "c44805c51a8ffd1d68d8d61a5f083387a2ddd17f39748fc271cbada6e32c3d81",
+      "copied_byte_exact": true
+    },
+    {
+      "source_path": "guides/fa-localization/character-voices/kokiri-villagers.json",
+      "path": "voices/kokiri-villagers.json",
+      "bytes": 2604,
+      "sha256": "8fc0f562a707f67991101335feba958a8bedba925ce93820300e82e7153d7295",
+      "copied_byte_exact": true
+    },
+    {
+      "source_path": "guides/fa-localization/character-voices/kotake.json",
+      "path": "voices/kotake.json",
+      "bytes": 2460,
+      "sha256": "715bf152885a2c48a1fa62775daf85e2c9cf8489a5ba3dff6d7cf53e7c992380",
+      "copied_byte_exact": true
+    },
+    {
+      "source_path": "guides/fa-localization/character-voices/koume.json",
+      "path": "voices/koume.json",
+      "bytes": 2528,
+      "sha256": "d9a09e68fc2f42c4c2b6364581cf8586925ad71cb11e344c8077d18d37acde0b",
+      "copied_byte_exact": true
+    },
+    {
+      "source_path": "guides/fa-localization/character-voices/lake-scientist.json",
+      "path": "voices/lake-scientist.json",
+      "bytes": 2323,
+      "sha256": "b6c0d5b5708c0b825c763a5d3b05dfd530c50dce3f9c6f1b030f8e9709dc4e74",
+      "copied_byte_exact": true
+    },
+    {
+      "source_path": "guides/fa-localization/character-voices/malon.json",
+      "path": "voices/malon.json",
+      "bytes": 3432,
+      "sha256": "baefec47633914049f6ff3e788d439d0ca341fd1b4995bedaa17eed69890a980",
+      "copied_byte_exact": true
+    },
+    {
+      "source_path": "guides/fa-localization/character-voices/mamamu-yan.json",
+      "path": "voices/mamamu-yan.json",
+      "bytes": 2172,
+      "sha256": "4ac456f261afb93b3f72585356ad33797afbec6af8c2b498b2566a88efe613d7",
+      "copied_byte_exact": true
+    },
+    {
+      "source_path": "guides/fa-localization/character-voices/man-carrying-sack.json",
+      "path": "voices/man-carrying-sack.json",
+      "bytes": 2229,
+      "sha256": "99eb148e5cc8ea5c369a401ad066b166d840129a087ba3f9ed4f2c73cf77ab71",
+      "copied_byte_exact": true
+    },
+    {
+      "source_path": "guides/fa-localization/character-voices/man-on-roof.json",
+      "path": "voices/man-on-roof.json",
+      "bytes": 2127,
+      "sha256": "c19a68ea16ec613227bc5125490ac0ca04b3237bfab98b82ddd81f588f26f95f",
+      "copied_byte_exact": true
+    },
+    {
+      "source_path": "guides/fa-localization/character-voices/medicine-shop-owner.json",
+      "path": "voices/medicine-shop-owner.json",
+      "bytes": 2309,
+      "sha256": "94062e07e4fb73ee73ae91f4d7678ffc664a97b1ad9b678012c2890a49159699",
+      "copied_byte_exact": true
+    },
+    {
+      "source_path": "guides/fa-localization/character-voices/medigoron.json",
+      "path": "voices/medigoron.json",
+      "bytes": 2601,
+      "sha256": "bffc98c0763cdd9059b03b1f23319b8b27685ab47209916960cde2688d365e7c",
+      "copied_byte_exact": true
+    },
+    {
+      "source_path": "guides/fa-localization/character-voices/mido.json",
+      "path": "voices/mido.json",
+      "bytes": 3932,
+      "sha256": "5bbde7d1900f1aa2627872ec125aa118cc3fa3cc5a9a31a4b7963d64848896c0",
+      "copied_byte_exact": true
+    },
+    {
+      "source_path": "guides/fa-localization/character-voices/nabooru.json",
+      "path": "voices/nabooru.json",
+      "bytes": 4581,
+      "sha256": "7324166b0d979f0f566290d41cea4d59dcdc56efecef85f3aedb20e39b1960fd",
+      "copied_byte_exact": true
+    },
+    {
+      "source_path": "guides/fa-localization/character-voices/navi.json",
+      "path": "voices/navi.json",
+      "bytes": 1846,
+      "sha256": "0de32a3ef29a8acbeb5e644ce9f469dba5505257bb7cb21f00477f911c1e532f",
+      "copied_byte_exact": true
+    },
+    {
+      "source_path": "guides/fa-localization/character-voices/pierre.json",
+      "path": "voices/pierre.json",
+      "bytes": 2326,
+      "sha256": "9718791d54e04b948dbf6ef02b60ec0319aba061d6dcb54f2e19b8d58ab9eb26",
+      "copied_byte_exact": true
+    },
+    {
+      "source_path": "guides/fa-localization/character-voices/poe-collector.json",
+      "path": "voices/poe-collector.json",
+      "bytes": 2279,
+      "sha256": "e391ddc54e5cb4f822282ca9c6c1cf1b7641be55d9523882d9a49b3d771b0b34",
+      "copied_byte_exact": true
+    },
+    {
+      "source_path": "guides/fa-localization/character-voices/princess-zelda.json",
+      "path": "voices/princess-zelda.json",
+      "bytes": 3057,
+      "sha256": "9623930ec4b33edb206570204d504a8faf4b5b8913012f2d30fc10e7a54b1d4e",
+      "copied_byte_exact": true
+    },
+    {
+      "source_path": "guides/fa-localization/character-voices/professor-shikashi.json",
+      "path": "voices/professor-shikashi.json",
+      "bytes": 2355,
+      "sha256": "c944ba69a6016c42f55a5f99dcebaa7ed9df290889dbedee961a26782f956518",
+      "copied_byte_exact": true
+    },
+    {
+      "source_path": "guides/fa-localization/character-voices/rauru.json",
+      "path": "voices/rauru.json",
+      "bytes": 4702,
+      "sha256": "8e9f26f06ed152ac1bec0407a55d2ed89441a4888cec168b2cddef2786cb6be5",
+      "copied_byte_exact": true
+    },
+    {
+      "source_path": "guides/fa-localization/character-voices/running-man.json",
+      "path": "voices/running-man.json",
+      "bytes": 2266,
+      "sha256": "be30a1818ba50e68d4d0796a9ded687d0ec10247658845c90fcbd51510a33c45",
+      "copied_byte_exact": true
+    },
+    {
+      "source_path": "guides/fa-localization/character-voices/ruto.json",
+      "path": "voices/ruto.json",
+      "bytes": 4083,
+      "sha256": "e3d34b2ea3797be2df1535a814668a4ee0673e3ce45d2ef2ef2b4a884f1f9064",
+      "copied_byte_exact": true
+    },
+    {
+      "source_path": "guides/fa-localization/character-voices/saria.json",
+      "path": "voices/saria.json",
+      "bytes": 2893,
+      "sha256": "c09d3bdbaf5fb0471d22df19d7dfddf80d94321caaa31cf32cea96391b86b0a7",
+      "copied_byte_exact": true
+    },
+    {
+      "source_path": "guides/fa-localization/character-voices/sharp.json",
+      "path": "voices/sharp.json",
+      "bytes": 2319,
+      "sha256": "7b9274d2af7363269c68070b2efe01c3e222fab5bcb5e883c7c5a76c2243ba17",
+      "copied_byte_exact": true
+    },
+    {
+      "source_path": "guides/fa-localization/character-voices/sheik.json",
+      "path": "voices/sheik.json",
+      "bytes": 2466,
+      "sha256": "2a803c2952541eb070e4e01befe248645062ad4b65a603555d99133276ff97b0",
+      "copied_byte_exact": true
+    },
+    {
+      "source_path": "guides/fa-localization/character-voices/shooting-gallery-owner.json",
+      "path": "voices/shooting-gallery-owner.json",
+      "bytes": 2136,
+      "sha256": "d78f6fe57d3cae68d5c7e8a87458c370279448bffef6e3057cf7676887376d98",
+      "copied_byte_exact": true
+    },
+    {
+      "source_path": "guides/fa-localization/character-voices/skull-kid.json",
+      "path": "voices/skull-kid.json",
+      "bytes": 2545,
+      "sha256": "648dfc2f6d1cfd850ae6f0c199d9cc8a0b83bda917d459278896176a7e294229",
+      "copied_byte_exact": true
+    },
+    {
+      "source_path": "guides/fa-localization/character-voices/skulltula-house.json",
+      "path": "voices/skulltula-house.json",
+      "bytes": 2436,
+      "sha256": "d8080a941b45d49f17a1529dc2a062cee43e848064ed066fc1879b3eb4686b5e",
+      "copied_byte_exact": true
+    },
+    {
+      "source_path": "guides/fa-localization/character-voices/talon.json",
+      "path": "voices/talon.json",
+      "bytes": 4020,
+      "sha256": "aa90f4b7901f805a8fd6e5c6bae6f49c1a4e0413a73b19b2c6f49d714419bec5",
+      "copied_byte_exact": true
+    },
+    {
+      "source_path": "guides/fa-localization/character-voices/treasure-chest-shop.json",
+      "path": "voices/treasure-chest-shop.json",
+      "bytes": 2168,
+      "sha256": "9d3a23ff3c62a5f17436fa801dd59e8065ff22f2ccf172cf0059258fb3806da7",
+      "copied_byte_exact": true
+    },
+    {
+      "source_path": "guides/fa-localization/character-voices/twin-jugglers.json",
+      "path": "voices/twin-jugglers.json",
+      "bytes": 2061,
+      "sha256": "f867f0c104170218f3bbd28476453fdce52429c4bff13bbe31b667f9766ae9e9",
+      "copied_byte_exact": true
+    },
+    {
+      "source_path": "guides/fa-localization/character-voices/twinrova.json",
+      "path": "voices/twinrova.json",
+      "bytes": 2522,
+      "sha256": "d29623c9882b448c28591f9b7306c934671ba5fe1dfd1df645f4c78214598fb1",
+      "copied_byte_exact": true
+    },
+    {
+      "source_path": "guides/fa-localization/character-voices/witch-sisters.json",
+      "path": "voices/witch-sisters.json",
+      "bytes": 2575,
+      "sha256": "6fa3aab07fc944dc5b73386a1974420c65c8cd23f4edcaf2d55bf721828a721e",
+      "copied_byte_exact": true
+    },
+    {
+      "source_path": "guides/fa-localization/character-voices/wounded-soldier.json",
+      "path": "voices/wounded-soldier.json",
+      "bytes": 2014,
+      "sha256": "921c4d462af5c2174caad12f93904efb1fc9bd97280e01bb884082c4aa12e866",
+      "copied_byte_exact": true
+    },
+    {
+      "source_path": "guides/fa-localization/character-voices/zora-diving-instructor.json",
+      "path": "voices/zora-diving-instructor.json",
+      "bytes": 2283,
+      "sha256": "fd0a37dd9a1633fee77b8c69684771ebf7dfaf8658cb80b6002d5ac3908323e6",
+      "copied_byte_exact": true
+    },
+    {
+      "source_path": "guides/fa-localization/character-voices/zora-villagers.json",
+      "path": "voices/zora-villagers.json",
+      "bytes": 2421,
+      "sha256": "0700741929d43d258d7b0796cfa25ff9ce391f6834a2222ce2d9f8be6e656400",
+      "copied_byte_exact": true
+    }
+  ],
+  "no_translation_or_engine_changes": true,
+  "remote_scripts_executed": false
+}
