@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+output/
+*.z64
+*.zobj
+*.yaz0
+*.bps
+extracted/
