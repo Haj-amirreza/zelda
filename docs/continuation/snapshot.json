@@ -1,6 +1,6 @@
 {
   "format": "ootfa-continuation-v1",
-  "updated_at_utc": "2026-11-03T02:46:02.093644+00:00",
+  "updated_at_utc": "2026-11-03T02:49:36.040442+00:00",
   "active_task": "Q10",
   "inputs_sha256": {
     ".gitignore": "e992a63e51a8242d092b641a7841b3887af872602213fe0baa3000f171dd646d",
@@ -23,7 +23,7 @@
     "docs/HANDOFF_MAIN_CHAT_2026-10-30_FA.md": "619e05919aeaee7c9e63befff0e0b2f3b4ff85571d70bef933e3fc71891186a1",
     "docs/HANDOFF_V06_20261101_FA.md": "d71ca589eea70c7bde37dba4a597d62a5b1f13dec756866a442f65b28812895e",
     "docs/HANDOFF_V07_20261101_FA.md": "6b4896f75314a415d68c3e50cb9d9e5d509b67803879616750356ea5cb7df0eb",
-    "docs/HANDOFF_V08_BOOT_BLOCKER_20261103_FA.md": "ff432a32053264d42c441a4575ab8ee3bea36aee331077ad67dc115b297941a8",
+    "docs/HANDOFF_V08_BOOT_BLOCKER_20261103_FA.md": "a08e8616b417b7b735cc1580ed29a68e2f053ceba41f9eec5ac56acbf7bc6f26",
     "docs/L10_REVIEW_FA.md": "2af61219f11cdf04ee3b83e78eabe4335f533e8cef9fc166f5058b5f3ec31e48",
     "docs/MASTER_PLAN_FA.md": "9205b995458543c673f99db429b0e44fe33a08f80d4abc121d5d27a7ed4c531a",
     "docs/MENU_INVENTORY_FA.md": "ff49754295da48a2280ed1faa808b49cd223e7b87a4798457a4fbe6c9c4e652b",
@@ -60,7 +60,7 @@
     "docs/continuation/05_VALIDATION_FA.md": "e783f2d827657211c39896943abb03c3bf41969d8b0494f4ffb1a7037547d63e",
     "docs/continuation/06_RELEASE_FA.md": "bc371eb87a126f680d589b1b26f2e9dc62859f76672f468aea730746bcf0d712",
     "docs/continuation/README_FA.md": "7bbd2ab1a837b9e9c72cd2649a04e8acf04457c4ab952187d8ab349fb0312447",
-    "docs/continuation/tasks.json": "53c9b92acce366e9f6f209efbbb04a6fb82bbcbd1a9327c4c9b6b5595d375c19",
+    "docs/continuation/tasks.json": "82a8e84b2c5973b23350acfcc8fc83425f5a9831fcc1514b86094ee4e659abe6",
     "docs/emulator-validation.md": "3e92372e248919276bda20ce62e1baf2f1762aa8fc35f04b02e4b0a43e19cc5a",
     "docs/research-fa.md": "88ef7839acde26481e6b780b694c51537464d87801368f59d97fc94a39a936af",
     "docs/technical-plan.md": "e1ba51aa532d64fbb531d6dfd2f9127007e2510ddc0c1737e6c965ad83af7726",
@@ -132,7 +132,7 @@
     "native/oot_v6/test_runtime.c": "644f5c72ea686f828601679ba2218cc03f7a8426fb8a09c458ac6f986eb0103d",
     "native/oot_v6/test_runtime_pixels.py": "bbede83f127d3a02247162659d3a510bbacdade0bfa25a64e634c750dfe9c5cd",
     "native/oot_v6a2/README.md": "d0ae3364227a1f19a80ab2bde91861dea01fea2bfcd91e06735c3fd32a939deb",
-    "native/oot_v6a2/build.py": "38e35e131646cbbf9a7e72772499473281e348b6bb867bc1d8a38af11937dd1b",
+    "native/oot_v6a2/build.py": "c8174eae1aa2c83e04b14df071ff567fe87f288387faa5f4ff7d1cf17ceb2c78",
     "native/oot_v6a2/extras.py": "bf817c8c4388c91ed50429de74049ff76249769de3ba142e275e09f77fe6adc0",
     "native/oot_v6a2/name_metrics.py": "261b45be61ada7ffa01130ad45e338494def391759c3636be87806624bf455d6",
     "native/oot_v6a2/ootfa_v6_runtime.inc": "81bb97630b327603f0aef71b5d24b502f44978547b56849ad067da52a8e54825",
@@ -279,6 +279,6 @@
     "translations/fa/ui-labels.json": "dceac76c0f3f57c3279b0a53795d1020c4a7ffd50b16876ab661aa0e66c10e81",
     "uv.lock": "e3805a8a9938152472f2a2853849555b4225d2f4e51aabecacd408d7bfb2428e"
   },
-  "state_sha256": "65efd6e4fc7eceb6898705b65421558180a74895d716a0c56f5cb2c71e4f6980",
-  "current_sha256": "d03d27e44ddd0359e3ecc369760bd0f77d0c8cfc73c2ac21fd19751d2e293bd4"
+  "state_sha256": "3ace694d45e5aa22d5e34936098002a2d6b27e3bfbf41561f8ef02e26c07f0e2",
+  "current_sha256": "da735e0bbf718c37066574b12d4fdc181d46519ffe86be55b5e426fb25d26122"
 }

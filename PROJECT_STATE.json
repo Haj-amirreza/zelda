@@ -1,6 +1,6 @@
 {
   "format": "ootfa-checkpoint-v1",
-  "updated_at_utc": "2026-11-03T02:46:02.093644+00:00",
+  "updated_at_utc": "2026-11-03T02:49:36.040442+00:00",
   "goal": "Complete original N64 OoT Persian translation with Vazirmatn and native RTL",
   "complete_translation": false,
   "source_revision": "14759abf9abb4295de142cdc1452998630ea70fb",
@@ -11,7 +11,7 @@
     "in_game_persian_verified": true,
     "all_proof_pages_verified": false
   },
-  "next_step": "خروجی‌های namev2/extras/PAL را بخوان و a2را با cache1..8 و فونت اصلی17792+اطلس24064 ادغام/آزمون کن. source را ذخیره، سپس a2در درخت تازه ساخته/بازخوانی و بوت/heap4MB/نام/ذخیره/ساعت/ساز مشاهده شود. bf425 منتشر نشود. USA60/PAL50 ساخت جدا دارند.",
+  "next_step": "HANDOFF_V08_BOOT_BLOCKER را بخوان؛ recordجدیدprivate/ootfa-v6-sample-20261103-a2-build.json را بررسی کن. اگرgenerated-not-built تنها build.py --stage build؛ اگرغایب stageall. پس از readback،boot/heap4MB/علی/NAME/SRAMreload/copy/ساعت/ساز/UI را مشاهده و سپس packetبساز. bf425 وpartial20261102-a2 تحویل نشوند. PALfoundation2091bindings/23اختلاف+5review؛ PALفارسی هنوزساخته نشده.",
   "artifacts": [
     {
       "path": "private/base-us-10.z64",
@@ -2188,7 +2188,7 @@
     "snapshot": "docs/continuation/snapshot.json",
     "guide": "docs/continuation/README_FA.md",
     "active_task": "Q10",
-    "updated_at_utc": "2026-11-03T02:46:02.093644+00:00"
+    "updated_at_utc": "2026-11-03T02:49:36.040442+00:00"
   },
   "pause": {
     "requested_by_user": true,
@@ -3243,7 +3243,7 @@
     "scoped_in_game_verified": true
   },
   "v08_work": {
-    "status": "a2_source_ready_lazy_name_and_fontless_title_host_checks_before_build",
+    "status": "memory_fix_source_verified_fresh_candidate_generate_pending",
     "guide": "docs/UPGRADE_V08_FA.md",
     "feedback": "docs/FEEDBACK_V07_TIME_OCARINA_FA.md",
     "user_screenshot_version_confirmed": "v0.7",
@@ -3347,7 +3347,16 @@
       "title_actor_heap_reclaimed_bytes": 57736
     },
     "a2_recipe": "native/oot_v6a2/build.py",
-    "a2_target": "private/ootfa-v6-sample-20261102-a2.z64"
+    "a2_target": "private/ootfa-v6-sample-20261103-a2.z64",
+    "a2_build_tree": "private/builds/oot-v6a2-sample-20261103",
+    "a2_host_tests": {
+      "native": 30,
+      "title": 10,
+      "name": 5,
+      "main_last_passed": 197
+    },
+    "a2_previous_generate_failure": "20261102-a2 target name did not match required oot-v6a2 prefix; original partial record/tree/output preserved; new20261103 namespace fixed",
+    "next_command": ".venv/bin/python native/oot_v6a2/build.py --stage all"
   },
   "zelda_face_bug": {
     "status": "read_only_audit_upstream_match_ab_test_pending",

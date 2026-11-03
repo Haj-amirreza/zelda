@@ -2,7 +2,7 @@
 
 این فایل توسط scripts/checkpoint.py تولید می‌شود؛ دستی ویرایش نشود.
 
-زمان checkpoint: `2026-11-03T02:46:02.093644+00:00`
+زمان checkpoint: `2026-11-03T02:49:36.040442+00:00`
 
 تسک بعدی: **Q10 — رگرسیون Linux با ۴MB**؛ وضعیت: `in_progress`
 
@@ -10,11 +10,11 @@
 
 ## آخرین جزئیات
 
-ساخت و بازخوانی bf425 موفق، اما Epona برای47limb به564بایت نیاز داشت و به‌علت heap صفر، Graph fault کرد. کاهش واقعی arena برابر37888بایت است؛ v0.7 هنوز29040بایت آزاد داشت. v6a2/namev2 با DMA اطلس از ROM و cache موجود در حال تکمیل است.
+رفع حافظه با namev2 lazy و titlev2 بدون Font آماده؛30nativea2/10title/5name passed. نخستین generate به‌دلیل نام مقصد نامتناسب با guard رد شد؛ مقصد جدیدoot-v6a2-sample-20261103 تنظیم شد و شکست قبلی حفظ است.
 
 ## اقدام بعدی
 
-خروجی‌های namev2/extras/PAL را بخوان و a2را با cache1..8 و فونت اصلی17792+اطلس24064 ادغام/آزمون کن. source را ذخیره، سپس a2در درخت تازه ساخته/بازخوانی و بوت/heap4MB/نام/ذخیره/ساعت/ساز مشاهده شود. bf425 منتشر نشود. USA60/PAL50 ساخت جدا دارند.
+HANDOFF_V08_BOOT_BLOCKER را بخوان؛ recordجدیدprivate/ootfa-v6-sample-20261103-a2-build.json را بررسی کن. اگرgenerated-not-built تنها build.py --stage build؛ اگرغایب stageall. پس از readback،boot/heap4MB/علی/NAME/SRAMreload/copy/ساعت/ساز/UI را مشاهده و سپس packetبساز. bf425 وpartial20261102-a2 تحویل نشوند. PALfoundation2091bindings/23اختلاف+5review؛ PALفارسی هنوزساخته نشده.
 
 ## وضعیت متن
 
