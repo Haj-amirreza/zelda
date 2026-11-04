@@ -1,0 +1,20 @@
+{
+  "format": "ootfa-weighted-font-build-pins-v1",
+  "fit_report": "private/font-v07-exact-fit-20261104-d4/fit-report.json",
+  "fit_report_sha256": "d89d59f857bbe8fab1f772ee6c935b59a52c884ce3144c4ed98883e4b62c5ef2",
+  "id_sha256": "b54f4efb7f2c6a87ce8841fbf82f54ef1689823869b6cf8c3b59f7c2fe6a179c",
+  "messages": 2112,
+  "translations": {
+    "translations/cluster-bank-20261103/dialogue-fa-drafts.json": "b36633b56db2f6f6d1f1621acc1ea5e70f212a8307adc233d3f94ae863b8c731",
+    "translations/cluster-bank-20261103/fit-revisions.json": "f560d99d65ec9306092430b16367c89a2f7578713ff3a88db93a3af9b986fbad",
+    "translations/font-quality-20261104/dialogue-fixes.json": "1fee9f7e19abb37101a81c817427259b643bbfd4f2a4762abfa453a86e69725b",
+    "translations/font-quality-20261104/fit-bold-revisions.json": "4a19d7c4411bde38ff79728db541fdeb573f3a62e71b29e140dd33140263356c",
+    "translations/font-choice-20261104/fit-revisions.json": "fbba28042d08883cf363c1b500d0dabddd8c950ce0b156ec71456591895a6c30",
+    "translations/font-v07-exact-20261104/fit-revisions.json": "85a9b3123830f8b7c7901214f810d209cda62652c7c23d19c89a78dbaf8918c4"
+  },
+  "catalog_sha256": "0e8b617788756a273b0132116950ab3bdbf5f6f0f91869941c332c91e558d9e7",
+  "layout_policy": {
+    "path": "translations/font-choice-20261104/layout-policy.json",
+    "sha256": "fadb0a0b8f4b917d3bf5f42028762f581fa96198aea2f26fc58ce20a08298813"
+  }
+}

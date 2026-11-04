@@ -1,6 +1,6 @@
 {
   "format": "ootfa-checkpoint-v1",
-  "updated_at_utc": "2026-11-04T19:46:26.891488+00:00",
+  "updated_at_utc": "2026-11-04T20:39:21.626993+00:00",
   "goal": "Complete original N64 OoT Persian translation with Vazirmatn and native RTL",
   "complete_translation": false,
   "source_revision": "14759abf9abb4295de142cdc1452998630ea70fb",
@@ -11,7 +11,7 @@
     "in_game_persian_verified": true,
     "all_proof_pages_verified": false
   },
-  "next_step": "مرحلهٔ فعلی کامل: alpha2موجود را تحویل/دانلود کن. ادامه فقط بازخوردخوانایی/مواردگزارش‌شده؛ساخت/ترجمه/QAسراسری تکرار نشود. راهنما HANDOFF_FONT_CHOICE بخش نهایی. چهرهFZ،UIباقیمانده وPALکار جدا.",
+  "next_step": "HANDOFF_V07_FONT_RESTORE:پسازsave،v10generate/build/readback،بستهalpha3وGofile؛بدونQAکل‌بازی",
   "artifacts": [
     {
       "path": "private/base-us-10.z64",
@@ -2472,7 +2472,7 @@
     "snapshot": "docs/continuation/snapshot.json",
     "guide": "docs/continuation/README_FA.md",
     "active_task": "E17",
-    "updated_at_utc": "2026-11-04T19:46:26.891488+00:00"
+    "updated_at_utc": "2026-11-04T20:39:21.626993+00:00"
   },
   "pause": {
     "requested_by_user": true,

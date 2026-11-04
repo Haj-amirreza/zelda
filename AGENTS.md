@@ -1,3 +1,10 @@
+# Latest user override
+Read docs/HANDOFF_V07_FONT_RESTORE_FA.md first. User rejects thick Medium;
+restore exact v0.7 Regular12/baseline11/unstrengthened pixels/metrics.244shared
+cells verified against real v0.7 ROM. Full2112 fit d4 passed, new native/oot_v10_v07_font
+factory ready for generate/build. Older successful factories stay frozen. No
+whole-game QA requested. Save each stage; prior instructions below still apply.
+
 # Continue from the saved milestone
 
 Read **docs/HANDOFF_FONT_CHOICE_20261104_FA.md** first, then the active E17 card

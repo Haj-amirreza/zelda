@@ -920,12 +920,12 @@
       "id": "E17",
       "title": "فونت خواناتر و رفع آیکن‌های ساز در اجرای واقعی",
       "status": "in_progress",
-      "runbook": "docs/HANDOFF_FONT_CHOICE_20261104_FA.md",
+      "runbook": "docs/HANDOFF_V07_FONT_RESTORE_FA.md",
       "depends_on": [
         "E16"
       ],
       "read_first": [
-        "docs/HANDOFF_FONT_CHOICE_20261104_FA.md"
+        "docs/HANDOFF_V07_FONT_RESTORE_FA.md"
       ],
       "inputs": [
         "بازخوردضعففونت۱۱px،bankکامل،fontSemiBold،TIME/OCARINAممیزیواقعی"
@@ -953,8 +953,8 @@
         "review/font-choice-build-20261104.json",
         "patches/ootfa-cluster-v0.8-alpha2/manifest.json"
       ],
-      "last_detail": "v9-a2 ساخته/بازخوانی وalpha2 بسته‌بندی شد؛2112/3414/143همهMedium12،200سلول25600B؛26تست و125سنجش ابعادی passed؛ROM e571025d…b7447a وZIP477cc7b2…895b. هیچ شبیه‌ساز تازه اجرا نشد. کارخانه فریز؛feedbackدستگاه باز.",
-      "next_action": "مرحلهٔ فعلی کامل: alpha2موجود را تحویل/دانلود کن. ادامه فقط بازخوردخوانایی/مواردگزارش‌شده؛ساخت/ترجمه/QAسراسری تکرار نشود. راهنما HANDOFF_FONT_CHOICE بخش نهایی. چهرهFZ،UIباقیمانده وPALکار جدا.",
+      "last_detail": "درخواستجدیدفونتدقیق۰٫۷:Regular12baseline11بدونتقویت؛244سلولمتریک‌مشترکتطبیقواقعیROM؛fit2112d4passed؛v10آمادهساخت",
+      "next_action": "HANDOFF_V07_FONT_RESTORE:پسازsave،v10generate/build/readback،بستهalpha3وGofile؛بدونQAکل‌بازی",
       "reviewed_at_utc": "2026-11-04T18:30:30.957494+00:00"
     }
   ]
