@@ -1,7 +1,7 @@
 {
   "format": "ootfa-continuation-v1",
-  "updated_at_utc": "2026-11-04T09:58:49.098161+00:00",
-  "active_task": "E16",
+  "updated_at_utc": "2026-11-04T11:00:27.489471+00:00",
+  "active_task": "E17",
   "last_completed_task": "E13",
   "purpose": "Durable per-stage general and detailed instructions; update after every meaningful substep",
   "gates": {
@@ -915,6 +915,38 @@
       "last_detail": "ساختv7-a3باهمانIDO/flagsموفق:2112پیام/3414صفحه/143انتخاب؛جدولسطر324BوUIازROMبازخوانی،CRC2F225EFA/FAB9BEED.ROM33882112B/SHA dab93bfd…01d9.221main+12extraspassed؛4MBtitle/coldPersianSlot2/opening/سایهٔواقعاًدیدهشد.پچalpha1وZIP/BPSroundtrip/wrongbaseگذشت.فقط2BACKGROUNDبدونمتن؛086Fکنترل‌تنهاست.دستگاه/کامل/Q10باز.",
       "next_action": "HANDOFF_CLUSTER_BANK_20261103_FAبخشنتیجهٔنهایی2026-11-04رابخوان.پچalpha1ومنبع/ساخترفریزشدهرا عوضنکن.بعد:اطلس197/324سلولمصرف‌شدهرادرنسخهٔجداpruneومعکوس‌نگاشت‌پیکسل/shiftاثباتکن(16256Bصرفه‌جویی)،سپسساخت/4MBarenaوTIME/OCARINA/NAME/ذخیرهواقعی؛بازخوردAndroid/Windowsوجمله‌هایhelperراجمعکن.",
       "reviewed_at_utc": "2026-11-04T09:58:49.098161+00:00"
+    },
+    {
+      "id": "E17",
+      "title": "فونت خواناتر و رفع آیکن‌های ساز در اجرای واقعی",
+      "status": "in_progress",
+      "runbook": "docs/HANDOFF_FONT_QUALITY_20261104_FA.md",
+      "depends_on": [
+        "E16"
+      ],
+      "read_first": [
+        "docs/HANDOFF_FONT_QUALITY_20261104_FA.md"
+      ],
+      "inputs": [
+        "بازخوردضعففونت۱۱px،bankکامل،fontSemiBold،TIME/OCARINAممیزیواقعی"
+      ],
+      "outputs": [
+        "font_profile_v4.py",
+        "scripts/fit_font_quality.py",
+        "native/oot_v8_font/",
+        "نسخهٔمستقلalpha2پس‌ازگیت"
+      ],
+      "validation": [
+        "GPOS/pixelguard/fontweight؛همه2112fit؛remapپیکسل/shift؛stockcacheclobbernegativecontrol؛C99/ASan/UBSan؛readback/CRC؛سازوسربازدر4MB؛سپسپچ"
+      ],
+      "evidence": [
+        "private/font-quality-fit-20261104-b2/fit-report.json",
+        "private/reviews/alpha1-time-audit-20261104/runtime-result.json",
+        "private/reviews/alpha1-music-audit-20261104/runtime-audit-and-new-fix.json"
+      ],
+      "last_detail": "TIMEوسرباز22:31واقعیفارسی/داخلکادر؛OCARINA086DآیکنA/Cبعدdecodeباپاکشدن48cacheخالی.12SemiBold600 واصلاحresidenticonsدرنسخهv8؛2052پیام12bold+60پیام11bold،329سلول42112B.8تستجدیدگذشت؛بازبینیpruneدرجریان،ROMجدیدهنوزنیست.",
+      "next_action": "HANDOFF_FONT_QUALITY_20261104_FAرابخوان؛بازبینیpruneوتستها،saveWIPسپسnative/oot_v8_font/build.py generate/build. 2112readback/CRCوبوت4MB؛086Dآیکن/نتوسرباز22:31رابامپجدیدواقعاًببین؛پچalpha2جدابساز.",
+      "reviewed_at_utc": "2026-11-04T11:00:27.489471+00:00"
     }
   ]
 }

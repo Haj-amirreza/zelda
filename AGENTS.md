@@ -1,6 +1,12 @@
 # Continuing this project
 
-Read **docs/HANDOFF_CLUSTER_BANK_20261103_FA.md first**, then PROJECT_STATE.json,
+Latest steering: userfinds11pxalpha1unreadable. NEW E17 restores12pxSemiBold
+for2052/2112messages,60use11pxSemiBold; pruned329cells42112B(+640Bvsalpha1).
+RealTIME/soldierauditday10:00/night22:31 passed, but actual086D headerA/C blank
+cachebugfound. Newnative/oot_v8_font residentstockiconfix andfontv4 are saved,
+notyetbuilt. Follow NEWfontqualityhandoff; alpha1 andoldcode frozen.
+
+Read **docs/HANDOFF_FONT_QUALITY_20261104_FA.md first**, then PROJECT_STATE.json,
 docs/continuation/README_FA.md, and the active task in tasks.json. Run
 `python3 scripts/resume.py --check` before work; review any source drift before
 refreshing the snapshot. User explicitly requests durable saves after each step.

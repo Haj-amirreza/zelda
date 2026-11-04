@@ -1,0 +1,444 @@
+{
+  "format": "ootfa-font-quality-fit-revisions-review-v1",
+  "status": "seven-draft-messages-source-reviewed-bold12-host-fit-passed",
+  "policy": "translation-policy/helper-cb61ded3/README_FA.md",
+  "policy_source_commit": "cb61ded3cafe9784c5122bc0a3f21c37a42ecf88",
+  "translation_status": "draft-not-human-approved",
+  "input_sha256": {
+    "translations/cluster-bank-20261103/dialogue-fa-drafts.json": "b36633b56db2f6f6d1f1621acc1ea5e70f212a8307adc233d3f94ae863b8c731",
+    "translations/cluster-bank-20261103/fit-revisions.json": "f560d99d65ec9306092430b16367c89a2f7578713ff3a88db93a3af9b986fbad",
+    "translations/font-quality-20261104/dialogue-fixes.json": "1fee9f7e19abb37101a81c817427259b643bbfd4f2a4762abfa453a86e69725b"
+  },
+  "revision_sha256": "4a19d7c4411bde38ff79728db541fdeb573f3a62e71b29e140dd33140263356c",
+  "source_control_fragment_counts_preserved": true,
+  "new_term_approvals_invented": false,
+  "combining_marks_stripped_for_fit": false,
+  "regular_font_fallback_still_required_for_these_seven": false,
+  "runtime_validation": false,
+  "unresolved": [],
+  "entries": [
+    {
+      "id": "0x0030",
+      "source_sha256": "9a6a7cb9caf2a693ed99e2b809fcaaedce46726f2d30e14b9ed2b99ddc554c00",
+      "changed_fragment_indices": [
+        11
+      ],
+      "old_texts": [
+        "",
+        "کمانچهٔ پریان",
+        " را یافتی!",
+        "در منوی ",
+        "انتخاب وسیله",
+        "،",
+        "آن را روی ",
+        "، ",
+        " یا",
+        " ",
+        " بگذار.",
+        "برای در دست گرفتنش، ",
+        " ",
+        "را بزن و نگه دار.",
+        "تا وقتی ",
+        " ",
+        "را نگه داشته‌ای، می‌توانی",
+        "با ",
+        " نشانه بگیری. ",
+        " را رها کن تا",
+        "یک ",
+        "هستهٔ دکو",
+        " پرتاب شود.",
+        "برای شلیک فوری،",
+        "وقتی برای اولین بار ",
+        " را می‌زنی،",
+        "کمی بیشتر ",
+        " ",
+        "را نگه دار تا",
+        "هسته‌ای برای شلیک آماده شود."
+      ],
+      "new_texts": [
+        "",
+        "کمانچهٔ پریان",
+        " را یافتی!",
+        "در منوی ",
+        "انتخاب وسیله",
+        "،",
+        "آن را روی ",
+        "، ",
+        " یا",
+        " ",
+        " بگذار.",
+        "برای درآوردنش، ",
+        " ",
+        "را بزن و نگه دار.",
+        "تا وقتی ",
+        " ",
+        "را نگه داشته‌ای، می‌توانی",
+        "با ",
+        " نشانه بگیری. ",
+        " را رها کن تا",
+        "یک ",
+        "هستهٔ دکو",
+        " پرتاب شود.",
+        "برای شلیک فوری،",
+        "وقتی برای اولین بار ",
+        " را می‌زنی،",
+        "کمی بیشتر ",
+        " ",
+        "را نگه دار تا",
+        "هسته‌ای برای شلیک آماده شود."
+      ],
+      "meaning_review_fa": "«برای در دست گرفتنش» به «برای درآوردنش» تغییر کرد؛ بیرون‌آوردن کمانچه با دکمه و نگه‌داشتن، نشانه‌روی، رهاکردن و آماده‌کردن هسته در همهٔ قطعه‌های بعد حفظ است.",
+      "font_fit": {
+        "bold12": {
+          "profile": "dense",
+          "failures": {
+            "normal": "Page 2 needs 4 lines, permits 3; rephrase without moving its page/event controls",
+            "compact": "Compact colored ink exceeds60px inside the64px textbox"
+          }
+        },
+        "bold11": {
+          "profile": "compact",
+          "failures": {
+            "normal": "Page 2 needs 4 lines, permits 3; rephrase without moving its page/event controls"
+          }
+        }
+      },
+      "approved_names_and_dynamic_inserts_preserved": true
+    },
+    {
+      "id": "0x0046",
+      "source_sha256": "7adfaa0a2c571e8093cb6030471cd6db45bbed2ff0a98258fe532f0cbe3a1cd7",
+      "changed_fragment_indices": [
+        11
+      ],
+      "old_texts": [
+        "یک ",
+        "پری",
+        " را در بطری گرفتی!",
+        "در منوی ",
+        "انتخاب وسیله",
+        "،",
+        "آن را روی ",
+        "، ",
+        " یا",
+        " ",
+        " بگذار.",
+        "این پری کوچک، همراهی قابل‌اعتماد است",
+        "که درست همان لحظه که",
+        "نیروی زندگی‌ات تمام شود،",
+        "دوباره زنده‌ات می‌کند.",
+        "البته اگر آن را به ",
+        " اختصاص بدهی،",
+        "هر وقت بخواهی می‌توانی",
+        "از او کمک بگیری."
+      ],
+      "new_texts": [
+        "یک ",
+        "پری",
+        " را در بطری گرفتی!",
+        "در منوی ",
+        "انتخاب وسیله",
+        "،",
+        "آن را روی ",
+        "، ",
+        " یا",
+        " ",
+        " بگذار.",
+        "این پری کوچک، همراهی مطمئن است",
+        "که درست همان لحظه که",
+        "نیروی زندگی‌ات تمام شود،",
+        "دوباره زنده‌ات می‌کند.",
+        "البته اگر آن را به ",
+        " اختصاص بدهی،",
+        "هر وقت بخواهی می‌توانی",
+        "از او کمک بگیری."
+      ],
+      "meaning_review_fa": "«قابل‌اعتماد» با مترادف «مطمئن» جایگزین شد؛ پری کوچک، همراه بودن، زنده‌کردن فوری پس از تمام‌شدن زندگی و امکان درخواست کمک هر زمان محفوظ‌اند.",
+      "font_fit": {
+        "bold12": {
+          "profile": "compact",
+          "failures": {
+            "normal": "Page 2 needs 4 lines, permits 3; rephrase without moving its page/event controls"
+          }
+        },
+        "bold11": {
+          "profile": "compact",
+          "failures": {
+            "normal": "Page 2 needs 4 lines, permits 3; rephrase without moving its page/event controls"
+          }
+        }
+      },
+      "approved_names_and_dynamic_inserts_preserved": true
+    },
+    {
+      "id": "0x0070",
+      "source_sha256": "ae786cba8b8410413defa7488f7d6ebe0c1224e80869ef82d15dbe11f8ed93b6",
+      "changed_fragment_indices": [
+        3
+      ],
+      "old_texts": [
+        "",
+        "تیر آتشین",
+        " را به دست آوردی!",
+        "آن را روی ",
+        " بگذار ",
+        "تا تیرها قوی‌تر شوند!",
+        "اگر تیرت به هدف بخورد،",
+        "آتش می‌گیرد."
+      ],
+      "new_texts": [
+        "",
+        "تیر آتشین",
+        " را به دست آوردی!",
+        "روی ",
+        " بگذار ",
+        "تا تیرها قوی‌تر شوند!",
+        "اگر تیرت به هدف بخورد،",
+        "آتش می‌گیرد."
+      ],
+      "meaning_review_fa": "ضمیر آشکار «آن را» پیش از «روی» حذف شد؛ مرجع تیر از جملهٔ قبل روشن است و اختصاص‌دادن به دکمه، تقویت تیر و آتش‌گرفتن هدف هیچ‌کدام حذف نشده‌اند.",
+      "font_fit": {
+        "bold12": {
+          "profile": "dense",
+          "failures": {
+            "normal": "Page 1 needs 4 lines, permits 3; rephrase without moving its page/event controls",
+            "compact": "Compact colored ink exceeds60px inside the64px textbox"
+          }
+        },
+        "bold11": {
+          "profile": "compact",
+          "failures": {
+            "normal": "Page 1 needs 4 lines, permits 3; rephrase without moving its page/event controls"
+          }
+        }
+      },
+      "approved_names_and_dynamic_inserts_preserved": true
+    },
+    {
+      "id": "0x0071",
+      "source_sha256": "2ab7b2282d1f16b2899a088fb2d735ac1c0447ee3bf819386deda188fc5bd28c",
+      "changed_fragment_indices": [
+        3
+      ],
+      "old_texts": [
+        "",
+        "تیر یخی",
+        " را به دست آوردی!",
+        "آن را روی ",
+        " بگذار ",
+        "تا تیرها قوی‌تر شوند!",
+        "اگر تیرت به هدف بخورد،",
+        "یخ می‌زند.",
+        "جادوی این تیر فقط به کسانی",
+        "داده می‌شود که تمرین‌های سخت",
+        "گرودوها را پشت سر بگذارند؛",
+        "پس با افتخار از آن استفاده کن!"
+      ],
+      "new_texts": [
+        "",
+        "تیر یخی",
+        " را به دست آوردی!",
+        "روی ",
+        " بگذار ",
+        "تا تیرها قوی‌تر شوند!",
+        "اگر تیرت به هدف بخورد،",
+        "یخ می‌زند.",
+        "جادوی این تیر فقط به کسانی",
+        "داده می‌شود که تمرین‌های سخت",
+        "گرودوها را پشت سر بگذارند؛",
+        "پس با افتخار از آن استفاده کن!"
+      ],
+      "meaning_review_fa": "ضمیر آشکار «آن را» پیش از «روی» حذف شد؛ تخصیص، تقویت، یخ‌زدن هدف و شرط آموزش سخت گرودوها/افتخار استفاده محفوظ‌اند. «تیر یخی» همان صورت موقت پیشین است، نه مصوبهٔ تازه.",
+      "font_fit": {
+        "bold12": {
+          "profile": "dense",
+          "failures": {
+            "normal": "Page 1 needs 4 lines, permits 3; rephrase without moving its page/event controls",
+            "compact": "Compact colored ink exceeds60px inside the64px textbox"
+          }
+        },
+        "bold11": {
+          "profile": "compact",
+          "failures": {
+            "normal": "Page 1 needs 4 lines, permits 3; rephrase without moving its page/event controls"
+          }
+        }
+      },
+      "approved_names_and_dynamic_inserts_preserved": true
+    },
+    {
+      "id": "0x0072",
+      "source_sha256": "2fc00c490f698b7215a9499f7171584e140e3bfeb82091b28cde64761d3c279e",
+      "changed_fragment_indices": [
+        3
+      ],
+      "old_texts": [
+        "",
+        "تیر نورانی",
+        " را به دست آوردی!",
+        "آن را روی ",
+        " بگذار ",
+        "تا تیرها قوی‌تر شوند!",
+        "نور عدالت،",
+        "پلیدی را نابود می‌کند!"
+      ],
+      "new_texts": [
+        "",
+        "تیر نورانی",
+        " را به دست آوردی!",
+        "روی ",
+        " بگذار ",
+        "تا تیرها قوی‌تر شوند!",
+        "نور عدالت،",
+        "پلیدی را نابود می‌کند!"
+      ],
+      "meaning_review_fa": "ضمیر آشکار «آن را» پیش از «روی» حذف شد؛ تخصیص، تقویت و نابودی پلیدی با نور عدالت محفوظ‌اند.",
+      "font_fit": {
+        "bold12": {
+          "profile": "compact",
+          "failures": {
+            "normal": "Page 1 needs 4 lines, permits 3; rephrase without moving its page/event controls"
+          }
+        },
+        "bold11": {
+          "profile": "compact",
+          "failures": {
+            "normal": "Page 1 needs 4 lines, permits 3; rephrase without moving its page/event controls"
+          }
+        }
+      },
+      "approved_names_and_dynamic_inserts_preserved": true
+    },
+    {
+      "id": "0x3032",
+      "source_sha256": "88e0305495077bf2bce00a135df46dbc52e0f1bdf2e9e1c5c36dd507b4375b7e",
+      "changed_fragment_indices": [
+        10,
+        11
+      ],
+      "old_texts": [
+        "چی؟",
+        "اسم تو هم",
+        " است؟",
+        "پس تو باید همون قهرمان افسانه‌ای،",
+        "نابودکنندهٔ دودونگوها باشی،",
+        "!",
+        "بابای من ",
+        "دارونیا",
+        " است...",
+        "یادت میادش؟",
+        "بابا به یاد تو اسممو گذاشت ",
+        "، چون تو خیلی",
+        "شجاعی!",
+        "اسم باحالیه!",
+        "خیلی دوستش دارم!",
+        "، تو قهرمان",
+        "ما گورون‌هایی!",
+        "خیلی خوشحالم می‌بینمت!",
+        "لطفاً بهم امضا بده!",
+        "بنویس:",
+        "«به دوستم، ",
+        "، از گورون‌ها»",
+        "آه...",
+        "فکر کنم الان وقت خوبی",
+        "نیست که ازت اینو بخوام...",
+        "لطفاً به همه کمک کن!",
+        "بابام، دارونیا، رفته به ",
+        "معبد",
+        "آتش",
+        ". یه اژدها اونجاست!",
+        "اگه زود نجنبیم، حتی بابا رو",
+        "هم اژدها می‌خوره!!"
+      ],
+      "new_texts": [
+        "چی؟",
+        "اسم تو هم",
+        " است؟",
+        "پس تو باید همون قهرمان افسانه‌ای،",
+        "نابودکنندهٔ دودونگوها باشی،",
+        "!",
+        "بابای من ",
+        "دارونیا",
+        " است...",
+        "یادت میادش؟",
+        "بابا اسممو گذاشت ",
+        "به یاد تو، چون خیلی",
+        "شجاعی!",
+        "اسم باحالیه!",
+        "خیلی دوستش دارم!",
+        "، تو قهرمان",
+        "ما گورون‌هایی!",
+        "خیلی خوشحالم می‌بینمت!",
+        "لطفاً بهم امضا بده!",
+        "بنویس:",
+        "«به دوستم، ",
+        "، از گورون‌ها»",
+        "آه...",
+        "فکر کنم الان وقت خوبی",
+        "نیست که ازت اینو بخوام...",
+        "لطفاً به همه کمک کن!",
+        "بابام، دارونیا، رفته به ",
+        "معبد",
+        "آتش",
+        ". یه اژدها اونجاست!",
+        "اگه زود نجنبیم، حتی بابا رو",
+        "هم اژدها می‌خوره!!"
+      ],
+      "meaning_review_fa": "«به یاد تو» به قطعهٔ بعدیِ همان صفحه منتقل شد که در اصل هم جای عبارتِ نام‌گذاری به افتخار قهرمان است؛ نام زنده، هم‌نامی و دلیل شجاعت دقیقاً حفظ شدند. لحن کودک گورون، پیش‌نویس عمومی است و مصوب انسانی اعلام نمی‌شود.",
+      "font_fit": {
+        "bold12": {
+          "profile": "compact",
+          "failures": {
+            "normal": "Page 8 needs 4 lines, permits 3; rephrase without moving its page/event controls"
+          }
+        },
+        "bold11": {
+          "profile": "compact",
+          "failures": {
+            "normal": "Page 8 needs 4 lines, permits 3; rephrase without moving its page/event controls"
+          }
+        }
+      },
+      "approved_names_and_dynamic_inserts_preserved": true
+    },
+    {
+      "id": "0x5003",
+      "source_sha256": "ceeec5fb8aee633854335e92dea40c481f9b8229576fe96e8338e1d6348107d1",
+      "changed_fragment_indices": [
+        0,
+        1,
+        2
+      ],
+      "old_texts": [
+        "هر کس این رو می‌خونه، لطفاً",
+        "به قبر من بیاد. اون",
+        "اون چیز کش‌آمدنی و جمع‌شدنی رو ",
+        "یادگاری",
+        " بهش می‌دم.",
+        "منتظرت هستم.",
+        "ـ دامپه"
+      ],
+      "new_texts": [
+        "هر کی اینو می‌خونه، لطفاً",
+        "بیاد توی قبرم. ",
+        "چیز دراز و کوتاه‌شونده‌مو ",
+        "یادگاری",
+        " بهش می‌دم.",
+        "منتظرت هستم.",
+        "ـ دامپه"
+      ],
+      "meaning_review_fa": "دعوت به داخل قبر و مالکیتِ یادگاری حفظ شد؛ توصیف طول‌متغیر با «دراز و کوتاه‌شونده» معادل شد. ضمیرِ تکراریِ ترجمهٔ پیشین رفع شد. نام خود وسیله آشکار نشده و «یادگاری» در قطعهٔ رنگی باقی است؛ لحن محاورهٔ ملایمِ دامپهٔ مصوب D رعایت شد.",
+      "font_fit": {
+        "bold12": {
+          "profile": "normal",
+          "failures": {}
+        },
+        "bold11": {
+          "profile": "normal",
+          "failures": {}
+        }
+      },
+      "approved_names_and_dynamic_inserts_preserved": true
+    }
+  ]
+}

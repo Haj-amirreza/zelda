@@ -2,19 +2,19 @@
 
 این فایل توسط scripts/checkpoint.py تولید می‌شود؛ دستی ویرایش نشود.
 
-زمان checkpoint: `2026-11-04T10:07:55.226444+00:00`
+زمان checkpoint: `2026-11-04T11:01:00.224683+00:00`
 
-تسک بعدی: **E16 — خوشهٔ حرف و علامت، اتصال و fit بانک کامل**؛ وضعیت: `in_progress`
+تسک بعدی: **E17 — فونت خواناتر و رفع آیکن‌های ساز در اجرای واقعی**؛ وضعیت: `in_progress`
 
-دستورکار: [HANDOFF_CLUSTER_BANK_20261103_FA.md](HANDOFF_CLUSTER_BANK_20261103_FA.md)
+دستورکار: [HANDOFF_FONT_QUALITY_20261104_FA.md](HANDOFF_FONT_QUALITY_20261104_FA.md)
 
 ## آخرین جزئیات
 
-ساختv7-a3باهمانIDO/flagsموفق:2112پیام/3414صفحه/143انتخاب؛جدولسطر324BوUIازROMبازخوانی،CRC2F225EFA/FAB9BEED.ROM33882112B/SHA dab93bfd…01d9.221main+12extraspassed؛4MBtitle/coldPersianSlot2/opening/سایهٔواقعاًدیدهشد.پچalpha1وZIP/BPSroundtrip/wrongbaseگذشت.فقط2BACKGROUNDبدونمتن؛086Fکنترل‌تنهاست.دستگاه/کامل/Q10باز.
+TIMEوسرباز22:31واقعیفارسی/داخلکادر؛OCARINA086DآیکنA/Cبعدdecodeباپاکشدن48cacheخالی.12SemiBold600 واصلاحresidenticonsدرنسخهv8؛2052پیام12bold+60پیام11bold،329سلول42112B.8تستجدیدگذشت؛بازبینیpruneدرجریان،ROMجدیدهنوزنیست.
 
 ## اقدام بعدی
 
-HANDOFF_CLUSTER_BANK_20261103_FAبخشنتیجهٔنهایی2026-11-04رابخوان.پچalpha1ومنبع/ساخترفریزشدهرا عوضنکن.بعد:اطلس197/324سلولمصرف‌شدهرادرنسخهٔجداpruneومعکوس‌نگاشت‌پیکسل/shiftاثباتکن(16256Bصرفه‌جویی)،سپسساخت/4MBarenaوTIME/OCARINA/NAME/ذخیرهواقعی؛بازخوردAndroid/Windowsوجمله‌هایhelperراجمعکن.
+HANDOFF_FONT_QUALITY_20261104_FAرابخوان؛بازبینیpruneوتستها،saveWIPسپسnative/oot_v8_font/build.py generate/build. 2112readback/CRCوبوت4MB؛086Dآیکن/نتوسرباز22:31رابامپجدیدواقعاًببین؛پچalpha2جدابساز.
 
 ## وضعیت متن
 
@@ -25,7 +25,7 @@ draft: 2114؛ completed: 0؛ missing: 0
 ```bash
 cd /workspace/zelda
 python3 scripts/resume.py --check
-python3 scripts/resume.py --task E16
+python3 scripts/resume.py --task E17
 ```
 
 ## مراجع

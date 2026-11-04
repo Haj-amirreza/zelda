@@ -1,0 +1,15 @@
+{
+  "format": "ootfa-translation-segments-v1",
+  "entries": [
+    {
+      "id": "0x10BE",
+      "source_sha256": "8d6d66c6a82fa1eb8d9e2fb48288f9143e5e5a7834b0332c1461d04df41dbecc",
+      "texts": [
+        "نوای ما رو با اوکارینات ",
+        "دنبال کن. ما راه رو ",
+        "نشونت می‌دیم."
+      ],
+      "status": "draft"
+    }
+  ]
+}
