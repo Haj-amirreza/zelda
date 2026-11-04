@@ -2,7 +2,7 @@
 
 این فایل توسط scripts/checkpoint.py تولید می‌شود؛ دستی ویرایش نشود.
 
-زمان checkpoint: `2026-11-04T11:01:00.224683+00:00`
+زمان checkpoint: `2026-11-04T11:19:22.078871+00:00`
 
 تسک بعدی: **E17 — فونت خواناتر و رفع آیکن‌های ساز در اجرای واقعی**؛ وضعیت: `in_progress`
 
@@ -10,11 +10,11 @@
 
 ## آخرین جزئیات
 
-TIMEوسرباز22:31واقعیفارسی/داخلکادر؛OCARINA086DآیکنA/Cبعدdecodeباپاکشدن48cacheخالی.12SemiBold600 واصلاحresidenticonsدرنسخهv8؛2052پیام12bold+60پیام11bold،329سلول42112B.8تستجدیدگذشت؛بازبینیpruneدرجریان،ROMجدیدهنوزنیست.
+اولینROMفونت12SBساخته/246تستpassed/A-Cواقعاًدرستشد؛ولیmarkerstockروی3پیکسلخانداندرdense5067افتاد. نسخهٔجداnative/oot_v8_font_a2باhelperY+66ودوendcallاصلاح،2تستC99/ASanگذشت. fitb2ثابت؛buildنهاییلازم.
 
 ## اقدام بعدی
 
-HANDOFF_FONT_QUALITY_20261104_FAرابخوان؛بازبینیpruneوتستها،saveWIPسپسnative/oot_v8_font/build.py generate/build. 2112readback/CRCوبوت4MB؛086Dآیکن/نتوسرباز22:31رابامپجدیدواقعاًببین؛پچalpha2جدابساز.
+HANDOFF_FONT_QUALITY_20261104_FAبخشa2:save سپسnative/oot_v8_font_a2/build.py generate/build. readback/CRC؛همان5067نشانگربدونهم‌پوشانی،086Dآیکن،boot/آغاز4MBبامپجدید؛سپسalpha2جدابساز.
 
 ## وضعیت متن
 

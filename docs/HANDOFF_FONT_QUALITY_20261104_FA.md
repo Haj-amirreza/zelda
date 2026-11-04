@@ -90,3 +90,32 @@ GitHubContents API مجاز، download_url موقت می‌دهد که با HTTP
 
 هر مرحله: taskE17 و state/PROGRESS، checkpoint.py، resume.py--check، commit/push فقط
 `HEAD:codex/ootfa-progress`، remoteSHA، bundle و رسید و آرشیو خصوصی دارای manifest.
+
+## به‌روزرسانی پیش از ساخت نهایی a2
+
+اولینROMفونت ساخته/بازخوانی شد:SHA dd06804b…56d5ec وCRC2EC3601A/F2B412F9.
+۲۴۶آزمون گذشتند؛ آیکن A/Cدر086D و12Bold واقعاً دیده شدند. ولی نمونهٔgraveyard
+با12Bold آشکار کرد مربع آبی پایان، سه پیکسل دُم «ن» در «خاندان» را می‌پوشاند؛
+این هم‌پوشانی درalpha1نبود. موقعیت stock برابرY+59 ولی جوهر تاY+64 می‌رسید.
+گزارش دقیق:`private/reviews/fontquality-time-20261104/end-marker-overlap.json`.
+اینROMاول را برای انتشار آماده ندانید. از درخت فقطmapکپی شد وپسازآرشیو کامل
+79915عضوی باSHA f4c04d1bbab712eb38c4b6b3560b64a34398bb8b1f83654339906027651dd8ac
+زیرprivate/checkpoints/v8-font-first-build-20261104،نسخهٔاستخراج‌شده برایفضا آزاد شد.
+
+اصلاح مستقل اکنون در `native/oot_v8_font_a2/` است. runtimeهمانv8+تابع
+OotfaV8_EndIconY؛ فقط برایمتن activecompact/denseبدونانتخاب/سرصفحهٔساز،نشانگر
+بهY+TopInset+Height+2منتقل می‌شود. برایبالا/وسط/پایین38/90/142نشانگر104/156/208
+است. اگرنشانه ازscissor224بیرون بیفتد،رفتارstockحفظمی‌شود؛انتخاب‌هاوسازعوضنشدند.
+مولد دقیقاًدو callsiteR_TEXTBOX_END_* را عوض می‌کند،نهخود تابعِزودترتعریف‌شده
+و نه callsiteهای textPosانتخاب. دوآزمونC99/ASan/UBSanگذشتند.
+
+قدم بعدی **اکنون**:
+`PYTHONPATH=src .venv/bin/python native/oot_v8_font_a2/build.py --stage generate`
+سپس `--stage build`. درخت:
+`private/builds/oot-v6a2-cluster-v7-fontquality-20261104-a2`،ROM/رکورد/خروجی:
+`private/ootfa-v8-fontquality-20261104-a2*`. fitو پیکسل/واژه‌هایb2دست‌نخورده‌اند.
+پسازbuild،همان22:31/5067graveyardرامجدداًببینید؛نشانگربایدکاملاًزیربادنهباشد.
+سپس086Dآیکن وboot/آغاز4MBرا راستی‌آزمایی کنید؛فقطبعدپچalpha2درمقصدتازه بسازید.
+تست جدیدpruning در `tests/test_font_quality_pruning.py` پنج‌مورد مستقل دارد.
+runnerتست بهROOTدرsys.pathنیازداشت؛اولیناجرایfullsuiteیکخطایimportداشت،
+بااصلاحمسیر،246تستبدونخطاگذشتند؛هیچ assertionتضعیفنشد.

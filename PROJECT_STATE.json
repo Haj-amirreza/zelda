@@ -1,6 +1,6 @@
 {
   "format": "ootfa-checkpoint-v1",
-  "updated_at_utc": "2026-11-04T11:01:00.224683+00:00",
+  "updated_at_utc": "2026-11-04T11:19:22.078871+00:00",
   "goal": "Complete original N64 OoT Persian translation with Vazirmatn and native RTL",
   "complete_translation": false,
   "source_revision": "14759abf9abb4295de142cdc1452998630ea70fb",
@@ -11,7 +11,7 @@
     "in_game_persian_verified": true,
     "all_proof_pages_verified": false
   },
-  "next_step": "HANDOFF_FONT_QUALITY_20261104_FAرابخوان؛بازبینیpruneوتستها،saveWIPسپسnative/oot_v8_font/build.py generate/build. 2112readback/CRCوبوت4MB؛086Dآیکن/نتوسرباز22:31رابامپجدیدواقعاًببین؛پچalpha2جدابساز.",
+  "next_step": "HANDOFF_FONT_QUALITY_20261104_FAبخشa2:save سپسnative/oot_v8_font_a2/build.py generate/build. readback/CRC؛همان5067نشانگربدونهم‌پوشانی،086Dآیکن،boot/آغاز4MBبامپجدید؛سپسalpha2جدابساز.",
   "artifacts": [
     {
       "path": "private/base-us-10.z64",
@@ -2417,7 +2417,7 @@
     "snapshot": "docs/continuation/snapshot.json",
     "guide": "docs/continuation/README_FA.md",
     "active_task": "E17",
-    "updated_at_utc": "2026-11-04T11:01:00.224683+00:00"
+    "updated_at_utc": "2026-11-04T11:19:22.078871+00:00"
   },
   "pause": {
     "requested_by_user": true,
@@ -3861,7 +3861,7 @@
     "coverage": "Completeda3name run/SRAM/evidence,roota2validation andhelperresearch; newstoneIDcorrection savedseparatelyafterarchive."
   },
   "font_quality_work": {
-    "status": "host-fit-and-icon-C-fix-saved-awaiting-independent-native-build",
+    "status": "first-font-ROM-passed-but-dense-end-marker-bug-awaiting-a2-build",
     "handoff": "docs/HANDOFF_FONT_QUALITY_20261104_FA.md",
     "fit": "private/font-quality-fit-20261104-b2/fit-report.json",
     "fit_sha256": "44c0aa94064f31c9ae4059402ad2aa96ed132dd92d1cfcf9c692d70598edb048",
@@ -3873,7 +3873,13 @@
     "actual_time_guard_scoped_passed": true,
     "ocarina_icon_bug_alpha1_confirmed": true,
     "new_ocarina_icon_fix_C_passed": true,
-    "new_ROM_built": false,
-    "private_alpha1_extracted_tree_archived": "private/font-quality-20261104/alpha1-build-archived.json"
+    "new_ROM_built": true,
+    "private_alpha1_extracted_tree_archived": "private/font-quality-20261104/alpha1-build-archived.json",
+    "first_ROM_sha256": "dd06804b7b59abd58bb6d8173882d11afbb5912ac6f33896d8c6a1b42756d5ec",
+    "first_ROM_actual_music_icons_passed": true,
+    "first_ROM_dense_end_marker_overlap_confirmed": true,
+    "current_factory": "native/oot_v8_font_a2",
+    "first_font_build_archive": "private/checkpoints/v8-font-first-build-20261104/receipt.json",
+    "new_marker_helper_tests": 2
   }
 }

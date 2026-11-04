@@ -13,7 +13,7 @@ import sys
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path[:0] = [str(ROOT / 'src'), str(ROOT / 'tests')]
+sys.path[:0] = [str(ROOT), str(ROOT / 'src'), str(ROOT / 'tests')]
 RESTORED_SHA = 'b17320ebc0a85075d1db28fe7d6dfb9bf958cb6856b9a09c1e8a077cdacc58e5'
 
 
