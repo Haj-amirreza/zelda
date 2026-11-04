@@ -17,5 +17,6 @@ private/
 !patches/ootfa-test-sample-v0.5.bps
 !patches/ootfa-test-sample-v0.6.bps
 !patches/ootfa-test-sample-v0.7.bps
+!patches/ootfa-cluster-v0.8-alpha1/sample.bps
 *.sav
 *.sra
