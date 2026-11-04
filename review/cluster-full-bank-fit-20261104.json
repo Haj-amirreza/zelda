@@ -1,0 +1,73 @@
+{
+  "format": "ootfa-cluster-full-bank-fit-v1",
+  "status": "host-fit-only",
+  "translation_provenance": {
+    "format": "ootfa-cluster-bank-provenance-v1",
+    "repository": "https://github.com/Haj-amirreza/ootfa-translation",
+    "revision": "bad2c83e0cd1699e5a65916bea12538435e13ca6",
+    "source_path": "exports/dialogue-fa-drafts.json",
+    "sha256": "b36633b56db2f6f6d1f1621acc1ea5e70f212a8307adc233d3f94ae863b8c731",
+    "messages": 2114,
+    "human_approved": 0,
+    "in_rom": false,
+    "status": "complete-draft-bank-awaiting-cluster-fit",
+    "policy_reference": "translation-policy/helper-cb61ded3",
+    "historical_pending_inputs_not_reimported": true
+  },
+  "total": 2114,
+  "selected": 2112,
+  "fit_revision_input": {
+    "path": "translations/cluster-bank-20261103/fit-revisions.json",
+    "sha256": "f560d99d65ec9306092430b16367c89a2f7578713ff3a88db93a3af9b986fbad",
+    "messages": 39,
+    "status": "draft-fit-revisions"
+  },
+  "refused": 2,
+  "profiles": {
+    "compact": 733,
+    "normal": 1379
+  },
+  "pages": 3414,
+  "choice_pages": 143,
+  "normal_pixel_size": 11,
+  "compact_pixel_size": 11,
+  "glyph_count": 324,
+  "atlas_bytes": 41472,
+  "row_shift_table_bytes": 324,
+  "row_shift_range": [
+    0,
+    2
+  ],
+  "atlas_sha256": "3bbf705357a9f9af8f09ba0c1d865e40d169c19a2a7efa48070e8656656437a7",
+  "escape_proof": {
+    "escape": 3,
+    "parsed_messages": 2115,
+    "collisions": [],
+    "available": true
+  },
+  "source_controls_preserved": true,
+  "wire_roundtrip_verified": true,
+  "native_runtime_validated": false,
+  "gameplay_validated": false,
+  "human_approved": 0,
+  "refused_messages": [
+    {
+      "id": "0x0300",
+      "reasons": {
+        "normal": "Runtime/layout support required: BACKGROUND",
+        "compact": "Runtime/layout support required: BACKGROUND",
+        "dense": "Runtime/layout support required: BACKGROUND"
+      }
+    },
+    {
+      "id": "0x088B",
+      "reasons": {
+        "normal": "Runtime/layout support required: BACKGROUND",
+        "compact": "Runtime/layout support required: BACKGROUND",
+        "dense": "Runtime/layout support required: BACKGROUND"
+      }
+    }
+  ],
+  "fit_report_sha256": "7b9b0105cdda5217e6762e9312ef88bb9567c22dfb66c68ce0470f1e06faec05",
+  "note": "All2112text-bearing/placeholder streams fit;0300/088B are source-proven empty BACKGROUND; no ROM or device acceptance at this milestone."
+}

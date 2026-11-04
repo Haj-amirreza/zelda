@@ -1,0 +1,13 @@
+{
+  "format": "ootfa-cluster-bank-provenance-v1",
+  "repository": "https://github.com/Haj-amirreza/ootfa-translation",
+  "revision": "bad2c83e0cd1699e5a65916bea12538435e13ca6",
+  "source_path": "exports/dialogue-fa-drafts.json",
+  "sha256": "b36633b56db2f6f6d1f1621acc1ea5e70f212a8307adc233d3f94ae863b8c731",
+  "messages": 2114,
+  "human_approved": 0,
+  "in_rom": false,
+  "status": "complete-draft-bank-awaiting-cluster-fit",
+  "policy_reference": "translation-policy/helper-cb61ded3",
+  "historical_pending_inputs_not_reimported": true
+}

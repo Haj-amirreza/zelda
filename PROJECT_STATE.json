@@ -1,6 +1,6 @@
 {
   "format": "ootfa-checkpoint-v1",
-  "updated_at_utc": "2026-11-03T08:16:17.400247+00:00",
+  "updated_at_utc": "2026-11-04T09:31:36.945802+00:00",
   "goal": "Complete original N64 OoT Persian translation with Vazirmatn and native RTL",
   "complete_translation": false,
   "source_revision": "14759abf9abb4295de142cdc1452998630ea70fb",
@@ -11,7 +11,7 @@
     "in_game_persian_verified": true,
     "all_proof_pages_verified": false
   },
-  "next_step": "HANDOFF_V08_A2_20261103_FA.md وpolicyREADME را بخوان؛ check_helper_retranslation.py سپس progress.json: از0x1040..105F در دسته20..40پیام ادامه بده وتمام1989IDباقی و356UI را کامل کن. sourcehash/fragment/controls/liveinsert حفظ وreviewگوینده ثبت شود؛ بعدبازبینی، fit/buildتازه وQ10، سپسپچ. a2 وtranslations/fa ثابت‌اند.",
+  "next_step": "راهنمایclusterبانکبخش2026-11-04:ابتداnative/oot_v7/build.py --stage generateسپس--stage build؛data/rowtable/readback/CRCو4MBبودجهRAMوبوت/NAME/TIMEرااثباتکن؛a2ثابت،پچنهایی/Android/Windowsبازند.",
   "artifacts": [
     {
       "path": "private/base-us-10.z64",
@@ -1981,7 +1981,7 @@
     "date_utc": "2026-10-27",
     "authorization": "User requests planning first, then feature-by-feature continuation and durable backups",
     "milestone": "User-requested stop; R02 source restored, v3 sample pipeline saved as untested WIP; fixture fix first",
-    "next_task": "L13",
+    "next_task": "E16",
     "main_repository_baseline": "11200b05c45d79be45fc649cc4467deb10ed5931",
     "helper_repository": "Haj-amirreza/ootfa-helper",
     "helper_revision": "d03f657a524edcfa711e114a829c90aa1c49872a",
@@ -2404,8 +2404,8 @@
     "current": "docs/continuation/CURRENT_FA.md",
     "snapshot": "docs/continuation/snapshot.json",
     "guide": "docs/continuation/README_FA.md",
-    "active_task": "L13",
-    "updated_at_utc": "2026-11-03T08:16:17.400247+00:00"
+    "active_task": "E16",
+    "updated_at_utc": "2026-11-04T09:31:36.945802+00:00"
   },
   "pause": {
     "requested_by_user": true,
@@ -3667,5 +3667,29 @@
     "unknown_speakers_require_context_review": true,
     "known_font_prerequisite": "shaping_v2 rejects combining marks; approved heh+U0654 spellings need cluster/composite atlas support before new corpus fit",
     "handoff": "docs/HANDOFF_V08_A2_20261103_FA.md"
+  },
+  "cluster_bank": {
+    "status": "complete-host-fit-awaiting-independent-native-build",
+    "provenance": "translations/cluster-bank-20261103/provenance.json",
+    "messages": 2114,
+    "human_approved": 0,
+    "initial_fit_selected": 2073,
+    "initial_fit_refused": 41,
+    "initial_fit": "private/cluster-fit-20261103-a1/fit-report.json",
+    "in_rom": false,
+    "handoff": "docs/HANDOFF_CLUSTER_BANK_20261103_FA.md",
+    "final_fit": "private/cluster-fit-20261104-a4/fit-report.json",
+    "fit_report_sha256": "7b9b0105cdda5217e6762e9312ef88bb9567c22dfb66c68ce0470f1e06faec05",
+    "selected": 2112,
+    "refused_empty_background": [
+      "0x0300",
+      "0x088B"
+    ],
+    "pages": 3414,
+    "choices": 143,
+    "font_pixels": 11,
+    "atlas_bytes": 41472,
+    "row_shift_table_bytes": 324,
+    "native_tests": "C99/ASan/UBSan passed, including+2bearing"
   }
 }

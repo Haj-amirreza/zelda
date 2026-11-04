@@ -1,7 +1,7 @@
 {
   "format": "ootfa-continuation-v1",
-  "updated_at_utc": "2026-11-03T08:14:09.616809+00:00",
-  "active_task": "L13",
+  "updated_at_utc": "2026-11-04T09:31:36.890469+00:00",
+  "active_task": "E16",
   "last_completed_task": "E13",
   "purpose": "Durable per-stage general and detailed instructions; update after every meaningful substep",
   "gates": {
@@ -245,11 +245,12 @@
       ],
       "evidence": [
         "translations/helper-retranslation-20261103/progress.json",
-        "translation-policy/helper-cb61ded3/manifest.json"
+        "translation-policy/helper-cb61ded3/manifest.json",
+        "translations/cluster-bank-20261103/provenance.json"
       ],
-      "last_detail": "به درخواست تازهٔ کاربر بازترجمه ازمنبع اصلی طبقhelper شروع شد:125پیام/1096قطعه در4دسته؛120متن نسبت بهقدیم عوض شده،1989پیام باقی. QAمستقل64پیام،11اصلاح اتصال ویک اصلاح معناییِ تجهیز اعمال شد. draft/fit/runtimeهنوز بازند.",
-      "next_action": "HANDOFF_V08_A2_20261103_FA.md وpolicyREADME را بخوان؛ check_helper_retranslation.py سپس progress.json: از0x1040..105F در دسته20..40پیام ادامه بده وتمام1989IDباقی و356UI را کامل کن. sourcehash/fragment/controls/liveinsert حفظ وreviewگوینده ثبت شود؛ بعدبازبینی، fit/buildتازه وQ10، سپسپچ. a2 وtranslations/fa ثابت‌اند.",
-      "reviewed_at_utc": "2026-11-03T08:14:09.616809+00:00"
+      "last_detail": "بانک کامل2114پیش‌نویس ازootfa-translation@bad2c83 واردشد؛1993زبانی/114کد/3بدون‌متن/4نشانه. 1989باقیِ قبلی دیگر اقدام جاری نیست؛پذیرش انسانی0 و356UIبازبینی جدا.",
+      "next_action": "بازنویسی انجام‌شده تکرارنشود؛بانکcluster-bank واصلاحاتfitرا طبقhelperمرورکن؛E16fit/nativeتازه سپسQ10پذیرش انسانی/صحنه.",
+      "reviewed_at_utc": "2026-11-03T18:53:23.318820+00:00"
     },
     {
       "id": "E09",
@@ -879,6 +880,38 @@
       "last_detail": "بسته وراهنمایv0.6 موجودند؛ گزارش404دانلود بررسی شد: مخزنprivate است،ZIP رویremote باهش صحیح موجوداست. DOWNLOAD_V06_FA راهورودمرورگر/Download rawرا توضیح می‌دهد؛ انتشارنهایی همچنان منتظرG4 است.",
       "next_action": "راهنما را بر حسب شواهد واقعی بنویسید؛ بستهٔ قابل‌بازبینی تهیه و انتشار را طبق مجوز جاری انجام دهید.",
       "reviewed_at_utc": "2026-11-01T07:01:33.824939+00:00"
+    },
+    {
+      "id": "E16",
+      "title": "خوشهٔ حرف و علامت، اتصال و fit بانک کامل",
+      "status": "in_progress",
+      "runbook": "docs/HANDOFF_CLUSTER_BANK_20261103_FA.md",
+      "depends_on": [
+        "E14"
+      ],
+      "read_first": [
+        "docs/HANDOFF_CLUSTER_BANK_20261103_FA.md",
+        "translations/cluster-bank-20261103/provenance.json"
+      ],
+      "inputs": [
+        "بانک2114پیامbad2c83،Vazirmatnپین‌شده،موتورv6a2ثابت"
+      ],
+      "outputs": [
+        "shaping_v3/font_profile_v3/stream_v5",
+        "native/oot_v7/ootfa_v7_runtime.inc",
+        "scripts/fit_cluster_bank.py"
+      ],
+      "validation": [
+        "GPOSواقعی،revealمتراکم،pixel/ink/NAME/NUM/range،کنترلهایsource؛C99/ASan؛fitکلbank؛سپسساختوبوت4MBجدا"
+      ],
+      "evidence": [
+        "private/cluster-fit-20261103-a1/fit-report.json",
+        "private/cluster-fit-20261104-a4/fit-report.json",
+        "review/cluster-full-bank-fit-20261104.json"
+      ],
+      "last_detail": "fitکامل11px:2112دارای‌متن/3414صفحه/143انتخاب؛2BACKGROUNDبی‌متن.39اصلاحdraftدرورودیجدا؛اطلس324/41472B+جدول324Bباbearing0..2.آزمونمیزبان/C99/ASanگذشت؛مولد/buildv7مستقلثبت،ساختناتیوهنوزباز.",
+      "next_action": "راهنمایclusterبانکبخش2026-11-04:ابتداnative/oot_v7/build.py --stage generateسپس--stage build؛data/rowtable/readback/CRCو4MBبودجهRAMوبوت/NAME/TIMEرااثباتکن؛a2ثابت،پچنهایی/Android/Windowsبازند.",
+      "reviewed_at_utc": "2026-11-04T09:31:36.890469+00:00"
     }
   ]
 }

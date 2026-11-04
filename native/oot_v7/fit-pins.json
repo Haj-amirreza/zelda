@@ -1,0 +1,13 @@
+{
+  "format": "ootfa-cluster-fit-build-pins-v1",
+  "fit_report": "private/cluster-fit-20261104-a4/fit-report.json",
+  "fit_report_sha256": "7b9b0105cdda5217e6762e9312ef88bb9567c22dfb66c68ce0470f1e06faec05",
+  "id_sha256": "b54f4efb7f2c6a87ce8841fbf82f54ef1689823869b6cf8c3b59f7c2fe6a179c",
+  "messages": 2112,
+  "font_pixel_size": 11,
+  "translations": {
+    "translations/cluster-bank-20261103/fit-revisions.json": "f560d99d65ec9306092430b16367c89a2f7578713ff3a88db93a3af9b986fbad",
+    "translations/cluster-bank-20261103/dialogue-fa-drafts.json": "b36633b56db2f6f6d1f1621acc1ea5e70f212a8307adc233d3f94ae863b8c731"
+  },
+  "catalog_sha256": "0e8b617788756a273b0132116950ab3bdbf5f6f0f91869941c332c91e558d9e7"
+}

@@ -1,9 +1,18 @@
 # Continuing this project
 
-Read **docs/HANDOFF_V08_A2_20261103_FA.md first**, then PROJECT_STATE.json,
+Read **docs/HANDOFF_CLUSTER_BANK_20261103_FA.md first**, then PROJECT_STATE.json,
 docs/continuation/README_FA.md, and the active task in tasks.json. Run
 `python3 scripts/resume.py --check` before work; review any source drift before
 refreshing the snapshot. User explicitly requests durable saves after each step.
+
+Latest milestone: complete2114draft bank imported from ootfa-translation@bad2c83;
+no need to repeat1989translations. New pinned bank/provenance under
+translations/cluster-bank-20261103, old125drafts and frozen translations/fa retained.
+Active E16 implements cluster shaping/font/stream/native-row identity then full fit;
+user authorized two workers and engine changes. Full host-fit2112/2114 with11px,3414pages/143choices; only2emptyBACKGROUND refused.
+New native/oot_v7 prepare/build/fit-pins are separate; nextgenerate/build and4MBproof.
+Actual output/nextcommands in new handoff. Never strip
+combining marks, increase ABI/cache limits or weaken old build guards to claim fit.
 
 Latest user steering: retranslate everything from the actual ootfa-helper
 terminology/character-voice policies. The exact reference is vendored under
@@ -18,7 +27,7 @@ main-project translation despite old helper-only documentation restrictions.
 New rewrites go in translations/helper-retranslation-20261103/, separate from
 frozen translations/fa. Run scripts/check_helper_retranslation.py after checking
 the saved progress. It checks structure/provenance, not meaning or voice quality.
-Active L13 continues all remaining2114message IDs;356UIlabels need separate review.
+L13 full draft bank is complete but human/context review remains;356UIlabels need separate review.
 Keep draft status and per-message review notes. Rewriting a draft invalidates old
 fit/build snapshots: produce a fresh fit and independent versioned build later.
 Never rewrite old ROMs/patches or weaken snapshot/hash guards to reuse them.
