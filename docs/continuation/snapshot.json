@@ -1,6 +1,6 @@
 {
   "format": "ootfa-continuation-v1",
-  "updated_at_utc": "2026-11-04T09:31:36.945802+00:00",
+  "updated_at_utc": "2026-11-04T09:38:24.092506+00:00",
   "active_task": "E16",
   "inputs_sha256": {
     ".gitignore": "e992a63e51a8242d092b641a7841b3887af872602213fe0baa3000f171dd646d",
@@ -22,7 +22,7 @@
     "docs/EXECUTION_PLAN_FA.md": "7937f5d2452562b0fbd566ca4cfe718871c6be205351240f48c122c1d0180284",
     "docs/FEEDBACK_V06_SCREENSHOTS_FA.md": "34b98404081ac758970670f5a86c430a1c16fc73ee9004b909f15151bb16f44f",
     "docs/FEEDBACK_V07_TIME_OCARINA_FA.md": "5815834f57a1e09e3ad14f5fb8de786f4454fecaa8cf59b0457c26cc5c127b31",
-    "docs/HANDOFF_CLUSTER_BANK_20261103_FA.md": "68176124a1370a170fb851fc270263275b7973caaf1c804a3b0d8731072be29b",
+    "docs/HANDOFF_CLUSTER_BANK_20261103_FA.md": "1859e2a1ad9190a06e80b5fbadcdb04041fc462dd05ee85b60bba8ddc709dd4e",
     "docs/HANDOFF_MAIN_CHAT_2026-10-30_FA.md": "619e05919aeaee7c9e63befff0e0b2f3b4ff85571d70bef933e3fc71891186a1",
     "docs/HANDOFF_V06_20261101_FA.md": "d71ca589eea70c7bde37dba4a597d62a5b1f13dec756866a442f65b28812895e",
     "docs/HANDOFF_V07_20261101_FA.md": "6b4896f75314a415d68c3e50cb9d9e5d509b67803879616750356ea5cb7df0eb",
@@ -64,7 +64,7 @@
     "docs/continuation/05_VALIDATION_FA.md": "fbbd1315e7213b83ce8018b31a0f5f3d7ce839cad6387e37b3a33290c4b1e32e",
     "docs/continuation/06_RELEASE_FA.md": "bc371eb87a126f680d589b1b26f2e9dc62859f76672f468aea730746bcf0d712",
     "docs/continuation/README_FA.md": "7bbd2ab1a837b9e9c72cd2649a04e8acf04457c4ab952187d8ab349fb0312447",
-    "docs/continuation/tasks.json": "f2daaa4c3e75d202d2ca621b080034693b23a05df3874e68ac6a7d6603b7010a",
+    "docs/continuation/tasks.json": "8552b6b7ecd2db2d4f88358f08abb15b5bf12b67afd4597e774a027ae8e37faf",
     "docs/emulator-validation.md": "3e92372e248919276bda20ce62e1baf2f1762aa8fc35f04b02e4b0a43e19cc5a",
     "docs/research-fa.md": "88ef7839acde26481e6b780b694c51537464d87801368f59d97fc94a39a936af",
     "docs/technical-plan.md": "e1ba51aa532d64fbb531d6dfd2f9127007e2510ddc0c1737e6c965ad83af7726",
@@ -148,8 +148,9 @@
     "native/oot_v6a2/test_prepare.py": "e6f4a340435f596aa69bb76f2bd132b8aee19a92b2032b7872f7aadde67acc51",
     "native/oot_v6a2/test_runtime.c": "644f5c72ea686f828601679ba2218cc03f7a8426fb8a09c458ac6f986eb0103d",
     "native/oot_v6a2/test_runtime_pixels.py": "bbede83f127d3a02247162659d3a510bbacdade0bfa25a64e634c750dfe9c5cd",
-    "native/oot_v7/README.md": "0546cc5bada19244a56a09754647275cc4f1eee4a4e34265e7743846cf603b30",
-    "native/oot_v7/build.py": "5e0ebd9fd573027f7211162b1a8e7f022c5b7e8e7323ec82fc805506a2edaba3",
+    "native/oot_v7/README.md": "2f2b02efdb28aa1ae7d7e518c6bf83527200276ab1c4bb689cf9115aaadb26b5",
+    "native/oot_v7/build.py": "eee4bd2c730f3cccc2042f24b91a22f3f85d6d7fcaf1ddc3babb8bbf7de747ff",
+    "native/oot_v7/extras.py": "2e89d03ee708ba457c15463cad61b43620231691c17b5ee11ec1428ea12e826a",
     "native/oot_v7/fit-pins.json": "d05d55e4064332cb05be06f78b4dfc56611d18154b623933b15c0bba1fef56a3",
     "native/oot_v7/ootfa_v7_runtime.inc": "d9a5302aebe02d0e5500495bcf53cd39f3af266e2d76fe50ed8701f76ebfc3ac",
     "native/oot_v7/prepare.py": "c8b858269de9660d2ff006b7225360537cdd1c49d1be7bd64373191f24dd0e58",
@@ -316,6 +317,6 @@
     "translations/helper-retranslation-20261103/time-ocarina-feedback.review.json": "d71c735ea71a46d632e05c011f1f6ae6dd9598bc8d14cb67e2743bdd1bbe4350",
     "uv.lock": "e3805a8a9938152472f2a2853849555b4225d2f4e51aabecacd408d7bfb2428e"
   },
-  "state_sha256": "62935291a5fd05e34d3fa1e6dba16294e4654830c9da4a8cd9c978193b91e1d3",
-  "current_sha256": "41ed5070010e628a36ad921a9cd7e437a88049567256e34eb9c6c992c488a846"
+  "state_sha256": "fee467ba20a540ea652f158a4e2f2e8ac067b4304a749f2a6cee53242511f568",
+  "current_sha256": "24179523e7faaae278088834c3f2567b6deaf2565013513a678fac226fa04699"
 }

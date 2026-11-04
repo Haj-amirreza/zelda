@@ -34,11 +34,11 @@ sys.path.append(str(ROOT / 'native/oot_v3'))
 from boot_relocations import RelocationVerifier
 
 SOURCE = ROOT / 'private/builds/restored-20261030/zelda-oot-reference'
-TARGET = ROOT / 'private/builds/oot-v7-cluster-20261104'
-OUTPUT = ROOT / 'private/ootfa-v7-cluster-20261104-generated'
-ROM = ROOT / 'private/ootfa-v7-cluster-20261104.z64'
-RECORD = ROOT / 'private/ootfa-v7-cluster-20261104-build.json'
-SELECTION = ROOT / 'private/ootfa-v7-cluster-20261104-selection.json'
+TARGET = ROOT / 'private/builds/oot-v6a2-cluster-v7-20261104-a3'
+OUTPUT = ROOT / 'private/ootfa-v7-cluster-20261104-a3-generated'
+ROM = ROOT / 'private/ootfa-v7-cluster-20261104-a3.z64'
+RECORD = ROOT / 'private/ootfa-v7-cluster-20261104-a3-build.json'
+SELECTION = ROOT / 'private/ootfa-v7-cluster-20261104-a3-selection.json'
 FIT_REPORT = ROOT / 'private/cluster-fit-20261104-a4/fit-report.json'
 TRACKED_IDS = ROOT / 'native/oot_v7/supported-ids.json'
 CATALOG = ROOT / 'private/messages-catalog.json'
@@ -186,7 +186,7 @@ def verify_ui(plan: list[dict], extras_plan: dict | None = None) -> dict:
             'unrelated_dma_byte_identical': unrelated,
             'linked_relocation_proofs': relocated,
             'explicit_changed_dma_indices': sorted(exceptions), 'header_crc_words_excluded': True}
-    save(ROOT/'private/ootfa-v7-cluster-20261104-ui-readback.json',result)
+    save(ROOT/'private/ootfa-v7-cluster-20261104-a3-ui-readback.json',result)
     return {**{k:v for k,v in result.items() if k not in {'textures','unrelated_dma_byte_identical','linked_relocation_proofs'}},
             'unrelated_dma_byte_identical_count': len(unrelated),
             'linked_segments_verified': len(relocated), 'all_linked_changes_proven': True}
@@ -283,7 +283,7 @@ def snapshot(files: list[Path]) -> dict:
                        for p in (ROOT / folder).iterdir() if p.suffix in {'.py', '.inc', '.h'} and not p.name.startswith('test_')],
               ROOT / 'src/ootfa/shaping_v2.py', ROOT / 'src/ootfa/font_profile_v2.py',
               ROOT / 'src/ootfa/numeric_runs.py', ROOT / 'src/ootfa/player_name.py',
-              ROOT / 'src/ootfa/ui_textures_v2.py', ROOT / 'native/oot_v6a2/extras.py', TRACKED_IDS, CATALOG, ROOT / 'native/oot_v7/prepare.py',
+              ROOT / 'src/ootfa/ui_textures_v2.py', ROOT / 'native/oot_v7/extras.py', TRACKED_IDS, CATALOG, ROOT / 'native/oot_v7/prepare.py',
               ROOT / 'native/oot_v7/ootfa_v7_runtime.inc', ROOT / 'src/ootfa/stream_v4.py', ROOT / 'src/ootfa/stream.py',
               ROOT / 'native/oot_v6a2/name_metrics.py', ROOT / 'native/oot_v7/build.py',
               ROOT / 'native/oot_v3/boot_relocations.py',
@@ -348,8 +348,20 @@ def clone_independently() -> dict:
                     original_stat.st_size != copied_stat.st_size):
                 raise ValueError(f'Clone shares an inode or has the wrong size: {relative}')
             regular += 1
+    # The restored host library used -march=native on a different CPU. Build
+    # only the fresh clone's converter with portable x86-64; pristine is intact.
+    converter = TARGET / 'tools/assets/n64texconv/libn64texconv.so'
+    before = sha(converter)
+    command = ['make', '-C', str(converter.parent), '-B', '-j4',
+               'BUILD_DIR=build-portable-v7', 'ARCHFLAGS=-march=x86-64', 'libn64texconv.so']
+    log = ROOT / 'private/ootfa-v7-cluster-20261104-a3-portable-converter.log'
+    with log.open('wb') as stream:
+        subprocess.run(command, stdout=stream, stderr=subprocess.STDOUT, check=True)
     return {'regular_files_checked': regular, 'symlinks_preserved': symbolic,
-            'regular_files_have_distinct_inodes': True, 'copy_method': 'shutil.copytree/copy2'}
+            'regular_files_have_distinct_inodes': True, 'copy_method': 'shutil.copytree/copy2',
+            'portable_converter': {'before_sha256': before, 'after_sha256': sha(converter),
+                                   'argv': command, 'log': str(log.relative_to(ROOT)),
+                                   'pristine_library_unchanged': sha(SOURCE / converter.relative_to(TARGET)) == before}}
 
 
 def generated_snapshot(plan: list[dict], extras_plan: dict | None = None) -> dict:
@@ -368,7 +380,7 @@ def generated_snapshot(plan: list[dict], extras_plan: dict | None = None) -> dic
         target, output = TARGET / installed, OUTPUT / generated
         if target.is_symlink() or output.is_symlink() or sha(target) != sha(output):
             raise ValueError('Installed input differs from generated output: ' + installed)
-    paths += [TARGET / 'Makefile', TARGET / 'src/code/z_message.c',
+    paths += [TARGET / 'Makefile', TARGET / 'tools/assets/n64texconv/libn64texconv.so', TARGET / 'src/code/z_message.c',
               TARGET / 'src/code/ootfa_v7_data.inc', TARGET / 'src/code/ootfa_v7_runtime.inc',
               TARGET / EXTRACTED_PATH]
     for entry in plan:
@@ -536,7 +548,7 @@ def verify_readback(ids: list[str]) -> dict:
             raise ValueError(f'Unselected message changed: {text_id}')
     if len(readbacks) != EXPECTED_IDS:
         raise ValueError('Not every selected message was found and verified in the ROM')
-    readback_path = ROOT / 'private/ootfa-v7-cluster-20261104-readback.json'
+    readback_path = ROOT / 'private/ootfa-v7-cluster-20261104-a3-readback.json'
     save(readback_path, {'format': 'ootfa-all-selected-streams-rom-readback-v1',
                          'selected_id_sha256': IDS_SHA, 'messages': readbacks})
     return {'target_path': str(ROM.relative_to(ROOT)), 'target_bytes': len(rom),
@@ -677,9 +689,9 @@ def run(stage: str, tree: Path = TARGET) -> dict:
             record['generated'] = generated_summary(ids)
             check_snapshot(record['immutable_snapshot'], files)
             checkpoint('building-with-original-ido-flags')
-            make(False, ROOT / 'private/ootfa-v7-cluster-20261104-build.log')
+            make(False, ROOT / 'private/ootfa-v7-cluster-20261104-a3-build.log')
             checkpoint('compiled-awaiting-compression')
-            make(True, ROOT / 'private/ootfa-v7-cluster-20261104-compress.log')
+            make(True, ROOT / 'private/ootfa-v7-cluster-20261104-a3-compress.log')
             check_generated_snapshot(record['generated_snapshot'])
             checkpoint('compressed-awaiting-full-bank-readback')
         if stage in {'all', 'build', 'verify'}:

@@ -9,4 +9,7 @@ shrinking uses logical row identity. No proximity heuristics or resident buffers
 
 Host atlas deduplication must include both pixels and vertical bearing. A fresh
 generator/build/readback and 4MB gameplay evidence are required before packaging.
-At creation, generation/build support is still pending; see the current handoff.
+Generation/build now use the separately pinned full11px fit; see fit-pins.json.
+The current independent tree prefix oot-v6a2-cluster-v7- preserves compatibility
+with the frozen lazy-name font-bank guard. New extras admit only this prefix.
+The clone rebuilds libn64texconv portably to avoid cross-host -march=native SIGILL.

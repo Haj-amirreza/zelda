@@ -88,3 +88,28 @@ SHA256 `7b9b0105cdda5217e6762e9312ef88bb9567c22dfb66c68ce0470f1e06faec05`.
 درخت `private/builds/oot-v7-cluster-20261104` وROM `private/ootfa-v7-cluster-20261104.z64`.
 قبلساختطولانیsourcecommit/pushشود؛پسازساخت4MBبوت وNAME/TIME/markراواقعاًببینید.
 این مرحله هنوزROMیاپچجدیدتحویل‌نداده؛v07آخرینپچارسالی‌است.
+
+## ساخت: اصلاح guardهای مسیر و سازگاری ابزار میزبان
+
+اولینgenerateپیام‌ها/UI34راساختولیextrasقدیمیفقطprefixoot-v6a2راپذیرفت.
+درنسخهٔدومextrasجداشدولیfont_bankقدیمیهمهمینprefixرامی‌خواهد؛اینguardها
+نبایددرمنبعفریزعوضشوند.اکنونextrasجدیدفقطprefixجدید
+`oot-v6a2-cluster-v7-`رااجازه‌می‌دهدکهباfont_bankفریزشدههمسازگاراست.
+مقصدجاری `private/builds/oot-v6a2-cluster-v7-20261104-a3`؛خروجی/ROM/record
+`private/ootfa-v7-cluster-20261104-a3-*`است.دوattemptقبلیشکست‌خورده‌اند؛
+آن‌هادرprivate/checkpoints/cluster-v7-generation-failures-20261104باmanifest
+تمام‌فایل‌هاومقایسهٔهش/لینکآرشیوشدندوبعدفقطدرخت‌هایجدیدناموفقبرایفضاآزادشدند.
+هیچbaseline/a2قدیمی حذف/تغییرنکرد.
+
+کتابخانهٔبازیابی‌شدهٔlibn64texconvبا-march=nativeرویCPUدیگرساختهشدهوباعث
+SIGILLتستپایتونشد.درcloneجدیدفقطآنکتابخانهبا-march=x86-64ازهمانsource
+بازسازی،argv/قبلوبعدSHAثبتودرgenerated_snapshotفریزمی‌شود؛pristineدست‌نخورده.
+یکاجرایfullsuiteبامسیردهیفقطCDLLهمینکتابخانهبهportableازهمانsource:
+221آزمون/0خطا/0شکست/0skipگذشتند؛رسید
+`private/reviews/cluster-main-tests-portable-20261104.json`.
+باینریportableمستقل `private/tools/portable-n64texconv-20261104.so`نیزمحفوظاست.
+
+مرحلهٔsource/fitقبلیcommit178184cرویremoteتأییدشد؛bundleو8544فایلشاهددر
+private/checkpoints/cluster-fit-source-20261104،همهٔmemberهاباSHAخواندهشدند.
+بعدازgenerateموفق،source/manifest/recordراcheckpointکنیدوسپسbuildجاریرااجراکنید؛
+هرگزباpatchکردنrecord/hashguardساختگذشتهراموفقجلوهندهید.
