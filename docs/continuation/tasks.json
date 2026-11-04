@@ -920,12 +920,12 @@
       "id": "E17",
       "title": "فونت خواناتر و رفع آیکن‌های ساز در اجرای واقعی",
       "status": "in_progress",
-      "runbook": "docs/HANDOFF_FONT_QUALITY_20261104_FA.md",
+      "runbook": "docs/HANDOFF_FONT_CHOICE_20261104_FA.md",
       "depends_on": [
         "E16"
       ],
       "read_first": [
-        "docs/HANDOFF_FONT_QUALITY_20261104_FA.md"
+        "docs/HANDOFF_FONT_CHOICE_20261104_FA.md"
       ],
       "inputs": [
         "بازخوردضعففونت۱۱px،bankکامل،fontSemiBold،TIME/OCARINAممیزیواقعی"
@@ -934,19 +934,26 @@
         "font_profile_v4.py",
         "scripts/fit_font_quality.py",
         "native/oot_v8_font/",
-        "نسخهٔمستقلalpha2پس‌ازگیت"
+        "نسخهٔمستقلalpha2پس‌ازگیت",
+        "font_profile_v5.py/glyph_raster_v5.py/stream_v6.py",
+        "native/oot_v9_font_choice/",
+        "translations/font-choice-20261104/"
       ],
       "validation": [
-        "GPOS/pixelguard/fontweight؛همه2112fit؛remapپیکسل/shift؛stockcacheclobbernegativecontrol؛C99/ASan/UBSan؛readback/CRC؛سازوسربازدر4MB؛سپسپچ"
+        "سنجش125پیام مشکل‌دار و36پیکربندی؛26تست مرتبط پیکسل/شکل‌دهی مستقل/فلش/softnewline/C99/ASan/pruning؛fitنصب2112؛readback/CRC؛بدونQAسراسری طبق درخواست جدید"
       ],
       "evidence": [
         "private/font-quality-fit-20261104-b2/fit-report.json",
         "private/reviews/alpha1-time-audit-20261104/runtime-result.json",
-        "private/reviews/alpha1-music-audit-20261104/runtime-audit-and-new-fix.json"
+        "private/reviews/alpha1-music-audit-20261104/runtime-audit-and-new-fix.json",
+        "review/font-dimensions-20261104.json",
+        "private/font-choice-fit-20261104-c3/fit-report.json",
+        "private/font-choice-20261104/tests-v5-corrected.log",
+        "private/font-choice-20261104/targeted-checks.log"
       ],
-      "last_detail": "اولینROMفونت12SBساخته/246تستpassed/A-Cواقعاًدرستشد؛ولیmarkerstockروی3پیکسلخانداندرdense5067افتاد. نسخهٔجداnative/oot_v8_font_a2باhelperY+66ودوendcallاصلاح،2تستC99/ASanگذشت. fitb2ثابت؛buildنهاییلازم.",
-      "next_action": "HANDOFF_FONT_QUALITY_20261104_FAبخشa2:save سپسnative/oot_v8_font_a2/build.py generate/build. readback/CRC؛همان5067نشانگربدونهم‌پوشانی،086Dآیکن،boot/آغاز4MBبامپجدید؛سپسalpha2جدابساز.",
-      "reviewed_at_utc": "2026-11-04T11:19:22.033101+00:00"
+      "last_detail": "Medium12 انتخاب شد؛13استثنا با هم‌ترازکردن فلش رفع،6بازنویسی هم‌معنی و یکsoftNEWLINE40B1؛fitc3تمام2112/3414/143با12Mediumبدون11fallback؛200سلول25600B.26تست مرتبط passed. native/oot_v9_font_choice آماده؛هنوزbuildنشده. درخواست فعلی فقطابعاد؛شبیه‌ساز تازه اجرا نشده.",
+      "next_action": "راهنمای FONT_CHOICE را بخوان؛بعد از ذخیره native/oot_v9_font_choice/build.py generate/build وreadback. بدونQAسراسری. سپسalpha2 مستقل با guideصادقانه؛fontqualitydraftقدیمی اصلاح شود.",
+      "reviewed_at_utc": "2026-11-04T18:12:49.805899+00:00"
     }
   ]
 }

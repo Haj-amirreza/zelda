@@ -2,19 +2,19 @@
 
 این فایل توسط scripts/checkpoint.py تولید می‌شود؛ دستی ویرایش نشود.
 
-زمان checkpoint: `2026-11-04T11:19:22.078871+00:00`
+زمان checkpoint: `2026-11-04T18:14:41.876552+00:00`
 
 تسک بعدی: **E17 — فونت خواناتر و رفع آیکن‌های ساز در اجرای واقعی**؛ وضعیت: `in_progress`
 
-دستورکار: [HANDOFF_FONT_QUALITY_20261104_FA.md](HANDOFF_FONT_QUALITY_20261104_FA.md)
+دستورکار: [HANDOFF_FONT_CHOICE_20261104_FA.md](HANDOFF_FONT_CHOICE_20261104_FA.md)
 
 ## آخرین جزئیات
 
-اولینROMفونت12SBساخته/246تستpassed/A-Cواقعاًدرستشد؛ولیmarkerstockروی3پیکسلخانداندرdense5067افتاد. نسخهٔجداnative/oot_v8_font_a2باhelperY+66ودوendcallاصلاح،2تستC99/ASanگذشت. fitb2ثابت؛buildنهاییلازم.
+Medium12 انتخاب شد؛13استثنا با هم‌ترازکردن فلش رفع،6بازنویسی هم‌معنی و یکsoftNEWLINE40B1؛fitc3تمام2112/3414/143با12Mediumبدون11fallback؛200سلول25600B.26تست مرتبط passed. native/oot_v9_font_choice آماده؛هنوزbuildنشده. درخواست فعلی فقطابعاد؛شبیه‌ساز تازه اجرا نشده.
 
 ## اقدام بعدی
 
-HANDOFF_FONT_QUALITY_20261104_FAبخشa2:save سپسnative/oot_v8_font_a2/build.py generate/build. readback/CRC؛همان5067نشانگربدونهم‌پوشانی،086Dآیکن،boot/آغاز4MBبامپجدید؛سپسalpha2جدابساز.
+راهنمای FONT_CHOICE را بخوان؛بعد از ذخیره native/oot_v9_font_choice/build.py generate/build وreadback. بدونQAسراسری. سپسalpha2 مستقل با guideصادقانه؛fontqualitydraftقدیمی اصلاح شود.
 
 ## وضعیت متن
 

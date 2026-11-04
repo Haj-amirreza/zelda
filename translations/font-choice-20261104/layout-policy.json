@@ -1,0 +1,12 @@
+{
+  "format": "ootfa-visual-reflow-v1",
+  "entries": {
+    "0x40B1": {
+      "soft_newlines": [
+        2
+      ],
+      "source_sha256": "0cb7ec841a1410a9880561d0762253dea1b0a027c487ff47c12b57fe437a945e",
+      "reason": "Join record heading across one visual newline; preserve original newline, FISH_INFO, NAME and all controls in the wire."
+    }
+  }
+}

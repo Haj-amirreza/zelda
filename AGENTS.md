@@ -1,17 +1,21 @@
 # Continuing this project
 
-Latest steering: userfinds11pxalpha1unreadable. NEW E17 restores12pxSemiBold
-for2052/2112messages,60use11pxSemiBold; pruned329cells42112B(+640Bvsalpha1).
-RealTIME/soldierauditday10:00/night22:31 passed, but actual086D headerA/C blank
-cachebugfound. Newnative/oot_v8_font residentstockiconfix andfontv4 are saved,
-firstfontROMbuilt andactualA/Cfixed,butnewdenseendmarkeroccluded3pixels.
-Finalfactory is native/oot_v8_font_a2; newhelper/twoendcalls movesindicatorbelowink.
-FollowLATESTa2sectionoffontqualityhandoff;alpha1/firstfontbuildfrozen/archived.
+Read **docs/HANDOFF_FONT_CHOICE_20261104_FA.md first**. It supersedes older
+font-quality build/playthrough instructions. Latest user scope: compare only
+problematic long-text dimensions, no whole-game/emulator QA. Save each milestone
+and optimize token use with local tools and focused exception review.
 
-Read **docs/HANDOFF_FONT_QUALITY_20261104_FA.md first**, then PROJECT_STATE.json,
-docs/continuation/README_FA.md, and the active task in tasks.json. Run
-`python3 scripts/resume.py --check` before work; review any source drift before
-refreshing the snapshot. User explicitly requests durable saves after each step.
+E17 chose unmodified Vazirmatn Medium500 native12px/gamma0.75; new v5 logical
+HB/FT raster, stream_v6 centered choice arrows and one source-bound visual reflow.
+Fresh fit c3:2112messages/3414pages/143choices, allMedium12, no11pxfallback;
+200cells25600B, row200B[-2,0], stock A/B/C exact. SHA2e3cf051...350a1c7.
+Independent native factory native/oot_v9_font_choice is next; runtime identical
+v8a2 retains OCARINA resident sprites and end-marker fix. Oldfont a1 is known
+to occlude marker and must not be packaged. Yekan Boom unidentified, never
+substitute Yekan Bakh. No new emulator runs since the narrower user request.
+
+Run `python3 scripts/resume.py --check` before work; inspect source drift before
+refreshing snapshots. Then PROJECT_STATE/tasksE17 and the latest handoff section.
 
 Latest milestone: complete2114draft bank imported from ootfa-translation@bad2c83;
 no need to repeat1989translations. New pinned bank/provenance under

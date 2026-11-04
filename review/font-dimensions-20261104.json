@@ -1,0 +1,353 @@
+{
+  "scope": "targeted-long/previously-refused/fallback/TIME/OCARINA dimension-only; no gameplay test",
+  "target_messages": 125,
+  "results": [
+    {
+      "font": "Arad-Medium",
+      "size": 12,
+      "sha256": "3b8a2aae840c8dbe5457d0a0bb0c000cbc353472118767a5e3669fed37b638f8",
+      "fits": 121,
+      "total": 125,
+      "unusable_cell_counts": {}
+    },
+    {
+      "font": "Arad-Medium",
+      "size": 13,
+      "sha256": "3b8a2aae840c8dbe5457d0a0bb0c000cbc353472118767a5e3669fed37b638f8",
+      "fits": 34,
+      "total": 125,
+      "unusable_cell_counts": {
+        "cell-over16px": 4
+      }
+    },
+    {
+      "font": "Arad-Medium",
+      "size": 14,
+      "sha256": "3b8a2aae840c8dbe5457d0a0bb0c000cbc353472118767a5e3669fed37b638f8",
+      "fits": 13,
+      "total": 125,
+      "unusable_cell_counts": {
+        "cell-over16px": 8
+      }
+    },
+    {
+      "font": "Arad-SemiBold",
+      "size": 12,
+      "sha256": "69bc5ae86d53abb125937618a3091556c89a981a4d763cbbadcd04d200a2fc6b",
+      "fits": 97,
+      "total": 125,
+      "unusable_cell_counts": {}
+    },
+    {
+      "font": "Arad-SemiBold",
+      "size": 13,
+      "sha256": "69bc5ae86d53abb125937618a3091556c89a981a4d763cbbadcd04d200a2fc6b",
+      "fits": 40,
+      "total": 125,
+      "unusable_cell_counts": {
+        "cell-over16px": 4
+      }
+    },
+    {
+      "font": "Arad-SemiBold",
+      "size": 14,
+      "sha256": "69bc5ae86d53abb125937618a3091556c89a981a4d763cbbadcd04d200a2fc6b",
+      "fits": 15,
+      "total": 125,
+      "unusable_cell_counts": {
+        "cell-over16px": 8
+      }
+    },
+    {
+      "font": "Estedad-Medium",
+      "size": 12,
+      "sha256": "c3b83db20c7d3e751081db2a921d166debc20e76829261701ec338b323640e62",
+      "fits": 112,
+      "total": 125,
+      "unusable_cell_counts": {}
+    },
+    {
+      "font": "Estedad-Medium",
+      "size": 13,
+      "sha256": "c3b83db20c7d3e751081db2a921d166debc20e76829261701ec338b323640e62",
+      "fits": 25,
+      "total": 125,
+      "unusable_cell_counts": {
+        "cell-over16px": 4
+      }
+    },
+    {
+      "font": "Estedad-Medium",
+      "size": 14,
+      "sha256": "c3b83db20c7d3e751081db2a921d166debc20e76829261701ec338b323640e62",
+      "fits": 11,
+      "total": 125,
+      "unusable_cell_counts": {
+        "cell-over16px": 9
+      }
+    },
+    {
+      "font": "Estedad-SemiBold",
+      "size": 12,
+      "sha256": "4adcd50f8cde6d8f1cff89e963d2d337cd824edbd075f9277f40ca3dccb4ec88",
+      "fits": 114,
+      "total": 125,
+      "unusable_cell_counts": {}
+    },
+    {
+      "font": "Estedad-SemiBold",
+      "size": 13,
+      "sha256": "4adcd50f8cde6d8f1cff89e963d2d337cd824edbd075f9277f40ca3dccb4ec88",
+      "fits": 31,
+      "total": 125,
+      "unusable_cell_counts": {
+        "cell-over16px": 4
+      }
+    },
+    {
+      "font": "Estedad-SemiBold",
+      "size": 14,
+      "sha256": "4adcd50f8cde6d8f1cff89e963d2d337cd824edbd075f9277f40ca3dccb4ec88",
+      "fits": 11,
+      "total": 125,
+      "unusable_cell_counts": {
+        "cell-over16px": 9
+      }
+    },
+    {
+      "font": "Vazir-Bold",
+      "size": 12,
+      "sha256": "26b014151db38eb6a7455c4fceaf1c6c8e58c9c96cd7d1d0abea64288d0b5c18",
+      "fits": 94,
+      "total": 125,
+      "unusable_cell_counts": {}
+    },
+    {
+      "font": "Vazir-Bold",
+      "size": 13,
+      "sha256": "26b014151db38eb6a7455c4fceaf1c6c8e58c9c96cd7d1d0abea64288d0b5c18",
+      "fits": 27,
+      "total": 125,
+      "unusable_cell_counts": {
+        "cell-over16px": 4
+      }
+    },
+    {
+      "font": "Vazir-Bold",
+      "size": 14,
+      "sha256": "26b014151db38eb6a7455c4fceaf1c6c8e58c9c96cd7d1d0abea64288d0b5c18",
+      "fits": 12,
+      "total": 125,
+      "unusable_cell_counts": {
+        "cell-over16px": 9
+      }
+    },
+    {
+      "font": "Vazir-Medium-UI",
+      "size": 12,
+      "sha256": "e771553df66162f82bc2fa661f2eaf96ac735c9d869e7dd735b04ee73c139098",
+      "fits": 116,
+      "total": 125,
+      "unusable_cell_counts": {}
+    },
+    {
+      "font": "Vazir-Medium-UI",
+      "size": 13,
+      "sha256": "e771553df66162f82bc2fa661f2eaf96ac735c9d869e7dd735b04ee73c139098",
+      "fits": 26,
+      "total": 125,
+      "unusable_cell_counts": {
+        "cell-over16px": 4
+      }
+    },
+    {
+      "font": "Vazir-Medium-UI",
+      "size": 14,
+      "sha256": "e771553df66162f82bc2fa661f2eaf96ac735c9d869e7dd735b04ee73c139098",
+      "fits": 12,
+      "total": 125,
+      "unusable_cell_counts": {
+        "cell-over16px": 10
+      }
+    },
+    {
+      "font": "Vazir-Medium",
+      "size": 12,
+      "sha256": "193a80b0744e7fa12006e5698e48b506d6c788013f5741378a16e02847e10811",
+      "fits": 116,
+      "total": 125,
+      "unusable_cell_counts": {}
+    },
+    {
+      "font": "Vazir-Medium",
+      "size": 13,
+      "sha256": "193a80b0744e7fa12006e5698e48b506d6c788013f5741378a16e02847e10811",
+      "fits": 26,
+      "total": 125,
+      "unusable_cell_counts": {
+        "cell-over16px": 4
+      }
+    },
+    {
+      "font": "Vazir-Medium",
+      "size": 14,
+      "sha256": "193a80b0744e7fa12006e5698e48b506d6c788013f5741378a16e02847e10811",
+      "fits": 12,
+      "total": 125,
+      "unusable_cell_counts": {
+        "cell-over16px": 10
+      }
+    },
+    {
+      "font": "Vazirmatn-Medium",
+      "size": 12,
+      "sha256": "b986623e4ddef10755e04be39f8ea7bcb1dc08bfe8dd0aa6af395736f256ad4a",
+      "fits": 125,
+      "total": 125,
+      "unusable_cell_counts": {}
+    },
+    {
+      "font": "Vazirmatn-Medium",
+      "size": 13,
+      "sha256": "b986623e4ddef10755e04be39f8ea7bcb1dc08bfe8dd0aa6af395736f256ad4a",
+      "fits": 32,
+      "total": 125,
+      "unusable_cell_counts": {
+        "cell-over16px": 4
+      }
+    },
+    {
+      "font": "Vazirmatn-Medium",
+      "size": 14,
+      "sha256": "b986623e4ddef10755e04be39f8ea7bcb1dc08bfe8dd0aa6af395736f256ad4a",
+      "fits": 12,
+      "total": 125,
+      "unusable_cell_counts": {
+        "cell-over16px": 8
+      }
+    },
+    {
+      "font": "Vazirmatn-RD-Medium",
+      "size": 12,
+      "sha256": "a3ef95c97c1f1df06d8c789015887880779ca5e9a07aa794243766e475b2a09f",
+      "fits": 125,
+      "total": 125,
+      "unusable_cell_counts": {}
+    },
+    {
+      "font": "Vazirmatn-RD-Medium",
+      "size": 13,
+      "sha256": "a3ef95c97c1f1df06d8c789015887880779ca5e9a07aa794243766e475b2a09f",
+      "fits": 33,
+      "total": 125,
+      "unusable_cell_counts": {
+        "cell-over16px": 4
+      }
+    },
+    {
+      "font": "Vazirmatn-RD-Medium",
+      "size": 14,
+      "sha256": "a3ef95c97c1f1df06d8c789015887880779ca5e9a07aa794243766e475b2a09f",
+      "fits": 12,
+      "total": 125,
+      "unusable_cell_counts": {
+        "cell-over16px": 8
+      }
+    },
+    {
+      "font": "Yekan",
+      "size": 12,
+      "sha256": "60858c0b6d5d8a94e2869e10173050e1920b550e4321dda228acf7dd6737cfb5",
+      "fits": 72,
+      "total": 125,
+      "unusable_cell_counts": {
+        "missing-logical-glyph": 17
+      }
+    },
+    {
+      "font": "Yekan",
+      "size": 13,
+      "sha256": "60858c0b6d5d8a94e2869e10173050e1920b550e4321dda228acf7dd6737cfb5",
+      "fits": 57,
+      "total": 125,
+      "unusable_cell_counts": {
+        "missing-logical-glyph": 17
+      }
+    },
+    {
+      "font": "Yekan",
+      "size": 14,
+      "sha256": "60858c0b6d5d8a94e2869e10173050e1920b550e4321dda228acf7dd6737cfb5",
+      "fits": 30,
+      "total": 125,
+      "unusable_cell_counts": {
+        "missing-logical-glyph": 17,
+        "cell-over16px": 7
+      }
+    },
+    {
+      "font": "Vazirmatn-Regular",
+      "size": 12,
+      "sha256": "b69fd4c680b8f3f225feabcc655a2c585d97627b8f5f5c0f9985e894069f3a56",
+      "fits": 125,
+      "total": 125,
+      "unusable_cell_counts": {}
+    },
+    {
+      "font": "Vazirmatn-Regular",
+      "size": 13,
+      "sha256": "b69fd4c680b8f3f225feabcc655a2c585d97627b8f5f5c0f9985e894069f3a56",
+      "fits": 34,
+      "total": 125,
+      "unusable_cell_counts": {
+        "cell-over16px": 4
+      }
+    },
+    {
+      "font": "Vazirmatn-Regular",
+      "size": 14,
+      "sha256": "b69fd4c680b8f3f225feabcc655a2c585d97627b8f5f5c0f9985e894069f3a56",
+      "fits": 14,
+      "total": 125,
+      "unusable_cell_counts": {
+        "cell-over16px": 6
+      }
+    },
+    {
+      "font": "Vazirmatn-SemiBold",
+      "size": 12,
+      "sha256": "3f239d8364c14ee32c46b6839fa197c28958358b82a9673d2c6acc8506d78bc5",
+      "fits": 124,
+      "total": 125,
+      "unusable_cell_counts": {}
+    },
+    {
+      "font": "Vazirmatn-SemiBold",
+      "size": 13,
+      "sha256": "3f239d8364c14ee32c46b6839fa197c28958358b82a9673d2c6acc8506d78bc5",
+      "fits": 31,
+      "total": 125,
+      "unusable_cell_counts": {
+        "cell-over16px": 4
+      }
+    },
+    {
+      "font": "Vazirmatn-SemiBold",
+      "size": 14,
+      "sha256": "3f239d8364c14ee32c46b6839fa197c28958358b82a9673d2c6acc8506d78bc5",
+      "fits": 12,
+      "total": 125,
+      "unusable_cell_counts": {
+        "cell-over16px": 8
+      }
+    }
+  ],
+  "format": "ootfa-targeted-font-comparison-v2",
+  "renderer_policy": "logical-context HarfBuzz/FreeType native glyph IDs; liga/rlig/calt/clig/kern=0",
+  "measurement_only": true,
+  "chosen": "Vazirmatn-Medium12 gamma0.75",
+  "chosen_rationale": "Same targeted coverage as Regular, stronger strokes, unscaled native outlines, full125-message coverage",
+  "unavailable": "Yekan Boom: identifiable source not supplied; neither tested nor replaced by Yekan Bakh",
+  "original_comparison": "124 messages; added discovered40AF makes final125",
+  "source_report_sha256": "c53e9a5bf210ff3ee218132bda6645b7299e339060783e7b10d72bded688dd61"
+}
