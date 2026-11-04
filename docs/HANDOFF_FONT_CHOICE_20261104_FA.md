@@ -24,7 +24,7 @@ PYTHONPATH=src .venv/bin/python native/oot_v9_font_choice/build.py --stage gener
 PYTHONPATH=src .venv/bin/python native/oot_v9_font_choice/build.py --stage build
 ```
 
-درخت تازه private/builds/oot-v6a2-cluster-v9-fontchoice-20261104-a1، ROM/رکورد/خروجی private/ootfa-v9-fontchoice-20261104-a1* است. پیش از ساخت، checkpoint/commit/push و فضای دیسک را بررسی کنید. ساخت و بازخوانی نصب لازم است؛ بنا به درخواست جدید، playthrough/آزمون سراسری شبیه‌ساز راه نیندازید. اگر پچ تولید شد، محدودیت آزمون و شناسهٔ دقیق را در راهنمای فارسی بگویید.
+درخت تازه private/builds/oot-v6a2-cluster-v7-fontchoice-20261104-a2، ROM/رکورد/خروجی private/ootfa-v9-fontchoice-20261104-a2* است. پیش از ساخت، checkpoint/commit/push و فضای دیسک را بررسی کنید. ساخت و بازخوانی نصب لازم است؛ بنا به درخواست جدید، playthrough/آزمون سراسری شبیه‌ساز راه نیندازید. اگر پچ تولید شد، محدودیت آزمون و شناسهٔ دقیق را در راهنمای فارسی بگویید.
 
 پچ منتشرشدهٔ قبلی هنوز alpha1 است. دو فایل untracked بسته/راهنمای fontquality فقط draft قدیمی‌اند و به ROM اولِ دارای هم‌پوشانی نشانگر اشاره دارند؛ آن‌ها را بدون اصلاح TARGET_SHA/BUILD/اندازهٔ اطلس منتشر نکنید. بستهٔ تازه alpha2 باید مستقل باشد.
 
@@ -45,3 +45,5 @@ PYTHONPATH=src .venv/bin/python native/oot_v9_font_choice/build.py --stage build
 مقایسهٔ نهایی kern0 روی۱۲۵پیام: Medium/Regular/RD-Medium هرکدام۱۲۵،SemiBold۱۲۴،AradMedium۱۲۱،VazirMedium/UI۱۱۶،EstedadSemiBold۱۱۴،EstedadMedium۱۱۲،Yekan۷۲ با۱۷نویسهٔ مفقود. ۲۶تست مرتبط شامل۵تست تازه،nativeآیکن/marker،choices وpruning گذشتند؛log:private/font-choice-20261104/targeted-checks.log.
 
 اولین generate پیش از clone متوقف شد: تغییر نامِ factory به‌اشتباه مسیر ROMمحافظت‌شدهٔ قبلی را هم تغییر داده بود. فقط مسیر محافظت به v8-fontquality-a1 اصلی برگشت؛ هش/guard تضعیف نشد. log اولیه حفظ است؛ اجرای بعدی generate-v9-b2.log است. آرشیو prebuild با۶۹۱۳عضو تأیید و source3bfa5ac رویremote تأیید شد.
+
+ادامهٔ generate-b2 پس از نصب پیام/۳۴UI به guardفریزextras برخورد کرد: prefixبایدoot-v6a2-cluster-v7- باشد. محافظ عوض نشد؛ کارخانه به مقصد تازهa2باهمینprefix رفت (کدواقعیv9). خروجی/recordشکستa1محفوظ است؛درخت پسازآرشیو/manifestکامل و تطبیق همهٔ فایل‌ها برایفضاevictمی‌شود. source/pathنشانهٔ موفقیت نیست.

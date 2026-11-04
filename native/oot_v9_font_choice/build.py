@@ -35,11 +35,11 @@ sys.path.append(str(ROOT / 'native/oot_v3'))
 from boot_relocations import RelocationVerifier
 
 SOURCE = ROOT / 'private/builds/restored-20261030/zelda-oot-reference'
-TARGET = ROOT / 'private/builds/oot-v6a2-cluster-v9-fontchoice-20261104-a1'
-OUTPUT = ROOT / 'private/ootfa-v9-fontchoice-20261104-a1-generated'
-ROM = ROOT / 'private/ootfa-v9-fontchoice-20261104-a1.z64'
-RECORD = ROOT / 'private/ootfa-v9-fontchoice-20261104-a1-build.json'
-SELECTION = ROOT / 'private/ootfa-v9-fontchoice-20261104-a1-selection.json'
+TARGET = ROOT / 'private/builds/oot-v6a2-cluster-v7-fontchoice-20261104-a2'
+OUTPUT = ROOT / 'private/ootfa-v9-fontchoice-20261104-a2-generated'
+ROM = ROOT / 'private/ootfa-v9-fontchoice-20261104-a2.z64'
+RECORD = ROOT / 'private/ootfa-v9-fontchoice-20261104-a2-build.json'
+SELECTION = ROOT / 'private/ootfa-v9-fontchoice-20261104-a2-selection.json'
 FIT_REPORT = ROOT / 'private/font-choice-fit-20261104-c3/fit-report.json'
 TRACKED_IDS = ROOT / 'native/oot_v9_font_choice/supported-ids.json'
 CATALOG = ROOT / 'private/messages-catalog.json'
@@ -189,7 +189,7 @@ def verify_ui(plan: list[dict], extras_plan: dict | None = None) -> dict:
             'unrelated_dma_byte_identical': unrelated,
             'linked_relocation_proofs': relocated,
             'explicit_changed_dma_indices': sorted(exceptions), 'header_crc_words_excluded': True}
-    save(ROOT/'private/ootfa-v9-fontchoice-20261104-a1-ui-readback.json',result)
+    save(ROOT/'private/ootfa-v9-fontchoice-20261104-a2-ui-readback.json',result)
     return {**{k:v for k,v in result.items() if k not in {'textures','unrelated_dma_byte_identical','linked_relocation_proofs'}},
             'unrelated_dma_byte_identical_count': len(unrelated),
             'linked_segments_verified': len(relocated), 'all_linked_changes_proven': True}
@@ -360,7 +360,7 @@ def clone_independently() -> dict:
     before = sha(converter)
     command = ['make', '-C', str(converter.parent), '-B', '-j4',
                'BUILD_DIR=build-portable-v7', 'ARCHFLAGS=-march=x86-64', 'libn64texconv.so', 'libn64texconv.a']
-    log = ROOT / 'private/ootfa-v9-fontchoice-20261104-a1-portable-converter.log'
+    log = ROOT / 'private/ootfa-v9-fontchoice-20261104-a2-portable-converter.log'
     with log.open('wb') as stream:
         subprocess.run(command, stdout=stream, stderr=subprocess.STDOUT, check=True)
         for tool in ('build_from_png', 'build_jfif'):
@@ -559,7 +559,7 @@ def verify_readback(ids: list[str]) -> dict:
             raise ValueError(f'Unselected message changed: {text_id}')
     if len(readbacks) != EXPECTED_IDS:
         raise ValueError('Not every selected message was found and verified in the ROM')
-    readback_path = ROOT / 'private/ootfa-v9-fontchoice-20261104-a1-readback.json'
+    readback_path = ROOT / 'private/ootfa-v9-fontchoice-20261104-a2-readback.json'
     save(readback_path, {'format': 'ootfa-all-selected-streams-rom-readback-v1',
                          'selected_id_sha256': IDS_SHA, 'messages': readbacks})
     return {'target_path': str(ROM.relative_to(ROOT)), 'target_bytes': len(rom),
@@ -701,9 +701,9 @@ def run(stage: str, tree: Path = TARGET) -> dict:
             record['generated'] = generated_summary(ids)
             check_snapshot(record['immutable_snapshot'], files)
             checkpoint('building-with-original-ido-flags')
-            make(False, ROOT / 'private/ootfa-v9-fontchoice-20261104-a1-build.log')
+            make(False, ROOT / 'private/ootfa-v9-fontchoice-20261104-a2-build.log')
             checkpoint('compiled-awaiting-compression')
-            make(True, ROOT / 'private/ootfa-v9-fontchoice-20261104-a1-compress.log')
+            make(True, ROOT / 'private/ootfa-v9-fontchoice-20261104-a2-compress.log')
             check_generated_snapshot(record['generated_snapshot'])
             checkpoint('compressed-awaiting-full-bank-readback')
         if stage in {'all', 'build', 'verify'}:
