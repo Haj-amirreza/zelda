@@ -50,7 +50,7 @@ SOURCE_REVISION = '14759abf9abb4295de142cdc1452998630ea70fb'
 MAKEFILE_SHA = '41497f8d5c3c0b11d944582e4f3e3fc7e7cd11988b28b788aeeafddfa9f21b6f'
 TEXTURES = ROOT / 'private/ui-font/sample-20261030-raqm'
 EXPECTED_ROMS = {
-    'private/ootfa-v9-fontchoice-20261104-a1.z64': 'dd06804b7b59abd58bb6d8173882d11afbb5912ac6f33896d8c6a1b42756d5ec',
+    'private/ootfa-v8-fontquality-20261104-a1.z64': 'dd06804b7b59abd58bb6d8173882d11afbb5912ac6f33896d8c6a1b42756d5ec',
     'private/ootfa-v7-cluster-20261104-a3.z64': 'dab93bfda322f99bc3bad05e37db3a324ec99f6f10e6e304533db94d4a4a01d9',
     'private/ootfa-v6-sample-20261103-a2.z64': 'fec4c53b21698bf7fe2fc967defbbd0c1ee0b59383bfe667ac995bd430b3a9e2',
     'private/ootfa-v2-ui.z64': '355761875460d8ea59c2fd1d43f8b64e596e93e6d3fc31dfbeb46fea0d07dec6',

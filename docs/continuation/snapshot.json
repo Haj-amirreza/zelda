@@ -1,6 +1,6 @@
 {
   "format": "ootfa-continuation-v1",
-  "updated_at_utc": "2026-11-04T18:14:41.876552+00:00",
+  "updated_at_utc": "2026-11-04T18:15:53.541500+00:00",
   "active_task": "E17",
   "inputs_sha256": {
     ".gitignore": "580f7291fe29536f16e861d5f422392df09e0c3357f1b7be91fe90cb2e124130",
@@ -28,7 +28,7 @@
     "docs/FEEDBACK_V06_SCREENSHOTS_FA.md": "34b98404081ac758970670f5a86c430a1c16fc73ee9004b909f15151bb16f44f",
     "docs/FEEDBACK_V07_TIME_OCARINA_FA.md": "5815834f57a1e09e3ad14f5fb8de786f4454fecaa8cf59b0457c26cc5c127b31",
     "docs/HANDOFF_CLUSTER_BANK_20261103_FA.md": "7190892a6867caca15e848f7a85c2a4f429fe7acadeb3bb1e7fa4562dac13c7d",
-    "docs/HANDOFF_FONT_CHOICE_20261104_FA.md": "801cd9e671aca4875717cc4ba0dd670029eb0594206af42bf80bd614b26a8e66",
+    "docs/HANDOFF_FONT_CHOICE_20261104_FA.md": "c52ce14ad4a34f0ae2e6ca60e074749bf3294917a70bafb9ba2722bca429fd32",
     "docs/HANDOFF_FONT_QUALITY_20261104_FA.md": "b1011354640372d5569e6fae803d9bda379283f0d191595be90f5ad3b3c706bc",
     "docs/HANDOFF_MAIN_CHAT_2026-10-30_FA.md": "619e05919aeaee7c9e63befff0e0b2f3b4ff85571d70bef933e3fc71891186a1",
     "docs/HANDOFF_V06_20261101_FA.md": "d71ca589eea70c7bde37dba4a597d62a5b1f13dec756866a442f65b28812895e",
@@ -175,7 +175,7 @@
     "native/oot_v8_font_a2/ootfa_v8_runtime.inc": "1be6652d81e2a2d0fc11826181b945a576222c766f15c0377ac641c5b849ffd6",
     "native/oot_v8_font_a2/prepare.py": "ce241180969569ef84d83c650196a24b3951dc8cf5d12519db7ab4676fd79f45",
     "native/oot_v8_font_a2/supported-ids.json": "d4bc43d6f9ff82bae6b46738c86e63db3a72d2dc2075f4f74e26d17d103aca11",
-    "native/oot_v9_font_choice/build.py": "0cc4d36c2d6ba4a40c4918b9e5cc47ce6a8642a826852e4dc2b9115bca4aedbb",
+    "native/oot_v9_font_choice/build.py": "59ea111213bfd3a5c299d52007f43b7d339bbfaad846758ef0d6efb2fee384a9",
     "native/oot_v9_font_choice/fit-pins.json": "f0779f260d2b4bb0d8ce184b6be5690f38e574714fa8cf2880f97f1a15f07534",
     "native/oot_v9_font_choice/ootfa_v9_runtime.inc": "1be6652d81e2a2d0fc11826181b945a576222c766f15c0377ac641c5b849ffd6",
     "native/oot_v9_font_choice/prepare.py": "7d65174786f23f67be9af1bda4bd6c6a6fae90fa5f268c5e4ab08418440f132c",
@@ -370,6 +370,6 @@
     "translations/helper-retranslation-20261103/time-ocarina-feedback.review.json": "d71c735ea71a46d632e05c011f1f6ae6dd9598bc8d14cb67e2743bdd1bbe4350",
     "uv.lock": "e3805a8a9938152472f2a2853849555b4225d2f4e51aabecacd408d7bfb2428e"
   },
-  "state_sha256": "565a5b6bc2c25086e31962d889f9400a8bbce940d38d744d6ae3ab1b11355fd8",
-  "current_sha256": "2bba760cc9d24270ddccc3421f01d742215f3ed90c1c8448c8bfff766237f066"
+  "state_sha256": "262175f0000b00d0f84a79122ccfa3c65a4554c75749eb9395020cdd4311c397",
+  "current_sha256": "13d6e493dd8ca18e4fad4768831dce69acc0094e859b5dcf80e65945521dd9ef"
 }

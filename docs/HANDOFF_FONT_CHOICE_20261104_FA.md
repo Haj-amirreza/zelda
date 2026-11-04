@@ -43,3 +43,5 @@ PYTHONPATH=src .venv/bin/python native/oot_v9_font_choice/build.py --stage build
 ## ذخیرهٔ پیش از ساخت
 
 مقایسهٔ نهایی kern0 روی۱۲۵پیام: Medium/Regular/RD-Medium هرکدام۱۲۵،SemiBold۱۲۴،AradMedium۱۲۱،VazirMedium/UI۱۱۶،EstedadSemiBold۱۱۴،EstedadMedium۱۱۲،Yekan۷۲ با۱۷نویسهٔ مفقود. ۲۶تست مرتبط شامل۵تست تازه،nativeآیکن/marker،choices وpruning گذشتند؛log:private/font-choice-20261104/targeted-checks.log.
+
+اولین generate پیش از clone متوقف شد: تغییر نامِ factory به‌اشتباه مسیر ROMمحافظت‌شدهٔ قبلی را هم تغییر داده بود. فقط مسیر محافظت به v8-fontquality-a1 اصلی برگشت؛ هش/guard تضعیف نشد. log اولیه حفظ است؛ اجرای بعدی generate-v9-b2.log است. آرشیو prebuild با۶۹۱۳عضو تأیید و source3bfa5ac رویremote تأیید شد.
