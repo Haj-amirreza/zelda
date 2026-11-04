@@ -377,6 +377,30 @@ def main() -> None:
             state['latest_development_rom'] = {'path': str(sample_rom.relative_to(ROOT)),
                 'sha256': build_record['target_sha256'], 'complete_translation': False,
                 'packaged': bool(packaged), 'new_emulator_runs_this_stage': 0}
+    font_build = ROOT / 'private/ootfa-v10-v07font-20261104-a1-build.json'
+    if font_build.exists():
+        build_record = json.loads(font_build.read_text())
+        sample_rom = ROOT / build_record.get('target_path', 'private/ootfa-v10-v07font-20261104-a1.z64')
+        verified = (build_record['status'] == 'built-all-selected-streams-verified-awaiting-gameplay'
+                    and sample_rom.is_file()
+                    and describe(str(sample_rom.relative_to(ROOT))).get('sha256') == build_record.get('target_sha256')
+                    and verify_crc6105(sample_rom.read_bytes()))
+        sample = state.setdefault('font_v07_restore_20261104', {})
+        sample['build_record'] = describe(str(font_build.relative_to(ROOT)))
+        sample['pipeline_status'] = build_record['status']
+        sample['rom_hash_and_crc_verified'] = bool(verified)
+        sample['new_emulator_runs'] = 0
+        packet = ROOT / 'patches/ootfa-cluster-v0.8-alpha3/manifest.json'
+        packaged = False
+        if verified and packet.is_file():
+            manifest = json.loads(packet.read_text())
+            packaged = (manifest.get('target_sha256') == build_record.get('target_sha256')
+                        and (ROOT / 'patches/ootfa-cluster-v0.8-alpha3.zip').is_file())
+        sample['packaged'] = bool(packaged)
+        if verified:
+            state['latest_development_rom'] = {'path': str(sample_rom.relative_to(ROOT)),
+                'sha256': build_record['target_sha256'], 'complete_translation': False,
+                'packaged': bool(packaged), 'new_emulator_runs_this_stage': 0}
     fit_summary = ROOT / "private/native-stream-v2/corpus-fit/summary.json"
     if fit_summary.exists():
         state["native_v2_corpus_fit"] = json.loads(fit_summary.read_text())

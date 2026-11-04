@@ -1,6 +1,6 @@
 {
   "format": "ootfa-checkpoint-v1",
-  "updated_at_utc": "2026-11-04T20:39:21.626993+00:00",
+  "updated_at_utc": "2026-11-04T20:43:34.157539+00:00",
   "goal": "Complete original N64 OoT Persian translation with Vazirmatn and native RTL",
   "complete_translation": false,
   "source_revision": "14759abf9abb4295de142cdc1452998630ea70fb",
@@ -11,7 +11,7 @@
     "in_game_persian_verified": true,
     "all_proof_pages_verified": false
   },
-  "next_step": "HANDOFF_V07_FONT_RESTORE:پسازsave،v10generate/build/readback،بستهalpha3وGofile؛بدونQAکل‌بازی",
+  "next_step": "alpha3باRegularدقیق۰٫۷راتحویلده؛سپسfeedbackدستگاه. راهنما HANDOFF_V07_FONT_RESTORE بخش نهایی؛نسخهٔموفق را تکرارنکن.",
   "artifacts": [
     {
       "path": "private/base-us-10.z64",
@@ -1720,8 +1720,8 @@
     "last_reaffirmed_at_utc": "2026-11-01T05:56:57.593897+00:00"
   },
   "latest_development_rom": {
-    "path": "private/ootfa-v9-fontchoice-20261104-a2.z64",
-    "sha256": "e571025da03d88556732f9d32a8ad20e874dfccbe1ac23451c31679153b7447a",
+    "path": "private/ootfa-v10-v07font-20261104-a1.z64",
+    "sha256": "4ebb9c8dd033d00c74814bb56d7fe1ecd0fbc17254ed0c2090230e7e8cb1ae46",
     "complete_translation": false,
     "packaged": true,
     "new_emulator_runs_this_stage": 0
@@ -2472,7 +2472,7 @@
     "snapshot": "docs/continuation/snapshot.json",
     "guide": "docs/continuation/README_FA.md",
     "active_task": "E17",
-    "updated_at_utc": "2026-11-04T20:39:21.626993+00:00"
+    "updated_at_utc": "2026-11-04T20:43:34.157539+00:00"
   },
   "pause": {
     "requested_by_user": true,
@@ -3971,5 +3971,17 @@
       "symlinks_verified": 5,
       "storage": "local only"
     }
+  },
+  "font_v07_restore_20261104": {
+    "build_record": {
+      "path": "private/ootfa-v10-v07font-20261104-a1-build.json",
+      "exists": true,
+      "bytes": 1527417,
+      "sha256": "db94a24557be4e90b856ef3327b4b37e4a21b6004d6c6b948ddc221f01e63def"
+    },
+    "pipeline_status": "built-all-selected-streams-verified-awaiting-gameplay",
+    "rom_hash_and_crc_verified": true,
+    "new_emulator_runs": 0,
+    "packaged": true
   }
 }

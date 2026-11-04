@@ -953,8 +953,8 @@
         "review/font-choice-build-20261104.json",
         "patches/ootfa-cluster-v0.8-alpha2/manifest.json"
       ],
-      "last_detail": "درخواستجدیدفونتدقیق۰٫۷:Regular12baseline11بدونتقویت؛244سلولمتریک‌مشترکتطبیقواقعیROM؛fit2112d4passed؛v10آمادهساخت",
-      "next_action": "HANDOFF_V07_FONT_RESTORE:پسازsave،v10generate/build/readback،بستهalpha3وGofile؛بدونQAکل‌بازی",
+      "last_detail": "بازگشتفونت۰٫۷تکمیل:Regular12baseline11بدونتقویت؛244سلولexactproof؛v10a1readback2112/3414/143passedوalpha3بسته‌بندی شد؛تستتازهشبیه‌سازانجامنشد.",
+      "next_action": "alpha3باRegularدقیق۰٫۷راتحویلده؛سپسfeedbackدستگاه. راهنما HANDOFF_V07_FONT_RESTORE بخش نهایی؛نسخهٔموفق را تکرارنکن.",
       "reviewed_at_utc": "2026-11-04T18:30:30.957494+00:00"
     }
   ]
