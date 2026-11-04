@@ -1,0 +1,37 @@
+{
+  "format": "ootfa-font-choice-build-v1",
+  "build": "ootfa-v9-fontchoice-20261104-a2",
+  "rom_bytes": 33882112,
+  "rom_sha256": "e571025da03d88556732f9d32a8ad20e874dfccbe1ac23451c31679153b7447a",
+  "crc6105": [
+    "293FE0F8",
+    "462631D4"
+  ],
+  "messages": 2112,
+  "pages": 3414,
+  "choice_pages": 143,
+  "font": "Vazirmatn Medium500 native12 gamma0.75",
+  "atlas_cells": 200,
+  "atlas_bytes": 25600,
+  "atlas_saving_against_alpha1_bytes": 15872,
+  "all_native_tables_read_back": true,
+  "all_selected_streams_read_back": true,
+  "ui_and_relocations_read_back": true,
+  "associated_host_tests_passed": 26,
+  "targeted_dimension_cases": 125,
+  "new_emulator_runs": 0,
+  "actual_android_tested": false,
+  "actual_windows_tested": false,
+  "human_approved_messages": 0,
+  "complete_translation": false,
+  "packet": {
+    "packet": "patches/ootfa-cluster-v0.8-alpha2.zip",
+    "bytes": 2232665,
+    "sha256": "477cc7b24c740af33fd55d2bf5514bc676c09fc77323f43adfcd575bed5b895b",
+    "patch_sha256": "f2064f26a87d34c71e245e2944ea240d9b68a43e53aafc76968ec9f42780aeca",
+    "bps_roundtrip_exact": true,
+    "zip_members_verified": true,
+    "contains_rom": false
+  },
+  "build_record_sha256": "29868e7e087c6a67f203f3d92c4a0d56b0bbfaa32a0854f1a3de32f2a0022e98"
+}

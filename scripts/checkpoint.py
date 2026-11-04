@@ -144,6 +144,15 @@ def main() -> None:
               "patches/ootfa-cluster-v0.8-alpha1.zip",
               "patches/ootfa-cluster-v0.8-alpha1/sample.bps",
               "patches/ootfa-cluster-v0.8-alpha1/manifest.json"]
+    paths += ["private/font-choice-fit-20261104-c3/fit-report.json",
+              "private/ootfa-v9-fontchoice-20261104-a2.z64",
+              "private/ootfa-v9-fontchoice-20261104-a2-build.json",
+              "private/ootfa-v9-fontchoice-20261104-a2-readback.json",
+              "private/ootfa-v9-fontchoice-20261104-a2-ui-readback.json",
+              "review/font-dimensions-20261104.json",
+              "patches/ootfa-cluster-v0.8-alpha2.zip",
+              "patches/ootfa-cluster-v0.8-alpha2/sample.bps",
+              "patches/ootfa-cluster-v0.8-alpha2/manifest.json"]
     state["artifacts"] = [describe(path) for path in paths]
     # Reports and bytecode can survive when uncommitted implementation source
     # does not. Keep actual source availability distinct from build claims.
@@ -344,6 +353,30 @@ def main() -> None:
                 raise ValueError('Cluster observation belongs to another ROM')
             sample['runtime_evidence'] = describe(str(observed.relative_to(ROOT)))
             sample['scoped_linux_4mb_boot_and_opening_observed'] = bool(observation.get('scoped_opening_observed_4mb'))
+    font_build = ROOT / 'private/ootfa-v9-fontchoice-20261104-a2-build.json'
+    if font_build.exists():
+        build_record = json.loads(font_build.read_text())
+        sample_rom = ROOT / build_record.get('target_path', 'private/ootfa-v9-fontchoice-20261104-a2.z64')
+        verified = (build_record['status'] == 'built-all-selected-streams-verified-awaiting-gameplay'
+                    and sample_rom.is_file()
+                    and describe(str(sample_rom.relative_to(ROOT))).get('sha256') == build_record.get('target_sha256')
+                    and verify_crc6105(sample_rom.read_bytes()))
+        sample = state.setdefault('font_choice_20261104', {})
+        sample['build_record'] = describe(str(font_build.relative_to(ROOT)))
+        sample['pipeline_status'] = build_record['status']
+        sample['rom_hash_and_crc_verified'] = bool(verified)
+        sample['new_emulator_runs'] = 0
+        packet = ROOT / 'patches/ootfa-cluster-v0.8-alpha2/manifest.json'
+        packaged = False
+        if verified and packet.is_file():
+            manifest = json.loads(packet.read_text())
+            packaged = (manifest.get('target_sha256') == build_record.get('target_sha256')
+                        and (ROOT / 'patches/ootfa-cluster-v0.8-alpha2.zip').is_file())
+        sample['packaged'] = bool(packaged)
+        if verified:
+            state['latest_development_rom'] = {'path': str(sample_rom.relative_to(ROOT)),
+                'sha256': build_record['target_sha256'], 'complete_translation': False,
+                'packaged': bool(packaged), 'new_emulator_runs_this_stage': 0}
     fit_summary = ROOT / "private/native-stream-v2/corpus-fit/summary.json"
     if fit_summary.exists():
         state["native_v2_corpus_fit"] = json.loads(fit_summary.read_text())

@@ -20,3 +20,4 @@ private/
 !patches/ootfa-cluster-v0.8-alpha1/sample.bps
 *.sav
 *.sra
+!patches/ootfa-cluster-v0.8-alpha2/sample.bps

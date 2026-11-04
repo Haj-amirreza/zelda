@@ -347,7 +347,7 @@
   "measurement_only": true,
   "chosen": "Vazirmatn-Medium12 gamma0.75",
   "chosen_rationale": "Same targeted coverage as Regular, stronger strokes, unscaled native outlines, full125-message coverage",
-  "unavailable": "Yekan Boom: identifiable source not supplied; neither tested nor replaced by Yekan Bakh",
+  "unavailable": "Yekan Boom: user explicitly dropped it; not tested or replaced with Yekan Bakh",
   "original_comparison": "124 messages; added discovered40AF makes final125",
   "source_report_sha256": "c53e9a5bf210ff3ee218132bda6645b7299e339060783e7b10d72bded688dd61"
 }

@@ -949,11 +949,13 @@
         "review/font-dimensions-20261104.json",
         "private/font-choice-fit-20261104-c3/fit-report.json",
         "private/font-choice-20261104/tests-v5-corrected.log",
-        "private/font-choice-20261104/targeted-checks.log"
+        "private/font-choice-20261104/targeted-checks.log",
+        "review/font-choice-build-20261104.json",
+        "patches/ootfa-cluster-v0.8-alpha2/manifest.json"
       ],
-      "last_detail": "Medium12 انتخاب شد؛13استثنا با هم‌ترازکردن فلش رفع،6بازنویسی هم‌معنی و یکsoftNEWLINE40B1؛fitc3تمام2112/3414/143با12Mediumبدون11fallback؛200سلول25600B.26تست مرتبط passed. native/oot_v9_font_choice آماده؛هنوزbuildنشده. درخواست فعلی فقطابعاد؛شبیه‌ساز تازه اجرا نشده.",
-      "next_action": "راهنمای FONT_CHOICE را بخوان؛بعد از ذخیره native/oot_v9_font_choice/build.py generate/build وreadback. بدونQAسراسری. سپسalpha2 مستقل با guideصادقانه؛fontqualitydraftقدیمی اصلاح شود.",
-      "reviewed_at_utc": "2026-11-04T18:12:49.805899+00:00"
+      "last_detail": "v9-a2 ساخته/بازخوانی وalpha2 بسته‌بندی شد؛2112/3414/143همهMedium12،200سلول25600B؛26تست و125سنجش ابعادی passed؛ROM e571025d…b7447a وZIP477cc7b2…895b. هیچ شبیه‌ساز تازه اجرا نشد. کارخانه فریز؛feedbackدستگاه باز.",
+      "next_action": "مرحلهٔ فعلی کامل: alpha2موجود را تحویل/دانلود کن. ادامه فقط بازخوردخوانایی/مواردگزارش‌شده؛ساخت/ترجمه/QAسراسری تکرار نشود. راهنما HANDOFF_FONT_CHOICE بخش نهایی. چهرهFZ،UIباقیمانده وPALکار جدا.",
+      "reviewed_at_utc": "2026-11-04T18:30:30.957494+00:00"
     }
   ]
 }

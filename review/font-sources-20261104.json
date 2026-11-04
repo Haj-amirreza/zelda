@@ -1,0 +1,107 @@
+{
+  "format": "ootfa-font-comparison-sources-v1",
+  "sources": [
+    {
+      "name": "Arad-Medium",
+      "repo": "MohamadDarvishi/Arad",
+      "commit": "ae7c35e3fa28eca3b1bdcce932205006186c905e",
+      "path": "Fonts/Main_Fonts/Static_TTF/Arad-Medium.ttf",
+      "bytes": 91028,
+      "sha256": "3b8a2aae840c8dbe5457d0a0bb0c000cbc353472118767a5e3669fed37b638f8",
+      "url": "https://github.com/MohamadDarvishi/Arad/blob/ae7c35e3fa28eca3b1bdcce932205006186c905e/Fonts/Main_Fonts/Static_TTF/Arad-Medium.ttf",
+      "license": "SIL Open Font License1.1; inspected downloaded license"
+    },
+    {
+      "name": "Arad-SemiBold",
+      "repo": "MohamadDarvishi/Arad",
+      "commit": "ae7c35e3fa28eca3b1bdcce932205006186c905e",
+      "path": "Fonts/Main_Fonts/Static_TTF/Arad-SemiBold.ttf",
+      "bytes": 91220,
+      "sha256": "69bc5ae86d53abb125937618a3091556c89a981a4d763cbbadcd04d200a2fc6b",
+      "url": "https://github.com/MohamadDarvishi/Arad/blob/ae7c35e3fa28eca3b1bdcce932205006186c905e/Fonts/Main_Fonts/Static_TTF/Arad-SemiBold.ttf",
+      "license": "SIL Open Font License1.1; inspected downloaded license"
+    },
+    {
+      "name": "Estedad-Medium",
+      "repo": "aminabedi68/Estedad",
+      "commit": "0dbe689787b8c2ea302373cb601d0f352f9f98e5",
+      "path": "fonts/ttf/Estedad-Medium.ttf",
+      "bytes": 213520,
+      "sha256": "c3b83db20c7d3e751081db2a921d166debc20e76829261701ec338b323640e62",
+      "url": "https://github.com/aminabedi68/Estedad/blob/0dbe689787b8c2ea302373cb601d0f352f9f98e5/fonts/ttf/Estedad-Medium.ttf",
+      "license": "SIL Open Font License1.1; inspected downloaded license"
+    },
+    {
+      "name": "Estedad-SemiBold",
+      "repo": "aminabedi68/Estedad",
+      "commit": "0dbe689787b8c2ea302373cb601d0f352f9f98e5",
+      "path": "fonts/ttf/Estedad-SemiBold.ttf",
+      "bytes": 215268,
+      "sha256": "4adcd50f8cde6d8f1cff89e963d2d337cd824edbd075f9277f40ca3dccb4ec88",
+      "url": "https://github.com/aminabedi68/Estedad/blob/0dbe689787b8c2ea302373cb601d0f352f9f98e5/fonts/ttf/Estedad-SemiBold.ttf",
+      "license": "SIL Open Font License1.1; inspected downloaded license"
+    },
+    {
+      "name": "Yekan",
+      "repo": "DediData/Yekan-Font",
+      "commit": "d25d796fd4862d5e9a6426669a603807dfa3805f",
+      "path": "Yekan.ttf",
+      "bytes": 34964,
+      "sha256": "60858c0b6d5d8a94e2869e10173050e1920b550e4321dda228acf7dd6737cfb5",
+      "url": "https://github.com/DediData/Yekan-Font/blob/d25d796fd4862d5e9a6426669a603807dfa3805f/Yekan.ttf",
+      "license": "SIL Open Font License1.1; inspected downloaded license"
+    },
+    {
+      "name": "Vazir-Medium",
+      "repo": "rastikerdar/vazir-font",
+      "ref": "v30.1.0",
+      "path": "dist/Vazir-Medium.ttf",
+      "sha256": "193a80b0744e7fa12006e5698e48b506d6c788013f5741378a16e02847e10811",
+      "bytes": 100784,
+      "url": "https://github.com/rastikerdar/vazir-font/blob/v30.1.0/dist/Vazir-Medium.ttf",
+      "license": "SIL Open Font License1.1; inspected downloaded license"
+    },
+    {
+      "name": "Vazir-Bold",
+      "repo": "rastikerdar/vazir-font",
+      "ref": "v30.1.0",
+      "path": "dist/Vazir-Bold.ttf",
+      "sha256": "26b014151db38eb6a7455c4fceaf1c6c8e58c9c96cd7d1d0abea64288d0b5c18",
+      "bytes": 101760,
+      "url": "https://github.com/rastikerdar/vazir-font/blob/v30.1.0/dist/Vazir-Bold.ttf",
+      "license": "SIL Open Font License1.1; inspected downloaded license"
+    },
+    {
+      "name": "Vazir-Medium-UI",
+      "repo": "rastikerdar/vazir-font",
+      "ref": "v30.1.0",
+      "path": "dist/UI/Vazir-Medium-UI.ttf",
+      "sha256": "e771553df66162f82bc2fa661f2eaf96ac735c9d869e7dd735b04ee73c139098",
+      "bytes": 105096,
+      "url": "https://github.com/rastikerdar/vazir-font/blob/v30.1.0/dist/UI/Vazir-Medium-UI.ttf",
+      "license": "SIL Open Font License1.1; inspected downloaded license"
+    },
+    {
+      "name": "Vazirmatn-Medium",
+      "repo": "rastikerdar/vazirmatn",
+      "ref": "v33.003",
+      "path": "fonts/ttf/Vazirmatn-Medium.ttf",
+      "sha256": "b986623e4ddef10755e04be39f8ea7bcb1dc08bfe8dd0aa6af395736f256ad4a",
+      "bytes": 122656,
+      "url": "https://github.com/rastikerdar/vazirmatn/blob/v33.003/fonts/ttf/Vazirmatn-Medium.ttf",
+      "license": "SIL Open Font License1.1; inspected downloaded license"
+    },
+    {
+      "name": "Vazirmatn-RD-Medium",
+      "repo": "rastikerdar/vazirmatn",
+      "ref": "6e553e33489a8f9dfaccc76860a2e3f3c1e66de7",
+      "path": "Round-Dots/fonts/ttf/Vazirmatn-RD-Medium.ttf",
+      "sha256": "a3ef95c97c1f1df06d8c789015887880779ca5e9a07aa794243766e475b2a09f",
+      "bytes": 124556,
+      "url": "https://github.com/rastikerdar/vazirmatn/blob/6e553e33489a8f9dfaccc76860a2e3f3c1e66de7/Round-Dots/fonts/ttf/Vazirmatn-RD-Medium.ttf",
+      "license": "SIL Open Font License1.1; inspected downloaded license"
+    }
+  ],
+  "existing_assets": "Vazirmatn Regular/SemiBold are pinned separately in assets/fonts/",
+  "dropped_by_user": "Yekan Boom; not tested"
+}

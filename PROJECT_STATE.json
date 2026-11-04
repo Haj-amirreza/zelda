@@ -1,6 +1,6 @@
 {
   "format": "ootfa-checkpoint-v1",
-  "updated_at_utc": "2026-11-04T18:18:28.498744+00:00",
+  "updated_at_utc": "2026-11-04T18:32:22.324358+00:00",
   "goal": "Complete original N64 OoT Persian translation with Vazirmatn and native RTL",
   "complete_translation": false,
   "source_revision": "14759abf9abb4295de142cdc1452998630ea70fb",
@@ -11,7 +11,7 @@
     "in_game_persian_verified": true,
     "all_proof_pages_verified": false
   },
-  "next_step": "راهنمای FONT_CHOICE را بخوان؛بعد از ذخیره native/oot_v9_font_choice/build.py generate/build وreadback. بدونQAسراسری. سپسalpha2 مستقل با guideصادقانه؛fontqualitydraftقدیمی اصلاح شود.",
+  "next_step": "مرحلهٔ فعلی کامل: alpha2موجود را تحویل/دانلود کن. ادامه فقط بازخوردخوانایی/مواردگزارش‌شده؛ساخت/ترجمه/QAسراسری تکرار نشود. راهنما HANDOFF_FONT_CHOICE بخش نهایی. چهرهFZ،UIباقیمانده وPALکار جدا.",
   "artifacts": [
     {
       "path": "private/base-us-10.z64",
@@ -732,6 +732,60 @@
       "exists": true,
       "bytes": 1866,
       "sha256": "17ab2361275ab4b9825935cbe4c4176d70edb24a1ba65f1c39185a30a9f12eb1"
+    },
+    {
+      "path": "private/font-choice-fit-20261104-c3/fit-report.json",
+      "exists": true,
+      "bytes": 7307620,
+      "sha256": "2e3cf051e3486db0f4cf0a76ddf2d4b4ac4bf34225aec958f62885c6b350a1c7"
+    },
+    {
+      "path": "private/ootfa-v9-fontchoice-20261104-a2.z64",
+      "exists": true,
+      "bytes": 33882112,
+      "sha256": "e571025da03d88556732f9d32a8ad20e874dfccbe1ac23451c31679153b7447a"
+    },
+    {
+      "path": "private/ootfa-v9-fontchoice-20261104-a2-build.json",
+      "exists": true,
+      "bytes": 1534233,
+      "sha256": "29868e7e087c6a67f203f3d92c4a0d56b0bbfaa32a0854f1a3de32f2a0022e98"
+    },
+    {
+      "path": "private/ootfa-v9-fontchoice-20261104-a2-readback.json",
+      "exists": true,
+      "bytes": 528242,
+      "sha256": "c04079a0c7522c656355ff7960412ba1191fff871a64b7af1cb98d9f4c5c5e37"
+    },
+    {
+      "path": "private/ootfa-v9-fontchoice-20261104-a2-ui-readback.json",
+      "exists": true,
+      "bytes": 12228983,
+      "sha256": "68b96a785063fd9e6d6a294b807eb301e651e4793584d4b5cfd787b38a439c65"
+    },
+    {
+      "path": "review/font-dimensions-20261104.json",
+      "exists": true,
+      "bytes": 9532,
+      "sha256": "bf798a21a575aa45753a619022bc89462d9d1d336514531fcd8157ecbc209e64"
+    },
+    {
+      "path": "patches/ootfa-cluster-v0.8-alpha2.zip",
+      "exists": true,
+      "bytes": 2232665,
+      "sha256": "477cc7b24c740af33fd55d2bf5514bc676c09fc77323f43adfcd575bed5b895b"
+    },
+    {
+      "path": "patches/ootfa-cluster-v0.8-alpha2/sample.bps",
+      "exists": true,
+      "bytes": 2967702,
+      "sha256": "f2064f26a87d34c71e245e2944ea240d9b68a43e53aafc76968ec9f42780aeca"
+    },
+    {
+      "path": "patches/ootfa-cluster-v0.8-alpha2/manifest.json",
+      "exists": true,
+      "bytes": 2051,
+      "sha256": "b17875931e3aa53f6866eb0099131fbe98524ac36dad73936c2d9ff649d18725"
     }
   ],
   "proof_crc6105_matches": true,
@@ -1666,10 +1720,11 @@
     "last_reaffirmed_at_utc": "2026-11-01T05:56:57.593897+00:00"
   },
   "latest_development_rom": {
-    "path": "private/ootfa-v7-cluster-20261104-a3.z64",
-    "sha256": "dab93bfda322f99bc3bad05e37db3a324ec99f6f10e6e304533db94d4a4a01d9",
+    "path": "private/ootfa-v9-fontchoice-20261104-a2.z64",
+    "sha256": "e571025da03d88556732f9d32a8ad20e874dfccbe1ac23451c31679153b7447a",
     "complete_translation": false,
-    "packaged": true
+    "packaged": true,
+    "new_emulator_runs_this_stage": 0
   },
   "native_ui": {
     "build": {
@@ -2417,7 +2472,7 @@
     "snapshot": "docs/continuation/snapshot.json",
     "guide": "docs/continuation/README_FA.md",
     "active_task": "E17",
-    "updated_at_utc": "2026-11-04T18:18:28.498744+00:00"
+    "updated_at_utc": "2026-11-04T18:32:22.324358+00:00"
   },
   "pause": {
     "requested_by_user": true,
@@ -3883,7 +3938,7 @@
     "new_marker_helper_tests": 2
   },
   "font_choice_20261104": {
-    "status": "fit-complete-build-next",
+    "status": "rom-and-patch-readback-verified-awaiting-device-feedback",
     "font": "Vazirmatn Medium500 native12px gamma0.75",
     "fit": "private/font-choice-fit-20261104-c3/fit-report.json",
     "fit_sha256": "2e3cf051e3486db0f4cf0a76ddf2d4b4ac4bf34225aec958f62885c6b350a1c7",
@@ -3892,6 +3947,20 @@
     "choices": 143,
     "atlas_bytes": 25600,
     "new_emulator_runs": 0,
-    "scope": "targeted dimensions only; full bank installation host gate"
+    "scope": "targeted dimensions only; full bank installation host gate",
+    "build": "private/ootfa-v9-fontchoice-20261104-a2-build.json",
+    "packet": "patches/ootfa-cluster-v0.8-alpha2.zip",
+    "packet_sha256": "477cc7b24c740af33fd55d2bf5514bc676c09fc77323f43adfcd575bed5b895b",
+    "actual_android_tested": false,
+    "actual_windows_tested": false,
+    "build_record": {
+      "path": "private/ootfa-v9-fontchoice-20261104-a2-build.json",
+      "exists": true,
+      "bytes": 1534233,
+      "sha256": "29868e7e087c6a67f203f3d92c4a0d56b0bbfaa32a0854f1a3de32f2a0022e98"
+    },
+    "pipeline_status": "built-all-selected-streams-verified-awaiting-gameplay",
+    "rom_hash_and_crc_verified": true,
+    "packaged": true
   }
 }
