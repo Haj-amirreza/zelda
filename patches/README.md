@@ -10,7 +10,8 @@ GitHub شوید، صفحهٔ ZIP را باز کنید و **Download raw** را �
 
 | پچ | دامنهٔ مستقل |
 | --- | --- |
-| [ootfa-test-sample-v0.7.zip](ootfa-test-sample-v0.7.zip) / [BPS](ootfa-test-sample-v0.7.bps) | تازه‌ترین نمونه:۲۰۵۷ پیام/۳۳۱۹ صفحه+۳۴ برچسب،۱۹۵ افزوده/۰ حذف؛۵۷ پیام ویژه و بیشتر رابط/نام فارسی باقی‌اند. سؤال‌های دو/سه‌گزینه، خرید سپر، دکو و تابلو در Linux/Rice4MB با fixture بررسی شدند. خروجی حدود۳۳٫۹MB؛ [راهنمای فارسی](../docs/USER_TEST_V07_FA.md). |
+| [ootfa-cluster-v0.8-alpha1.zip](ootfa-cluster-v0.8-alpha1.zip) / [BPS](ootfa-cluster-v0.8-alpha1/sample.bps) | تازه‌ترین نمونهٔ آزمایشی: بانک کامل پیش‌نویس،۲۱۱۲پیام/۳۴۱۴صفحه/۱۴۳انتخاب؛Vazirmatn۱۱pxبا علامت متصل، نام فارسی و رابط‌هایa2. بازخوانی/CRC/BPS و بوت۴MB/بازکردن ذخیرهٔ فارسی/چند صفحهٔ آغاز گذشت. Android/Windows و پذیرش نهایی بازند؛ [راهنمای فارسی](../docs/USER_TEST_CLUSTER_V08_FA.md). |
+| [ootfa-test-sample-v0.7.zip](ootfa-test-sample-v0.7.zip) / [BPS](ootfa-test-sample-v0.7.bps) | نمونهٔ قبلی:۲۰۵۷ پیام/۳۳۱۹ صفحه+۳۴ برچسب،۱۹۵ افزوده/۰ حذف؛۵۷ پیام ویژه و بیشتر رابط/نام فارسی باقی‌اند. سؤال‌های دو/سه‌گزینه، خرید سپر، دکو و تابلو در Linux/Rice4MB با fixture بررسی شدند. خروجی حدود۳۳٫۹MB؛ [راهنمای فارسی](../docs/USER_TEST_V07_FA.md). |
 | [ootfa-test-sample-v0.6.zip](ootfa-test-sample-v0.6.zip) / [BPS](ootfa-test-sample-v0.6.bps) | نمونهٔ قبلی:۱۸۶۲پیام/۲۹۵۸صفحه+۳۴برچسب،۵۴۳افزوده/۰حذف؛۲۵۲پیام و بیشترUI/نامفارسی باقی‌اند. تمام۱۰صفحهٔ مقدمهٔ دکو با۴خط درLinux/Rice4MB دیده شد. [راهنمای فارسی](../docs/USER_TEST_V06_FA.md). |
 | `ootfa-test-sample-v0.5.bps` | نمونهٔ قبلی۱۳۱۹پیام/۱۷۰۶صفحه+۳۴برچسب؛ موفقیت محدود رویA02s/M64PlusFZ طبق گزارش کاربر. |
 | `ootfa-opening-proof-v0.1.bps` | ۷ پیام آغازین/۱۹ صفحه با اتصال محدود قبلی؛ نام پویا، انتخاب‌ها و منوها انگلیسی‌اند. |

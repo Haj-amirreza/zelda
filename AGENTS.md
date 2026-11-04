@@ -10,7 +10,13 @@ no need to repeat1989translations. New pinned bank/provenance under
 translations/cluster-bank-20261103, old125drafts and frozen translations/fa retained.
 Active E16 implements cluster shaping/font/stream/native-row identity then full fit;
 user authorized two workers and engine changes. Full host-fit2112/2114 with11px,3414pages/143choices; only2emptyBACKGROUND refused.
-New native/oot_v7 prepare/build/fit-pins are separate; nextgenerate/build and4MBproof.
+NEW v7-a3 ROM built/CRC/readback and4MB title+coldPersianSlot2+opening observed;
+patches/ootfa-cluster-v0.8-alpha1.zip is now latest packaged sample (USA1.0 only).
+ROM33882112B SHA dab93bfda322f99bc3bad05e37db3a324ec99f6f10e6e304533db94d4a4a01d9.
+221main+12extras tests passed using portable stock converter; BPS exact/wrongsource passed.
+Next independent atlas compaction197/324used=16256Bpotential; never alteralpha1 builds.
+New native/oot_v7 prepare/build/fit-pins are FROZEN after this successful build;
+follow the final handoff, not its historical pre-build instructions.
 Actual output/nextcommands in new handoff. Never strip
 combining marks, increase ABI/cache limits or weaken old build guards to claim fit.
 
@@ -41,8 +47,10 @@ saved exactf02a680000000000 in slot2+backup with all6checksums valid. Intended
 علی schedule failed timing. Cold reopen/copy/dialogue NAME/progress save, real
 clock/music/UI scenarios, Android/Windows and full game remain unrun.
 Bottom file-select A-Decide/B-Cancel remains English; opening gray/blue artifact
-needs controlled comparison. No v0.8 BPS/ZIP has been packaged/delivered.
-Latest packaged sample remains immutable v0.7; new helper rewrites are not in a ROM.
+needs controlled comparison. The plain a2 candidate was never packaged; the
+new helper-bank v0.8-alpha1 packet described above is now ready.
+Historical v0.7/a2 snapshots remain immutable. Latest packaged sample is now
+v0.8-alpha1 with the full helper draft bank; human/device/fullgame gates remain open.
 
 First v08 bf425db2... is FAILED: measured Epona Skin_Init NULLmalloc564B, arena
 173584/free0 vs v07 arena211472/free29040. Preserve native/oot_v6/namev1/titlev1,

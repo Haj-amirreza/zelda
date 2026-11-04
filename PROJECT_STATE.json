@@ -1,6 +1,6 @@
 {
   "format": "ootfa-checkpoint-v1",
-  "updated_at_utc": "2026-11-04T09:38:24.092506+00:00",
+  "updated_at_utc": "2026-11-04T10:05:48.407029+00:00",
   "goal": "Complete original N64 OoT Persian translation with Vazirmatn and native RTL",
   "complete_translation": false,
   "source_revision": "14759abf9abb4295de142cdc1452998630ea70fb",
@@ -11,7 +11,7 @@
     "in_game_persian_verified": true,
     "all_proof_pages_verified": false
   },
-  "next_step": "راهنمایclusterبانکبخش2026-11-04:ابتداnative/oot_v7/build.py --stage generateسپس--stage build؛data/rowtable/readback/CRCو4MBبودجهRAMوبوت/NAME/TIMEرااثباتکن؛a2ثابت،پچنهایی/Android/Windowsبازند.",
+  "next_step": "HANDOFF_CLUSTER_BANK_20261103_FAبخشنتیجهٔنهایی2026-11-04رابخوان.پچalpha1ومنبع/ساخترفریزشدهرا عوضنکن.بعد:اطلس197/324سلولمصرف‌شدهرادرنسخهٔجداpruneومعکوس‌نگاشت‌پیکسل/shiftاثباتکن(16256Bصرفه‌جویی)،سپسساخت/4MBarenaوTIME/OCARINA/NAME/ذخیرهواقعی؛بازخوردAndroid/Windowsوجمله‌هایhelperراجمعکن.",
   "artifacts": [
     {
       "path": "private/base-us-10.z64",
@@ -678,63 +678,75 @@
       "exists": true,
       "bytes": 7675,
       "sha256": "bb7580afc87410bd70d5e86f505eb3254a2ecd239f1a039825da19e913908fdb"
+    },
+    {
+      "path": "private/ootfa-v7-cluster-20261104-a3.z64",
+      "exists": true,
+      "bytes": 33882112,
+      "sha256": "dab93bfda322f99bc3bad05e37db3a324ec99f6f10e6e304533db94d4a4a01d9"
+    },
+    {
+      "path": "private/ootfa-v7-cluster-20261104-a3-build.json",
+      "exists": true,
+      "bytes": 1515730,
+      "sha256": "c164b212a6c3c3d7c33f16659f40fabcf14048c7a6b579d4e8cc4db82ada8c0c"
+    },
+    {
+      "path": "private/ootfa-v7-cluster-20261104-a3-readback.json",
+      "exists": true,
+      "bytes": 528242,
+      "sha256": "73e129bd013ebe1956cd2fdfc53bde41c9e657a37978ea5cf1fb0a09634358f5"
+    },
+    {
+      "path": "private/ootfa-v7-cluster-20261104-a3-ui-readback.json",
+      "exists": true,
+      "bytes": 12228983,
+      "sha256": "2d543809aa531b1589523f349baddaa289d8fc5b02ab7607eba7f6d21988187a"
+    },
+    {
+      "path": "private/emulator/v7-cluster-runtime-20261104.json",
+      "exists": true,
+      "bytes": 1536,
+      "sha256": "5b02dd3891eb63c7c1cea8641e763158908e22801af39b1ac5201c1d258bab48"
+    },
+    {
+      "path": "private/cluster-fit-20261104-a4/fit-report.json",
+      "exists": true,
+      "bytes": 7052394,
+      "sha256": "7b9b0105cdda5217e6762e9312ef88bb9567c22dfb66c68ce0470f1e06faec05"
+    },
+    {
+      "path": "patches/ootfa-cluster-v0.8-alpha1.zip",
+      "exists": true,
+      "bytes": 2182808,
+      "sha256": "dee453c250411f108ddbc9ba850ed3304ab229c62fe20b244e20d5238db4fb97"
+    },
+    {
+      "path": "patches/ootfa-cluster-v0.8-alpha1/sample.bps",
+      "exists": true,
+      "bytes": 2905541,
+      "sha256": "d12dc1f8388ed612a11a5372323ac0489f77c5e3d18e34b247a77a25550322c8"
+    },
+    {
+      "path": "patches/ootfa-cluster-v0.8-alpha1/manifest.json",
+      "exists": true,
+      "bytes": 1866,
+      "sha256": "17ab2361275ab4b9825935cbe4c4176d70edb24a1ba65f1c39185a30a9f12eb1"
     }
   ],
   "proof_crc6105_matches": true,
   "translation_files": [
     {
-      "path": "translations/fa/items-0001-0064.json",
+      "path": "translations/cluster-bank-20261103/dialogue-fa-drafts.json",
       "exists": true,
-      "bytes": 44945,
-      "sha256": "14c396b055a1a6855095f2cb5c47ee3763fd936136be9c0cb8b31c57a6632f90"
+      "bytes": 821700,
+      "sha256": "b36633b56db2f6f6d1f1621acc1ea5e70f212a8307adc233d3f94ae863b8c731"
     },
     {
-      "path": "translations/fa/kokiri-1000-106f.json",
+      "path": "translations/cluster-bank-20261103/fit-revisions.json",
       "exists": true,
-      "bytes": 50589,
-      "sha256": "6c565d422f903bbb0b1c5282022de01b926078d89bfb161c2abbfd026a3acd60"
-    },
-    {
-      "path": "translations/fa/kokiri-1070-10df.json",
-      "exists": true,
-      "bytes": 42630,
-      "sha256": "de0936914adb0a315e49ac43bec8aacd5fa6d4e904bd8fb101b561adbdc63f66"
-    },
-    {
-      "path": "translations/fa/rest-01.json",
-      "exists": true,
-      "bytes": 99952,
-      "sha256": "d8013fd5eba5c53603b81435be030e116a3a9257ee1ba368553b29eebc0d9edb"
-    },
-    {
-      "path": "translations/fa/rest-02.json",
-      "exists": true,
-      "bytes": 96695,
-      "sha256": "098c4241390cabd0ca1b87d5de400cd5b1f4f8428fbdef7e18edaa90514671b7"
-    },
-    {
-      "path": "translations/fa/rest-03.json",
-      "exists": true,
-      "bytes": 135532,
-      "sha256": "514cb0658a01bc19befdb571e87fb0fb6c47239600ed6b55bbae959de59fd451"
-    },
-    {
-      "path": "translations/fa/rest-04.json",
-      "exists": true,
-      "bytes": 132702,
-      "sha256": "300b5bdbac8d0d8b18d620d5bfd164ac4d142cc59b6fcde3c887d2169d5aff88"
-    },
-    {
-      "path": "translations/fa/rest-05.json",
-      "exists": true,
-      "bytes": 125379,
-      "sha256": "bf64ce5036622724c4d52d2c9adbab20af6e70a464b0fcf7b1ef5c86a0d5c06b"
-    },
-    {
-      "path": "translations/fa/rest-06.json",
-      "exists": true,
-      "bytes": 97501,
-      "sha256": "86d4dc6b26ca8194d0b44bf973767cf2c10729120d36fce2d3af0cef346eeee1"
+      "bytes": 24532,
+      "sha256": "f560d99d65ec9306092430b16367c89a2f7578713ff3a88db93a3af9b986fbad"
     }
   ],
   "translation_coverage": {
@@ -1654,10 +1666,10 @@
     "last_reaffirmed_at_utc": "2026-11-01T05:56:57.593897+00:00"
   },
   "latest_development_rom": {
-    "path": "private/ootfa-v6-sample-20261103-a2.z64",
-    "sha256": "fec4c53b21698bf7fe2fc967defbbd0c1ee0b59383bfe667ac995bd430b3a9e2",
+    "path": "private/ootfa-v7-cluster-20261104-a3.z64",
+    "sha256": "dab93bfda322f99bc3bad05e37db3a324ec99f6f10e6e304533db94d4a4a01d9",
     "complete_translation": false,
-    "packaged": false
+    "packaged": true
   },
   "native_ui": {
     "build": {
@@ -2405,7 +2417,7 @@
     "snapshot": "docs/continuation/snapshot.json",
     "guide": "docs/continuation/README_FA.md",
     "active_task": "E16",
-    "updated_at_utc": "2026-11-04T09:38:24.092506+00:00"
+    "updated_at_utc": "2026-11-04T10:05:48.407029+00:00"
   },
   "pause": {
     "requested_by_user": true,
@@ -3225,44 +3237,51 @@
     "suggestions_applied": false
   },
   "current_sample": {
-    "version": "v0.7",
-    "rom": "private/ootfa-v5-sample-20261101.z64",
-    "sha256": "f4190961022cbd1e07f30b54d23a7bdbaa1b0ff857225d9052aefb8a714a7713",
+    "version": "v0.8-alpha1",
+    "rom": "private/ootfa-v7-cluster-20261104-a3.z64",
+    "sha256": "dab93bfda322f99bc3bad05e37db3a324ec99f6f10e6e304533db94d4a4a01d9",
     "bytes": 33882112,
-    "messages": 2057,
-    "pages": 3319,
-    "remaining_messages": 57,
-    "ui_labels": 34,
-    "choice_pages": 138,
-    "font_actual_pixel_size": 12,
-    "patch": "patches/ootfa-test-sample-v0.7.bps",
-    "patch_sha256": "af02c818ef4b95668868a57e6c795b235c241c5f77731ae46b90a3289a8bb66d",
-    "packet": "patches/ootfa-test-sample-v0.7.zip",
-    "zip_sha256": "d02002792cd392e3a290a252ebf9af770a5ff6f56900b4fddad0bad6eddc6e20",
+    "messages": 2112,
+    "pages": 3414,
+    "empty_background_ids": [
+      "0x0300",
+      "0x088B"
+    ],
+    "source_identical_textless_ocarina": [
+      "0x086F"
+    ],
+    "font_actual_pixel_size": 11,
+    "glyph_count": 324,
+    "atlas_bytes": 41472,
+    "row_shift_table_bytes": 324,
+    "choice_pages": 143,
+    "patch": "patches/ootfa-cluster-v0.8-alpha1/sample.bps",
+    "patch_sha256": "d12dc1f8388ed612a11a5372323ac0489f77c5e3d18e34b247a77a25550322c8",
+    "packet": "patches/ootfa-cluster-v0.8-alpha1.zip",
+    "zip_sha256": "dee453c250411f108ddbc9ba850ed3304ab229c62fe20b244e20d5238db4fb97",
     "build_readback_passed": true,
-    "crc6105_passed": true,
     "independent_bps_roundtrip_passed": true,
-    "scoped_linux_4mb_observation": "Linux/Mupen64Plus2.6/Rice/Mesa4MB: normal newKopening/NAME/colors/fourline/Linkhouse; copiedSRAM+explicitsceneentry/controller house1035both and1038allthree branches (initialplayerplacement), actualKokiriShop shieldpurchase009F/0089/004C/006B andallshopchoicebranches, Deku1015/1016Yes1017/No1018. No wholejourney/save/audio/device claim. Sign0338 four Persian lines, B/Z icons and close observed after scene/player fixture.",
+    "wrong_source_rejected": true,
+    "scoped_linux_4mb_observation": "title, keyboard, coldPersianSlot2, initialnarration/attachedhehhamza; no scene or position injection",
+    "runtime_evidence": "private/emulator/v7-cluster-runtime-20261104.json",
     "actual_android_tested": false,
     "actual_windows_tested": false,
-    "all_messages_observed": false,
-    "full_game_tested": false,
-    "audio_tested": false,
-    "gameplay_save_reload_tested": false,
-    "observation": "private/emulator/v5-sample-20261101-validation.json",
-    "guide": "docs/USER_TEST_V07_FA.md",
-    "handoff": "docs/HANDOFF_V07_20261101_FA.md",
-    "sword_acquisition_observed": false,
-    "sword_status": "Installed/readback; actual acquisition not observed because placement fixture failed to reach chest"
+    "full_playthrough_tested": false,
+    "human_approved": false,
+    "complete_translation": false
   },
   "latest_private_backup": {
-    "path": "private/checkpoints/v08-a2-runtime-20261103/artifacts.tar.gz",
-    "sha256": "02d715a24f6b99e214066f5cc969dd0ebeeaaea185ee1b56d6df1f69e11bbf27",
-    "bytes": 4712243,
-    "regular_files": 136,
-    "all_archive_files_hash_verified": true,
-    "local_only_not_uploaded": true,
-    "coverage": "Completeda3name run/SRAM/evidence,roota2validation andhelperresearch; newstoneIDcorrection savedseparatelyafterarchive."
+    "archive": "private/checkpoints/v7-cluster-alpha1-20261104/private-build-fit-runtime.tar.gz",
+    "bytes": 729672560,
+    "sha256": "644ca5269e7e3f24e13200eaa56ffb32d9e95cdde7dabf0c31f2fb2d65f21ce1",
+    "members": 82532,
+    "all_members_sha256_or_verbatim_symlink_verified": true,
+    "scope": "Complete newv7-a3buildtree/generated/ROM/records/finalfit/runtime/evidence/portableconverter; existing protected baseline and prior assets backed up separately",
+    "local_only": true,
+    "directory": "private/checkpoints/v7-cluster-alpha1-20261104",
+    "manifest": "private/checkpoints/v7-cluster-alpha1-20261104/manifest.json",
+    "source_bundle": "private/checkpoints/v7-cluster-alpha1-20261104/project.bundle",
+    "push_receipt": "private/checkpoints/v7-cluster-alpha1-20261104/push-receipt.json"
   },
   "validation_latest": {
     "main_tests_passed": 167,
@@ -3650,33 +3669,34 @@
     }
   },
   "helper_retranslation": {
-    "status": "in_progress",
+    "status": "complete-draft-bank-in-alpha1-human-review-open",
     "user_requested_complete_retranslation": true,
     "source_repository": "https://github.com/Haj-amirreza/ootfa-helper",
     "source_head": "cb61ded3cafe9784c5122bc0a3f21c37a42ecf88",
     "policy": "translation-policy/helper-cb61ded3/manifest.json",
-    "progress": "translations/helper-retranslation-20261103/progress.json",
-    "new_draft_messages": 125,
-    "remaining_messages": 1989,
+    "progress": "translations/cluster-bank-20261103/provenance.json",
+    "new_draft_messages": 2114,
+    "remaining_messages": 0,
     "new_draft_fragments": 1096,
     "target_ui_labels": 356,
     "ui_retranslation_started": false,
-    "installed_in_rom": false,
-    "new_fit_tested": false,
+    "installed_in_rom": true,
+    "new_fit_tested": true,
     "human_approved": false,
     "unknown_speakers_require_context_review": true,
-    "known_font_prerequisite": "shaping_v2 rejects combining marks; approved heh+U0654 spellings need cluster/composite atlas support before new corpus fit",
-    "handoff": "docs/HANDOFF_V08_A2_20261103_FA.md"
+    "known_font_prerequisite": "Resolved for currentbank byshapingv3/fontv3/streamv5/nativev7; out-of-domaincanonicalcompositionsfailclosed",
+    "handoff": "docs/HANDOFF_CLUSTER_BANK_20261103_FA.md",
+    "historical_initial_125_progress": "translations/helper-retranslation-20261103/progress.json"
   },
   "cluster_bank": {
-    "status": "complete-host-fit-awaiting-independent-native-build",
+    "status": "alpha1-built-readback-scoped-4mb-opening-and-bps-passed",
     "provenance": "translations/cluster-bank-20261103/provenance.json",
     "messages": 2114,
     "human_approved": 0,
     "initial_fit_selected": 2073,
     "initial_fit_refused": 41,
     "initial_fit": "private/cluster-fit-20261103-a1/fit-report.json",
-    "in_rom": false,
+    "in_rom": true,
     "handoff": "docs/HANDOFF_CLUSTER_BANK_20261103_FA.md",
     "final_fit": "private/cluster-fit-20261104-a4/fit-report.json",
     "fit_report_sha256": "7b9b0105cdda5217e6762e9312ef88bb9567c22dfb66c68ce0470f1e06faec05",
@@ -3700,8 +3720,144 @@
       "receipt": "private/reviews/cluster-main-tests-portable-20261104.json"
     },
     "build_tree": "private/builds/oot-v6a2-cluster-v7-20261104-a3",
-    "build_record": "private/ootfa-v7-cluster-20261104-a3-build.json",
+    "build_record": {
+      "path": "private/ootfa-v7-cluster-20261104-a3-build.json",
+      "exists": true,
+      "bytes": 1515730,
+      "sha256": "c164b212a6c3c3d7c33f16659f40fabcf14048c7a6b579d4e8cc4db82ada8c0c"
+    },
     "previous_generation_failures_preserved": "private/checkpoints/cluster-v7-generation-failures-20261104",
-    "local_source_backup": "private/checkpoints/cluster-fit-source-20261104"
+    "local_source_backup": "private/checkpoints/cluster-fit-source-20261104",
+    "package": "patches/ootfa-cluster-v0.8-alpha1.zip",
+    "package_sha256": "dee453c250411f108ddbc9ba850ed3304ab229c62fe20b244e20d5238db4fb97",
+    "tests_main": 221,
+    "tests_extras": 12,
+    "static_resident_delta_vs_a2_bytes": 10848,
+    "bss_bytes": 107184,
+    "possible_atlas_compaction": {
+      "used_glyphs": 197,
+      "allocated": 324,
+      "potential_texture_savings_bytes": 16256,
+      "not_implemented": true
+    },
+    "runtime_evidence": {
+      "path": "private/emulator/v7-cluster-runtime-20261104.json",
+      "exists": true,
+      "bytes": 1536,
+      "sha256": "5b02dd3891eb63c7c1cea8641e763158908e22801af39b1ac5201c1d258bab48"
+    },
+    "rom_hash_and_crc_verified": true,
+    "scoped_linux_4mb_boot_and_opening_observed": true,
+    "final_private_backup": "private/checkpoints/v7-cluster-alpha1-20261104"
+  },
+  "historical_sample_v07": {
+    "version": "v0.7",
+    "rom": "private/ootfa-v5-sample-20261101.z64",
+    "sha256": "f4190961022cbd1e07f30b54d23a7bdbaa1b0ff857225d9052aefb8a714a7713",
+    "bytes": 33882112,
+    "messages": 2057,
+    "pages": 3319,
+    "remaining_messages": 57,
+    "ui_labels": 34,
+    "choice_pages": 138,
+    "font_actual_pixel_size": 12,
+    "patch": "patches/ootfa-test-sample-v0.7.bps",
+    "patch_sha256": "af02c818ef4b95668868a57e6c795b235c241c5f77731ae46b90a3289a8bb66d",
+    "packet": "patches/ootfa-test-sample-v0.7.zip",
+    "zip_sha256": "d02002792cd392e3a290a252ebf9af770a5ff6f56900b4fddad0bad6eddc6e20",
+    "build_readback_passed": true,
+    "crc6105_passed": true,
+    "independent_bps_roundtrip_passed": true,
+    "scoped_linux_4mb_observation": "Linux/Mupen64Plus2.6/Rice/Mesa4MB: normal newKopening/NAME/colors/fourline/Linkhouse; copiedSRAM+explicitsceneentry/controller house1035both and1038allthree branches (initialplayerplacement), actualKokiriShop shieldpurchase009F/0089/004C/006B andallshopchoicebranches, Deku1015/1016Yes1017/No1018. No wholejourney/save/audio/device claim. Sign0338 four Persian lines, B/Z icons and close observed after scene/player fixture.",
+    "actual_android_tested": false,
+    "actual_windows_tested": false,
+    "all_messages_observed": false,
+    "full_game_tested": false,
+    "audio_tested": false,
+    "gameplay_save_reload_tested": false,
+    "observation": "private/emulator/v5-sample-20261101-validation.json",
+    "guide": "docs/USER_TEST_V07_FA.md",
+    "handoff": "docs/HANDOFF_V07_20261101_FA.md",
+    "sword_acquisition_observed": false,
+    "sword_status": "Installed/readback; actual acquisition not observed because placement fixture failed to reach chest"
+  },
+  "next_patch_current": {
+    "version": "v0.8-alpha1",
+    "status": "packaged-and-awaiting-user-device-test",
+    "guide": "docs/USER_TEST_CLUSTER_V08_FA.md"
+  },
+  "legacy_translation_files": [
+    {
+      "path": "translations/fa/items-0001-0064.json",
+      "exists": true,
+      "bytes": 44945,
+      "sha256": "14c396b055a1a6855095f2cb5c47ee3763fd936136be9c0cb8b31c57a6632f90"
+    },
+    {
+      "path": "translations/fa/kokiri-1000-106f.json",
+      "exists": true,
+      "bytes": 50589,
+      "sha256": "6c565d422f903bbb0b1c5282022de01b926078d89bfb161c2abbfd026a3acd60"
+    },
+    {
+      "path": "translations/fa/kokiri-1070-10df.json",
+      "exists": true,
+      "bytes": 42630,
+      "sha256": "de0936914adb0a315e49ac43bec8aacd5fa6d4e904bd8fb101b561adbdc63f66"
+    },
+    {
+      "path": "translations/fa/rest-01.json",
+      "exists": true,
+      "bytes": 99952,
+      "sha256": "d8013fd5eba5c53603b81435be030e116a3a9257ee1ba368553b29eebc0d9edb"
+    },
+    {
+      "path": "translations/fa/rest-02.json",
+      "exists": true,
+      "bytes": 96695,
+      "sha256": "098c4241390cabd0ca1b87d5de400cd5b1f4f8428fbdef7e18edaa90514671b7"
+    },
+    {
+      "path": "translations/fa/rest-03.json",
+      "exists": true,
+      "bytes": 135532,
+      "sha256": "514cb0658a01bc19befdb571e87fb0fb6c47239600ed6b55bbae959de59fd451"
+    },
+    {
+      "path": "translations/fa/rest-04.json",
+      "exists": true,
+      "bytes": 132702,
+      "sha256": "300b5bdbac8d0d8b18d620d5bfd164ac4d142cc59b6fcde3c887d2169d5aff88"
+    },
+    {
+      "path": "translations/fa/rest-05.json",
+      "exists": true,
+      "bytes": 125379,
+      "sha256": "bf64ce5036622724c4d52d2c9adbab20af6e70a464b0fcf7b1ef5c86a0d5c06b"
+    },
+    {
+      "path": "translations/fa/rest-06.json",
+      "exists": true,
+      "bytes": 97501,
+      "sha256": "86d4dc6b26ca8194d0b44bf973767cf2c10729120d36fce2d3af0cef346eeee1"
+    }
+  ],
+  "legacy_translation_coverage": {
+    "total": 2114,
+    "completed": 0,
+    "draft": 2114,
+    "missing": 0,
+    "internal_excluded": 1,
+    "drafts_with_review_issues": 69
+  },
+  "active_translation_bank": "translations/cluster-bank-20261103/provenance.json",
+  "previous_private_backup_before_cluster": {
+    "path": "private/checkpoints/v08-a2-runtime-20261103/artifacts.tar.gz",
+    "sha256": "02d715a24f6b99e214066f5cc969dd0ebeeaaea185ee1b56d6df1f69e11bbf27",
+    "bytes": 4712243,
+    "regular_files": 136,
+    "all_archive_files_hash_verified": true,
+    "local_only_not_uploaded": true,
+    "coverage": "Completeda3name run/SRAM/evidence,roota2validation andhelperresearch; newstoneIDcorrection savedseparatelyafterarchive."
   }
 }

@@ -2,7 +2,7 @@
 
 این فایل توسط scripts/checkpoint.py تولید می‌شود؛ دستی ویرایش نشود.
 
-زمان checkpoint: `2026-11-04T09:38:24.092506+00:00`
+زمان checkpoint: `2026-11-04T10:05:48.407029+00:00`
 
 تسک بعدی: **E16 — خوشهٔ حرف و علامت، اتصال و fit بانک کامل**؛ وضعیت: `in_progress`
 
@@ -10,11 +10,11 @@
 
 ## آخرین جزئیات
 
-fitکامل11px:2112دارای‌متن/3414صفحه/143انتخاب؛2BACKGROUNDبی‌متن.39اصلاحdraftدرورودیجدا؛اطلس324/41472B+جدول324Bباbearing0..2.آزمونمیزبان/C99/ASanگذشت؛مولد/buildv7مستقلثبت،ساختناتیوهنوزباز.221تستکلباconverterportableهمانsourceگذشت؛2generateبهguardمسیرمتوقفعملکردند،آرشیومحفوظ؛targetجاریoot-v6a2-cluster-v7-20261104-a3وextrasجدیدقفلهمانprefix.
+ساختv7-a3باهمانIDO/flagsموفق:2112پیام/3414صفحه/143انتخاب؛جدولسطر324BوUIازROMبازخوانی،CRC2F225EFA/FAB9BEED.ROM33882112B/SHA dab93bfd…01d9.221main+12extraspassed؛4MBtitle/coldPersianSlot2/opening/سایهٔواقعاًدیدهشد.پچalpha1وZIP/BPSroundtrip/wrongbaseگذشت.فقط2BACKGROUNDبدونمتن؛086Fکنترل‌تنهاست.دستگاه/کامل/Q10باز.
 
 ## اقدام بعدی
 
-راهنمایclusterبانکبخش2026-11-04:ابتداnative/oot_v7/build.py --stage generateسپس--stage build؛data/rowtable/readback/CRCو4MBبودجهRAMوبوت/NAME/TIMEرااثباتکن؛a2ثابت،پچنهایی/Android/Windowsبازند.
+HANDOFF_CLUSTER_BANK_20261103_FAبخشنتیجهٔنهایی2026-11-04رابخوان.پچalpha1ومنبع/ساخترفریزشدهرا عوضنکن.بعد:اطلس197/324سلولمصرف‌شدهرادرنسخهٔجداpruneومعکوس‌نگاشت‌پیکسل/shiftاثباتکن(16256Bصرفه‌جویی)،سپسساخت/4MBarenaوTIME/OCARINA/NAME/ذخیرهواقعی؛بازخوردAndroid/Windowsوجمله‌هایhelperراجمعکن.
 
 ## وضعیت متن
 

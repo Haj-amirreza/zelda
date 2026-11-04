@@ -135,6 +135,15 @@ def main() -> None:
              "private/name-v2-validation-20261103/report.json",
              "private/reviews/pal11-baseline-20261102/record.json",
              "private/reviews/pal11-port-foundation-20261103-final/manifest.json"]
+    paths += ["private/ootfa-v7-cluster-20261104-a3.z64",
+              "private/ootfa-v7-cluster-20261104-a3-build.json",
+              "private/ootfa-v7-cluster-20261104-a3-readback.json",
+              "private/ootfa-v7-cluster-20261104-a3-ui-readback.json",
+              "private/emulator/v7-cluster-runtime-20261104.json",
+              "private/cluster-fit-20261104-a4/fit-report.json",
+              "patches/ootfa-cluster-v0.8-alpha1.zip",
+              "patches/ootfa-cluster-v0.8-alpha1/sample.bps",
+              "patches/ootfa-cluster-v0.8-alpha1/manifest.json"]
     state["artifacts"] = [describe(path) for path in paths]
     # Reports and bytecode can survive when uncommitted implementation source
     # does not. Keep actual source availability distinct from build claims.
@@ -175,6 +184,17 @@ def main() -> None:
         assignment["status"] = "draft_batch_complete" if count == assignment["expected_messages"] else "partial"
     if catalog.exists():
         state["translation_coverage"] = translation_stats(json.loads(catalog.read_text()), combined)
+    active_bank = ROOT / 'translations/cluster-bank-20261103/dialogue-fa-drafts.json'
+    revisions = active_bank.with_name('fit-revisions.json')
+    if active_bank.exists() and revisions.exists() and catalog.exists():
+        state['legacy_translation_files'] = files
+        state['legacy_translation_coverage'] = state['translation_coverage']
+        active = {e['id']: e for e in json.loads(active_bank.read_text())['entries']}
+        active.update({e['id']: e for e in json.loads(revisions.read_text())['entries']})
+        state['translation_files'] = [describe(str(p.relative_to(ROOT))) for p in (active_bank, revisions)]
+        state['translation_coverage'] = translation_stats(json.loads(catalog.read_text()),
+            {'format': TRANSLATION_FORMAT, 'entries': list(active.values())})
+        state['active_translation_bank'] = 'translations/cluster-bank-20261103/provenance.json'
     state["temporary_build_trees"] = {
         str(path): path.exists() for path in map(Path, ["/tmp/zelda-oot-reference", "/tmp/zelda-oot-persian", "/tmp/zelda-oot-v2", "/tmp/zelda-oot-v2-supported"])
     }
@@ -302,6 +322,28 @@ def main() -> None:
             sample["a2_runtime_evidence"] = describe(str(observed_path.relative_to(ROOT)))
             sample["a2_scoped_boot_observed"] = bool(observation.get("persian_title_observed_4mb"))
             # Title observation is intentionally not a gameplay/save/device pass.
+    cluster_build = ROOT / 'private/ootfa-v7-cluster-20261104-a3-build.json'
+    if cluster_build.exists():
+        build_record = json.loads(cluster_build.read_text())
+        sample_rom = ROOT / build_record.get('target_path', 'private/ootfa-v7-cluster-20261104-a3.z64')
+        verified = (build_record['status'] == 'built-all-selected-streams-verified-awaiting-gameplay'
+                    and sample_rom.is_file()
+                    and describe(str(sample_rom.relative_to(ROOT))).get('sha256') == build_record.get('target_sha256')
+                    and verify_crc6105(sample_rom.read_bytes()))
+        sample = state.setdefault('cluster_bank', {})
+        sample['build_record'] = describe(str(cluster_build.relative_to(ROOT)))
+        sample['rom_hash_and_crc_verified'] = bool(verified)
+        if verified:
+            state['latest_development_rom'] = {'path': str(sample_rom.relative_to(ROOT)),
+                'sha256': build_record['target_sha256'], 'complete_translation': False,
+                'packaged': (ROOT / 'patches/ootfa-cluster-v0.8-alpha1.zip').is_file()}
+        observed = ROOT / 'private/emulator/v7-cluster-runtime-20261104.json'
+        if observed.exists():
+            observation = json.loads(observed.read_text())
+            if observation.get('rom_sha256') != build_record.get('target_sha256'):
+                raise ValueError('Cluster observation belongs to another ROM')
+            sample['runtime_evidence'] = describe(str(observed.relative_to(ROOT)))
+            sample['scoped_linux_4mb_boot_and_opening_observed'] = bool(observation.get('scoped_opening_observed_4mb'))
     fit_summary = ROOT / "private/native-stream-v2/corpus-fit/summary.json"
     if fit_summary.exists():
         state["native_v2_corpus_fit"] = json.loads(fit_summary.read_text())

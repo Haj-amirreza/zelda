@@ -1,0 +1,49 @@
+{
+  "format": "ootfa-cluster-alpha-test-packet-v1",
+  "version": "v0.8-alpha1",
+  "status": "experimental-user-test-sample",
+  "complete_translation": false,
+  "build_id": "ootfa-v7-cluster-20261104-a3",
+  "base_region": "USA NTSC1.0, normalized big-endian z64",
+  "base_sha256": "c916ab315fbe82a22169bff13d6b866e9fddc907461eb6b0a227b82acdf5b506",
+  "base_md5": "5bd1fe107bf8106b2ab6650abecd54d6",
+  "base_bytes": 33554432,
+  "target_sha256": "dab93bfda322f99bc3bad05e37db3a324ec99f6f10e6e304533db94d4a4a01d9",
+  "target_bytes": 33882112,
+  "patch_file": "sample.bps",
+  "patch_bytes": 2905541,
+  "patch_sha256": "d12dc1f8388ed612a11a5372323ac0489f77c5e3d18e34b247a77a25550322c8",
+  "messages_readback": 2112,
+  "pages": 3414,
+  "choice_pages": 143,
+  "refused_empty_background": [
+    "0x0300",
+    "0x088B"
+  ],
+  "source_identical_textless_ocarina": [
+    "0x086F"
+  ],
+  "human_approved_messages": 0,
+  "font": "Vazirmatn11px I4, gamma0.8, attached combining clusters",
+  "glyphs": 324,
+  "atlas_bytes": 41472,
+  "row_shift_table_bytes": 324,
+  "crc6105_verified": true,
+  "bps_roundtrip_exact": true,
+  "wrong_base_rejected": true,
+  "actual_android_tested": false,
+  "actual_windows_tested": false,
+  "full_playthrough_tested": false,
+  "zelda_face_fz_fix_proven": false,
+  "pal_supported_by_this_patch": false,
+  "build_record_sha256": "c164b212a6c3c3d7c33f16659f40fabcf14048c7a6b579d4e8cc4db82ada8c0c",
+  "flips": {
+    "upstream": "https://github.com/Alcaro/Flips",
+    "commit": "ff216a75df0987047a67d7923567dc4482ce07ac",
+    "binary_sha256": "628a7722e78d63a7ee8f6c8f8e15c6a5d982196dd44b8129958fd5e310b1d679",
+    "license": "GPL-3.0-or-later",
+    "command": "flips --create --exact --bps BASE TARGET sample.bps"
+  },
+  "guide_file": "راهنمای-فارسی.md",
+  "guide_sha256": "c0365ea431d25af185f5a43a74219780f0a0b68782ac4d8d1023f9265d892111"
+}
