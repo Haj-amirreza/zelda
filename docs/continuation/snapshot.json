@@ -1,10 +1,10 @@
 {
   "format": "ootfa-continuation-v1",
-  "updated_at_utc": "2026-11-04T20:43:34.157539+00:00",
-  "active_task": "E17",
+  "updated_at_utc": "2026-11-05T08:54:18.957563+00:00",
+  "active_task": "E18",
   "inputs_sha256": {
     ".gitignore": "58268f4a3bf12149143ae02f62276a2060cbfb5d98bf8f71481f188d78c3315a",
-    "AGENTS.md": "5deafb4b56f6fd297ad4d4e365f4348543d4b4bcd5695b14afff28ca4b41542a",
+    "AGENTS.md": "8aeeca75d3828818e5c7fb788ef825792d24de4cbaf5d91162766f55deb4d4a0",
     "LICENSE": "0ef7b60c80b0c834c2f9d1f24105ac557ca7bcd9d1a490a407a20559d0238ada",
     "README.md": "dfa39c8c5b5ea3f4eada50b8f2baeb0d030c703c1089d44dcb12ae158b52e136",
     "assets/fonts/OFL.txt": "17e355067c8284f47743a1ee3b1ef7ff684ff0601eda357f9353b10b3016ab31",
@@ -34,6 +34,7 @@
     "docs/HANDOFF_FONT_CHOICE_HISTORY_20261104_FA.md": "1e069aee9ecaff88e68dc165d388631660fa262f4374b8f7f239532981771aab",
     "docs/HANDOFF_FONT_QUALITY_20261104_FA.md": "b1011354640372d5569e6fae803d9bda379283f0d191595be90f5ad3b3c706bc",
     "docs/HANDOFF_MAIN_CHAT_2026-10-30_FA.md": "619e05919aeaee7c9e63befff0e0b2f3b4ff85571d70bef933e3fc71891186a1",
+    "docs/HANDOFF_MANUAL_DIALOGUE_REVIEW_FA.md": "661277f50b11ff38749a4eabd3649917df805b5bdc769df8c40c3fb9491d3f64",
     "docs/HANDOFF_V06_20261101_FA.md": "d71ca589eea70c7bde37dba4a597d62a5b1f13dec756866a442f65b28812895e",
     "docs/HANDOFF_V07_20261101_FA.md": "6b4896f75314a415d68c3e50cb9d9e5d509b67803879616750356ea5cb7df0eb",
     "docs/HANDOFF_V07_FONT_RESTORE_FA.md": "a268bcee6ea35ffdbbb32ca7b30c007810f7ad3be08c7e94bcbcd9e2d2b80bfc",
@@ -55,7 +56,7 @@
     "docs/PAL11_BASELINE_FA.md": "dd485680863886e045895ecafd46b1df526b8a201e4125999887396462909926",
     "docs/PAL11_PORT_PLAN_FA.md": "915d0eb6bf00286494e260c010253a0e35c6f4a633e3c920cf3df47f52eedc3d",
     "docs/PAUSE_2026-10-28_FA.md": "4d51265f0ef2da707094f19e9068fbb3e3a8061b22924e4d1bc89c1c0dca37bc",
-    "docs/PROGRESS_FA.md": "2c09b3a124ccaaf434a00a471053a629436609c18abbb20e690772cf4c943ddc",
+    "docs/PROGRESS_FA.md": "0ceb2d224179c782ed50bb4de302820d57c1d013fc439f40e13670c8f3040e54",
     "docs/ROADMAP_REVIEW_FA.md": "16e4fdb7e3247428ed7f146054493935d7f174621f4a307b0ab855e401b73308",
     "docs/SAMPLE_20261030_BUILD_FA.md": "9ad1b32984ad53c10a22c54f8e6b16474d0a1bbf970f78c52029754629adb9cd",
     "docs/TOKEN_EFFICIENCY_FA.md": "13e24d5d392ad1f2b685e9a29262cc68f869bb948885407eb6b2abdf585716fb",
@@ -80,7 +81,7 @@
     "docs/continuation/06_RELEASE_FA.md": "bc371eb87a126f680d589b1b26f2e9dc62859f76672f468aea730746bcf0d712",
     "docs/continuation/ARCHIVED_AGENT_CONTEXT_20261104.md": "9f57a256e9ec4464ea5a380fe430054ef2a97a3d4997ddca418e2cc401020ddf",
     "docs/continuation/README_FA.md": "18c55ba783fd9b17c532bf80bda26c05ae816219ee9a46a6f3325b632ad1a909",
-    "docs/continuation/tasks.json": "14f694d587521fce8d55fc60fe202a2947809c148156f80ec9158fc220e3c357",
+    "docs/continuation/tasks.json": "ed74a8a44279d8cfc3ba03a72d6ace386cebee529cc44faba46331cbf79f2a5b",
     "docs/emulator-validation.md": "3e92372e248919276bda20ce62e1baf2f1762aa8fc35f04b02e4b0a43e19cc5a",
     "docs/research-fa.md": "88ef7839acde26481e6b780b694c51537464d87801368f59d97fc94a39a936af",
     "docs/technical-plan.md": "e1ba51aa532d64fbb531d6dfd2f9127007e2510ddc0c1737e6c965ad83af7726",
@@ -272,6 +273,7 @@
     "scripts/compare_font_dimensions.py": "e1d69bfaa8096cf13818c9e00ea3c81b7f4ed2f6a702fecb279c49f8be8385a5",
     "scripts/emulator_check.py": "7d870bdd048ec006ab72d3119d8fa98b25b0043440dac4d8a265508c61f00f5d",
     "scripts/emulator_fixture.py": "7ca6b06f77c18aee97f5c5802043f5eb2fc9bf8072dcbbc8d617eda9899f66a0",
+    "scripts/export_full_bilingual_review.py": "0d04f074cf744dcd1f62f1e18c9947b456c25dd18c669c90b6a5562bfcb57e1e",
     "scripts/export_translation_review.py": "e662b98baedb128e91f23507b2bdf39275d39e379bd9635092db4114a957cc29",
     "scripts/fit_cluster_bank.py": "e33359dde116be971c068081cddf9e78b0ec40cc22804739f19849bb9c484cbc",
     "scripts/fit_font_choice.py": "910f5077f758404d0e37099d136cfc1f811bc886f0bd6197d83bc11baa5c67ff",
@@ -393,6 +395,6 @@
     "translations/helper-retranslation-20261103/time-ocarina-feedback.review.json": "d71c735ea71a46d632e05c011f1f6ae6dd9598bc8d14cb67e2743bdd1bbe4350",
     "uv.lock": "e3805a8a9938152472f2a2853849555b4225d2f4e51aabecacd408d7bfb2428e"
   },
-  "state_sha256": "c64699df7c866f111ce478a6ea3a2177cf391e85c0afe521dcc144275cb87f1e",
-  "current_sha256": "8170f20cfc13cea77dec132fdbc146f2f400bbad5fba38cf1092cbf92d43c033"
+  "state_sha256": "dc943cb537ba47dc26ba1cb5995202ead50547d82b2ccee3e11dbb6e268af2f1",
+  "current_sha256": "0c0bb24bb8a34f8e1b6c57f5e6dceb71bf8f554e1e0cf0f44cbc74be8bcae915"
 }

@@ -1,3 +1,11 @@
+# Current task: owner reviews dialogue manually
+Read docs/HANDOFF_MANUAL_DIALOGUE_REVIEW_FA.md first. Bilingual review ZIP is
+already exported from exact alpha3:43Markdown batches,2114IDs/3416pages/11063
+segments, current FA + original EN + editable suggestion/note areas; optionalJSON.
+Await returned edited files; no ROM changes or re-export needed. English/packet
+stays private, never commit it. Preserve controls/IDs/page bindings and only
+review returned changes against the saved baseline. Prior build rules below apply.
+
 # Latest user override
 Read docs/HANDOFF_V07_FONT_RESTORE_FA.md first. User rejects thick Medium;
 restore exact v0.7 Regular12/baseline11/unstrengthened pixels/metrics.244shared

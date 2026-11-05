@@ -1,7 +1,7 @@
 {
   "format": "ootfa-continuation-v1",
   "updated_at_utc": "2026-11-04T11:00:27.489471+00:00",
-  "active_task": "E17",
+  "active_task": "E18",
   "last_completed_task": "E13",
   "purpose": "Durable per-stage general and detailed instructions; update after every meaningful substep",
   "gates": {
@@ -956,6 +956,36 @@
       "last_detail": "بازگشتفونت۰٫۷تکمیل:Regular12baseline11بدونتقویت؛244سلولexactproof؛v10a1readback2112/3414/143passedوalpha3بسته‌بندی شد؛تستتازهشبیه‌سازانجامنشد.",
       "next_action": "alpha3باRegularدقیق۰٫۷راتحویلده؛سپسfeedbackدستگاه. راهنما HANDOFF_V07_FONT_RESTORE بخش نهایی؛نسخهٔموفق را تکرارنکن.",
       "reviewed_at_utc": "2026-11-04T18:30:30.957494+00:00"
+    },
+    {
+      "id": "E18",
+      "title": "بازبینی دستی دیالوگ‌های انگلیسی و فارسی توسط کاربر",
+      "status": "in_progress",
+      "runbook": "docs/HANDOFF_MANUAL_DIALOGUE_REVIEW_FA.md",
+      "depends_on": [
+        "E17"
+      ],
+      "read_first": [
+        "docs/HANDOFF_MANUAL_DIALOGUE_REVIEW_FA.md"
+      ],
+      "inputs": [
+        "Englishcatalog پین‌شده و شش ورودی alpha3"
+      ],
+      "outputs": [
+        "scripts/export_full_bilingual_review.py",
+        "private/dialogue-review-alpha3-20261104.zip"
+      ],
+      "validation": [
+        "11063جفتقطعه،3416ناحیهMD،JSONvalidation وZIPreadback؛uploadsize/serverMD5/pageHTTP200"
+      ],
+      "evidence": [
+        "private/dialogue-review-alpha3-export.json",
+        "private/dialogue-review-alpha3-verification.json",
+        "private/dialogue-review-alpha3-upload.json"
+      ],
+      "last_detail": "بسته43Markdown+JSON+policy آماده و آپلود؛هیچویرایشی اعمال نشد. ZIP1294348B/SHA416547f0…9fc32",
+      "next_action": "تحویل لینک receiptخصوصی و انتظار فایل‌های ویرایش‌شده. فقطdiffنسبتbaseline،کنترل/معنا/لحن وfitپس‌ازبرگشت؛importerMDهنوزساختهنشده.",
+      "reviewed_at_utc": "2026-11-05T08:54:18.894234+00:00"
     }
   ]
 }

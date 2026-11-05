@@ -1,6 +1,6 @@
 {
   "format": "ootfa-checkpoint-v1",
-  "updated_at_utc": "2026-11-04T20:43:34.157539+00:00",
+  "updated_at_utc": "2026-11-05T08:54:18.957563+00:00",
   "goal": "Complete original N64 OoT Persian translation with Vazirmatn and native RTL",
   "complete_translation": false,
   "source_revision": "14759abf9abb4295de142cdc1452998630ea70fb",
@@ -11,7 +11,7 @@
     "in_game_persian_verified": true,
     "all_proof_pages_verified": false
   },
-  "next_step": "alpha3باRegularدقیق۰٫۷راتحویلده؛سپسfeedbackدستگاه. راهنما HANDOFF_V07_FONT_RESTORE بخش نهایی؛نسخهٔموفق را تکرارنکن.",
+  "next_step": "تحویل لینک receiptخصوصی و انتظار فایل‌های ویرایش‌شده. فقطdiffنسبتbaseline،کنترل/معنا/لحن وfitپس‌ازبرگشت؛importerMDهنوزساختهنشده.",
   "artifacts": [
     {
       "path": "private/base-us-10.z64",
@@ -2048,7 +2048,7 @@
     "date_utc": "2026-10-27",
     "authorization": "User requests planning first, then feature-by-feature continuation and durable backups",
     "milestone": "User-requested stop; R02 source restored, v3 sample pipeline saved as untested WIP; fixture fix first",
-    "next_task": "E17",
+    "next_task": "E18",
     "main_repository_baseline": "11200b05c45d79be45fc649cc4467deb10ed5931",
     "helper_repository": "Haj-amirreza/ootfa-helper",
     "helper_revision": "d03f657a524edcfa711e114a829c90aa1c49872a",
@@ -2471,8 +2471,8 @@
     "current": "docs/continuation/CURRENT_FA.md",
     "snapshot": "docs/continuation/snapshot.json",
     "guide": "docs/continuation/README_FA.md",
-    "active_task": "E17",
-    "updated_at_utc": "2026-11-04T20:43:34.157539+00:00"
+    "active_task": "E18",
+    "updated_at_utc": "2026-11-05T08:54:18.957563+00:00"
   },
   "pause": {
     "requested_by_user": true,
